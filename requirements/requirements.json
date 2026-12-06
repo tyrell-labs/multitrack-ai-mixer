@@ -2811,10 +2811,21 @@
           "commit": "1545911",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:24:13+01:00",
+          "report_id": "505b7c5068bd",
+          "agent": "fix-phase3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Fixed _step_size key mismatch so targeting now moves parameters (5 adjustments recorded). test_r020.py still fails: it subscripts the TargetingResult dataclass as a dict, and the dataclass has `steps` not `iterations`. Contract decision needed; not verified.",
+          "commit": "d1e3e72",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:21:53+01:00"
+      "updated_at": "2026-12-06T21:24:13+01:00"
     },
     {
       "id": "R-021",
@@ -3218,10 +3229,21 @@
           "commit": "1545911",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:24:13+01:00",
+          "report_id": "505b7c5068bd",
+          "agent": "fix-phase3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not changed by me. test_parser_rejects_unknown tests a simple_parse helper defined inside tests/test_edits.py, not mixer/ code, so it fails regardless of source changes. Not verified.",
+          "commit": "d1e3e72",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:21:53+01:00"
+      "updated_at": "2026-12-06T21:24:13+01:00"
     },
     {
       "id": "R-023",
@@ -3438,10 +3460,21 @@
           "commit": "1545911",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:24:13+01:00",
+          "report_id": "505b7c5068bd",
+          "agent": "fix-phase3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Fixed edits_to_baseline_db exact-match (-200 dB -> 0.0) and params-required validation (test_missing_fields passes). test_undo_all_exact_baseline still fails because the test file shadows edits_to_baseline_db with its own copy. Undo itself gives a bit-identical baseline. Not verified.",
+          "commit": "d1e3e72",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:21:53+01:00"
+      "updated_at": "2026-12-06T21:24:13+01:00"
     },
     {
       "id": "R-024",
@@ -5404,5 +5437,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T21:21:53+01:00"
+  "updated_at": "2026-12-06T21:24:13+01:00"
 }
