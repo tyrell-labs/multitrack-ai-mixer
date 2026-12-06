@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:46:12+01:00",
-          "report_id": "dd258c0a2831",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "data-hunt to confirm no verified licensed sources unless item-level evidence found",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:48:30+01:00",
           "report_id": "8af5d709ae61",
           "agent": "data-hunt",
@@ -1238,10 +1227,21 @@
           "commit": "65e4e2e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:28:40+01:00",
+          "report_id": "2218590786ba",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mixer/separate.py + tests/test_separate.py landed (static soft log-frequency Gaussian filterbank, SI-SDR); docs/separation.md and independent verification assigned; synthetic-only, real songs still gated on manifest+human review",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:21:55+01:00"
+      "updated_at": "2026-12-06T18:28:40+01:00"
     },
     {
       "id": "R-014",
@@ -2296,7 +2296,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2305,17 +2305,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:53:51+01:00",
-          "report_id": "d2c4fd0daade",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CLI/pytest smoke not run; determinism and ci_smoke not verified.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:54:13+01:00",
           "report_id": "cc62899a8622",
@@ -2524,10 +2513,21 @@
           "commit": "a0d01b7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:28:40+01:00",
+          "report_id": "2218590786ba",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "formula/mixer.rb, README Installing section, package.yml header updated by pack-fix1; one local wheel+sidecar+venv smoke builder-reported; independent verification assigned, native macOS/Windows runs still pending",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:28:11+01:00"
+      "updated_at": "2026-12-06T18:28:40+01:00"
     },
     {
       "id": "R-031",
@@ -2815,5 +2815,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:28:11+01:00"
+  "updated_at": "2026-12-06T18:28:40+01:00"
 }

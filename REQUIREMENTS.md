@@ -1,6 +1,6 @@
 # Requirements
 
-5 of 33 verified · 3 done, waiting for a test · 2 in progress · 23 open · 0 failed a test
+5 of 33 verified · 2 done, waiting for a test · 3 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report afd26edc8fab, commit 65e4e2e: Bui
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e2e: No deliverable: separate-build interrupted with no files. Synthetic labelled-mixture plan recorded; real free-licence song ground truth still open pending manifest+human review
+Latest evidence: in_progress by nexus (build), report 2218590786ba: mixer/separate.py + tests/test_separate.py landed (static soft log-frequency Gaussian filterbank, SI-SDR); docs/separation.md and independent verification assigned; synthetic-only, real songs still gated on manifest+human review
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -270,15 +270,15 @@ Done when:
 Done when:
 - per phase, levels matched within 0.5 LU.
 
-## [x] R-030 Cross-platform builds and releases
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: done by pack-fix1 (build), report 433f36613c10, commit a0d01b7: formula/mixer.rb added (placeholder url/sha256, license stanza deliberately omitted — no code licence declared), package.yml header updated, README Installing/SHA256-sidecar section added, wheel+sidecar+venv smoke verified locally. ruby -c not checkable (no ruby on host); plain venv failed on missing ensurepip as in prior eval, fallback venv smoke passed. macOS/Windows/Homebrew native install NOT tested.
+Latest evidence: in_progress by nexus (build), report 2218590786ba: formula/mixer.rb, README Installing section, package.yml header updated by pack-fix1; one local wheel+sidecar+venv smoke builder-reported; independent verification assigned, native macOS/Windows runs still pending
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
