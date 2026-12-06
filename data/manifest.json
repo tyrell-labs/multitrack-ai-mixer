@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "policy": "Initial allowlist verified CC0/CC-BY only. Evidence inspection remains manual: a human must review evidence_url and confirm the licence applies before evidence_reviewed=true. Network/cache handling is deferred to R-011. No items are admitted yet; R-010 gate only.",
+  "items": []
+}

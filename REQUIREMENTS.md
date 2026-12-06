@@ -92,7 +92,7 @@ Done when:
 Done when:
 - with sources and licences, one verdict per capability.
 
-Latest evidence: in_progress by nexus (build), report f9a08e54b566, commit 0b76dae: Draft exists; correcting capability mappings and strengthening provider, pricing, licensing and data evidence.
+Latest evidence: in_progress by nexus (build), report 9dfacdfa3721, commit 39fc608: Survey recovery and capability-verdict corrections assigned; three usable sources are not yet established.
 
 ## [~] R-010 Data manifest and licence gate
 *in_progress · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -102,7 +102,7 @@ Latest evidence: in_progress by nexus (build), report f9a08e54b566, commit 0b76d
 Done when:
 - every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
 
-Latest evidence: in_progress by nexus (build), report f9a08e54b566, commit 0b76dae: Assigned manifest preflight and deterministic licence/attribution generation; no speculative data admitted.
+Latest evidence: in_progress by nexus (build), report 9dfacdfa3721, commit 39fc608: Minimal fail-closed gate, empty admission manifest, and generated licence and attribution files assigned.
 
 ## [ ] R-011 Data acquisition
 *open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
