@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 7 done, waiting for a test · 7 in progress · 17 open · 0 failed a test
+3 of 33 verified · 7 done, waiting for a test · 1 in progress · 17 open · 5 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -164,35 +164,35 @@ Done when:
 
 Latest evidence: done by nexus (build), report 1839f8b34b25: Descriptor values and reproducibility recorded in probes doc.
 
-## [~] R-017 Per-track chains
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-017 Per-track chains
+*verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #9] with safe parameter ranges, no clipping.
 
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting independent evaluation of validate_chain safe ranges/no clipping
+Latest evidence: verified by evaluator-phase2 (evaluate), report 8965a961f587: pytest tests/test_engine.py -v 12 passed; validate_chain rejects 4 bogus chains, accepts valid; chain peaks -0.89/-1.32/-1.89 dBFS no clipping
 
-## [~] R-018 Mix balance
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-018 Mix balance
+*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting evaluation unity vs balanced masking/tonal and peak
+Latest evidence: failed by evaluator-phase2 (evaluate), report 8965a961f587: compute_balance gains [0,0,0] on seed42 => balanced==unity, masking equal not strictly beats unity; only <= passes
 
-## [~] R-019 Master
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-019 Master
+*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting evaluation -14 LUFS±1 TP<=-1 on full mixes
+Latest evidence: failed by evaluator-phase2 (evaluate), report 8965a961f587: bass+keys LUFS -14.0 TP -1.14 OK, but full 3-stem unity raises MixerError TP -0.72 > -1.0 ceiling; -10 configurable untested
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -202,15 +202,15 @@ Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting eva
 Done when:
 - move the result in the stated direction.
 
-## [~] R-021 Manual controls
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-021 Manual controls
+*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #13] per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting evaluation mixer set within 0.1dB
+Latest evidence: failed by evaluator-phase2 (evaluate), report 8965a961f587: Not tested: no mixer set runs in this session (step/time limit)
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -246,25 +246,25 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e2e: No album consistency report deliverable found in repo this wake-up
 
-## [~] R-026 Plan output
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-026 Plan output
+*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #18] `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting evaluation mix-plan.json schema + mix-plan.md Logic steps
+Latest evidence: failed by evaluator-phase2 (evaluate), report 8965a961f587: Not tested: no mixer run / mix-plan.json schema validation / mix-plan.md Logic plugin check
 
-## [~] R-027 Deterministic render
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-027 Deterministic render
+*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #19] of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting evaluation mixer run determinism sha256 twice
+Latest evidence: failed by evaluator-phase2 (evaluate), report 8965a961f587: Not tested: no double mixer run sha256 determinism check
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

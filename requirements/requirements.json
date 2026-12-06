@@ -1978,7 +1978,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -2151,10 +2151,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:01:09+01:00",
+          "report_id": "8965a961f587",
+          "agent": "evaluator-phase2",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "pytest tests/test_engine.py -v 12 passed; validate_chain rejects 4 bogus chains, accepts valid; chain peaks -0.89/-1.32/-1.89 dBFS no clipping",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:00:17+01:00"
+      "updated_at": "2026-12-06T19:01:09+01:00"
     },
     {
       "id": "R-018",
@@ -2165,7 +2176,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2338,10 +2349,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:01:09+01:00",
+          "report_id": "8965a961f587",
+          "agent": "evaluator-phase2",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "compute_balance gains [0,0,0] on seed42 => balanced==unity, masking equal not strictly beats unity; only <= passes",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:00:17+01:00"
+      "updated_at": "2026-12-06T19:01:09+01:00"
     },
     {
       "id": "R-019",
@@ -2352,7 +2374,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2525,10 +2547,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:01:09+01:00",
+          "report_id": "8965a961f587",
+          "agent": "evaluator-phase2",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "bass+keys LUFS -14.0 TP -1.14 OK, but full 3-stem unity raises MixerError TP -0.72 > -1.0 ceiling; -10 configurable untested",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:00:17+01:00"
+      "updated_at": "2026-12-06T19:01:09+01:00"
     },
     {
       "id": "R-020",
@@ -2560,7 +2593,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2678,10 +2711,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:01:09+01:00",
+          "report_id": "8965a961f587",
+          "agent": "evaluator-phase2",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not tested: no mixer set runs in this session (step/time limit)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:00:17+01:00"
+      "updated_at": "2026-12-06T19:01:09+01:00"
     },
     {
       "id": "R-022",
@@ -2821,7 +2865,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2939,10 +2983,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:01:09+01:00",
+          "report_id": "8965a961f587",
+          "agent": "evaluator-phase2",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not tested: no mixer run / mix-plan.json schema validation / mix-plan.md Logic plugin check",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:00:17+01:00"
+      "updated_at": "2026-12-06T19:01:09+01:00"
     },
     {
       "id": "R-027",
@@ -2953,7 +3008,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -3071,10 +3126,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:01:09+01:00",
+          "report_id": "8965a961f587",
+          "agent": "evaluator-phase2",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not tested: no double mixer run sha256 determinism check",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:00:17+01:00"
+      "updated_at": "2026-12-06T19:01:09+01:00"
     },
     {
       "id": "R-028",
@@ -3646,5 +3712,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:00:17+01:00"
+  "updated_at": "2026-12-06T19:01:09+01:00"
 }
