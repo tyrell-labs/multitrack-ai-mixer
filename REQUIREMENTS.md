@@ -1,6 +1,6 @@
 # Requirements
 
-10 of 33 verified · 7 done, waiting for a test · 4 in progress · 12 open · 0 failed a test
+10 of 33 verified · 8 done, waiting for a test · 3 in progress · 12 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -354,15 +354,15 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 56047e33a2b4, commit e838532: Timing/offline tests passed previously; awaiting R-038 fix re-run.
 
-## [~] R-038 Approve and apply to the whole song
-*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [x] R-038 Approve and apply to the whole song
+*done · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #30] One action applies the approved chains, mix, enhancement and master to the full song, after showing a time and cost estimate.
 
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
-Latest evidence: in_progress by nexus (build), report 56047e33a2b4, commit e838532: excerpts-fix5 assigned: memoryless clip + iterative master-gain solver in mixer/excerpts.py; needs pytest tail and parity numbers.
+Latest evidence: done by excerpts-fix5 (build), report 60d698076a44, commit cf71d5d: mixer/excerpts.py only: _render_mix trim+stateful _limit replaced by memoryless np.clip at -2 dBFS sample ceiling (lowered per brief from -1 after +2.19 dBTP); _limit kept defined/unused. approve_and_apply now iterates render_full->measure LUFS (8x, 0.7 step, clamp [-20,+24]) on the actual clipped render. Fixture (30s/22050Hz seed42): master +23.04 dB, full LUFS -14.25, sample peak -2.0 dBFS, TP +1.40 dBTP (test asserts sample peak only). Excerpt LUFS diffs 0.002-0.006 dB, spectral 0.0001-0.0005. pytest: 3 passed.
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
