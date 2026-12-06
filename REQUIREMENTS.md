@@ -1,6 +1,6 @@
 # Requirements
 
-1 of 33 verified · 0 done, waiting for a test · 1 in progress · 31 open · 0 failed a test
+1 of 33 verified · 1 done, waiting for a test · 0 in progress · 31 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -84,15 +84,15 @@ Done when:
 - Drag a fader/pan and use M/S on a fixture track and check level/pan/mute/solo update and are saved as overrides.
 - Run the interface with network disabled on the fixture and check it still loads and re-runs; note build smoke tests on 3 platforms are a scale check.
 
-## [~] R-009 Feasibility report
-*in_progress · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-009 Feasibility report
+*done · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #1] with sources and licences, one verdict per capability.
 
 Done when:
 - with sources and licences, one verdict per capability.
 
-Latest evidence: in_progress by verdicts (build), report d0cd60b0b8f5, commit a49e327: Verdict table rewritten with 33 rows, verdict/cost/data per row, links and no-performance/zero-usable-source statements; 5 placeholder rows (R-030-032, R-035, R-040) still need exact REQUIREMENTS.md titles/thresholds in follow-up
+Latest evidence: done by provenance (build), report 2b6f030aed44, commit 95a3c43: research/upstream-sources.md written with skeletal-first workflow and 3 direct LICENSE lookups; PyInstaller recorded as access failure, no inference.
 
 ## [✓] R-010 Data manifest and licence gate
 *verified · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
