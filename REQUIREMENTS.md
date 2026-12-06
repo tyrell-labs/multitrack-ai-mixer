@@ -1,6 +1,6 @@
 # Requirements
 
-16 of 33 verified · 7 done, waiting for a test · 4 in progress · 6 open · 0 failed a test
+16 of 33 verified · 6 done, waiting for a test · 5 in progress · 6 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -244,15 +244,15 @@ Done when:
 
 Latest evidence: verified by verify-edits-025 (evaluate), report 037eaddf93a8: PASS spot-check: test_profiles 19/19 exit 0 incl test_show_output+test_reset, no regression
 
-## [x] R-025 Album consistency report
-*done · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-025 Album consistency report
+*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #17] loudness spread and tonal distance across songs.
 
 Done when:
 - loudness spread and tonal distance across songs.
 
-Latest evidence: done by build-consistency (build), report 52d9e7ecde85, commit 7e70ea9: Loudness spread + tonal distance report built in mixer/consistency.py; 3-song test green via script and pytest.
+Latest evidence: in_progress by nexus (build), report e1bc1305b48a, commit 3523cb4: mixer/consistency.py + tests/test_consistency.py landed (wake 93); awaiting independent verification next wake
 
 ## [✓] R-026 Plan output
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -380,7 +380,7 @@ Latest evidence: verified by verify-excerpts (evaluate), report 8a57b603bc2f, co
 Done when:
 - On test songs whose rough mix is a known mix of the stems, estimated levels are within 1.5 dB and pan within 10% of the true values; at weight 100% the result is closer to the rough mix than the baseline is.
 
-Latest evidence: in_progress by nexus (build), report b5580a41bac4, commit 5ae84af: build-roughmix assigned: mixer/roughmix.py LS estimator + tests/test_roughmix.py, 3 stems 5s @22050Hz seed42, thresholds 1.5dB / 0.10 pan
+Latest evidence: in_progress by nexus (build), report e1bc1305b48a, commit 3523cb4: mixer/roughmix.py exists but estimate_levels_pans design-matrix bug; fix-roughmix assigned to rebuild block design, verify <=1.5dB/<=0.10 pan
 
 ## [~] R-040 Detect pre-processed tracks
 *in_progress · should · phase 3 · version 1 · from mockup 2e2d00f78154*
@@ -390,7 +390,7 @@ Latest evidence: in_progress by nexus (build), report b5580a41bac4, commit 5ae84
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 52795f4954eb: build-039-040 building processed-track detector
+Latest evidence: in_progress by nexus (build), report e1bc1305b48a, commit 3523cb4: mixer/processed.py missing; build-processed assigned to implement heuristic detector + tests, target >=80% TP / <=15% FP
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*

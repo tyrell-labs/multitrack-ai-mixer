@@ -3727,7 +3727,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -3834,10 +3834,21 @@
           "commit": "7e70ea9",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:58:23+01:00",
+          "report_id": "e1bc1305b48a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mixer/consistency.py + tests/test_consistency.py landed (wake 93); awaiting independent verification next wake",
+          "commit": "3523cb4",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:54:27+01:00"
+      "updated_at": "2026-12-06T23:58:23+01:00"
     },
     {
       "id": "R-026",
@@ -5467,10 +5478,21 @@
           "commit": "5ae84af",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:58:23+01:00",
+          "report_id": "e1bc1305b48a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mixer/roughmix.py exists but estimate_levels_pans design-matrix bug; fix-roughmix assigned to rebuild block design, verify <=1.5dB/<=0.10 pan",
+          "commit": "3523cb4",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-06T23:51:46+01:00"
+      "updated_at": "2026-12-06T23:58:23+01:00"
     },
     {
       "id": "R-040",
@@ -5500,10 +5522,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:58:23+01:00",
+          "report_id": "e1bc1305b48a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mixer/processed.py missing; build-processed assigned to implement heuristic detector + tests, target >=80% TP / <=15% FP",
+          "commit": "3523cb4",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-06T23:39:56+01:00"
+      "updated_at": "2026-12-06T23:58:23+01:00"
     },
     {
       "id": "R-041",
@@ -5659,5 +5692,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T23:57:13+01:00"
+  "updated_at": "2026-12-06T23:58:23+01:00"
 }
