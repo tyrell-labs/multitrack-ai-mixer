@@ -2176,7 +2176,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -2393,10 +2393,21 @@
           "commit": "6da599b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:04:55+01:00",
+          "report_id": "37e20541982a",
+          "agent": "engine-fix4",
+          "role": "build",
+          "status": "done",
+          "note": "compute_balance now accepts raw ndarray list (sr 22050, trackN names) with gains identical to dict (maxdiff 0.0) on 3-stem 5s@22050 seed42 fixture; invalid input raises MixerError not AttributeError; dict/StemData behaviour unchanged. test_compute_balance_* pass.",
+          "commit": "eedb632",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:03:24+01:00"
+      "updated_at": "2026-12-06T19:04:55+01:00"
     },
     {
       "id": "R-019",
@@ -2407,7 +2418,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -2624,10 +2635,21 @@
           "commit": "6da599b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:04:55+01:00",
+          "report_id": "37e20541982a",
+          "agent": "engine-fix4",
+          "role": "build",
+          "status": "done",
+          "note": "master_mix now aims 0.2 dB below ceiling: unity default LUFS -14.035 TP -1.327, target -10 LUFS -10.508 TP -1.232 (both TP<=-1.1, LUFS within ±1, peak <0 dBFS). All 12 engine tests + full suite (60 passed,1 skipped) pass.",
+          "commit": "eedb632",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:03:24+01:00"
+      "updated_at": "2026-12-06T19:04:55+01:00"
     },
     {
       "id": "R-020",
@@ -3811,5 +3833,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:03:24+01:00"
+  "updated_at": "2026-12-06T19:04:55+01:00"
 }

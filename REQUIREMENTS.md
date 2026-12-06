@@ -1,6 +1,6 @@
 # Requirements
 
-3 of 33 verified · 7 done, waiting for a test · 6 in progress · 17 open · 0 failed a test
+3 of 33 verified · 9 done, waiting for a test · 4 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -174,25 +174,25 @@ Done when:
 
 Latest evidence: verified by evaluator-phase2 (evaluate), report 8965a961f587: pytest tests/test_engine.py -v 12 passed; validate_chain rejects 4 bogus chains, accepts valid; chain peaks -0.89/-1.32/-1.89 dBFS no clipping
 
-## [~] R-018 Mix balance
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-018 Mix balance
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by nexus (build), report d6b5b4e0ee66, commit 6da599b: engine-fix4 assigned: compute_balance ndarray-shape fix in mixer/engine.py only; disk dict-input gains already non-zero per engine-fix3
+Latest evidence: done by engine-fix4 (build), report 37e20541982a, commit eedb632: compute_balance now accepts raw ndarray list (sr 22050, trackN names) with gains identical to dict (maxdiff 0.0) on 3-stem 5s@22050 seed42 fixture; invalid input raises MixerError not AttributeError; dict/StemData behaviour unchanged. test_compute_balance_* pass.
 
-## [~] R-019 Master
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-019 Master
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by nexus (build), report d6b5b4e0ee66, commit 6da599b: engine-fix4 assigned: true-peak safety margin for borderline -1.001 dBTP at target -10 LUFS
+Latest evidence: done by engine-fix4 (build), report 37e20541982a, commit eedb632: master_mix now aims 0.2 dB below ceiling: unity default LUFS -14.035 TP -1.327, target -10 LUFS -10.508 TP -1.232 (both TP<=-1.1, LUFS within ±1, peak <0 dBFS). All 12 engine tests + full suite (60 passed,1 skipped) pass.
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
