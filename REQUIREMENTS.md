@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 4fefc432b4b5: verify3b: FAILED — prompt spectral_centroid does not move (3072.78->3072.78 Hz, Converged=False) though loudness moves +1.00 dB. fix-r020-centroid now diagnosing/fixing in mixer/targeting.py only.
+Latest evidence: in_progress by fix-r020-centroid (build), report e7d9980e679c: Reproduced centroid-not-moving failure (3072.78->3072.78Hz, Converged=False); root cause not yet isolated/fixed, no patch applied.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
