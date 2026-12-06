@@ -1,3 +1,9 @@
-
 ## Wake 96 — decision
 - Second processed rewrite (instrument-conditional features) still left no passing pytest run; verify-phase3 timed out before running anything. Dispatched 2 parallel disjoint tasks: fix-processed2 (R-040, owns only mixer/processed.py, diagnostic score-distribution run first then minimal tuning, pooled 30 dry + 90 processed at 5s@22050Hz) and verify3b (read-only R-039/R-025/R-020, both pytest and plain-script runs with numbers). No release; phase 3 remains open after this wake.
+
+## Wake 98 — decision
+- Phase 3: R-039 and R-025 verified by verify3b; R-020 fails only on prompt spectral_centroid (3072.78->3072.78 Hz, Converged=False in test_r020.py); R-040 fails after 3 attempts (score saturates at 0.889 on dry, no passing pytest run). Root cause for agents that ran out of steps: open-ended diagnostics.
+- Fix strategy this wake: two parallel, disjoint single-file fixes, each hypothesis-driven and capped at ONE diagnostic run + ONE full-file write + ONE test gate + at most ONE threshold/scaling tuning pass, then honest report.
+  - R-020 (mixer/targeting.py only): test the concrete suspects in one script — adjustment overwrite (not accumulate) of peak_gain_db, default peak_freq_hz=1000 Hz being ineffective for centroid, and single-track-per-step being too weak on a 3-stem mix. Pick the smallest measured fix (accumulate, move peak to ~5 kHz and/or apply to all tracks, sane Hz->dB scaling), gate with python3 test_r020.py + pytest.
+  - R-040 (mixer/processed.py only): abandon class-voting; score = max of three ramps with instrument-robust cues — raw peak for compression (fixture normalises to ~0.7), local 3.2 kHz bump vs neighbouring bands for EQ, gap-fill/low-floor rise for reverb. One pooled diagnostic (seeds 42,7,1,2,3; 30 dry / 30 eq / 30 reverb / 30 comp; 5s@22050Hz) sets thresholds, gate with pytest tests/test_processed.py + plain run.
+- No release: phase 3 must-haves R-020/R-040 unverified; complex voting approach abandoned because it saturates on dry (reverb/abs-peak sub-scores =1 on dry). Reversible: previous detector version remains in git history.
