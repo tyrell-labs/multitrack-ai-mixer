@@ -218,7 +218,7 @@
       ],
       "priority": "must",
       "phase": 0,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -391,10 +391,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:37:28+01:00",
+          "report_id": "6be6fea929bb",
+          "agent": "phasecheck",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "33 IDs R-009..R-041 once each, nonempty capabilities, explicit Feasible/Conditional/Defer, all 13 local links resolve, upstream observed vs 404/not-observed and landscape 0-of->=3 shortfall explicit; tail labels match REQUIREMENTS.md.",
+          "commit": "2ca2d14",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:37:14+01:00"
+      "updated_at": "2026-12-06T17:37:28+01:00"
     },
     {
       "id": "R-010",
@@ -1212,5 +1223,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:37:14+01:00"
+  "updated_at": "2026-12-06T17:37:28+01:00"
 }

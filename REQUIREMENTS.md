@@ -1,6 +1,6 @@
 # Requirements
 
-1 of 33 verified · 0 done, waiting for a test · 1 in progress · 31 open · 0 failed a test
+2 of 33 verified · 0 done, waiting for a test · 0 in progress · 31 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -84,15 +84,15 @@ Done when:
 - Drag a fader/pan and use M/S on a fixture track and check level/pan/mute/solo update and are saved as overrides.
 - Run the interface with network disabled on the fixture and check it still loads and re-runs; note build smoke tests on 3 platforms are a scale check.
 
-## [~] R-009 Feasibility report
-*in_progress · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-009 Feasibility report
+*verified · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #1] with sources and licences, one verdict per capability.
 
 Done when:
 - with sources and licences, one verdict per capability.
 
-Latest evidence: in_progress by nexus (build), report 729d6fe8c6d3: Report is written; independent check of verdict coverage and source/licence evidence is pending.
+Latest evidence: verified by phasecheck (evaluate), report 6be6fea929bb, commit 2ca2d14: 33 IDs R-009..R-041 once each, nonempty capabilities, explicit Feasible/Conditional/Defer, all 13 local links resolve, upstream observed vs 404/not-observed and landscape 0-of->=3 shortfall explicit; tail labels match REQUIREMENTS.md.
 
 ## [✓] R-010 Data manifest and licence gate
 *verified · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
