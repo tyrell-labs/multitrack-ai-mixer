@@ -2693,7 +2693,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2702,17 +2702,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T21:09:32+01:00",
-          "report_id": "f7300fd24586",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "targeting.py has signature bugs - needs fix",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T21:13:54+01:00",
           "report_id": "a1bf45eb302d",
@@ -2921,10 +2910,21 @@
           "commit": "c60a3fc",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T00:33:41+01:00",
+          "report_id": "4fefc432b4b5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "verify3b: FAILED — prompt spectral_centroid does not move (3072.78->3072.78 Hz, Converged=False) though loudness moves +1.00 dB. fix-r020-centroid now diagnosing/fixing in mixer/targeting.py only.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T00:33:18+01:00"
+      "updated_at": "2026-12-07T00:33:41+01:00"
     },
     {
       "id": "R-021",
@@ -5676,10 +5676,21 @@
           "commit": "af16c56",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T00:33:41+01:00",
+          "report_id": "4fefc432b4b5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Still failing after 3 attempts (score constant 0.889 on dry, saturated sub-scores, mislabeled instrument classes). fix-r040-final: diagnostic-driven rewrite of mixer/processed.py using per-class dry/processed feature distributions from pooled 30 dry/90 processed fixture, 5s @22050Hz; gate is tests/test_processed.py pytest+plain.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T00:24:31+01:00"
+      "updated_at": "2026-12-07T00:33:41+01:00"
     },
     {
       "id": "R-041",
@@ -5835,5 +5846,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T00:33:18+01:00"
+  "updated_at": "2026-12-07T00:33:41+01:00"
 }

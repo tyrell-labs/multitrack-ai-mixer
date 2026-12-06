@@ -1,6 +1,6 @@
 # Requirements
 
-18 of 33 verified · 6 done, waiting for a test · 2 in progress · 6 open · 1 failed a test
+18 of 33 verified · 6 done, waiting for a test · 3 in progress · 6 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -194,15 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [!] R-020 Reference and prompt targeting
-*failed · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-020 Reference and prompt targeting
+*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: failed by verify3b (evaluate), report abb91472468f, commit c60a3fc: Runnable test found at repo root: test_r020.py (not tests/test_r020.py). Run: timeout 120 python3 test_r020.py EXIT 0, 'All R-020 tests passed!'. Test1 reference targeting converged (target -14.25 LUFS). BUT Test2 prompt targeting only partially moves in stated direction: loudness -20.96->-19.96 LUFS (+1.00 dB as intended) while spectral_centroid stayed 3072.78->3072.78 Hz despite intention [('spectral_centroid_hz',1.0)] and Converged=False. Script's own PASS criterion does not check centroid movement.
+Latest evidence: in_progress by nexus (build), report 4fefc432b4b5: verify3b: FAILED — prompt spectral_centroid does not move (3072.78->3072.78 Hz, Converged=False) though loudness moves +1.00 dB. fix-r020-centroid now diagnosing/fixing in mixer/targeting.py only.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -390,7 +390,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report d772d8550228, commit af16c56: Second rewrite produced no passing run; third diagnostic-first tuning assigned.
+Latest evidence: in_progress by nexus (build), report 4fefc432b4b5: Still failing after 3 attempts (score constant 0.889 on dry, saturated sub-scores, mislabeled instrument classes). fix-r040-final: diagnostic-driven rewrite of mixer/processed.py using per-class dry/processed feature distributions from pooled 30 dry/90 processed fixture, 5s @22050Hz; gate is tests/test_processed.py pytest+plain.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
