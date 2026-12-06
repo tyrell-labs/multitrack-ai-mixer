@@ -182,7 +182,7 @@ Latest evidence: verified by evaluator-phase2 (evaluate), report 8965a961f587: p
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: done by engine-fix4 (build), report 37e20541982a, commit eedb632: compute_balance now accepts raw ndarray list (sr 22050, trackN names) with gains identical to dict (maxdiff 0.0) on 3-stem 5s@22050 seed42 fixture; invalid input raises MixerError not AttributeError; dict/StemData behaviour unchanged. test_compute_balance_* pass.
+Latest evidence: done by nexus (build), report 3a47767d604b: Engine-fix4 fixed compute_balance for raw ndarray inputs; re-verification in flight (evaluator-phase2b).
 
 ## [x] R-019 Master
 *done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -192,7 +192,7 @@ Latest evidence: done by engine-fix4 (build), report 37e20541982a, commit eedb63
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: done by engine-fix4 (build), report 37e20541982a, commit eedb632: master_mix now aims 0.2 dB below ceiling: unity default LUFS -14.035 TP -1.327, target -10 LUFS -10.508 TP -1.232 (both TP<=-1.1, LUFS within ±1, peak <0 dBFS). All 12 engine tests + full suite (60 passed,1 skipped) pass.
+Latest evidence: done by nexus (build), report 3a47767d604b: Engine-fix4 added true-peak safety margin; re-verification in flight (evaluator-phase2b).
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -210,7 +210,7 @@ Done when:
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: in_progress by nexus (build), report d6b5b4e0ee66, commit 6da599b: mixer set verified within 0.1 dB by cli-verify; run determinism still unverified, next wake
+Latest evidence: in_progress by nexus (build), report 3a47767d604b: CLI set fix landed earlier; re-verification in flight (evaluator-phase2b).
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -254,7 +254,7 @@ Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: in_progress by nexus (build), report d6b5b4e0ee66, commit 6da599b: mix-plan generation code present; determinism/schema re-verify deferred until engine fix lands
+Latest evidence: in_progress by nexus (build), report 3a47767d604b: Re-verification in flight (evaluator-phase2b).
 
 ## [~] R-027 Deterministic render
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -264,7 +264,7 @@ Latest evidence: in_progress by nexus (build), report d6b5b4e0ee66, commit 6da59
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: in_progress by nexus (build), report d6b5b4e0ee66, commit 6da599b: mixer run determinism unverified; run_render likely crashes on compute_balance ndarray input, engine-fix4 will fix
+Latest evidence: in_progress by nexus (build), report 3a47767d604b: Re-verification in flight (evaluator-phase2b).
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

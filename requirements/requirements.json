@@ -2186,17 +2186,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T18:41:54+01:00",
-          "report_id": "13ae2afab927",
-          "agent": "probe-p2",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Design doc not written",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T18:42:12+01:00",
           "report_id": "279110c92f91",
           "agent": "nexus",
@@ -2404,10 +2393,21 @@
           "commit": "eedb632",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:05:11+01:00",
+          "report_id": "3a47767d604b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Engine-fix4 fixed compute_balance for raw ndarray inputs; re-verification in flight (evaluator-phase2b).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:04:55+01:00"
+      "updated_at": "2026-12-06T19:05:11+01:00"
     },
     {
       "id": "R-019",
@@ -2427,17 +2427,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:41:54+01:00",
-          "report_id": "13ae2afab927",
-          "agent": "probe-p2",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Design doc not written",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:42:12+01:00",
           "report_id": "279110c92f91",
@@ -2646,10 +2635,21 @@
           "commit": "eedb632",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:05:11+01:00",
+          "report_id": "3a47767d604b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Engine-fix4 added true-peak safety margin; re-verification in flight (evaluator-phase2b).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:04:55+01:00"
+      "updated_at": "2026-12-06T19:05:11+01:00"
     },
     {
       "id": "R-020",
@@ -2821,10 +2821,21 @@
           "commit": "6da599b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:05:11+01:00",
+          "report_id": "3a47767d604b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CLI set fix landed earlier; re-verification in flight (evaluator-phase2b).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:03:24+01:00"
+      "updated_at": "2026-12-06T19:05:11+01:00"
     },
     {
       "id": "R-022",
@@ -3104,10 +3115,21 @@
           "commit": "6da599b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:05:11+01:00",
+          "report_id": "3a47767d604b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-verification in flight (evaluator-phase2b).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:03:24+01:00"
+      "updated_at": "2026-12-06T19:05:11+01:00"
     },
     {
       "id": "R-027",
@@ -3258,10 +3280,21 @@
           "commit": "6da599b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:05:11+01:00",
+          "report_id": "3a47767d604b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-verification in flight (evaluator-phase2b).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:03:24+01:00"
+      "updated_at": "2026-12-06T19:05:11+01:00"
     },
     {
       "id": "R-028",
@@ -3833,5 +3866,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:04:55+01:00"
+  "updated_at": "2026-12-06T19:05:11+01:00"
 }
