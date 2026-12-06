@@ -390,7 +390,7 @@ Latest evidence: done by fix-roughmix (build), report 1f6660de3633, commit 82e2b
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report e1bc1305b48a, commit 3523cb4: mixer/processed.py missing; build-processed assigned to implement heuristic detector + tests, target >=80% TP / <=15% FP
+Latest evidence: in_progress by build-processed (build), report 907ac2fd9199, commit efc579f: Detector implemented but targets not met in diagnostics; needs further tuning/validation before claiming done.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
