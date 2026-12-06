@@ -955,7 +955,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -1106,10 +1106,21 @@
           "commit": "3645e61",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:56:42+01:00",
+          "report_id": "5ea7231e541d",
+          "agent": "loader-fix",
+          "role": "build",
+          "status": "done",
+          "note": "tests/test_loader.py: OOM broadcast fix in test_wav_roundtrip + contract-aligned assertions; pytest tests/test_loader.py: 6 passed, 1 skipped (no soundfile), 0.19s.",
+          "commit": "e723b42",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:58+01:00"
+      "updated_at": "2026-12-06T17:56:42+01:00"
     },
     {
       "id": "R-015",
@@ -2155,5 +2166,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:55:58+01:00"
+  "updated_at": "2026-12-06T17:56:42+01:00"
 }

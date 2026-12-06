@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 0 done, waiting for a test · 8 in progress · 23 open · 0 failed a test
+2 of 33 verified · 1 done, waiting for a test · 7 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -134,15 +134,15 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: Honestly recorded as not yet feasible: no verified licensed free songs found, no separation run done.
 
-## [~] R-014 Stem loader
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-014 Stem loader
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #6] mixed formats and rates, clear error naming the bad file.
 
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report 4cba19eb7c16, commit 3645e61: Assigned the loader assertion repair and isolated test run.
+Latest evidence: done by loader-fix (build), report 5ea7231e541d, commit e723b42: tests/test_loader.py: OOM broadcast fix in test_wav_roundtrip + contract-aligned assertions; pytest tests/test_loader.py: 6 passed, 1 skipped (no soundfile), 0.19s.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
