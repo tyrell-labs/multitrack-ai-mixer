@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report 53206f7931d5, commit b545573: Syn
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 2581dd3c12ca, commit 296cc13: phase1-eval2 assigned to check separation evidence offline
+Latest evidence: in_progress by nexus (build), report f90863aef5a4, commit 2deeba5: separate-build assigned (mixer/separate.py, SI-SDR on synthetic mixtures, provenance source=separated); real-song admission still open
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: verified by loader-eval (evaluate), report 9ba2949598cc, commit
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: done by detect-fix7 (build), report 811aa061e18e, commit 4739d5d: Fixed keys/bvox misrouting (or->and, low threshold 0.0005 in the >40x probe gap); pytest tests/test_detect.py -q passes, 180/180 with 30/30 per class on the full 180-stem suite; tiny 2s/16kHz seeds 0-2 probe 18/18. Only mixer/detect.py edited.
+Latest evidence: done by nexus (build), report f90863aef5a4, commit 2deeba5: detect-fix7 fix reported 180/180; phase1-verify assigned for independent rerun
 
 ## [x] R-016 Reference descriptors
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -236,7 +236,7 @@ Done when:
 Done when:
 - loudness spread and tonal distance across songs.
 
-Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: album report not started
+Latest evidence: in_progress by nexus (build), report f90863aef5a4, commit 2deeba5: No work this wake-up; still needs album consistency (loudness spread, tonal distance)
 
 ## [ ] R-026 Plan output
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 2581dd3c12ca, commit 296cc13: phase1-eval2 assigned to check cross-platform build/checksum/formula evidence
+Latest evidence: in_progress by nexus (build), report f90863aef5a4, commit 2deeba5: phase1-verify assigned to audit workflow + local wheel build; eval evidence says formula/matrix/pinning still missing
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
