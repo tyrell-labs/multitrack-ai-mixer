@@ -1,6 +1,6 @@
 # Requirements
 
-14 of 33 verified · 6 done, waiting for a test · 5 in progress · 8 open · 0 failed a test
+14 of 33 verified · 7 done, waiting for a test · 4 in progress · 8 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -194,15 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [~] R-020 Reference and prompt targeting
-*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-020 Reference and prompt targeting
+*done · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report e9997b497921, commit b14bbc3: Previous agent converted returns to dict (Test1 PASS) but prompt path hits UnboundLocalError line 491; narrow follow-up assigned.
+Latest evidence: done by fix-targeting-unbound (build), report ce52bbd5c1e7, commit 5ca7f60: UnboundLocalError fix verified by test_r020 exit 0
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
