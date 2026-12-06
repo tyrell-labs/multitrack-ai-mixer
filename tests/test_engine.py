@@ -198,9 +198,14 @@ def test_master_mix_determinism(stems):
 
 
 def test_master_mix_full_unity_mix_known_limitation(stems):
-    """Documents an engine bug (engine.py not edited): on the full
-    3-stem unity mix master_mix raises instead of returning audio at
-    -14 LUFS / <= -1 dBTP (got -0.72 dBTP)."""
+    """Full 3-stem unity mix succeeds after engine-fix2 iterative
+    limiter: returns audio at -14 LUFS +/-1 and <= -1 dBTP."""
     mix = _mix(stems, [0.0] * len(stems))
-    with pytest.raises(MixerError, match="cannot meet true-peak ceiling"):
-        master_mix(mix, SR, target_lufs=TARGET_LUFS)
+    y, info = master_mix(mix, SR, target_lufs=TARGET_LUFS)
+    assert y.shape == mix.shape
+    assert np.all(np.isfinite(y))
+    lufs = float(info["achieved_lufs"])
+    tp = float(true_peak_db(y))
+    print(f"\nmaster full: achieved_lufs={lufs:.3f} true_peak_dbtp={tp:.3f}")
+    assert abs(lufs - TARGET_LUFS) <= 1.0, f"LUFS {lufs} vs -14"
+    assert tp <= CEILING_DBTP, f"true peak {tp} dBTP > -1.0"
