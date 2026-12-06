@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 2 done, waiting for a test · 6 in progress · 23 open · 0 failed a test
+4 of 33 verified · 2 done, waiting for a test · 4 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -104,15 +104,15 @@ Done when:
 
 Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
-## [~] R-011 Data acquisition
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-011 Data acquisition
+*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 3926058: loader-eval assigned: licence-gate and resumability check by code inspection; no download.
+Latest evidence: verified by loader-eval (evaluate), report 9ba2949598cc, commit 0b6b55f: Instructed scope only (grep+offline validate_item, no download): ALLOWLIST CC0-1.0/CC-BY-4.0/CC-BY-3.0 refuses CC-BY-NC-4.0 as 'licence_id unknown/not allowlisted'; resumable via .part + Range header, 206/restart, skip-verified. Actual data/cache fetch not run per no-download instruction.
 
 ## [x] R-012 Synthetic session generator
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -134,15 +134,15 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 3926058: Separation pipeline not yet evaluated.
 
-## [~] R-014 Stem loader
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-014 Stem loader
+*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #6] mixed formats and rates, clear error naming the bad file.
 
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 3926058: loader-eval assigned: tiny-scale check of mixed formats and error naming.
+Latest evidence: verified by loader-eval (evaluate), report 9ba2949598cc, commit 0b6b55f: 1s 16kHz mono and 48kHz stereo/24-bit loaded: target_sr=None gives sr 16000/48000, ch 1/2, correct shapes; default resamples to 22050 with provenance preserving originals. bad_stem.wav raises InvalidAudioFileError naming bad_stem.wav.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

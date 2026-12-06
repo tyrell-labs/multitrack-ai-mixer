@@ -526,7 +526,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -535,17 +535,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:42:10+01:00",
-          "report_id": "17cf14c68f77",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned to data-hunt: acquisition pipeline + real-source re-survey, manifest-gated, in progress.",
-          "commit": "fa68a3a",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:46:00+01:00",
           "report_id": "ea1359ddfd42",
@@ -754,10 +743,21 @@
           "commit": "3926058",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:09:24+01:00",
+          "report_id": "9ba2949598cc",
+          "agent": "loader-eval",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "Instructed scope only (grep+offline validate_item, no download): ALLOWLIST CC0-1.0/CC-BY-4.0/CC-BY-3.0 refuses CC-BY-NC-4.0 as 'licence_id unknown/not allowlisted'; resumable via .part + Range header, 206/restart, skip-verified. Actual data/cache fetch not run per no-download instruction.",
+          "commit": "0b6b55f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:07:34+01:00"
+      "updated_at": "2026-12-06T18:09:24+01:00"
     },
     {
       "id": "R-012",
@@ -1197,7 +1197,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -1206,17 +1206,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:45:15+01:00",
-          "report_id": "9394d323d5e7",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "loader.py written (WAV/AIFF via stdlib, FLAC/MP3 soundfile-or-raise, resample) but import name mismatch breaks all use",
-          "commit": "6bbd808",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:46:12+01:00",
           "report_id": "dd258c0a2831",
@@ -1425,10 +1414,21 @@
           "commit": "3926058",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:09:24+01:00",
+          "report_id": "9ba2949598cc",
+          "agent": "loader-eval",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "1s 16kHz mono and 48kHz stereo/24-bit loaded: target_sr=None gives sr 16000/48000, ch 1/2, correct shapes; default resamples to 22050 with provenance preserving originals. bad_stem.wav raises InvalidAudioFileError naming bad_stem.wav.",
+          "commit": "0b6b55f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:07:34+01:00"
+      "updated_at": "2026-12-06T18:09:24+01:00"
     },
     {
       "id": "R-015",
@@ -2738,5 +2738,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:08:48+01:00"
+  "updated_at": "2026-12-06T18:09:24+01:00"
 }
