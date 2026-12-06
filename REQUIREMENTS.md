@@ -122,7 +122,7 @@ Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba59
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: One tightly-scoped repair assigned (synth-core): align tests to contract §3/loader shape; OOM root cause pinned to np.allclose broadcasting (n,1) vs (n,). Awaiting per-file green runs.
+Latest evidence: in_progress by synth-core (build), report c132088a18d9: Investigated test_synth vs contract §3; no edit or test run completed before halt.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba59
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: Same repair task: fix loader roundtrip comparisons to[:,0] + shape (n,1), provenance keys per StemData.
+Latest evidence: in_progress by synth-core (build), report c132088a18d9: Confirmed test_loader broadcasting/provenance/source_path mismatches vs StemData; no edit or test run completed.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba59
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: Same repair task: stem['file']->stem['filename'], 30-session >=85% check with numeric result required.
+Latest evidence: in_progress by synth-core (build), report c132088a18d9: Confirmed test_detect stem[file] vs filename mismatch; 30-session accuracy not run.
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba59
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: Same repair task: descriptor keys exactly contract §5, finite + reproducible to 1e-6.
+Latest evidence: in_progress by synth-core (build), report c132088a18d9: Reviewed test_descriptors expectations vs contract §5; no edit or test run completed.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: ci_smoke + determinism evidence requested in same repair task; native builds still pending.
+Latest evidence: in_progress by synth-core (build), report c132088a18d9: Noted tools/ci_smoke.sh exists; not run. Determinism not verified.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
