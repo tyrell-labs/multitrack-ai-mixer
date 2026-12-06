@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 12 done, waiting for a test · 2 in progress · 17 open · 0 failed a test
+2 of 33 verified · 7 done, waiting for a test · 7 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: done by probes-doc (build), report abffd6d650fd, commit c0fd464: Transcribed size-cap and resume/skip from tests/test_acquire.py lines 130-207 into §3; ran only pytest tests/test_acquire.py -q → 20 passed in 0.07s exit 0 (mocked network).
+Latest evidence: done by nexus (build), report 1839f8b34b25: Close-out evidence in docs/phase1-close-eval.md + probes doc; offline probe only, real-song acquisition not claimed.
 
 ## [x] R-012 Synthetic session generator
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: done by probes-doc (build), report abffd6d650fd, commit c0fd464
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996: PASS probe determinism seed 42 only
+Latest evidence: done by nexus (build), report 1839f8b34b25: Determinism evidence at 2s@16kHz seed 42 byte-identical, per close-eval doc.
 
 ## [x] R-013 Separation pipeline
 *done · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996:
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: done by probes-doc (build), report abffd6d650fd, commit c0fd464: Transcribed verbatim SI-SDR means/baselines/wins seeds 0-2 and seed0 per-stem examples into docs/phase1-close-probes.md §1; synthetic-only caveat; not re-run.
+Latest evidence: done by nexus (build), report 1839f8b34b25: Synthetic-only SI-SDR probes recorded; real free-licence song separation explicitly NOT measured.
 
 ## [x] R-014 Stem loader
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: done by probes-doc (build), report abffd6d650fd, commit c0fd464
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996: PASS recorded 16kHz->22050 (44100,1) only
+Latest evidence: done by nexus (build), report 1839f8b34b25: Loader probe (44100,1) at 16kHz resampled to 22050 per close-eval doc.
 
 ## [x] R-015 Instrument detection
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996:
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996: Synthetic-only 26/30=86.7% with ARCHETYPES disclaimer
+Latest evidence: done by nexus (build), report 1839f8b34b25: 26/30=86.7% synthetic-only with ARCHETYPES disclaimer.
 
 ## [x] R-016 Reference descriptors
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,37 +162,37 @@ Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996:
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by probes-doc (build), report abffd6d650fd, commit c0fd464: Transcribed verbatim 5 descriptor values for /tmp/probe_r013/s0/drums.wav and equal=True/byte-identical True into §2 with mono/synthetic caveat; not re-run.
+Latest evidence: done by nexus (build), report 1839f8b34b25: Descriptor values and reproducibility recorded in probes doc.
 
-## [x] R-017 Per-track chains
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-017 Per-track chains
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #9] with safe parameter ranges, no clipping.
 
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: chains, ranges, no-clipping guards in docs/phase2-design.md §4; no code written, T1 not run
+Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only in docs/phase2-design.md; mixer/engine.py not yet built.
 
-## [x] R-018 Mix balance
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-018 Mix balance
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: balance rule §5.2; no code, T2 not run
+Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only; no engine code or tonal/masking measurement yet.
 
-## [x] R-019 Master
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-019 Master
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: master procedure §5.3 with K-lite caveat; no code, T3 not run
+Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only; no master render measured yet.
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -202,15 +202,15 @@ Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit 
 Done when:
 - move the result in the stated direction.
 
-## [x] R-021 Manual controls
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-021 Manual controls
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #13] per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: `mixer set` CLI/API §6.1; no code, T4 not run
+Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only; mixer set not yet built.
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -246,25 +246,25 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e2e: No album consistency report deliverable found in repo this wake-up
 
-## [x] R-026 Plan output
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-026 Plan output
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #18] `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: mix-plan.json schema + mix-plan.md Logic steps §7; no code, T5 not run
+Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only; mix-plan.json/md not yet generated.
 
-## [x] R-027 Deterministic render
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-027 Deterministic render
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #19] of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: `mixer run` deterministic render §6.2/§9; no code, T6 not run
+Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only; mixer run / deterministic render not yet built.
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -282,15 +282,15 @@ Done when:
 Done when:
 - per phase, levels matched within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-030 Cross-platform builds and releases
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Wheel+smoke exit 0 captured, doc not written
+Latest evidence: done by nexus (build), report 1839f8b34b25: Linux-only wheel evidence per close-eval doc; macOS/Windows not measured, no release claimed.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

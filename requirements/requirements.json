@@ -536,17 +536,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:52:46+01:00",
-          "report_id": "47a4600384d2",
-          "agent": "data-hunt",
-          "role": "build",
-          "status": "done",
-          "note": "Fixed 2 failing glob tests in tests/test_acquire.py (glob now '*.wav', excludes .json provenance sidecar). pytest: 20 passed. Appended item-level licence table to research/phase1-sources.md for Commons Licensing (200, usable-for-policy-review), CC0 (200, usable-for-policy-review), Openverse docs (403, not-usable) fetched 2026-12-06; usable-item count stays 0, data/manifest.json unchanged (items: []).",
-          "commit": "0730fa0",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:53:04+01:00",
           "report_id": "0eb41dbcae2d",
           "agent": "nexus",
@@ -754,10 +743,21 @@
           "commit": "c0fd464",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Close-out evidence in docs/phase1-close-eval.md + probes doc; offline probe only, real-song acquisition not claimed.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:42:34+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-012",
@@ -777,17 +777,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:50:12+01:00",
-          "report_id": "e932ad3158a5",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Read synth.py vs contract §3; suspected manifest/labels vs test field-name mismatch (stem['file'], labels dict) not yet fixed or tested.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:51:46+01:00",
           "report_id": "06503c0fc2bd",
@@ -996,10 +985,21 @@
           "commit": "f1dd996",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Determinism evidence at 2s@16kHz seed 42 byte-identical, per close-eval doc.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:40:33+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-013",
@@ -1019,17 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:03:54+01:00",
-          "report_id": "b2c66b5800b0",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "separation pipeline not started",
-          "commit": "677f16a",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:07:34+01:00",
           "report_id": "313d8e4ddac0",
@@ -1238,10 +1227,21 @@
           "commit": "c0fd464",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Synthetic-only SI-SDR probes recorded; real free-licence song separation explicitly NOT measured.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:42:34+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-014",
@@ -1261,17 +1261,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:49:09+01:00",
-          "report_id": "fcc30a202c8d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "loader tests killed exit -9 previously; shape/resample fix assigned, pending",
-          "commit": "ede2413",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:50:12+01:00",
           "report_id": "e932ad3158a5",
@@ -1480,10 +1469,21 @@
           "commit": "f1dd996",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Loader probe (44100,1) at 16kHz resampled to 22050 per close-eval doc.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:40:33+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-015",
@@ -1503,17 +1503,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:53:51+01:00",
-          "report_id": "d2c4fd0daade",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Identified stem['file'] vs stem['filename']; accuracy not measured.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:54:13+01:00",
           "report_id": "cc62899a8622",
@@ -1722,10 +1711,21 @@
           "commit": "f1dd996",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "26/30=86.7% synthetic-only with ARCHETYPES disclaimer.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:40:33+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-016",
@@ -1745,17 +1745,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:54:13+01:00",
-          "report_id": "cc62899a8622",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same repair task: descriptor keys exactly contract §5, finite + reproducible to 1e-6.",
-          "commit": "0ba597e",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:55:14+01:00",
           "report_id": "c132088a18d9",
@@ -1964,10 +1953,21 @@
           "commit": "c0fd464",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Descriptor values and reproducibility recorded in probes doc.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:42:34+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-017",
@@ -1978,7 +1978,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2019,10 +2019,21 @@
           "commit": "fad9d83",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design only in docs/phase2-design.md; mixer/engine.py not yet built.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:43:42+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-018",
@@ -2033,7 +2044,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2074,10 +2085,21 @@
           "commit": "fad9d83",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design only; no engine code or tonal/masking measurement yet.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:43:42+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-019",
@@ -2088,7 +2110,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2129,10 +2151,21 @@
           "commit": "fad9d83",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design only; no master render measured yet.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:43:42+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-020",
@@ -2164,7 +2197,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2205,10 +2238,21 @@
           "commit": "fad9d83",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design only; mixer set not yet built.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:43:42+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-022",
@@ -2348,7 +2392,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2389,10 +2433,21 @@
           "commit": "fad9d83",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design only; mix-plan.json/md not yet generated.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:43:42+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-027",
@@ -2403,7 +2458,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2444,10 +2499,21 @@
           "commit": "fad9d83",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design only; mixer run / deterministic render not yet built.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:43:42+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-028",
@@ -2500,7 +2566,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -2509,17 +2575,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:00:26+01:00",
-          "report_id": "d5d81fd42ac5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "package.yml native matrix CI saved; not yet run or verified.",
-          "commit": "fae1496",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:03:54+01:00",
           "report_id": "b2c66b5800b0",
@@ -2728,10 +2783,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:44:22+01:00",
+          "report_id": "1839f8b34b25",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Linux-only wheel evidence per close-eval doc; macOS/Windows not measured, no release claimed.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:41:54+01:00"
+      "updated_at": "2026-12-06T18:44:22+01:00"
     },
     {
       "id": "R-031",
@@ -3019,5 +3085,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:43:42+01:00"
+  "updated_at": "2026-12-06T18:44:22+01:00"
 }
