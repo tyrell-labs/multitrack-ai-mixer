@@ -223,6 +223,20 @@ def validate_edit(edit: Dict[str, Any]) -> None:
 
     Raises EditError if the edit is invalid.
     """
+    if not isinstance(edit, dict):
+        raise EditError("edit must be an object")
+    if "version" not in edit or edit["version"] != 1 or isinstance(edit["version"], bool):
+        raise EditError("version must be the integer 1")
+    if edit.get("op") not in ("gain", "trim", "cut", "mute", "solo", "pan", "fade"):
+        raise EditError(f"Unknown edit op {edit.get('op')!r}")
+    if not isinstance(edit.get("track_id"), str) or not edit["track_id"]:
+        raise EditError("track_id must be a non-empty string")
+    extra = set(edit) - {"version", "op", "track_id", "params"}
+    if extra:
+        raise EditError(f"additional properties not allowed: {sorted(extra)}")
+    if "params" in edit and not isinstance(edit["params"], dict):
+        raise EditError("params must be an object")
+
     schema = _load_schema()
 
     def _check_type(value: Any, expected: str) -> None:
@@ -368,8 +382,17 @@ class EditManager:
             raise EditError(f"Track '{track_id}' not registered")
         self.tracks[track_id].apply(edit)
 
-    def undo(self, track_id: str) -> bool:
-        """Undo the most recent edit on a track."""
+    def undo(self, track_id: Optional[str] = None) -> bool:
+        """Undo the most recent edit on a track.
+
+        With no *track_id*, undo one edit on every track that still has edits.
+        """
+        if track_id is None:
+            changed = False
+            for tid in list(self.tracks):
+                if self.tracks[tid].edits:
+                    changed = self.tracks[tid].undo() or changed
+            return changed
         if track_id not in self.tracks:
             raise EditError(f"Track '{track_id}' not registered")
         return self.tracks[track_id].undo()

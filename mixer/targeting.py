@@ -25,6 +25,7 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 
 from mixer.descriptors import reference_descriptors
+from mixer.loader import StemData
 from mixer.engine import apply_chain, master_mix, validate_chain
 
 # ---------------------------------------------------------------------------
@@ -188,7 +189,7 @@ def target_to_reference(
         mixed += p[0]
     mixed = mixed / len(stems)
 
-    before_desc = TargetDescriptor(**reference_descriptors(mixed, sample_rate))
+    before_desc = TargetDescriptor(**reference_descriptors(_stem_from_audio(mixed, sample_rate)))
     before_dict = {
         "loudness_lufs": before_desc.loudness_lufs,
         "spectral_centroid_hz": before_desc.spectral_centroid_hz,
@@ -197,7 +198,7 @@ def target_to_reference(
     }
 
     # --- Compute reference descriptors --------------------------------------
-    ref_desc_raw = reference_descriptors(reference_audio, sample_rate)
+    ref_desc_raw = reference_descriptors(_stem_from_audio(reference_audio, sample_rate))
     ref_desc = TargetDescriptor(**ref_desc_raw)
     ref_dict = {
         "loudness_lufs": ref_desc.loudness_lufs,
@@ -285,7 +286,7 @@ def target_to_reference(
                 mixed += p[0]
             mixed = mixed / len(stems)
 
-            current_desc = TargetDescriptor(**reference_descriptors(mixed, sample_rate))
+            current_desc = TargetDescriptor(**reference_descriptors(_stem_from_audio(mixed, sample_rate)))
         else:
             # No update applied (e.g. width), just advance
             pass
@@ -418,7 +419,7 @@ def target_to_prompt(
             p = apply_chain(s.audio, sample_rate, initial_chains[0])
             mixed_raw += p[0]
         mixed_raw = mixed_raw / len(stems)
-        init_desc = TargetDescriptor(**reference_descriptors(mixed_raw, sample_rate))
+        init_desc = TargetDescriptor(**reference_descriptors(_stem_from_audio(mixed_raw, sample_rate)))
         return TargetingResult(
             steps=0,
             converged=True,
@@ -442,9 +443,10 @@ def target_to_prompt(
         dynamic_range_db=0.0,
         stereo_width=0.0,
     )
+    updated = {}
     for desc_key, delta in intentions:
-        current_val = getattr(synthetic_target, desc_key)
-        setattr(synthetic_target, desc_key, current_val + delta)
+        updated[desc_key] = getattr(synthetic_target, desc_key) + delta
+    synthetic_target = TargetDescriptor(**{**synthetic_target.__dict__, **updated})
 
     if verbose:
         print(f"  Synthetic target descriptor: loudness={synthetic_target.loudness_lufs:.2f}, "
@@ -471,7 +473,7 @@ def target_to_prompt(
         mixed += p[0]
     mixed = mixed / len(stems)
 
-    before_desc = TargetDescriptor(**reference_descriptors(mixed, sample_rate))
+    before_desc = TargetDescriptor(**reference_descriptors(_stem_from_audio(mixed, sample_rate)))
 
     current_chains = [dict(ch) for ch in initial_chains]
     current_desc = before_desc
@@ -544,7 +546,7 @@ def target_to_prompt(
                 mixed += p[0]
             mixed = mixed / len(stems)
 
-            current_desc = TargetDescriptor(**reference_descriptors(mixed, sample_rate))
+            current_desc = TargetDescriptor(**reference_descriptors(_stem_from_audio(mixed, sample_rate)))
         else:
             pass
 
