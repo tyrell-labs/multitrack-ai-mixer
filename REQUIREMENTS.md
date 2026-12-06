@@ -152,7 +152,7 @@ Latest evidence: done by loader-fix (build), report 5ea7231e541d, commit e723b42
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report 4cba19eb7c16, commit 3645e61: Assigned the detector fixture repair and held-out accuracy measurement.
+Latest evidence: in_progress by detect-fix (build), report d646dd39e240, commit bce0f21: Fixed stem['file']->stem['filename'] in tests/test_detect.py only; smoke 2/6 at 2s seed0, full 30-session accuracy 60/180=0.333 <0.85 (detector itself fails, not the contract).
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

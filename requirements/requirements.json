@@ -1282,10 +1282,21 @@
           "commit": "3645e61",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:57:00+01:00",
+          "report_id": "d646dd39e240",
+          "agent": "detect-fix",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Fixed stem['file']->stem['filename'] in tests/test_detect.py only; smoke 2/6 at 2s seed0, full 30-session accuracy 60/180=0.333 <0.85 (detector itself fails, not the contract).",
+          "commit": "bce0f21",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:58+01:00"
+      "updated_at": "2026-12-06T17:57:00+01:00"
     },
     {
       "id": "R-016",
@@ -2166,5 +2177,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:56:42+01:00"
+  "updated_at": "2026-12-06T17:57:00+01:00"
 }
