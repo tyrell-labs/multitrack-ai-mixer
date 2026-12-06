@@ -644,10 +644,21 @@
           "commit": "0ba597e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:55:48+01:00",
+          "report_id": "03c0c86fc87d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Prior data-hunt report: tests/test_acquire.py 20 passed on mocked fixtures; manifest stays 0 items, no downloads. Independent evaluation not done.",
+          "commit": "d697d29",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:54:13+01:00"
+      "updated_at": "2026-12-06T17:55:48+01:00"
     },
     {
       "id": "R-012",
@@ -787,10 +798,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:55:48+01:00",
+          "report_id": "03c0c86fc87d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Synthetic generator exists but tests/test_synth.py still mismatches contract labels/manifest schema; determinism and 30-session timing not verified green.",
+          "commit": "d697d29",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:14+01:00"
+      "updated_at": "2026-12-06T17:55:48+01:00"
     },
     {
       "id": "R-013",
@@ -908,10 +930,21 @@
           "commit": "0ba597e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:55:48+01:00",
+          "report_id": "03c0c86fc87d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Honestly recorded as not yet feasible: no verified licensed free songs found, no separation run done.",
+          "commit": "d697d29",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:54:13+01:00"
+      "updated_at": "2026-12-06T17:55:48+01:00"
     },
     {
       "id": "R-014",
@@ -1051,10 +1084,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:55:48+01:00",
+          "report_id": "03c0c86fc87d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "tests/test_loader.py still has (n,1) vs (n,) np.allclose broadcast causing OOM exit 137; fix not applied at last inspection.",
+          "commit": "d697d29",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:14+01:00"
+      "updated_at": "2026-12-06T17:55:48+01:00"
     },
     {
       "id": "R-015",
@@ -1194,10 +1238,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:55:48+01:00",
+          "report_id": "03c0c86fc87d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "tests/test_detect.py still uses stem['file'] vs contract filename/path; 30-session >=85% accuracy not verified.",
+          "commit": "d697d29",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:14+01:00"
+      "updated_at": "2026-12-06T17:55:48+01:00"
     },
     {
       "id": "R-016",
@@ -1337,10 +1392,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:55:48+01:00",
+          "report_id": "03c0c86fc87d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "tests/test_descriptors.py key/tolerance/StemData alignment not verified; contract §5 reproducibility not confirmed green.",
+          "commit": "d697d29",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:14+01:00"
+      "updated_at": "2026-12-06T17:55:48+01:00"
     },
     {
       "id": "R-017",
@@ -1765,10 +1831,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:55:48+01:00",
+          "report_id": "03c0c86fc87d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Packaging/CI smoke evidence not gathered; no native platform builds verified in this run.",
+          "commit": "d697d29",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:14+01:00"
+      "updated_at": "2026-12-06T17:55:48+01:00"
     },
     {
       "id": "R-031",
@@ -2056,5 +2133,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:55:14+01:00"
+  "updated_at": "2026-12-06T17:55:48+01:00"
 }

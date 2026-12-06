@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: Previously fixed and green (tests/test_acquire.py 20 passed by data-hunt); final verification deferred to independent evaluate after R-012/014/015/016 land.
+Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: Prior data-hunt report: tests/test_acquire.py 20 passed on mocked fixtures; manifest stays 0 items, no downloads. Independent evaluation not done.
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba59
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by synth-core (build), report c132088a18d9: Investigated test_synth vs contract §3; no edit or test run completed before halt.
+Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: Synthetic generator exists but tests/test_synth.py still mismatches contract labels/manifest schema; determinism and 30-session timing not verified green.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by synth-core (build), report c132088a18d9: Investi
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: Honestly recorded as not yet feasible: no verified licensed songs, manifest 0 items; separation deferred to later phase 1 re-plan.
+Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: Honestly recorded as not yet feasible: no verified licensed free songs found, no separation run done.
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba59
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by synth-core (build), report c132088a18d9: Confirmed test_loader broadcasting/provenance/source_path mismatches vs StemData; no edit or test run completed.
+Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: tests/test_loader.py still has (n,1) vs (n,) np.allclose broadcast causing OOM exit 137; fix not applied at last inspection.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by synth-core (build), report c132088a18d9: Confirm
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by synth-core (build), report c132088a18d9: Confirmed test_detect stem[file] vs filename mismatch; 30-session accuracy not run.
+Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: tests/test_detect.py still uses stem['file'] vs contract filename/path; 30-session >=85% accuracy not verified.
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by synth-core (build), report c132088a18d9: Confirm
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by synth-core (build), report c132088a18d9: Reviewed test_descriptors expectations vs contract §5; no edit or test run completed.
+Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: tests/test_descriptors.py key/tolerance/StemData alignment not verified; contract §5 reproducibility not confirmed green.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by synth-core (build), report c132088a18d9: Noted tools/ci_smoke.sh exists; not run. Determinism not verified.
+Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: Packaging/CI smoke evidence not gathered; no native platform builds verified in this run.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
