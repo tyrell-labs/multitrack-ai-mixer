@@ -1010,7 +1010,7 @@
       ],
       "priority": "should",
       "phase": 1,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -1019,17 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:51:34+01:00",
-          "report_id": "9dc6b73b0e43",
-          "agent": "data-hunt",
-          "role": "build",
-          "status": "in_progress",
-          "note": "No separation performed and none faked. Usable count honestly 0; licence pages fetched (Commons 200, CC0 200, Openverse 403) but phase1-sources.md not yet updated due to step limit.",
-          "commit": "d2f13b1",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:52:46+01:00",
           "report_id": "47a4600384d2",
@@ -1238,10 +1227,21 @@
           "commit": "c061c29",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:31:38+01:00",
+          "report_id": "2bb3a2d81835",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "3/13 tests failing with diagnosed causes; sep-fix2 assigned to fix root causes and green the suite at tiny scale.",
+          "commit": "541d04c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:31:18+01:00"
+      "updated_at": "2026-12-06T18:31:38+01:00"
     },
     {
       "id": "R-014",
@@ -2296,7 +2296,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2305,17 +2305,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:55:14+01:00",
-          "report_id": "c132088a18d9",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Noted tools/ci_smoke.sh exists; not run. Determinism not verified.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:55:48+01:00",
           "report_id": "03c0c86fc87d",
@@ -2524,10 +2513,21 @@
           "commit": "c061c29",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:31:38+01:00",
+          "report_id": "2bb3a2d81835",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Formula/matrix/README present statically; local wheel+SHA256+venv smoke missing; pack-verify2 assigned to produce evidence.",
+          "commit": "541d04c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:31:18+01:00"
+      "updated_at": "2026-12-06T18:31:38+01:00"
     },
     {
       "id": "R-031",
@@ -2815,5 +2815,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:31:18+01:00"
+  "updated_at": "2026-12-06T18:31:38+01:00"
 }
