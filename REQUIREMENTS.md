@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 0 done, waiting for a test · 7 in progress · 24 open · 0 failed a test
+2 of 33 verified · 0 done, waiting for a test · 8 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to data-hunt: acquisition pipeline + real-source re-survey, manifest-gated, in progress.
+Latest evidence: in_progress by data-hunt (build), report ea1359ddfd42, commit c4fdf46: acquire.py + data/README.md + research/phase1-sources.md written but acquire.py not executed, no licence-page fetches completed, 0 items admitted (honest shortfall).
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Deferred: separation needs real free-licence songs; depends on R-011 outcome. Will be decided after data-hunt reports.
+Latest evidence: in_progress by data-hunt (build), report ea1359ddfd42, commit c4fdf46: Supported only as groundwork: empty manifest + gated fetcher ready for later real-data use; no data admitted yet.
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -228,13 +228,15 @@ Done when:
 Done when:
 - (`profile.schema.json`): a new song starts from it; learned offsets per instrument class can be shown and reset.
 
-## [ ] R-025 Album consistency report
-*open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-025 Album consistency report
+*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #17] loudness spread and tonal distance across songs.
 
 Done when:
 - loudness spread and tonal distance across songs.
+
+Latest evidence: in_progress by data-hunt (build), report ea1359ddfd42, commit c4fdf46: Supported only as groundwork: no real data admitted in this run.
 
 ## [ ] R-026 Plan output
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
