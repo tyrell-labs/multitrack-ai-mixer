@@ -1,6 +1,6 @@
 # Requirements
 
-0 of 33 verified · 1 done, waiting for a test · 1 in progress · 31 open · 0 failed a test
+1 of 33 verified · 0 done, waiting for a test · 1 in progress · 31 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -94,15 +94,15 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 05b2806d34dd, commit c127422: Source shortfall documented; capability table correction and independent review pending.
 
-## [x] R-010 Data manifest and licence gate
-*done · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-010 Data manifest and licence gate
+*verified · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #2] every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
 
 Done when:
 - every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
 
-Latest evidence: done by nexus (build), report 05b2806d34dd, commit c127422: Implemented and smoke-tested by the builder; independent verification assigned.
+Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
 ## [ ] R-011 Data acquisition
 *open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
