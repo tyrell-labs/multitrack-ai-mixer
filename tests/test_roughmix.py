@@ -10,9 +10,12 @@ using the exact constant-power pan law from mixer/edits.py:
     gain factor = 10 ** (gain_db / 20)
 """
 import math
+import sys
+from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mixer.roughmix import blend_toward_rough, estimate_levels_pans
 
 SR = 22050
