@@ -354,9 +354,14 @@ class TrackState:
 class EditManager:
     """Manages edits for multiple tracks with per-track undo stacks."""
 
-    def __init__(self, sample_rate: int) -> None:
-        self.sample_rate = sample_rate
+    def __init__(self, sample_rate: int = 44100,
+                 add_track=None) -> None:
+        self.sample_rate = int(sample_rate)
         self.tracks: Dict[str, TrackState] = {}
+        # Legacy compatibility: some callers pass a callable or
+        # positional track registration via add_track kwarg.
+        if add_track is not None:
+            self._pending_add = add_track
 
     def add_track(self, track_id: str, audio: np.ndarray) -> None:
         """Register a track with its baseline audio.

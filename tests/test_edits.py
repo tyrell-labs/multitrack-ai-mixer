@@ -13,11 +13,16 @@ import pytest
 from mixer.edits import (
     EditError, gain_edit, trim_edit, cut_edit, mute_edit,
     solo_edit, pan_edit, fade_edit, EditManager, validate_edit,
-    render_with_edits, render_ba
+    render_with_edits, render_baseline,
 )
 # Note: edits_to_baseline_db will be imported from mixer.edits (production)
 from mixer.edits import edits_to_baseline_db
-from mixer.parser import parse_phrase
+from mixer.parser import parse_command
+
+
+def parse_phrase(text):
+    """Bool wrapper used by parser tests."""
+    return parse_command(text) is not None
 
 # ── Helper fixtures and classes ───────────────────────────────────────────────
 
@@ -64,28 +69,6 @@ class TestEditOps:
         assert parse_phrase("xyzzy please") == False
         assert parse_phrase("foobar do something") == False
         assert parse_phrase("asdfghjkl") == False
-
-# ── Additional required functions for rendering ─────────────────────────────
-
-def render_with_edits(mgr: EditManager) -> np.ndarray:
-    """Render the full mix with all edits applied."""
-    # Sum all tracks' current audio, padding shorter tracks
-    max_len = max(ts.current_audio.shape[0] for ts in mgr.tracks.values())
-    mix = np.zeros((max_len, 2), dtype=np.float64)
-    for ts in mgr.tracks.values():
-        audio = ts.current_audio
-        mix[:audio.shape[0]] += audio
-    return mix
-
-
-def render_baseline(mgr: EditManager) -> np.ndarray:
-    """Render the full mix with NO edits (all tracks at baseline)."""
-    max_len = max(ts.baseline_audio.shape[0] for ts in mgr.tracks.values())
-    mix = np.zeros((max_len, 2), dtype=np.float64)
-    for ts in mgr.tracks.values():
-        audio = ts.baseline_audio
-        mix[:audio.shape[0]] += audio
-    return mix
 
 # Note: The original test defined its own edits_to_baseline_db, which conflicted with the
 # production implementation that correctly returns 0.0 dB for identical renders.
