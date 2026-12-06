@@ -92,7 +92,7 @@ Done when:
 Done when:
 - with sources and licences, one verdict per capability.
 
-Latest evidence: in_progress by nexus (build), report 05b2806d34dd, commit c127422: Source shortfall documented; capability table correction and independent review pending.
+Latest evidence: in_progress by nexus (build), report 91c6e5772705: Capability mapping and source/licence evidence are being corrected before independent evaluation.
 
 ## [✓] R-010 Data manifest and licence gate
 *verified · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
