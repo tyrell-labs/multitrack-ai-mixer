@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:42:10+01:00",
-          "report_id": "17cf14c68f77",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Deferred: separation needs real free-licence songs; depends on R-011 outcome. Will be decided after data-hunt reports.",
-          "commit": "fa68a3a",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:46:00+01:00",
           "report_id": "ea1359ddfd42",
           "agent": "data-hunt",
@@ -1238,10 +1227,21 @@
           "commit": "2deeba5",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:20:58+01:00",
+          "report_id": "59cba97153c4",
+          "agent": "separate-build",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No deliverable files written before interruption. Probing only: best blind method (soft log-freq filterbank, sigma 0.7, sr-ratio centres) beats baseline 14/18 stems at 2s/16kHz seeds 0-2. separate.py, test_separate.py, separation.md still to implement. Real admitted song still missing (manifest empty), so R-013 cannot be fully closed.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:17:30+01:00"
+      "updated_at": "2026-12-06T18:20:58+01:00"
     },
     {
       "id": "R-014",
@@ -2804,5 +2804,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:18:20+01:00"
+  "updated_at": "2026-12-06T18:20:58+01:00"
 }

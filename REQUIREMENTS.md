@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report 53206f7931d5, commit b545573: Syn
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report f90863aef5a4, commit 2deeba5: separate-build assigned (mixer/separate.py, SI-SDR on synthetic mixtures, provenance source=separated); real-song admission still open
+Latest evidence: in_progress by separate-build (build), report 59cba97153c4: No deliverable files written before interruption. Probing only: best blind method (soft log-freq filterbank, sigma 0.7, sr-ratio centres) beats baseline 14/18 stems at 2s/16kHz seeds 0-2. separate.py, test_separate.py, separation.md still to implement. Real admitted song still missing (manifest empty), so R-013 cannot be fully closed.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
