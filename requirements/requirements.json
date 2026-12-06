@@ -3458,7 +3458,7 @@
       ],
       "priority": "should",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -3521,10 +3521,21 @@
           "commit": "3c78768",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:15:58+01:00",
+          "report_id": "a81438057ef2",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mixer/ab.py level-matched A/B pack built; verification assigned to evaluate-respect.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:15:39+01:00"
+      "updated_at": "2026-12-06T19:15:58+01:00"
     },
     {
       "id": "R-030",
@@ -3945,10 +3956,21 @@
           "commit": "013bc1f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:15:58+01:00",
+          "report_id": "a81438057ef2",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mixer/excerpts.py detect_sections and ExcerptList built; tests pass for section coverage.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:15:37+01:00"
+      "updated_at": "2026-12-06T19:15:58+01:00"
     },
     {
       "id": "R-037",
@@ -4022,10 +4044,21 @@
           "commit": "013bc1f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:15:58+01:00",
+          "report_id": "a81438057ef2",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Iteration-speed test passed at small scale; timing ratio to be re-measured after excerpts-fix.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:15:37+01:00"
+      "updated_at": "2026-12-06T19:15:58+01:00"
     },
     {
       "id": "R-038",
@@ -4088,10 +4121,21 @@
           "commit": "a4ba3d1",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:15:58+01:00",
+          "report_id": "a81438057ef2",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Parity test failing (master gain off target); excerpts-fix assigned.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:13:37+01:00"
+      "updated_at": "2026-12-06T19:15:58+01:00"
     },
     {
       "id": "R-039",
@@ -4144,7 +4188,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -4207,10 +4251,21 @@
           "commit": "3c78768",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:15:58+01:00",
+          "report_id": "a81438057ef2",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Built in wave 52 (mixer/engine.py respect additions, tests/test_respect_ab.py); independent verification assigned to evaluate-respect.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-06T19:15:39+01:00"
+      "updated_at": "2026-12-06T19:15:58+01:00"
     }
   ],
   "inputs": [
@@ -4267,5 +4322,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:15:39+01:00"
+  "updated_at": "2026-12-06T19:15:58+01:00"
 }
