@@ -1,6 +1,6 @@
 # Requirements
 
-4 of 33 verified · 2 done, waiting for a test · 4 in progress · 23 open · 0 failed a test
+4 of 33 verified · 3 done, waiting for a test · 3 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -144,15 +144,15 @@ Done when:
 
 Latest evidence: verified by loader-eval (evaluate), report 9ba2949598cc, commit 0b6b55f: 1s 16kHz mono and 48kHz stereo/24-bit loaded: target_sr=None gives sr 16000/48000, ch 1/2, correct shapes; default resamples to 22050 with provenance preserving originals. bad_stem.wav raises InvalidAudioFileError naming bad_stem.wav.
 
-## [~] R-015 Instrument detection
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-015 Instrument detection
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #7] at least 85% correct on labelled test sessions.
 
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report 2581dd3c12ca, commit 296cc13: detect-fix6 tree passed once >=153/180 but keys/bvox bug found; detect-fix7 assigned to fix branch and re-measure
+Latest evidence: done by detect-fix7 (build), report 811aa061e18e, commit 4739d5d: Fixed keys/bvox misrouting (or->and, low threshold 0.0005 in the >40x probe gap); pytest tests/test_detect.py -q passes, 180/180 with 30/30 per class on the full 180-stem suite; tiny 2s/16kHz seeds 0-2 probe 18/18. Only mixer/detect.py edited.
 
 ## [x] R-016 Reference descriptors
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

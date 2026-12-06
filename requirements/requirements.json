@@ -1483,7 +1483,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -1492,17 +1492,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:47:15+01:00",
-          "report_id": "a1f7f103528a",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Test failed on manifest key mismatch before scoring; 0/180 stems evaluated, no accuracy.",
-          "commit": "f43efb9",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:49:09+01:00",
           "report_id": "fcc30a202c8d",
@@ -1711,10 +1700,21 @@
           "commit": "296cc13",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:16:31+01:00",
+          "report_id": "811aa061e18e",
+          "agent": "detect-fix7",
+          "role": "build",
+          "status": "done",
+          "note": "Fixed keys/bvox misrouting (or->and, low threshold 0.0005 in the >40x probe gap); pytest tests/test_detect.py -q passes, 180/180 with 30/30 per class on the full 180-stem suite; tiny 2s/16kHz seeds 0-2 probe 18/18. Only mixer/detect.py edited.",
+          "commit": "4739d5d",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:15:02+01:00"
+      "updated_at": "2026-12-06T18:16:31+01:00"
     },
     {
       "id": "R-016",
@@ -2782,5 +2782,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:15:02+01:00"
+  "updated_at": "2026-12-06T18:16:31+01:00"
 }
