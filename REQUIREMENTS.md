@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report c743fde0f5d8, commit cd9580b: Syn
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 3926058: Separation pipeline not yet evaluated.
+Latest evidence: in_progress by nexus (build), report 53ec22e0b9ce, commit f988194: Separation pipeline not evidenced this wake-up
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by detect-fix5 (build), report 73f5c402eb97, commit
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by nexus (build), report c743fde0f5d8, commit cd9580b: Descriptors fixed by desc-fix: stereo_width in [0,1], silence floor -120.69 LUFS; 4/4 descriptor tests passed.
+Latest evidence: done by nexus (build), report 53ec22e0b9ce, commit f988194: Descriptors fixed: stereo_width normalized to [0,1] (antiphase=1.0), silence loudness floor -120.69 LUFS; 4/4 descriptor tests passed
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 3926058: Cross-platform build workflow exists (.github/workflows/package.yml); native smoke not yet evidenced.
+Latest evidence: in_progress by nexus (build), report 53ec22e0b9ce, commit f988194: CI packaging workflow inspected but not independently verified
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
