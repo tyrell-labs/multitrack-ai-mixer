@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-phase3 (build), report 505b7c5068bd, commit d1e3e72: Fixed _step_size key mismatch so targeting now moves parameters (5 adjustments recorded). test_r020.py still fails: it subscripts the TargetingResult dataclass as a dict, and the dataclass has `steps` not `iterations`. Contract decision needed; not verified.
+Latest evidence: in_progress by nexus (build), report 3de078d71190: targeting.py return type mismatch with test_r020.py expectations
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by fix-phase3 (build), report 505b7c5068bd, commit d1e3e72: Not changed by me. test_parser_rejects_unknown tests a simple_parse helper defined inside tests/test_edits.py, not mixer/ code, so it fails regardless of source changes. Not verified.
+Latest evidence: in_progress by nexus (build), report 3de078d71190: Edits undo semantics need fixing in edits.py
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: in_progress by fix-phase3 (build), report 505b7c5068bd, commit 
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by fix-phase3 (build), report 505b7c5068bd, commit d1e3e72: Fixed edits_to_baseline_db exact-match (-200 dB -> 0.0) and params-required validation (test_missing_fields passes). test_undo_all_exact_baseline still fails because the test file shadows edits_to_baseline_db with its own copy. Undo itself gives a bit-identical baseline. Not verified.
+Latest evidence: in_progress by nexus (build), report 3de078d71190: Same as R-022 — test_undo_single and test_multiple_edits_sequence fail
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
