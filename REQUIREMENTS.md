@@ -342,7 +342,7 @@ Done when:
 Done when:
 - On test songs the picks cover at least 3 different sections; edits to the list are kept.
 
-Latest evidence: in_progress by nexus (build), report 2f734e4ea6a8, commit 97fc92d: Excerpt selection built; awaiting fix4 rerun (test_sections_cover_3 in tests/test_excerpts.py)
+Latest evidence: in_progress by excerpts-fix4 (build), report c5c7bbcf3a18, commit 30ffcb2: Untouched; kept passing status unknown, no test run.
 
 ## [~] R-037 Iterate on excerpts
 *in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -352,7 +352,7 @@ Latest evidence: in_progress by nexus (build), report 2f734e4ea6a8, commit 97fc9
 Done when:
 - A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
 
-Latest evidence: in_progress by nexus (build), report 2f734e4ea6a8, commit 97fc92d: Iteration timing/offline built; awaiting fix4 rerun of full test_excerpts.py
+Latest evidence: in_progress by excerpts-fix4 (build), report c5c7bbcf3a18, commit 30ffcb2: Untouched; no test run.
 
 ## [~] R-038 Approve and apply to the whole song
 *in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -362,7 +362,7 @@ Latest evidence: in_progress by nexus (build), report 2f734e4ea6a8, commit 97fc9
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
-Latest evidence: in_progress by nexus (build), report 2f734e4ea6a8, commit 97fc92d: approve_and_apply parity fix assigned to excerpts-fix4 with prescribed memoryless-clip + iterated LUFS solver; no new numbers yet
+Latest evidence: in_progress by excerpts-fix4 (build), report c5c7bbcf3a18, commit 30ffcb2: Not fixed: patch script failed string-match assert, no edit applied, no test run due to stop instruction.
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
