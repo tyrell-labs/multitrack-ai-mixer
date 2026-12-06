@@ -4022,10 +4022,21 @@
           "commit": "a013da1",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:24:52+01:00",
+          "report_id": "22dd9cbf1fad",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Tests previously passed (picks cover >=3 sections, edits kept); not re-verified this wake, awaiting R-038 fix.",
+          "commit": "fa4389a",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:24:08+01:00"
+      "updated_at": "2026-12-06T19:24:52+01:00"
     },
     {
       "id": "R-037",
@@ -4154,10 +4165,21 @@
           "commit": "a013da1",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:24:52+01:00",
+          "report_id": "22dd9cbf1fad",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Tests previously passed (iteration <25% time, offline); not re-verified this wake.",
+          "commit": "fa4389a",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:24:08+01:00"
+      "updated_at": "2026-12-06T19:24:52+01:00"
     },
     {
       "id": "R-038",
@@ -4275,10 +4297,21 @@
           "commit": "a013da1",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:24:52+01:00",
+          "report_id": "22dd9cbf1fad",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Still failing: master gain solved pre-trim gives -29.58 LUFS vs -14 target; per-excerpt parity up to 0.85 dB vs 0.5 limit. Diagnosed infeasibility: +19.1 dB needed vs -1 dBTP ceiling. Fix requires shared global limiter state + gain staging/rebalance or heavy limiting, not yet implemented.",
+          "commit": "fa4389a",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:24:08+01:00"
+      "updated_at": "2026-12-06T19:24:52+01:00"
     },
     {
       "id": "R-039",
@@ -4476,5 +4509,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:24:08+01:00"
+  "updated_at": "2026-12-06T19:24:52+01:00"
 }
