@@ -122,7 +122,7 @@ Latest evidence: verified by loader-eval (evaluate), report 9ba2949598cc, commit
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: done by nexus (build), report c743fde0f5d8, commit cd9580b: Synthetic generator previously built; tests/test_synth.py 4/4 passed per synth-desc-fix2.
+Latest evidence: done by nexus (build), report 53206f7931d5, commit b545573: Synthetic generator present but not re-verified this turn.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report c743fde0f5d8, commit cd9580b: Syn
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 53ec22e0b9ce, commit f988194: Separation pipeline not evidenced this wake-up
+Latest evidence: in_progress by nexus (build), report 53206f7931d5, commit b545573: Separation 'separated' tag + quality numbers not evidenced; phase1-eval2 pending.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by detect-fix5 (build), report 73f5c402eb97, commit
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by nexus (build), report 53ec22e0b9ce, commit f988194: Descriptors fixed: stereo_width normalized to [0,1] (antiphase=1.0), silence loudness floor -120.69 LUFS; 4/4 descriptor tests passed
+Latest evidence: done by nexus (build), report 53206f7931d5, commit b545573: Descriptors fixed earlier (stereo_width normalized, silence -120.69 LUFS) but not re-tested this turn.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 53ec22e0b9ce, commit f988194: CI packaging workflow inspected but not independently verified
+Latest evidence: in_progress by nexus (build), report 53206f7931d5, commit b545573: Cross-platform workflow not independently checked this turn; phase1-eval2 pending.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

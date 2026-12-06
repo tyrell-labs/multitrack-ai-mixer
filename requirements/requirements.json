@@ -778,17 +778,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:42:10+01:00",
-          "report_id": "17cf14c68f77",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned to synth-core: deterministic synthetic session generator, in progress.",
-          "commit": "fa68a3a",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:45:15+01:00",
           "report_id": "9394d323d5e7",
           "agent": "synth-core",
@@ -996,10 +985,21 @@
           "commit": "cd9580b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:10:44+01:00",
+          "report_id": "53206f7931d5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Synthetic generator present but not re-verified this turn.",
+          "commit": "b545573",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:07:19+01:00"
+      "updated_at": "2026-12-06T18:10:44+01:00"
     },
     {
       "id": "R-013",
@@ -1194,10 +1194,21 @@
           "commit": "f988194",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:10:44+01:00",
+          "report_id": "53206f7931d5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Separation 'separated' tag + quality numbers not evidenced; phase1-eval2 pending.",
+          "commit": "b545573",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:10:08+01:00"
+      "updated_at": "2026-12-06T18:10:44+01:00"
     },
     {
       "id": "R-014",
@@ -1702,17 +1713,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:45:15+01:00",
-          "report_id": "9394d323d5e7",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "descriptors.py written (K-weighting-lite, etc.) but untested",
-          "commit": "6bbd808",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:46:12+01:00",
           "report_id": "dd258c0a2831",
           "agent": "nexus",
@@ -1920,10 +1920,21 @@
           "commit": "f988194",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:10:44+01:00",
+          "report_id": "53206f7931d5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Descriptors fixed earlier (stereo_width normalized, silence -120.69 LUFS) but not re-tested this turn.",
+          "commit": "b545573",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:10:08+01:00"
+      "updated_at": "2026-12-06T18:10:44+01:00"
     },
     {
       "id": "R-017",
@@ -2240,17 +2251,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:46:12+01:00",
-          "report_id": "dd258c0a2831",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "synth-core assigned to run CI smoke and packaging checks",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:47:15+01:00",
           "report_id": "a1f7f103528a",
           "agent": "synth-core",
@@ -2458,10 +2458,21 @@
           "commit": "f988194",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:10:44+01:00",
+          "report_id": "53206f7931d5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Cross-platform workflow not independently checked this turn; phase1-eval2 pending.",
+          "commit": "b545573",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:10:08+01:00"
+      "updated_at": "2026-12-06T18:10:44+01:00"
     },
     {
       "id": "R-031",
@@ -2749,5 +2760,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:10:08+01:00"
+  "updated_at": "2026-12-06T18:10:44+01:00"
 }
