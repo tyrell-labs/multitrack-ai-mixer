@@ -1494,7 +1494,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -1503,17 +1503,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:50:12+01:00",
-          "report_id": "e932ad3158a5",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Read detect.py; contract §4 allows StemData|str|Path. No 30-session accuracy measured.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:51:46+01:00",
           "report_id": "06503c0fc2bd",
@@ -1722,10 +1711,21 @@
           "commit": "2deeba5",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:18:20+01:00",
+          "report_id": "ff303198bbe4",
+          "agent": "phase1-verify",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "pytest tests/test_detect.py 180/180=1.000 gate 153/180; tiny probe 18/18 2s@16kHz seeds0-2, 6 classes 3/3; disclaimer present in ARCHETYPES.md/detect.py",
+          "commit": "0077e6a",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:17:30+01:00"
+      "updated_at": "2026-12-06T18:18:20+01:00"
     },
     {
       "id": "R-016",
@@ -2285,7 +2285,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2294,17 +2294,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:51:46+01:00",
-          "report_id": "06503c0fc2bd",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "synth-core CI smoke",
-          "commit": "46f445d",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:53:04+01:00",
           "report_id": "0eb41dbcae2d",
@@ -2513,10 +2502,21 @@
           "commit": "2deeba5",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:18:20+01:00",
+          "report_id": "ff303198bbe4",
+          "agent": "phase1-verify",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "(a) SHA256 met static, (b) venv install met static not executed, (c) formula/mixer.rb MISSING -> fail, (d) matrix/actions/packaging met static (py3.11 only). Local offline wheel ok, no sidecar, venv smoke blocked ensurepip.",
+          "commit": "0077e6a",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:17:30+01:00"
+      "updated_at": "2026-12-06T18:18:20+01:00"
     },
     {
       "id": "R-031",
@@ -2804,5 +2804,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:17:30+01:00"
+  "updated_at": "2026-12-06T18:18:20+01:00"
 }

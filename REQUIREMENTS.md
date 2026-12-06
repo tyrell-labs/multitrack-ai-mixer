@@ -1,6 +1,6 @@
 # Requirements
 
-4 of 33 verified · 3 done, waiting for a test · 3 in progress · 23 open · 0 failed a test
+5 of 33 verified · 2 done, waiting for a test · 2 in progress · 23 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -144,15 +144,15 @@ Done when:
 
 Latest evidence: verified by loader-eval (evaluate), report 9ba2949598cc, commit 0b6b55f: 1s 16kHz mono and 48kHz stereo/24-bit loaded: target_sr=None gives sr 16000/48000, ch 1/2, correct shapes; default resamples to 22050 with provenance preserving originals. bad_stem.wav raises InvalidAudioFileError naming bad_stem.wav.
 
-## [x] R-015 Instrument detection
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-015 Instrument detection
+*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #7] at least 85% correct on labelled test sessions.
 
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: done by nexus (build), report f90863aef5a4, commit 2deeba5: detect-fix7 fix reported 180/180; phase1-verify assigned for independent rerun
+Latest evidence: verified by phase1-verify (evaluate), report ff303198bbe4, commit 0077e6a: pytest tests/test_detect.py 180/180=1.000 gate 153/180; tiny probe 18/18 2s@16kHz seeds0-2, 6 classes 3/3; disclaimer present in ARCHETYPES.md/detect.py
 
 ## [x] R-016 Reference descriptors
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -270,15 +270,15 @@ Done when:
 Done when:
 - per phase, levels matched within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-030 Cross-platform builds and releases
+*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report f90863aef5a4, commit 2deeba5: phase1-verify assigned to audit workflow + local wheel build; eval evidence says formula/matrix/pinning still missing
+Latest evidence: failed by phase1-verify (evaluate), report ff303198bbe4, commit 0077e6a: (a) SHA256 met static, (b) venv install met static not executed, (c) formula/mixer.rb MISSING -> fail, (d) matrix/actions/packaging met static (py3.11 only). Local offline wheel ok, no sidecar, venv smoke blocked ensurepip.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
