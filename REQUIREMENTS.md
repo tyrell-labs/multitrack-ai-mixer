@@ -92,7 +92,7 @@ Done when:
 Done when:
 - with sources and licences, one verdict per capability.
 
-Latest evidence: in_progress by nexus (build), report 9dfacdfa3721, commit 39fc608: Survey recovery and capability-verdict corrections assigned; three usable sources are not yet established.
+Latest evidence: in_progress by feasibility (build), report fb9c2f7f3975, commit 22d6352: Restored research/landscape.md as first write: 11 judged sources, prior-verified-access vs failed-lookup vs candidate-unverified distinguished, explicit shortfall 0 of >=3 verified usable, licence caveats, unverified pricing flagged, authoritative doc links listed but not verified. Feasibility.md capability-label/verdict correction NOT completed within remaining steps; no evidence upgraded, no implementation claimed. R-010 untouched.
 
 ## [x] R-010 Data manifest and licence gate
 *done · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
