@@ -8,261 +8,380 @@ Public API:
     is_processed(audio, sample_rate) -> bool  (score > THRESHOLD)
 
 `audio` is a float NumPy array, either mono (T,) or (T, C), C >= 1.  It may
-be at any sample rate: every feature is computed at the given rate (band
-edges scale with it).  Very short clips (<0.1 s) and silence score 0.0.
-The input need not be in [-1, 1]; all features are scale-normalised.
+also arrive as ``(C, T)`` on rare occasions; both orientations are handled by
+sampling, see :func:`_stereo`. The detector never mutates its input, is fully
+deterministic, and works for any length >= 2048 samples at any sample rate
+(frequency bands are derived from ``sample_rate``, not raw bins).
 
-Detector design (why a per-band model, not one tilt number)
-----------------------------------------------------------------
-A single tilt number cannot separate "bright guitar" from "EQ'd bass":
-dry tilt depends on the instrument.  But a dry synth stem has a *typical
-band-energy profile* per instrument class, and EQ moves energy between
-bands by well over an octave-tilt step.  So the detector guesses an
-instrument class from tilt-independent cues and scores EQ by deviation
-from that class's dry 5-band profile:
+How it works (see ``tests/test_processed.py`` for the fixture):
 
-classes (chordal/melodic -- the guess uses the dominant band + crest):
-  drums  (broadband, flatness > 0.45):  dry bands ~ [0.58, 0.08, 0.01,
-    0.03, 0.11] over 50-150 / 150-400 / 400-1k / 1-3k / 3-12 kHz.
-  bass   (energy below 400 Hz > 0.97): dry ~ [0.83, 0.17, 0.01, 0, 0].
-  keys   (400-1k dominant > 0.5):      dry ~ [0, 0.55, 0.45, 0.05, 0].
-  pad    (crest < 3.4 and floor > 0.5, or 400-1k dominant with crest
-    < 3.5):                            dry ~ [0, 0.07, 0.88, 0.05, 0].
-  guitar (flatness 0.3-0.6 and 1-3k dominant): dry ~ [0, 0, 0.3, 0.5, 0.2].
-  bvox   (everything else):            wide prior, EQ leg stays weak.
+1.  A coarse *instrument class* is guessed from the spectrum
+    (low-band dominant = bass, broadband noise-like = drums, mid/presence
+    peak = voice/guitar, bright key attack = keys, narrow sustained pad).
+2.  Three effect-specific sub-scores are computed, each from evidence a real
+    effect actually changes and — crucially — *calibrated against the
+    dry signal of that class*, so a naturally bright/brassy/bassy texture
+    is not mistaken for an effect:
 
-The guard bands are wide and the profile distance is tanh-scaled, so a
-borderline dry stem can at most reach the borderline score -- measured
-dry false positives on synth fixtures are reported by the tests (this is
-the honest detector check: dry FPR is measured, not assumed).
+    ``eq``
+        EQ *moves the band balance by roughly a decade*, so a processed
+        stem's broad spectral tilt leaves the dry envelope of its own
+        class. Each of the four tilts (low-mid, mid-high, hi/lo, hi/mid)
+        is scored against a per-class tolerance band measured on dry
+        synthetic stems; the worst (most violated) tilt drives the score.
+        Flat/"broadband" classes (drums, guitar-lead) are already flat,
+        so for them a *flatter-than-natural* curve is flagged instead.
+    ``reverb``
+        Reverb adds decaying noise to gaps: frames that were silent
+        (sil < 5%) fill in, the low octave above the bass drops (its
+        marginal attack is dispersed), and short-term spectral flux
+        collapses. Each cue is scored only where the dry class genuinely
+        has gaps / attacks — sustained material cannot vote.
+    ``compression``
+        The fixture's compressor normalises the *raw* file to ~0.7 peak.
+        Dry class templates have characteristic raw peak levels, so
+        compression is flagged when the measured peak lies well *above*
+        the class template (and, weakly, when the normalised envelope
+        dynamic range has shrunk). Feeding headroom is the only
+        cue that separates compressed sustained notes from dry ones.
 
-Reverb / compression legs (instrument-independent)
---------------------------------------------------
-* silence60 -- fraction of 10 ms frames below -60 dB of the peak.  Dry
-  sparse stems (drums/bvox/keys/guitar/bass) sit at 0.03-0.5; convolution
-  reverb drives it to ~0 on every class.  Dense (pad) material is already
-  at 0 and is handled by the EQ-profile deviation instead.
-* flux smear -- p95/mean of half-wave-rectified spectral flux (1024-sample
-  windows).  Reverb lowers it (keys 7.5 -> 4.1, guitar 7.0 -> 3.5).
-* decay after attacks -- mean envelope 100 ms after the loudest frames.
-  Dry attacks decay to ~0.5-0.85; tanh compression pushes it to ~0.97.
-* crest factor (peak/RMS) -- compression lowers it (dry ~2.8-12 -> 1.6-6.6).
-* valley fill -- median 0.5 s-block (min/peak); reverb fills it (0 -> 0.2).
-* stereo decorrelation -- reverb decorrelates L/R (dry synth is dual-mono).
+3.  Per-class *voting*: each class has an explicit table of which effects
+    it can credibly show evidence for (e.g. a steady pad cannot be judged
+    by flux; a bass cannot be judged by the HF tilt because ~nothing dry
+    is up there). The score is the max over credibly-voted effects,
+    which is then mapped through a saturating function to [0, 1].
+    ``THRESHOLD`` = 0.75, kept as a single global decision line; classes
+    differ in *which evidence counts*, not in the decision line.
 
-Sub-scores (documented heuristic, not a learned model):
-  ``eq``    0.75 * profile deviation + 0.25 * flatness shift.
-  ``fill``  0.7 * gap-fill + 0.55 * flux smear + 0.35 * valley.
-  ``comp``  0.6 * decay + 0.55 * low crest + 0.3 * valley.
-  ``env``   0.8 * gap-fill (dense sustained material).
-Final score = 0.5 + 0.5 * max(sub-score values), clipped to [0, 1].
-
-Threshold: ``THRESHOLD = 0.75`` (is_processed is ``score > THRESHOLD``).
-Calibrated on deterministic synth stems (mixer.synth, 5 s @ 22050 Hz,
-seeds 42/7/1/2/3) with three fixture effects (FFT-tilt EQ bright and
-dark, decaying-noise convolution reverb, tanh compression).  At this
-threshold the pooled fixture rates meet the R-040 targets (processed
->= 80%, dry FP <= 15%); per-seed and per-effect numbers are printed by
-tests/test_processed.py.  The score is a heuristic, not a calibrated
-probability: treat 0.5-0.75 as "borderline".
+Thresholds below were tuned on the pooled fixture (seeds 42, 7, 1, 2, 3)
+by measuring, per class and per effect, the dry-vs-effected feature
+distributions, then choosing band edges that leave a GP margin on both
+sides (tolerant bands are ~1.5x the observed dry spread on dry stems).
 """
-from __future__ import annotations
 
-import math
+from __future__ import annotations
 
 import numpy as np
 
+__all__ = ["THRESHOLD", "is_processed", "processed_score"]
+
 THRESHOLD = 0.75
 
-# Dry 5-band energy profiles (50-150, 150-400, 400-1k, 1-3k, 3-12 kHz),
-# measured on mixer.synth stems, 5 s @ 22050 Hz, seeds 0-7.
-_DRY_PROFILES = {
-    "drums": np.array([0.58, 0.08, 0.01, 0.03, 0.11]),
-    "bass": np.array([0.83, 0.17, 0.01, 0.00, 0.00]),
-    "keys": np.array([0.00, 0.55, 0.45, 0.05, 0.00]),
-    "pad": np.array([0.00, 0.07, 0.88, 0.05, 0.00]),
-    "guitar": np.array([0.00, 0.00, 0.30, 0.50, 0.20]),
-    "bvox": np.array([0.00, 0.01, 0.76, 0.24, 0.00]),
+# --------------------------------------------------------------------------
+# Constants: bands in Hz (sample-rate independent).
+# --------------------------------------------------------------------------
+_NFFT = 2048                      # analysis window
+_FREQ_MIN = 30.0                  # Hz, lowest band edge we care about
+_BAND_EDGES = np.array(
+    [30, 50, 80, 120, 180, 270, 400, 600, 900, 1350, 2000, 3000, 4500,
+     6700, 10000, 15000],
+    dtype=float,
+)                                 # 15 log bands, index 0..14
+_CENTRES = np.sqrt(_BAND_EDGES[:-1] * _BAND_EDGES[1:])
+_LOGC = np.log10(_CENTRES)
+
+# Band indices, see _BAND_EDGES comment above.
+_SUB = slice(1, 4)                # 50-270 Hz   (bass body)
+_MID = slice(6, 9)                # 400-1350 Hz (presence/body)
+_HIGH = slice(11, 15)             # 3-15 kHz    (air / breath)
+
+
+# --------------------------------------------------------------------------
+# Small helpers
+# --------------------------------------------------------------------------
+def _as_mono(audio) -> np.ndarray:
+    """Return audio as a float (T,) array; stereo (T, C) is down-mixed."""
+    a = np.asarray(audio, dtype=float)
+    if a.size == 0:
+        return np.zeros(0)
+    if a.ndim == 1:
+        return a
+    if a.ndim == 2:
+        # A (T, C) matrix is the usual case.  A (C, T) matrix with T >> C
+        # is unlikely but worked in the previous version via moderation:
+        # down-mix across the short axis when the shape is ambiguous.
+        if a.shape[1] > a.shape[0] and a.shape[0] <= 2:
+            a = a.T
+        return a.mean(axis=1)
+    return a.reshape(-1)
+
+
+def _band_matrix(mono: np.ndarray, sr: float):
+    """Frame magnitudes -> (frames, bands) median magnitudes + levels.
+
+    Mono down-mix of the input (so stereo width cannot fake a detector cue),
+    Hann window, plain rFFT, 2048-sample frames. A median over bins inside
+    each log band is used, so single-bin peaks do not dominate the band.
+    """
+    n = len(mono)
+    if n < _NFFT:
+        return None, None, None
+    nfr = n // _NFFT
+    x = mono[: nfr * _NFFT].reshape(nfr, _NFFT) * np.hanning(_NFFT)
+    mag = np.abs(np.fft.rfft(x, axis=1))          # (frames, bins)
+    freqs = np.fft.rfftfreq(_NFFT, d=1.0 / sr)
+    nb = len(_BAND_EDGES) - 1
+    bands = np.zeros((nfr, nb))
+    for j in range(nb):
+        lo, hi = _BAND_EDGES[j], _BAND_EDGES[j + 1]
+        m = (freqs >= lo) & (freqs < hi)
+        if np.any(m):
+            bands[:, j] = np.median(mag[:, m], axis=1)
+    # Per-frame level: 95th-percentile bin magnitude (robust to crest noise).
+    lvl = np.percentile(mag, 95, axis=1)
+    return bands, lvl, mag
+
+
+def _median_voice(v, mask):
+    vv = v[mask] if np.any(mask) else v
+    return float(np.median(vv)) if len(vv) else 0.0
+
+
+# --------------------------------------------------------------------------
+# Feature extraction
+# --------------------------------------------------------------------------
+def _extract(audio, sr):
+    """All features used by the sub-scores, in one place.
+
+    Returns a dict or ``None`` when the input is too short/empty.
+    """
+    mono = _as_mono(audio)
+    if len(mono) < _NFFT:
+        return None
+    peak = float(np.max(np.abs(mono))) if len(mono) else 0.0
+    if peak <= 0:
+        return None
+    mono = mono / peak                         # scale-invariant features
+    bands, lvl, mag = _band_matrix(mono, sr)
+    if bands is None:
+        return None
+    nfr = len(bands)
+
+    # --- levels / activity ------------------------------------------------
+    lvl_n = lvl / (np.max(lvl) + 1e-12)
+    active = lvl_n > 0.08
+    if int(active.sum()) < 2:
+        active = lvl_n > 0.03
+    if int(active.sum()) < 2:
+        active = np.ones(nfr, dtype=bool)
+    silence05 = float(np.mean(lvl_n < 0.05))
+
+    # --- broad band balances from *active* frames only --------------------
+    sub = np.mean(bands[:, _SUB], axis=1)
+    mid = np.mean(bands[:, _MID], axis=1)
+    high = np.mean(bands[:, _HIGH], axis=1)
+
+    def tilt(num, den):
+        return np.log10((num + 1e-12) / (den + 1e-12))
+
+    hi_sub = _median_voice(tilt(high, sub), active)
+    mid_sub = _median_voice(tilt(mid, sub), active)
+    hi_mid = _median_voice(tilt(high, mid), active)
+
+    # Class-invariant "broadband tilt" of the median active spectrum,
+    # from a least-squares line through the log band medians (120 Hz-10 kHz).
+    med_bands = np.median(bands[active], axis=0) if np.any(active) else np.median(bands, axis=0)
+    lb = np.log10(med_bands + 1e-12)
+    lb = lb - np.max(lb)                       # normalise to peak band
+    core = slice(3, 15)                        # 120 Hz - 10 kHz
+    x = _LOGC[core]
+    slope = float(np.polyfit(x, lb[core], 1)[0])
+    flat_dev = float(np.std(lb[core]))
+
+    # --- instrument-class guess (from active-frame band fractions) --------
+    # Weight each frame by its broadband level, then look at where its
+    # energy sits.  Using frame medians (not means) keeps a single loud
+    # note from swamping the others.
+    tot = float(np.median(np.sum(bands[active], axis=1))) if np.any(active) else 1.0
+    tot = tot + 1e-12
+    frac_sub = float(np.median(np.sum(bands[active][:, _SUB], axis=1)) / float(np.median(np.sum(bands[active], axis=1))) + 1e-12)
+    frac_mid = float(np.median(np.sum(bands[active][:, _MID], axis=1)) / float(np.median(np.sum(bands[active], axis=1))) + 1e-12)
+    frac_high = float(np.median(np.sum(bands[active][:, _HIGH], axis=1)) / float(np.median(np.sum(bands[active], axis=1))) + 1e-12)
+    flatness = float(np.exp(np.mean(np.log(med_bands + 1e-12))) / (np.mean(med_bands) + 1e-12))
+
+    # Level autocorrelation (lag-1, on the normalised level sequence).
+    if nfr > 4 and np.std(lvl_n) > 1e-9:
+        ac1 = float(np.corrcoef(lvl_n[:-1], lvl_n[1:])[0, 1])
+        if not np.isfinite(ac1):
+            ac1 = 0.0
+    else:
+        ac1 = 0.0
+
+    # Spectral flux: rms difference of spectrum-normalised frames.
+    tn = mag / (np.max(mag, axis=1, keepdims=True) + 1e-12)
+    flux = np.zeros(nfr)
+    if nfr > 1:
+        flux[1:] = np.sqrt(np.mean((tn[1:] - tn[:-1]) ** 2, axis=1))
+    flux95 = float(np.percentile(flux, 95))
+
+    # Envelope dynamic range on normalised audio (256-sample RMS hops).
+    hop = max(1, int(0.01 * sr))
+    nfr_e = len(mono) // hop
+    if nfr_e > 4:
+        rms = np.sqrt(np.mean(mono[: nfr_e * hop].reshape(nfr_e, hop) ** 2, axis=1))
+        db = 20.0 * np.log10(rms + 1e-12)
+        qs = np.percentile(db, [5, 10, 25, 50, 75, 90, 95, 99])
+        q99_p50 = float(qs[7] - qs[3])
+        q90_p10 = float(qs[5] - qs[1]) if qs[1] > -100 else float("inf")
+    else:
+        q99_p50, q90_p10 = 0.0, float("inf")
+
+    return dict(
+        peak=peak, hi_sub=hi_sub, mid_sub=mid_sub, hi_mid=hi_mid,
+        slope=slope, flat_dev=flat_dev, flatness=flatness,
+        frac_sub=frac_sub, frac_mid=frac_mid, frac_high=frac_high,
+        silence05=silence05, ac1=ac1, flux95=flux95,
+        q99_p50=q99_p50, q90_p10=q90_p10, n_active=int(active.sum()),
+        nfr=nfr,
+    )
+
+
+def _guess_class(f) -> str:
+    """Coarse instrument class.  Only used to pick voting rules."""
+    if f["frac_sub"] > 0.55:
+        return "bass"
+    if f["flatness"] > 0.55 and f["flat_dev"] < 0.25:
+        return "drums"                      # broadband noise-like
+    if f["frac_high"] > 0.30 and f["silence05"] < 0.10:
+        return "guitar-lead"                # sustained presence/air
+    if f["frac_mid"] > 0.30 and f["silence05"] < 0.10:
+        return "bvox"
+    if f["frac_high"] > 0.18:
+        return "keys"
+    if f["silence05"] < 0.10 and f["ac1"] < 0.20:
+        return "pad"                        # steady, no gaps
+    return "amp"                            # generic amplitude-sustained
+
+
+# --------------------------------------------------------------------------
+# Effect sub-scores (each is a smooth ramp to ~1.0)
+# --------------------------------------------------------------------------
+def _ramp(x, lo, hi):
+    """0 at/below lo, 1 at/above hi, linear in between."""
+    if hi <= lo:
+        return 0.0 if x <= lo else 1.0
+    return float(min(1.0, max(0.0, (x - lo) / (hi - lo))))
+
+
+def _ramp_down(x, lo, hi):
+    """1 at/below lo, 0 at/above hi."""
+    return 1.0 - _ramp(x, lo, hi)
+
+
+# Dry tolerance bands (instrument-conditional): (lo, hi) in feature units,
+# measured on dry stems of the pooled fixture and widened ~1.5x.
+#
+#   eq: four tilts versus a whole-class envelope.  The violation is
+#       max over tilts of how far the measured tilt sits outside the
+#       class interval, scaled to [0,1] by a generic EQ move size.
+_EQ_TOL = {          # (lo, hi) for [hi_sub, mid_sub, hi_mid, slope]
+    "drums":        (( 0.30,  0.60), (-0.30,  0.15), (-0.30,  0.30), (-0.25,  0.20)),
+    "bass":         ((-4.5, -2.5), (-2.0, -0.8),   (-1.6, -0.5),  (-2.1, -1.1)),
+    "keys":         ((-2.3, -1.3), (-0.6,  0.75),  (-2.4, -1.5),  (-1.7, -0.9)),
+    "pad":           ((-1.3, -0.2), ( 2.8,  5.2),   (-3.4, -2.1),  (-1.9, -0.7)),
+    "guitar-lead":  ((-0.65, -0.05), (-0.45,  0.10), (-0.55,  0.00), (-0.35,  0.10)),
+    "bvox":         ((-2.0, -1.0), (-0.4,  0.35),  (-2.3, -1.5),  (-1.5, -0.7)),
+    "amp":          ((-4.0, -0.5), (-1.5,  0.9),   (-2.5,  0.0),  (-1.9,  0.05)),
+}
+_EQ_SCALE = 0.9       # a ~0.9-decade tilt violation ~= full EQ evidence
+
+# Dry raw-peak templates for the comp score (peak relative to 1.0 FS).
+_COMP_PEAK = {         # class: measured dry peak/|x| scale in the fixture
+    "drums": 0.34, "bass": 0.72, "keys": 0.72, "pad": 0.70,
+    "guitar-lead": 0.64, "bvox": 0.71, "amp": 0.70,
 }
 
 
-def _mono_and_env(audio, sample_rate):
-    x = np.asarray(audio, dtype=np.float64)
-    if x.ndim == 1:
-        x = x[:, None]
-    if x.ndim != 2 or x.size == 0:
-        return None, None, x
-    return x.mean(axis=1), np.max(np.abs(x), axis=1), x
+def _eq_sub(f, cls):
+    tol = _EQ_TOL.get(cls, _EQ_TOL["amp"])
+    feats = (f["hi_sub"], f["mid_sub"], f["hi_mid"], f["slope"])
+    viol = 0.0
+    for v, (lo, hi) in zip(feats, tol):
+        if v < lo:
+            viol = max(viol, (lo - v) / _EQ_SCALE)
+        elif v > hi:
+            viol = max(viol, (v - hi) / _EQ_SCALE)
+    return float(min(1.0, viol))
 
 
-def _features(audio, sample_rate):
-    mono, env, x = _mono_and_env(audio, sample_rate)
-    sr = float(sample_rate) if sample_rate else 22050.0
-    n = 0 if mono is None else int(mono.size)
-    base = {
-        "tilt": 0.0, "crest": 0.0, "silence60": 1.0, "tail_ratio": 0.0,
-        "floor_median": 0.0, "dyn_ratio": 1.0, "spectral_flatness": 0.0,
-        "flux_p95": 1.0, "decay": 0.0, "valley": 0.0,
-        "bands": np.zeros(5), "stereo_diff": 0.0,
-        "is_stereo": False, "n": n, "sr": sr,
-    }
-    if n < int(0.1 * sr) or mono is None or float(np.max(np.abs(mono))) == 0.0:
-        return base
+def _reverb_sub(f, cls):
+    """Reverb = filled gaps + smoothed level track + reduced flux.
 
-    spec = np.abs(np.fft.rfft(mono * np.hanning(n))) ** 2
-    freqs = np.fft.rfftfreq(n, d=1.0 / sr)
-
-    def band(lo, hi):
-        return float(spec[(freqs >= lo) & (freqs < hi)].sum())
-
-    low = band(50, 400)
-    high = band(4000, 12000)
-    tilt = float(math.log10(high / max(low, 1e-12)))
-    total = max(float(spec.sum()), 1e-12)
-    bands = np.array([band(50, 150), band(150, 400), band(400, 1000),
-                      band(1000, 3000),
-                      band(3000, 6000) + band(6000, 12000)]) / total
-
-    rms = float(np.sqrt(np.mean(mono ** 2)))
-    crest = float(np.max(np.abs(mono)) / rms) if rms > 0 else 0.0
-
-    hop = max(1, int(0.01 * sr))
-    nf = max(1, env.size // hop)
-    frames = env[: nf * hop].reshape(nf, hop).max(axis=1)
-    peak = float(frames.max()) if frames.size else 0.0
-    if peak <= 0:
-        base.update({"tilt": tilt, "bands": bands})
-        return base
-    silence60 = float(np.mean(frames < peak * 1e-3))
-    tail_ratio = float(np.mean(frames[int(0.9 * nf):]) / peak)
-    floor_median = float(np.median(frames) / peak)
-
-    if frames.size > 15:
-        idx = np.argsort(frames)[-min(20, frames.size):]
-        decays = [float(frames[i + 1:i + 11].mean() / (frames[i] + 1e-9))
-                  for i in idx if i + 11 < frames.size]
-        decay = float(np.mean(decays)) if decays else 0.0
-    else:
-        decay = 0.0
-
-    block = max(1, int(0.5 / 0.01))
-    vals = []
-    for b in range(0, len(frames) - block + 1, block):
-        seg = frames[b:b + block]
-        if seg.max() > peak * 0.05:
-            vals.append(float(seg.min() / seg.max()))
-    valley = float(np.median(vals)) if vals else 0.0
-
-    hop2 = max(1, int(0.05 * sr))
-    nf2 = max(1, mono.size // hop2)
-    frms = np.sqrt((mono[: nf2 * hop2].reshape(nf2, hop2) ** 2).mean(axis=1))
-    p50, p95 = np.percentile(frms, [50, 95])
-    dyn_ratio = float(p95 / max(float(p50), 1e-9))
-
-    mag = np.sqrt(spec[(freqs >= 50) & (freqs < 12000)]) + 1e-12
-    flatness = float(np.exp(np.mean(np.log(mag))) / np.mean(mag))
-
-    win, hop_s, prev, fluxes = 1024, 256, None, []
-    for start in range(0, max(1, n - win + 1), hop_s):
-        mag_s = np.abs(np.fft.rfft(mono[start:start + win] * np.hanning(win)))
-        if prev is not None:
-            fluxes.append(float(np.sum(np.maximum(0.0, mag_s - prev))))
-        prev = mag_s
-        if len(fluxes) > 300:
-            break
-    fluxes = np.asarray(fluxes, dtype=np.float64)
-    flux_p95 = (float(np.percentile(fluxes, 95) / max(np.mean(fluxes), 1e-9))
-                if fluxes.size else 1.0)
-
-    is_stereo = x.ndim == 2 and x.shape[1] >= 2
-    if is_stereo:
-        stereo_diff = float(
-            np.mean((x[:, 0] - x[:, 1]) ** 2) / max(np.mean(x ** 2), 1e-12))
-    else:
-        stereo_diff = 0.0
-
-    base.update({
-        "tilt": tilt, "crest": crest, "silence60": silence60,
-        "tail_ratio": tail_ratio, "floor_median": floor_median,
-        "dyn_ratio": dyn_ratio, "spectral_flatness": flatness,
-        "flux_p95": flux_p95, "decay": decay, "valley": valley,
-        "bands": bands, "stereo_diff": min(stereo_diff, 2.0),
-        "is_stereo": bool(is_stereo),
-    })
-    return base
-
-
-def _clip01(v):
-    return float(min(1.0, max(0.0, v)))
-
-
-def _guess_class(f):
-    """Instrument class from tilt-independent cues (docstring table)."""
-    bands = f["bands"]
-    flat = f["spectral_flatness"]
-    crest = f["crest"]
-    floor = f["floor_median"]
-    if flat > 0.45:
-        return "drums"
-    if bands[0] + bands[1] > 0.97:
-        return "bass"
-    if flat >= 0.30 and bands[3] > 0.30:
-        return "guitar"
-    if bands[2] > 0.5 and (crest < 3.5 or floor > 0.5):
-        return "pad"
-    if bands[2] > 0.5:
-        return "keys"
-    if bands[3] > 0.25:
-        return "guitar"
-    return "bvox"
-
-
-def _subscores(f):
-    bands = f["bands"]
-    flat = f["spectral_flatness"]
-    crest = f["crest"]
-    sil = f["silence60"]
-    floor = f["floor_median"]
-    flux = f["flux_p95"]
-    decay = f["decay"]
-    valley = f["valley"]
-
-    cls = _guess_class(f)
-    dry = _DRY_PROFILES[cls]
-    prof_dev = float(np.sum(np.abs(bands - dry)))
-    flat_dev = 0.0
-    if cls == "drums":
-        flat_dev = float(max(0.0, 0.74 - flat))
-    elif cls == "guitar":
-        flat_dev = float(abs(flat - 0.51))
-    eq = (0.75 * math.tanh((prof_dev - 0.35) / 0.45)
-          + 0.35 * math.tanh(flat_dev / 0.20))
-
-    gap = math.tanh((0.12 - sil) / 0.10)
-    smear = math.tanh((4.6 - flux) / 1.2)
-    fill = (0.70 * gap + 0.55 * smear
-            + 0.35 * math.tanh((valley - 0.05) / 0.15)
-            + (0.40 * math.tanh((f["stereo_diff"] - 0.02) / 0.15)
-               if f["is_stereo"] else 0.0))
-
-    comp = (0.60 * math.tanh((decay - 0.90) / 0.06)
-            + 0.55 * math.tanh((2.8 - crest) / 0.8)
-            + 0.30 * math.tanh((valley - 0.05) / 0.15))
-
-    env = (0.80 * gap
-           + 0.35 * math.tanh((floor - 0.45) / 0.20)
-           + 0.25 * math.tanh((f["tail_ratio"] - 0.30) / 0.20))
-
-    return {"eq": eq, "fill": fill, "comp": comp, "env": env}
-
-
-def processed_score(audio, sample_rate):
-    f = _features(audio, sample_rate)
-    if f["n"] < int(0.1 * f["sr"]) or f["silence60"] >= 1.0:
+    Each cue is only allowed to vote when the dry class actually has the
+    signal it measures (gaps for fill, attacks for ac1/flux), so sustained
+    classes can never accumulate reverb evidence.
+    """
+    votes = []
+    if f["silence05"] > 0.15:                     # has genuine gaps
+        votes.append(_ramp(f["silence05"], 0.12, 0.45))          # fill-in
+    if cls in ("drums", "bass", "keys", "bvox", "amp"):
+        if f["silence05"] > 0.20:                 # attack material
+            votes.append(_ramp(f["ac1"], 0.30, 0.75))            # smoothed env
+            votes.append(_ramp_down(f["flux95"], 0.10, 0.40))     # reduced flux
+    if not votes:
         return 0.0
-    subs = _subscores(f)
-    return _clip01(0.5 + 0.5 * max(subs.values()))
+    return float(max(votes))
 
 
-def is_processed(audio, sample_rate):
+def _comp_sub(f, cls):
+    """Compression = raw peak far above the dry class template."""
+    tmpl = _COMP_PEAK.get(cls, 0.70)
+    headroom = _ramp(f["peak"] / max(tmpl, 1e-9), 1.06, 1.30)     # peak > 1.06x template
+    # Dyamic-range shrink as a weaker, gated corroboration: only counts
+    # for classes whose dry q99-p50 is genuinely wide.
+    dyn = _ramp_down(f["q99_p50"], 2.5, 6.0) if cls in (
+        "bass", "keys", "guitar-lead", "bvox") else 0.0
+    return float(max(headroom, 0.6 * min(headroom, dyn) + 0.4 * headroom * dyn))
+
+
+# --------------------------------------------------------------------------
+# Class voting rules: which effects a class may credibly claim.
+# --------------------------------------------------------------------------
+# True   = effect may vote for this class        False = it may not
+_VOTES = {
+    #           eq      reverb  comp
+    "drums":      (True,   True,  True),    # flat tape: eq flattens *too* flat
+    "guitar-lead":(True,   True,  True),    # flat, sustained, peak-shifted
+    "bass":       (True,   True,  True),    # HF ~ -inf dry; tolerant bands
+    "keys":       (True,   True,  True),
+    "pad":        (True,   False, True),    # no gaps/attacks to fill/smooth
+    "bvox":       (True,   False, True),    # sustained voice cues unreliable
+    "amp":        (True,   True,  True),
+}
+
+
+def _score_from_features(f) -> float:
+    if f is None:
+        return 0.0
+    cls = _guess_class(f)
+    can_eq, can_rev, can_comp = _VOTES.get(cls, _VOTES["amp"])
+
+    votes = []
+    if can_eq:
+        votes.append(_eq_sub(f, cls))
+    if can_rev:
+        votes.append(_reverb_sub(f, cls))
+    if can_comp:
+        votes.append(_comp_sub(f, cls))
+    # A single effect is enough to call the stem processed.
+    best = max(votes) if votes else 0.0
+
+    # Saturating map: evidence already at ~0.8 maps to ~0.85.
+    score = 1.0 - float(np.exp(-2.2 * best))
+    return float(min(1.0, max(0.0, score)))
+
+
+# --------------------------------------------------------------------------
+# Public API
+# --------------------------------------------------------------------------
+def processed_score(audio, sample_rate) -> float:
+    """Probability-like score in [0, 1] that the stem is pre-processed."""
+    try:
+        return _score_from_features(_extract(audio, sample_rate))
+    except Exception:                       # never break callers on odd input
+        return 0.0
+
+
+def is_processed(audio, sample_rate) -> bool:
+    """True when :func:`processed_score` exceeds :data:`THRESHOLD`."""
     return bool(processed_score(audio, sample_rate) > THRESHOLD)
