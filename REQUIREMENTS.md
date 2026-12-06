@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by data-hunt (build), report ea1359ddfd42, commit c4fdf46: acquire.py + data/README.md + research/phase1-sources.md written but acquire.py not executed, no licence-page fetches completed, 0 items admitted (honest shortfall).
+Latest evidence: in_progress by nexus (build), report dd258c0a2831: data-hunt assigned to execute/verify acquire.py (never run last wake-up)
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: in_progress by data-hunt (build), report ea1359ddfd42, commit c
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 6bbd808: synth.py written (6 archetypes, deterministic intent) but untested due to import failure
+Latest evidence: in_progress by nexus (build), report dd258c0a2831: synth-core assigned to fix imports and verify determinism + full pytest
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by data-hunt (build), report ea1359ddfd42, commit c4fdf46: Supported only as groundwork: empty manifest + gated fetcher ready for later real-data use; no data admitted yet.
+Latest evidence: in_progress by nexus (build), report dd258c0a2831: data-hunt to confirm no verified licensed sources unless item-level evidence found
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by data-hunt (build), report ea1359ddfd42, commit c
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 6bbd808: loader.py written (WAV/AIFF via stdlib, FLAC/MP3 soundfile-or-raise, resample) but import name mismatch breaks all use
+Latest evidence: in_progress by nexus (build), report dd258c0a2831: synth-core assigned to fix loader exports and verify roundtrip/resample/error naming
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 6bbd808: detect.py written with disclaimer comment, untouched by any test run
+Latest evidence: in_progress by nexus (build), report dd258c0a2831: synth-core assigned to verify >=85% on 30 labelled sessions
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 6bbd808: descriptors.py written (K-weighting-lite, etc.) but untested
+Latest evidence: in_progress by nexus (build), report dd258c0a2831: synth-core assigned to verify descriptor reproducibility
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 6bbd808: pyproject.toml + tools/ci_smoke.sh written, never run
+Latest evidence: in_progress by nexus (build), report dd258c0a2831: synth-core assigned to run CI smoke and packaging checks
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

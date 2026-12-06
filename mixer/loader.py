@@ -21,6 +21,9 @@ class InvalidAudioFileError(MixerError):
     """File is missing, corrupt, or cannot be decoded."""
 
 
+LoaderError = MixerError
+
+
 DEFAULT_TARGET_SR = 22050
 _FORMATS = {".wav": "wav", ".aif": "aiff", ".aiff": "aiff",
             ".flac": "flac", ".mp3": "mp3"}
@@ -39,7 +42,7 @@ class StemData:
         return float(self.audio.shape[0] / self.sample_rate) if self.sample_rate else 0.0
 
 
-def _resample(audio: np.ndarray, src_sr: int, dst_sr: int) -> np.ndarray:
+def resample(audio: np.ndarray, src_sr: int, dst_sr: int) -> np.ndarray:
     if src_sr == dst_sr:
         return audio.copy()
     n_src = audio.shape[0]
@@ -136,7 +139,7 @@ def load_stem(path: Union[str, os.PathLike], target_sr: int | None = 22050) -> S
     out = audio
     resampled = False
     if target_sr is not None and target_sr != orig_sr:
-        out = _resample(audio, orig_sr, int(target_sr))
+        out = resample(audio, orig_sr, int(target_sr))
         resampled = True
         out_sr = int(target_sr)
     else:
