@@ -10,15 +10,7 @@ sys.path.insert(0, "/work")
 
 from mixer.targeting import target_to_reference, target_to_prompt
 from mixer.descriptors import reference_descriptors
-
-
-class StemData:
-    def __init__(self, audio, sample_rate, channels, source_path, provenance):
-        self.audio = audio
-        self.sample_rate = sample_rate
-        self.channels = channels
-        self.source_path = source_path
-        self.provenance = provenance
+from mixer.loader import StemData
 
 
 def make_test_stem(duration_sec: float = 10.0, sr: int = 16000, seed: int = 0):
@@ -73,7 +65,7 @@ def test_basic_targeting():
     ref_audio += 0.1 * np.random.randn(n_samples, 2)
     ref_audio = ref_audio / (np.max(np.abs(ref_audio)) + 1e-6)
 
-    # Fix: wrap ref_audio in a StemData object for reference_descriptors()
+    # Wrap ref_audio in a StemData object for reference_descriptors()
     ref_desc_raw = reference_descriptors(StemData(ref_audio, 16000, 2, "/tmp/ref_audio", "synthetic reference"))
     print(f"\nReference descriptors:")
     print(f"  Loudness:       {ref_desc_raw['loudness_lufs']:.2f} LUFS")
@@ -111,7 +103,7 @@ def test_prompt_targeting():
     stems = [stem1, stem2]
 
     # Prompt-based targeting
-    result = target_to_prompt(stems, "make it louder and brighter", initial_chains=[
+    result = target_to_prompt(stems, "make it louder and brighter", 16000, initial_chains=[
         {"hpf_freq_hz": 20.0, "low_shelf_gain_db": 0.0, "peak_gain_db": 0.0,
          "comp_threshold_db": -18.0, "comp_ratio": 2.0, "gain_db": 0.0},
         {"hpf_freq_hz": 20.0, "low_shelf_gain_db": 0.0, "peak_gain_db": 0.0,
