@@ -4000,10 +4000,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:20:15+01:00",
+          "report_id": "55fffba0f786",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Excerpt section cover tests passed previously; needs evaluation after fix.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:20:02+01:00"
+      "updated_at": "2026-12-06T19:20:15+01:00"
     },
     {
       "id": "R-037",
@@ -4110,10 +4121,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:20:15+01:00",
+          "report_id": "55fffba0f786",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Iteration timing test passed previously; needs full evaluation incl. cloud payload check.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:20:02+01:00"
+      "updated_at": "2026-12-06T19:20:15+01:00"
     },
     {
       "id": "R-038",
@@ -4209,10 +4231,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:20:15+01:00",
+          "report_id": "55fffba0f786",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Master gain fix assigned (excerpts-fix3); prior attempts failed: full render -29.6 LUFS, per-excerpt diff up to 0.85 dB.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:20:02+01:00"
+      "updated_at": "2026-12-06T19:20:15+01:00"
     },
     {
       "id": "R-039",
@@ -4410,5 +4443,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:20:02+01:00"
+  "updated_at": "2026-12-06T19:20:15+01:00"
 }

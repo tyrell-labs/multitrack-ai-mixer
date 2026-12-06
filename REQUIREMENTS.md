@@ -342,7 +342,7 @@ Done when:
 Done when:
 - On test songs the picks cover at least 3 different sections; edits to the list are kept.
 
-Latest evidence: in_progress by nexus (build), report 80467ec35779: tests passed in excerpts-build (sections ≥3), pending re-verify after R-038 fix
+Latest evidence: in_progress by nexus (build), report 55fffba0f786: Excerpt section cover tests passed previously; needs evaluation after fix.
 
 ## [~] R-037 Iterate on excerpts
 *in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -352,7 +352,7 @@ Latest evidence: in_progress by nexus (build), report 80467ec35779: tests passed
 Done when:
 - A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
 
-Latest evidence: in_progress by nexus (build), report 80467ec35779: tests passed, pending re-verify after R-038 fix
+Latest evidence: in_progress by nexus (build), report 55fffba0f786: Iteration timing test passed previously; needs full evaluation incl. cloud payload check.
 
 ## [~] R-038 Approve and apply to the whole song
 *in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -362,7 +362,7 @@ Latest evidence: in_progress by nexus (build), report 80467ec35779: tests passed
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
-Latest evidence: in_progress by nexus (build), report 80467ec35779: approve_and_apply gives -29.58 vs -14 LUFS and 0.85dB excerpt diff; fix assigned
+Latest evidence: in_progress by nexus (build), report 55fffba0f786: Master gain fix assigned (excerpts-fix3); prior attempts failed: full render -29.6 LUFS, per-excerpt diff up to 0.85 dB.
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
