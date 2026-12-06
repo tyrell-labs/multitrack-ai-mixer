@@ -48,12 +48,17 @@ def estimate_levels_pans(
     (T, 1)) are treated as L=R. ``sample_rate`` is accepted for API
     consistency; the regression itself is sample-rate independent.
 
-    Design matrix: each stem contributes two columns, its L and R channels
-    flattened together, so the least-squares solution gives per-stem
-    per-channel gains gL, gR with rough ~= sum_i (gL_i * L_i + gR_i * R_i).
-    Level: g = sqrt(gL^2 + gR^2), gain_db = 20*log10(g) (g <= 0 is guarded
-    to _GAIN_FLOOR). Pan: theta = atan2(gR, gL), pan = theta / (pi/4) - 1,
-    the exact inverse of the constant-power law in mixer/edits.py, i.e.
+    Design matrix: per-channel least squares.  L channel: rough_L vs the
+    stacked stem-L columns (T, N) gives per-stem left gains gL.  R channel:
+    rough_R vs the stacked stem-R columns (T, N) gives per-stem right gains
+    gR.  This is exactly equivalent to the block design with rows
+    [L frames; R frames], target [rough_L; rough_R] and columns
+    [gL0, gR0, gL1, gR1, ...] (top rows zero under gR columns, bottom rows
+    zero under gL columns), since that system decouples into the two
+    per-channel systems.  Level: g = sqrt(gL^2 + gR^2),
+    gain_db = 20*log10(g) (g <= 0 is guarded to _GAIN_FLOOR).
+    Pan: theta = atan2(gR, gL), pan = theta / (pi/4) - 1, the exact inverse
+    of the constant-power law in mixer/edits.py, i.e.
     gL = g*cos((pan+1)*pi/4), gR = g*sin((pan+1)*pi/4).
 
     Returns a list of dicts {track_id, gain_db, pan} in stem order.
@@ -70,24 +75,24 @@ def estimate_levels_pans(
 
     rough_stereo = _to_stereo(rough)
     n = rough_stereo.shape[0]
-    cols: List[np.ndarray] = []
+    stereo_stems: List[np.ndarray] = []
     for s in stem_list:
         st = _to_stereo(s)
         if st.shape[0] != n:
             raise ValueError(
                 f"stem length {st.shape[0]} does not match rough length {n}"
             )
-        cols.append(st[:, 0].ravel())
-        cols.append(st[:, 1].ravel())
-    design = np.column_stack(cols)  # (2T, 2 * n_stems)
-    target = rough_stereo.ravel()  # (2T,) flattened together, matching design
+        stereo_stems.append(st)
 
-    sol, *_ = np.linalg.lstsq(design, target, rcond=None)
+    design_l = np.column_stack([st[:, 0] for st in stereo_stems])  # (T, N)
+    design_r = np.column_stack([st[:, 1] for st in stereo_stems])  # (T, N)
+    sol_l, *_ = np.linalg.lstsq(design_l, rough_stereo[:, 0], rcond=None)
+    sol_r, *_ = np.linalg.lstsq(design_r, rough_stereo[:, 1], rcond=None)
 
     results: List[dict] = []
     for i, tid in enumerate(track_ids):
-        g_l = float(sol[2 * i])
-        g_r = float(sol[2 * i + 1])
+        g_l = float(sol_l[i])
+        g_r = float(sol_r[i])
         g = math.hypot(g_l, g_r)
         gain_db = float(20.0 * math.log10(g if g > 0.0 else _GAIN_FLOOR))
         theta = math.atan2(g_r, g_l)
