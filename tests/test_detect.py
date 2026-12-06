@@ -15,7 +15,7 @@ def test_detect_accuracy_on_30_sessions(tmp_path):
         manifest = generate_session(seed, out)
         for stem in manifest["stems"]:
             label = stem["instrument"]
-            pred, conf = detect_instrument(load_stem(out / stem["file"]))
+            pred, conf = detect_instrument(load_stem(out / stem["filename"]))
             assert 0.0 <= conf <= 1.0
             assert pred in {"drums", "bass", "keys", "pad", "guitar-lead", "bvox"}
             total += 1
