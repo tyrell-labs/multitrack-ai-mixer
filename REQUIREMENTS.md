@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 1 done, waiting for a test · 7 in progress · 23 open · 0 failed a test
+2 of 33 verified · 0 done, waiting for a test · 8 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: Prior data-hunt report: tests/test_acquire.py 20 passed on mocked fixtures; manifest stays 0 items, no downloads. Independent evaluation not done.
+Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: unchanged: acquire tests pass on mocked fixtures, manifest 0 fetched items
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: Synthetic generator exists but tests/test_synth.py still mismatches contract labels/manifest schema; determinism and 30-session timing not verified green.
+Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: test_synth.py still mismatches contract §3 labels/manifest keys; synth-desc-fix assigned to align test only
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -134,15 +134,15 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: Honestly recorded as not yet feasible: no verified licensed free songs found, no separation run done.
 
-## [x] R-014 Stem loader
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-014 Stem loader
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #6] mixed formats and rates, clear error naming the bad file.
 
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: done by loader-fix (build), report 5ea7231e541d, commit e723b42: tests/test_loader.py: OOM broadcast fix in test_wav_roundtrip + contract-aligned assertions; pytest tests/test_loader.py: 6 passed, 1 skipped (no soundfile), 0.19s.
+Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: OOM fix saved in test_loader.py (stem.audio[:,0], shape check); needs per-file pytest confirmation in next round
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: done by loader-fix (build), report 5ea7231e541d, commit e723b42
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by detect-fix (build), report d646dd39e240, commit bce0f21: Fixed stem['file']->stem['filename'] in tests/test_detect.py only; smoke 2/6 at 2s seed0, full 30-session accuracy 60/180=0.333 <0.85 (detector itself fails, not the contract).
+Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: filename fix saved; accuracy 60/180=0.333, mixer/detect.py over-predicts drums; detect-fix2 assigned to fix classifier
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by detect-fix (build), report d646dd39e240, commit 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: tests/test_descriptors.py key/tolerance/StemData alignment not verified; contract §5 reproducibility not confirmed green.
+Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: test_descriptors.py StemData/keys/bounds still need contract §5 alignment; synth-desc-fix assigned
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: Packaging/CI smoke evidence not gathered; no native platform builds verified in this run.
+Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: unchanged: packaging/CI smoke not yet confirmed at full scale
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

@@ -655,10 +655,21 @@
           "commit": "d697d29",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:57:23+01:00",
+          "report_id": "6bc69cbb9b7a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "unchanged: acquire tests pass on mocked fixtures, manifest 0 fetched items",
+          "commit": "fbd7151",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:48+01:00"
+      "updated_at": "2026-12-06T17:57:23+01:00"
     },
     {
       "id": "R-012",
@@ -809,10 +820,21 @@
           "commit": "d697d29",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:57:23+01:00",
+          "report_id": "6bc69cbb9b7a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "test_synth.py still mismatches contract §3 labels/manifest keys; synth-desc-fix assigned to align test only",
+          "commit": "fbd7151",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:48+01:00"
+      "updated_at": "2026-12-06T17:57:23+01:00"
     },
     {
       "id": "R-013",
@@ -955,7 +977,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -1117,10 +1139,21 @@
           "commit": "e723b42",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:57:23+01:00",
+          "report_id": "6bc69cbb9b7a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "OOM fix saved in test_loader.py (stem.audio[:,0], shape check); needs per-file pytest confirmation in next round",
+          "commit": "fbd7151",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:56:42+01:00"
+      "updated_at": "2026-12-06T17:57:23+01:00"
     },
     {
       "id": "R-015",
@@ -1293,10 +1326,21 @@
           "commit": "bce0f21",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:57:23+01:00",
+          "report_id": "6bc69cbb9b7a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "filename fix saved; accuracy 60/180=0.333, mixer/detect.py over-predicts drums; detect-fix2 assigned to fix classifier",
+          "commit": "fbd7151",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:57:00+01:00"
+      "updated_at": "2026-12-06T17:57:23+01:00"
     },
     {
       "id": "R-016",
@@ -1447,10 +1491,21 @@
           "commit": "d697d29",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:57:23+01:00",
+          "report_id": "6bc69cbb9b7a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "test_descriptors.py StemData/keys/bounds still need contract §5 alignment; synth-desc-fix assigned",
+          "commit": "fbd7151",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:48+01:00"
+      "updated_at": "2026-12-06T17:57:23+01:00"
     },
     {
       "id": "R-017",
@@ -1886,10 +1941,21 @@
           "commit": "d697d29",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:57:23+01:00",
+          "report_id": "6bc69cbb9b7a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "unchanged: packaging/CI smoke not yet confirmed at full scale",
+          "commit": "fbd7151",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:48+01:00"
+      "updated_at": "2026-12-06T17:57:23+01:00"
     },
     {
       "id": "R-031",
@@ -2177,5 +2243,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:57:00+01:00"
+  "updated_at": "2026-12-06T17:57:23+01:00"
 }
