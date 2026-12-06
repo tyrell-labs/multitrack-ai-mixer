@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: done by fix-targeting-unbound (build), report ce52bbd5c1e7, commit 5ca7f60: UnboundLocalError fix verified by test_r020 exit 0
+Latest evidence: done by nexus (build), report 21f8fb2bdd4d: test_r020.py exits 0 after fix-targeting-unbound (dict return + UnboundLocalError fix)
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report e9997b497921, commit b14bbc3: Re-verify after targeting fix via pytest tests/test_edits.py -q
+Latest evidence: in_progress by nexus (build), report 21f8fb2bdd4d: 28/30 in test_edits.py; test_parser_rejects_unknown pending fix-edits-last
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: in_progress by nexus (build), report e9997b497921, commit b14bb
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report 41bc369d10c2: edits.py fixes present, pending pytest verification
+Latest evidence: in_progress by nexus (build), report 21f8fb2bdd4d: test_undo_all_exact_baseline pending fix-edits-last
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

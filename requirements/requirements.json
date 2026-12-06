@@ -2899,10 +2899,21 @@
           "commit": "5ca7f60",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T22:40:32+01:00",
+          "report_id": "21f8fb2bdd4d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "test_r020.py exits 0 after fix-targeting-unbound (dict return + UnboundLocalError fix)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T22:34:49+01:00"
+      "updated_at": "2026-12-06T22:40:32+01:00"
     },
     {
       "id": "R-021",
@@ -3121,17 +3132,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T20:14:20+01:00",
-          "report_id": "5b4a47978a01",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "edits.py rewritten with enum/const/additionalProperties/required validation; 25+ EN + 25+ ES phrases added; test file rewritten. pytest NOT yet re-run (run tool unavailable).",
-          "commit": "ce8c337",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T20:15:57+01:00",
           "report_id": "c04f2cd5915e",
           "agent": "nexus",
@@ -3339,10 +3339,21 @@
           "commit": "b14bbc3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T22:40:32+01:00",
+          "report_id": "21f8fb2bdd4d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "28/30 in test_edits.py; test_parser_rejects_unknown pending fix-edits-last",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T22:11:24+01:00"
+      "updated_at": "2026-12-06T22:40:32+01:00"
     },
     {
       "id": "R-023",
@@ -3362,17 +3373,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:14:20+01:00",
-          "report_id": "5b4a47978a01",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "undo_all restores baseline; schema validation fixed. pytest tests/test_edits.py NOT yet re-run.",
-          "commit": "ce8c337",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:15:57+01:00",
           "report_id": "c04f2cd5915e",
@@ -3581,10 +3581,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T22:40:32+01:00",
+          "report_id": "21f8fb2bdd4d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "test_undo_all_exact_baseline pending fix-edits-last",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:43:41+01:00"
+      "updated_at": "2026-12-06T22:40:32+01:00"
     },
     {
       "id": "R-024",
@@ -5547,5 +5558,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T22:34:49+01:00"
+  "updated_at": "2026-12-06T22:40:32+01:00"
 }
