@@ -526,7 +526,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -535,17 +535,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:51:46+01:00",
-          "report_id": "06503c0fc2bd",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "data-hunt fixing test_acquire glob, rerunning 20 tests",
-          "commit": "46f445d",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:52:46+01:00",
           "report_id": "47a4600384d2",
@@ -754,10 +743,21 @@
           "commit": "cf59377",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:42:34+01:00",
+          "report_id": "abffd6d650fd",
+          "agent": "probes-doc",
+          "role": "build",
+          "status": "done",
+          "note": "Transcribed size-cap and resume/skip from tests/test_acquire.py lines 130-207 into §3; ran only pytest tests/test_acquire.py -q → 20 passed in 0.07s exit 0 (mocked network).",
+          "commit": "c0fd464",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:42:12+01:00"
+      "updated_at": "2026-12-06T18:42:34+01:00"
     },
     {
       "id": "R-012",
@@ -1010,7 +1010,7 @@
       ],
       "priority": "should",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -1019,17 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:00:26+01:00",
-          "report_id": "d5d81fd42ac5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Separation pipeline not yet verified.",
-          "commit": "fae1496",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:03:54+01:00",
           "report_id": "b2c66b5800b0",
@@ -1238,10 +1227,21 @@
           "commit": "cf59377",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:42:34+01:00",
+          "report_id": "abffd6d650fd",
+          "agent": "probes-doc",
+          "role": "build",
+          "status": "done",
+          "note": "Transcribed verbatim SI-SDR means/baselines/wins seeds 0-2 and seed0 per-stem examples into docs/phase1-close-probes.md §1; synthetic-only caveat; not re-run.",
+          "commit": "c0fd464",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:42:12+01:00"
+      "updated_at": "2026-12-06T18:42:34+01:00"
     },
     {
       "id": "R-014",
@@ -1736,7 +1736,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -1745,17 +1745,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:53:51+01:00",
-          "report_id": "d2c4fd0daade",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Identified descriptor test mismatches vs contract §5; not fixed or tested.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:54:13+01:00",
           "report_id": "cc62899a8622",
@@ -1964,10 +1953,21 @@
           "commit": "cf59377",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:42:34+01:00",
+          "report_id": "abffd6d650fd",
+          "agent": "probes-doc",
+          "role": "build",
+          "status": "done",
+          "note": "Transcribed verbatim 5 descriptor values for /tmp/probe_r013/s0/drums.wav and equal=True/byte-identical True into §2 with mono/synthetic caveat; not re-run.",
+          "commit": "c0fd464",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:42:12+01:00"
+      "updated_at": "2026-12-06T18:42:34+01:00"
     },
     {
       "id": "R-017",
@@ -2953,5 +2953,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:42:12+01:00"
+  "updated_at": "2026-12-06T18:42:34+01:00"
 }

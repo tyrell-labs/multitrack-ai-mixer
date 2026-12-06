@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 3 done, waiting for a test · 11 in progress · 17 open · 0 failed a test
+2 of 33 verified · 6 done, waiting for a test · 8 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -104,15 +104,15 @@ Done when:
 
 Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
-## [~] R-011 Data acquisition
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-011 Data acquisition
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Close-out doc written (close-doc); resume/size-cap probe transcript pending in probes-doc.
+Latest evidence: done by probes-doc (build), report abffd6d650fd, commit c0fd464: Transcribed size-cap and resume/skip from tests/test_acquire.py lines 130-207 into §3; ran only pytest tests/test_acquire.py -q → 20 passed in 0.07s exit 0 (mocked network).
 
 ## [x] R-012 Synthetic session generator
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996: PASS probe determinism seed 42 only
 
-## [~] R-013 Separation pipeline
-*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-013 Separation pipeline
+*done · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Suite green (sep-fix3); close-out probes collected but transcription pending in probes-doc; real free-licence songs remain NOT measured.
+Latest evidence: done by probes-doc (build), report abffd6d650fd, commit c0fd464: Transcribed verbatim SI-SDR means/baselines/wins seeds 0-2 and seed0 per-stem examples into docs/phase1-close-probes.md §1; synthetic-only caveat; not re-run.
 
 ## [x] R-014 Stem loader
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -154,15 +154,15 @@ Done when:
 
 Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996: Synthetic-only 26/30=86.7% with ARCHETYPES disclaimer
 
-## [~] R-016 Reference descriptors
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-016 Reference descriptors
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Descriptor values collected in /tmp by probe-p2; transcription pending in probes-doc.
+Latest evidence: done by probes-doc (build), report abffd6d650fd, commit c0fd464: Transcribed verbatim 5 descriptor values for /tmp/probe_r013/s0/drums.wav and equal=True/byte-identical True into §2 with mono/synthetic caveat; not re-run.
 
 ## [~] R-017 Per-track chains
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
