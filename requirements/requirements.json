@@ -3477,10 +3477,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:07:44+01:00",
+          "report_id": "bf8e9cba9334",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned respect-ab: mixer/ab.py level-matched pack within 0.5 LU, deterministic",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-06T19:09:38+01:00",
+          "report_id": "751cc467f700",
+          "agent": "respect-ab",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not built; mixer/ab.py not created.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:07:05+01:00"
+      "updated_at": "2026-12-06T19:09:38+01:00"
     },
     {
       "id": "R-030",
@@ -3857,10 +3879,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:07:44+01:00",
+          "report_id": "bf8e9cba9334",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned excerpts-build: detect_sections/pick_excerpts >=3 sections, persistent ExcerptList edits",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-06T19:12:48+01:00",
+          "report_id": "598cbe8a31c9",
+          "agent": "excerpts-build",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not built; probed only",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:07:05+01:00"
+      "updated_at": "2026-12-06T19:12:48+01:00"
     },
     {
       "id": "R-037",
@@ -3890,10 +3934,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:07:44+01:00",
+          "report_id": "bf8e9cba9334",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned excerpts-build: excerpt-only iteration <25% full time, no network in excerpts.py",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-06T19:12:48+01:00",
+          "report_id": "598cbe8a31c9",
+          "agent": "excerpts-build",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not built; probed only",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:07:05+01:00"
+      "updated_at": "2026-12-06T19:12:48+01:00"
     },
     {
       "id": "R-038",
@@ -3923,10 +3989,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:07:44+01:00",
+          "report_id": "bf8e9cba9334",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned excerpts-build: full apply single global master, boundary jump and excerpt parity 0.5dB/0.1 spectral",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-06T19:12:48+01:00",
+          "report_id": "598cbe8a31c9",
+          "agent": "excerpts-build",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not built; probed only",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:07:05+01:00"
+      "updated_at": "2026-12-06T19:12:48+01:00"
     },
     {
       "id": "R-039",
@@ -3998,10 +4086,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:07:44+01:00",
+          "report_id": "bf8e9cba9334",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned respect-ab: interpolate_chain, 100% EQ-only -60dB, 50% halfway",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-06T19:09:38+01:00",
+          "report_id": "751cc467f700",
+          "agent": "respect-ab",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not built; only surveyed engine APIs and identity-chain behaviour.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-06T19:07:05+01:00"
+      "updated_at": "2026-12-06T19:09:38+01:00"
     }
   ],
   "inputs": [
@@ -4058,5 +4168,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:07:05+01:00"
+  "updated_at": "2026-12-06T19:12:48+01:00"
 }
