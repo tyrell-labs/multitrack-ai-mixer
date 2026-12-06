@@ -1,20 +1,16 @@
-# Wake 68 — Edits fix and R-020 test creation
+# Wake 74 — phase 3 source fixes
 
 ## Context
-Phase 2 core (R-036/R-037/R-038) verified wake 65. Phase 3 in progress:
-- R-022/R-023: 8 pytest failures (wake 64) in edits validation & phrase parsing
-- R-024: Profiles implemented (wake 66), not yet evaluated
-- R-020: targeting.py and test_r020.py written (wake 67), not yet tested
-- R-025: Album consistency report — not started
+R-024 verified last wake (19 tests). R-020, R-022, R-023 repeatedly blocked by genuine
+source-code bugs, not import issues. Prior agents were told not to edit source, so nothing
+was fixed.
 
-## This wake
-1. verify-edits3 (evaluate): Run `pytest tests/test_edits.py -v` — verify R-022 (≥25 EN + ≥25 ES phrases, unknown rejected) and R-023 (validated edits, undoable, undo-all restores exact baseline). Fix any pytest collection issues (conftest.py or sys.path).
-2. verify-targeting (evaluate): Run `python test_r020.py` and `python -m pytest test_r020.py -v` — verify R-020 targeting moves descriptors in stated direction. If test_r020.py has issues, write minimal probe.
-
-## Remaining after this wake
-- R-025 album consistency report (phase 3, should)
-- R-028 static HTML report + interactive UI (phase 5)
-- R-031 cost/speed report + README (phase 5)
-- R-032–R-035 enhancement tiers (phase 4)
-- R-039 rough mix as intent (phase 3, must)
-- R-040 detect pre-processed tracks (phase 3, should)
+## Decisions
+- R-020 (targeting): fix mixer/targeting.py — wrong reference_descriptors() call signature
+  (2 args vs 1 StemData) at ~lines 191/197, and frozen-dataclass mutation at ~448.
+- R-022/R-023 (edits): fix mixer/edits.py EditManager undo/undo_all semantics and
+  validate_edit schema edge cases per tests/test_edits.py.
+- Assigned fix-phase3 (build, smart, $0.15) to fix BOTH source files and run
+  `python test_r020.py` + `pytest tests/test_edits.py -q`, reporting verbatim results.
+- No release request this wake; verification of R-020/R-022/R-023 pending an independent
+  evaluate agent next wake.
