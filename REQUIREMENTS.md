@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 7 done, waiting for a test · 7 in progress · 17 open · 0 failed a test
+2 of 33 verified · 10 done, waiting for a test · 4 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -164,35 +164,35 @@ Done when:
 
 Latest evidence: done by nexus (build), report 1839f8b34b25: Descriptor values and reproducibility recorded in probes doc.
 
-## [~] R-017 Per-track chains
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-017 Per-track chains
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #9] with safe parameter ranges, no clipping.
 
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: in_progress by nexus (build), report aa27f63781c0, commit a94d6cd: engine-py building mixer/engine.py chains, awaiting result
+Latest evidence: done by engine-py (build), report 993b54a074fb, commit 704cd83: apply_chain+validate/default chain, 0.99 trim; sine peak_after 0.545 no clip
 
-## [~] R-018 Mix balance
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-018 Mix balance
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by nexus (build), report aa27f63781c0, commit a94d6cd: engine-py building balance, awaiting result
+Latest evidence: done by engine-py (build), report 993b54a074fb, commit 704cd83: compute_balance duck -6dB for share 1.0, bus_ceiling -1.0
 
-## [~] R-019 Master
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-019 Master
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by nexus (build), report aa27f63781c0, commit a94d6cd: engine-py building master, awaiting result
+Latest evidence: done by engine-py (build), report 993b54a074fb, commit 704cd83: master_mix -14.0 LUFS, TP -4.85dBTP on sine
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
