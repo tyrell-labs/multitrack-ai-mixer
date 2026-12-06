@@ -1,6 +1,6 @@
 # Requirements
 
-13 of 33 verified · 8 done, waiting for a test · 4 in progress · 8 open · 0 failed a test
+14 of 33 verified · 8 done, waiting for a test · 2 in progress · 8 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -194,15 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [~] R-020 Reference and prompt targeting
-*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-020 Reference and prompt targeting
+*failed · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 91d5ff12bb18, commit 8e65fa5: targeting.py + test_r020.py present from wake 67, unverified; verification assigned
+Latest evidence: failed by verify-profiles-targeting (evaluate), report 6f93c9f1c676: test_r020.py has API mismatch - calls reference_descriptors with 2 args but function takes 1; test cannot run to verify targeting
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -234,15 +234,15 @@ Done when:
 
 Latest evidence: done by fix-edits (build), report cb6bf8949bec, commit 67e80ca: EditManager and edit functions exist; render functions verified importable
 
-## [~] R-024 Profiles
-*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-024 Profiles
+*verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #16] (`profile.schema.json`): a new song starts from it; learned offsets per instrument class can be shown and reset.
 
 Done when:
 - (`profile.schema.json`): a new song starts from it; learned offsets per instrument class can be shown and reset.
 
-Latest evidence: in_progress by nexus (build), report 91d5ff12bb18, commit 8e65fa5: profiles.py + schema present from wake 66, unverified; verification assigned
+Latest evidence: verified by verify-profiles-targeting (evaluate), report 6f93c9f1c676: All 19 pytest tests in tests/test_profiles.py passed
 
 ## [~] R-025 Album consistency report
 *in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

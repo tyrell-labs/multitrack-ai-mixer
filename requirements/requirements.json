@@ -2693,7 +2693,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2723,10 +2723,21 @@
           "commit": "8e65fa5",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T20:35:49+01:00",
+          "report_id": "6f93c9f1c676",
+          "agent": "verify-profiles-targeting",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "test_r020.py has API mismatch - calls reference_descriptors with 2 args but function takes 1; test cannot run to verify targeting",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:30:16+01:00"
+      "updated_at": "2026-12-06T20:35:49+01:00"
     },
     {
       "id": "R-021",
@@ -3221,7 +3232,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -3295,10 +3306,21 @@
           "commit": "8e65fa5",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T20:35:49+01:00",
+          "report_id": "6f93c9f1c676",
+          "agent": "verify-profiles-targeting",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "All 19 pytest tests in tests/test_profiles.py passed",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:30:16+01:00"
+      "updated_at": "2026-12-06T20:35:49+01:00"
     },
     {
       "id": "R-025",
@@ -5162,5 +5184,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T20:34:17+01:00"
+  "updated_at": "2026-12-06T20:35:49+01:00"
 }
