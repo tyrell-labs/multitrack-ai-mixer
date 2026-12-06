@@ -143,7 +143,7 @@ def test_happy_path_fetch(tmp_path, monkeypatch):
     opener = FakeOpener()
     rc, cache = run_main(tmp_path, [make_item()], monkeypatch, opener)
     assert rc == 0 and len(opener.calls) == 1
-    dest = next(cache.glob("test-item-01-*"))
+    dest = next(cache.glob("test-item-01-*.wav"))
     assert dest.read_bytes() == PAYLOAD
     sidecar = json.loads((cache / (dest.name + ".json")).read_text())
     assert sidecar["sha256"] == SHA and sidecar["size_bytes"] == len(PAYLOAD)
@@ -155,7 +155,7 @@ def test_b_size_cap_content_length(tmp_path, monkeypatch):
     rc, cache = run_main(tmp_path, [make_item()], monkeypatch, opener,
                          max_bytes_per_file=16)
     assert rc == 1
-    assert not list(cache.glob("test-item-01-*"))  # no dest
+    assert not list(cache.glob("test-item-01-*.wav"))  # no dest
     assert not list(cache.glob("*.part")), "partial must be removed"
 
 
@@ -168,7 +168,7 @@ def test_b_size_cap_mid_stream_no_content_length(tmp_path, monkeypatch):
     rc, cache = run_main(tmp_path, [make_item()], monkeypatch, opener,
                          max_bytes_per_file=16)
     assert rc == 1
-    assert not list(cache.glob("test-item-01-*"))
+    assert not list(cache.glob("test-item-01-*.wav"))
     assert not list(cache.glob("*.part"))
 
 
@@ -178,7 +178,7 @@ def test_c_sha_mismatch_rejected(tmp_path, monkeypatch):
     opener = FakeOpener()
     rc, cache = run_main(tmp_path, [make_item(sha256=wrong)], monkeypatch, opener)
     assert rc == 1 and len(opener.calls) == 1
-    assert not list(cache.glob("test-item-01-*"))
+    assert not list(cache.glob("test-item-01-*.wav"))
     assert not list(cache.glob("*.part"))
 
 
@@ -201,7 +201,7 @@ def test_d_resume_from_part(tmp_path, monkeypatch):
     opener = FakeOpener()
     rc, cache2 = run_main(tmp_path, [make_item()], monkeypatch, opener)
     assert rc == 0
-    dest = next(cache2.glob("test-item-01-*"))
+    dest = next(cache2.glob("test-item-01-*.wav"))
     assert dest.read_bytes() == PAYLOAD
     ranges = [dict(req.header_items()).get("Range") for req in opener.calls]
     assert ranges and ranges[0] == f"bytes={len(half)}-", f"Range header sent: {ranges}"
