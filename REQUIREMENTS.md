@@ -122,7 +122,7 @@ Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae14
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Generator exists; tests/test_synth.py mismatches contract; synth-desc-fix2 assigned.
+Latest evidence: in_progress by synth-desc-fix2 (build), report fe94331ca131, commit ece3775: test_synth.py aligned (§3: filename key, labels {seed,tempo_bpm,key,sample_rate,duration,labels:[{instrument,filename,path}]}, manifest schema, determinism); 4/4 pass at small scale. Mixer code not edited.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by detect-fix3 (build), report e01104813d61, commit
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Descriptors exist; tests/test_descriptors.py mismatches contract; synth-desc-fix2 assigned.
+Latest evidence: in_progress by synth-desc-fix2 (build), report fe94331ca131, commit ece3775: test_descriptors.py aligned (§5: 5 keys, float/finite, bounds incl. mono width 0, silence floor, StemData(audio,sample_rate,channels,source_path,provenance) 2-D float32); 2/4 pass, 2 fail due mixer/descriptors.py stereo_width/silence bug — reported, not fixed.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
