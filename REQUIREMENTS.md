@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report fe6ea764db58: Native matrix, install smoke and checksum artifacts assigned; Homebrew and actual three-platform evidence still outstanding.
+Latest evidence: in_progress by package-ci (build), report 17efcab86eeb, commit 73a06b8: First saved increment only: .github/workflows/package.yml created (push/manual native Linux/macOS/Windows matrix, universal-wheel-in-per-platform-bundle with no-binary disclaimer, clean-venv install + installed mixer --help + 2s/22050 tempfile smoke, SHA-256 sidecars, artifact upload; no publish/URL). Local Linux equivalent smoke passed; macOS/Windows legs configured but not executed. Homebrew + native CI evidence remain follow-ups.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

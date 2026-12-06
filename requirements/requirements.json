@@ -1985,10 +1985,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:58:54+01:00",
+          "report_id": "17efcab86eeb",
+          "agent": "package-ci",
+          "role": "build",
+          "status": "in_progress",
+          "note": "First saved increment only: .github/workflows/package.yml created (push/manual native Linux/macOS/Windows matrix, universal-wheel-in-per-platform-bundle with no-binary disclaimer, clean-venv install + installed mixer --help + 2s/22050 tempfile smoke, SHA-256 sidecars, artifact upload; no publish/URL). Local Linux equivalent smoke passed; macOS/Windows legs configured but not executed. Homebrew + native CI evidence remain follow-ups.",
+          "commit": "73a06b8",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:57:45+01:00"
+      "updated_at": "2026-12-06T17:58:54+01:00"
     },
     {
       "id": "R-031",
@@ -2276,5 +2287,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:57:45+01:00"
+  "updated_at": "2026-12-06T17:58:54+01:00"
 }
