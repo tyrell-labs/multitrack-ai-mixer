@@ -2964,10 +2964,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T20:14:20+01:00",
+          "report_id": "5b4a47978a01",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "edits.py rewritten with enum/const/additionalProperties/required validation; 25+ EN + 25+ ES phrases added; test file rewritten. pytest NOT yet re-run (run tool unavailable).",
+          "commit": "ce8c337",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:07:38+01:00"
+      "updated_at": "2026-12-06T20:14:20+01:00"
     },
     {
       "id": "R-023",
@@ -3030,10 +3041,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T20:14:20+01:00",
+          "report_id": "5b4a47978a01",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "undo_all restores baseline; schema validation fixed. pytest tests/test_edits.py NOT yet re-run.",
+          "commit": "ce8c337",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:07:38+01:00"
+      "updated_at": "2026-12-06T20:14:20+01:00"
     },
     {
       "id": "R-024",
@@ -4907,5 +4929,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T20:11:13+01:00"
+  "updated_at": "2026-12-06T20:14:20+01:00"
 }

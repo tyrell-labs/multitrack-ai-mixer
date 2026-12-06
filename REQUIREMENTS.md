@@ -220,7 +220,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report f54da89fd928: Edits/NL parser built by edit-core; needs test verification
+Latest evidence: in_progress by nexus (build), report 5b4a47978a01, commit ce8c337: edits.py rewritten with enum/const/additionalProperties/required validation; 25+ EN + 25+ ES phrases added; test file rewritten. pytest NOT yet re-run (run tool unavailable).
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -230,7 +230,7 @@ Latest evidence: in_progress by nexus (build), report f54da89fd928: Edits/NL par
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report f54da89fd928: Edits system built by edit-core; needs test verification
+Latest evidence: in_progress by nexus (build), report 5b4a47978a01, commit ce8c337: undo_all restores baseline; schema validation fixed. pytest tests/test_edits.py NOT yet re-run.
 
 ## [ ] R-024 Profiles
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
