@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 10 done, waiting for a test · 4 in progress · 17 open · 0 failed a test
+2 of 33 verified · 11 done, waiting for a test · 3 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -202,15 +202,15 @@ Latest evidence: done by test-fix-neg (build), report e452f59b6d2b, commit 4d5e2
 Done when:
 - move the result in the stated direction.
 
-## [~] R-021 Manual controls
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-021 Manual controls
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #13] per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: in_progress by nexus (build), report c803097c0606: CLI set/run built last wake, verification queued now
+Latest evidence: done by cli-verify (build), report a843f5a0aa6c, commit c21ce3d: mixer set fixed (neutral gain-only chain); verified -6/+3/+6 dB applied within 0.01dB, exit 0
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -254,7 +254,7 @@ Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: in_progress by nexus (build), report c803097c0606: mix-plan schema+gen built, verification queued
+Latest evidence: in_progress by cli-verify (build), report a843f5a0aa6c, commit c21ce3d: load_stem kwarg fixed so run can proceed, but post-fix run determinism + plan schema/markdown not re-verified before timeout
 
 ## [~] R-027 Deterministic render
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -264,7 +264,7 @@ Latest evidence: in_progress by nexus (build), report c803097c0606: mix-plan sch
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: in_progress by nexus (build), report c803097c0606: mixer run built, determinism sha256 verify queued
+Latest evidence: in_progress by cli-verify (build), report a843f5a0aa6c, commit c21ce3d: not verified: no post-fix run/master LUFS/TP measured before timeout
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

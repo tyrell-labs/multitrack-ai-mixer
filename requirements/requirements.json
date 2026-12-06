@@ -2527,7 +2527,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -2623,10 +2623,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:00:05+01:00",
+          "report_id": "a843f5a0aa6c",
+          "agent": "cli-verify",
+          "role": "build",
+          "status": "done",
+          "note": "mixer set fixed (neutral gain-only chain); verified -6/+3/+6 dB applied within 0.01dB, exit 0",
+          "commit": "c21ce3d",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:58:10+01:00"
+      "updated_at": "2026-12-06T19:00:05+01:00"
     },
     {
       "id": "R-022",
@@ -2862,10 +2873,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:00:05+01:00",
+          "report_id": "a843f5a0aa6c",
+          "agent": "cli-verify",
+          "role": "build",
+          "status": "in_progress",
+          "note": "load_stem kwarg fixed so run can proceed, but post-fix run determinism + plan schema/markdown not re-verified before timeout",
+          "commit": "c21ce3d",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:58:10+01:00"
+      "updated_at": "2026-12-06T19:00:05+01:00"
     },
     {
       "id": "R-027",
@@ -2972,10 +2994,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:00:05+01:00",
+          "report_id": "a843f5a0aa6c",
+          "agent": "cli-verify",
+          "role": "build",
+          "status": "in_progress",
+          "note": "not verified: no post-fix run/master LUFS/TP measured before timeout",
+          "commit": "c21ce3d",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:58:10+01:00"
+      "updated_at": "2026-12-06T19:00:05+01:00"
     },
     {
       "id": "R-028",
@@ -3547,5 +3580,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:58:58+01:00"
+  "updated_at": "2026-12-06T19:00:05+01:00"
 }
