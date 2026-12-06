@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report c743fde0f5d8, commit cd9580b: Acquisition scripts exist but no independent verification this wake-up.
+Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 3926058: loader-eval assigned: licence-gate and resumability check by code inspection; no download.
 
 ## [x] R-012 Synthetic session generator
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report c743fde0f5d8, commit cd9580b: Syn
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: separation pipeline not started
+Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 3926058: Separation pipeline not yet evaluated.
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f1
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report c743fde0f5d8, commit cd9580b: Loader exists but not independently verified in this (time-limited) wake-up.
+Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 3926058: loader-eval assigned: tiny-scale check of mixed formats and error naming.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by nexus (build), report c743fde0f5d8, commit cd958
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: detect-fix4 assigned: feature-based rewrite of mixer/detect.py targeting >=0.85 on 180 stems
+Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 3926058: Detector at 115/180 (0.639) measured earlier; detect-fix5 assigned to reach >=153/180. Not verified.
 
 ## [x] R-016 Reference descriptors
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report c743fde0f5d8, commit cd9580b: package.yml CI workflow exists but no independent build verification this wake-up.
+Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 3926058: Cross-platform build workflow exists (.github/workflows/package.yml); native smoke not yet evidenced.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
