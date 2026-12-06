@@ -2975,10 +2975,21 @@
           "commit": "ce8c337",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T20:15:57+01:00",
+          "report_id": "c04f2cd5915e",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "edits.py and tests rewritten; independent verification queued via verify-edits2",
+          "commit": "55ae5d2",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:14:20+01:00"
+      "updated_at": "2026-12-06T20:15:57+01:00"
     },
     {
       "id": "R-023",
@@ -3052,10 +3063,21 @@
           "commit": "ce8c337",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T20:15:57+01:00",
+          "report_id": "c04f2cd5915e",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "edits.py and tests rewritten; independent verification queued via verify-edits2",
+          "commit": "55ae5d2",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:14:20+01:00"
+      "updated_at": "2026-12-06T20:15:57+01:00"
     },
     {
       "id": "R-024",
@@ -3066,7 +3088,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -3074,9 +3096,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T20:15:57+01:00",
+          "report_id": "c04f2cd5915e",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "profile build queued via phase-3-profiles agent",
+          "commit": "55ae5d2",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T20:15:57+01:00"
     },
     {
       "id": "R-025",
@@ -4929,5 +4963,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T20:14:20+01:00"
+  "updated_at": "2026-12-06T20:15:57+01:00"
 }
