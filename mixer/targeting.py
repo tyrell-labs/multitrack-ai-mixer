@@ -19,7 +19,7 @@ target_to_prompt      : high-level wrapper for natural-language prompts.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from typing import Any, Dict, List, Optional
 
 import numpy as np
@@ -27,6 +27,16 @@ import numpy as np
 from mixer.descriptors import reference_descriptors
 from mixer.loader import StemData
 from mixer.engine import apply_chain, master_mix, validate_chain
+
+
+def _stem_from_audio(audio, sample_rate: int) -> StemData:
+    """Wrap an in-memory mix (or pass through a StemData) so reference_descriptors() gets one argument."""
+    if isinstance(audio, StemData):
+        return audio
+    audio = np.asarray(audio, dtype=np.float64)
+    return StemData(audio=audio, sample_rate=int(sample_rate),
+                    channels=1 if audio.ndim == 1 else int(audio.shape[1]),
+                    source_path="<in-memory>")
 
 # ---------------------------------------------------------------------------
 # Descriptor datatype
@@ -40,6 +50,12 @@ class TargetDescriptor:
     spectral_centroid_hz: float = 0.0
     dynamic_range_db: float = 0.0
     stereo_width: float = 0.0  # 0 = mono, 1 = fully stereo
+
+
+def _target_descriptor(d: Dict[str, float]) -> "TargetDescriptor":
+    """Build a TargetDescriptor from reference_descriptors() output, keeping only its fields."""
+    names = {f.name for f in fields(TargetDescriptor)}
+    return TargetDescriptor(**{k: v for k, v in d.items() if k in names})
 
 
 # ---------------------------------------------------------------------------
@@ -189,7 +205,7 @@ def target_to_reference(
         mixed += p[0]
     mixed = mixed / len(stems)
 
-    before_desc = TargetDescriptor(**reference_descriptors(_stem_from_audio(mixed, sample_rate)))
+    before_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
     before_dict = {
         "loudness_lufs": before_desc.loudness_lufs,
         "spectral_centroid_hz": before_desc.spectral_centroid_hz,
@@ -199,7 +215,7 @@ def target_to_reference(
 
     # --- Compute reference descriptors --------------------------------------
     ref_desc_raw = reference_descriptors(_stem_from_audio(reference_audio, sample_rate))
-    ref_desc = TargetDescriptor(**ref_desc_raw)
+    ref_desc = _target_descriptor(ref_desc_raw)
     ref_dict = {
         "loudness_lufs": ref_desc.loudness_lufs,
         "spectral_centroid_hz": ref_desc.spectral_centroid_hz,
@@ -286,7 +302,7 @@ def target_to_reference(
                 mixed += p[0]
             mixed = mixed / len(stems)
 
-            current_desc = TargetDescriptor(**reference_descriptors(_stem_from_audio(mixed, sample_rate)))
+            current_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
         else:
             # No update applied (e.g. width), just advance
             pass
@@ -419,7 +435,7 @@ def target_to_prompt(
             p = apply_chain(s.audio, sample_rate, initial_chains[0])
             mixed_raw += p[0]
         mixed_raw = mixed_raw / len(stems)
-        init_desc = TargetDescriptor(**reference_descriptors(_stem_from_audio(mixed_raw, sample_rate)))
+        init_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed_raw, sample_rate)))
         return TargetingResult(
             steps=0,
             converged=True,
@@ -473,7 +489,7 @@ def target_to_prompt(
         mixed += p[0]
     mixed = mixed / len(stems)
 
-    before_desc = TargetDescriptor(**reference_descriptors(_stem_from_audio(mixed, sample_rate)))
+    before_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
 
     current_chains = [dict(ch) for ch in initial_chains]
     current_desc = before_desc
@@ -546,7 +562,7 @@ def target_to_prompt(
                 mixed += p[0]
             mixed = mixed / len(stems)
 
-            current_desc = TargetDescriptor(**reference_descriptors(_stem_from_audio(mixed, sample_rate)))
+            current_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
         else:
             pass
 
