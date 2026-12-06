@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report fe6ea764db58: Existing mocked fetch evidence does not demonstrate acquisition of a real allowed item; one exact candidate assigned for licence review.
+Latest evidence: in_progress by one-song (build), report 98d2f3dfb038, commit 5363ce3: One small CC0 file verified metadata-only; human evidence review still required before admission
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd71
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report fe6ea764db58: No verified recording or separation metrics yet; candidate research includes availability of matching clean stems.
+Latest evidence: in_progress by one-song (build), report 98d2f3dfb038, commit 5363ce3: Single-file record saved to research/phase1-one-song.md; no download/hash/manifest change
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
