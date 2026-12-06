@@ -248,19 +248,36 @@ def compute_balance(stems: Any, reference: Optional[Any] = None) -> Dict[str, An
     """
     if isinstance(stems, dict):
         stems = [stems]
-    tracks = list(stems)
+    if isinstance(stems, np.ndarray):
+        stems = [stems]
+    try:
+        tracks = list(stems)
+    except TypeError:
+        raise MixerError("compute_balance: stems must be an iterable of stems") from None
     if not tracks:
         raise MixerError("compute_balance: no stems")
     audios, names, srs = [], [], []
     for t in tracks:
         if isinstance(t, dict):
+            if "audio" not in t and "samples" not in t:
+                raise MixerError("compute_balance: invalid stem: dict without 'audio'/'samples'")
             a = _as_2d(t.get("audio", t.get("samples")))
             names.append(str(t.get("name") or t.get("label") or f"track{len(names)}"))
             srs.append(int(t.get("sr") or t.get("sample_rate") or 22050))
+        elif isinstance(t, (np.ndarray, list, tuple)):
+            try:
+                a = _as_2d(t)
+            except MixerError as exc:
+                raise MixerError(f"compute_balance: invalid raw audio stem: {exc}") from exc
+            names.append(f"track{len(names)}")
+            srs.append(22050)
         else:
-            a = _as_2d(getattr(t, "audio"))
+            raw = getattr(t, "audio", None)
+            if raw is None:
+                raise MixerError(f"compute_balance: invalid stem {type(t).__name__!r}: expected dict, ndarray, or object with .audio")
+            a = _as_2d(raw)
             names.append(str(getattr(t, "name", f"track{len(names)}")))
-            srs.append(int(getattr(t, "sr", getattr(t, "sample_rate", 22050))))
+            srs.append(int(getattr(t, "sr", getattr(t, "sample_rate", 22050)) or 22050))
         audios.append(a)
     n = max(a.shape[0] for a in audios)
     processed = []
@@ -405,7 +422,9 @@ def master_mix(audio: Any, sr: int, target_lufs: float = -14.0, max_tp_db: float
         if _k in kw:
             max_tp_db = float(kw[_k]); break
     sr = int(sr)
-    ceiling_lin = 10.0 ** (float(max_tp_db) / 20.0)
+    # Safety margin: aim 0.2 dB below the requested ceiling so TP cannot
+    # land within 0.05 dB of it (e.g. -1.001 vs -1.0). Costs <0.2 LU.
+    ceiling_lin = 10.0 ** ((float(max_tp_db) - 0.2) / 20.0)
     y = _as_2d(audio).copy()
     if not np.any(y):
         info = {"achieved_lufs": float(_lufs(y, sr)), "achieved_true_peak_dbtp": -70.0,
