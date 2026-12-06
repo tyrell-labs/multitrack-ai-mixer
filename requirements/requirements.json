@@ -3904,7 +3904,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -3989,10 +3989,21 @@
           "commit": "95f3b79",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:20:02+01:00",
+          "report_id": "80467ec35779",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "tests passed in excerpts-build (sections ≥3), pending re-verify after R-038 fix",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:19:43+01:00"
+      "updated_at": "2026-12-06T19:20:02+01:00"
     },
     {
       "id": "R-037",
@@ -4003,7 +4014,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -4088,10 +4099,21 @@
           "commit": "95f3b79",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:20:02+01:00",
+          "report_id": "80467ec35779",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "tests passed, pending re-verify after R-038 fix",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:19:43+01:00"
+      "updated_at": "2026-12-06T19:20:02+01:00"
     },
     {
       "id": "R-038",
@@ -4176,10 +4198,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:20:02+01:00",
+          "report_id": "80467ec35779",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "approve_and_apply gives -29.58 vs -14 LUFS and 0.85dB excerpt diff; fix assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:19:05+01:00"
+      "updated_at": "2026-12-06T19:20:02+01:00"
     },
     {
       "id": "R-039",
@@ -4377,5 +4410,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:19:43+01:00"
+  "updated_at": "2026-12-06T19:20:02+01:00"
 }

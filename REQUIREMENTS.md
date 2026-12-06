@@ -1,6 +1,6 @@
 # Requirements
 
-10 of 33 verified · 9 done, waiting for a test · 2 in progress · 12 open · 0 failed a test
+10 of 33 verified · 7 done, waiting for a test · 4 in progress · 12 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -334,25 +334,25 @@ Done when:
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-## [x] R-036 Excerpt selection
-*done · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [~] R-036 Excerpt selection
+*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #28] The tool picks 3 to 5 representative excerpts of 10 to 20 s (different sections, loudest and quietest parts); the user can move, resize, add or remove them.
 
 Done when:
 - On test songs the picks cover at least 3 different sections; edits to the list are kept.
 
-Latest evidence: done by nexus (build), report 4285b571391a, commit 95f3b79: detect_sections/ExcerptList built; test_sections_cover_3 passed
+Latest evidence: in_progress by nexus (build), report 80467ec35779: tests passed in excerpts-build (sections ≥3), pending re-verify after R-038 fix
 
-## [x] R-037 Iterate on excerpts
-*done · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [~] R-037 Iterate on excerpts
+*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #29] All edits, re-runs and enhancement work on the excerpts only, with the time and cost of each iteration shown and what was saved versus the full song.
 
 Done when:
 - A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
 
-Latest evidence: done by nexus (build), report 4285b571391a, commit 95f3b79: render_excerpts built; test_iteration_fast_and_offline passed
+Latest evidence: in_progress by nexus (build), report 80467ec35779: tests passed, pending re-verify after R-038 fix
 
 ## [~] R-038 Approve and apply to the whole song
 *in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -362,7 +362,7 @@ Latest evidence: done by nexus (build), report 4285b571391a, commit 95f3b79: ren
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
-Latest evidence: in_progress by excerpts-fix (build), report fff0116f18f5: Diagnosis only; approve_and_apply still returns LUFS ~-29.58, TP -0.86 dBTP. Fix (measure master on final trimmed/limited render) not implemented.
+Latest evidence: in_progress by nexus (build), report 80467ec35779: approve_and_apply gives -29.58 vs -14 LUFS and 0.85dB excerpt diff; fix assigned
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
