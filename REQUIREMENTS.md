@@ -220,7 +220,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report 9f0bf7757597: edits-builder assigned but not yet executed
+Latest evidence: in_progress by edits-builder (build), report 3e58310305bd, commit cbdb4bf: Phrase parser not yet created — tests/test_edits.py covers edits system but not the EN/ES phrase parser
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -230,7 +230,7 @@ Latest evidence: in_progress by nexus (build), report 9f0bf7757597: edits-builde
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report 9f0bf7757597: edits-builder assigned but not yet executed
+Latest evidence: in_progress by edits-builder (build), report 3e58310305bd, commit cbdb4bf: Edit system and undo-all created; tests written but not yet confirmed passing (pytest interrupted by step limit)
 
 ## [ ] R-024 Profiles
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
