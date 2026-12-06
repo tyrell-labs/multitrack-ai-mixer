@@ -526,7 +526,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -633,10 +633,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:54:13+01:00",
+          "report_id": "cc62899a8622",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Previously fixed and green (tests/test_acquire.py 20 passed by data-hunt); final verification deferred to independent evaluate after R-012/014/015/016 land.",
+          "commit": "0ba597e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:04+01:00"
+      "updated_at": "2026-12-06T17:54:13+01:00"
     },
     {
       "id": "R-012",
@@ -754,10 +765,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:54:13+01:00",
+          "report_id": "cc62899a8622",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "One tightly-scoped repair assigned (synth-core): align tests to contract §3/loader shape; OOM root cause pinned to np.allclose broadcasting (n,1) vs (n,). Awaiting per-file green runs.",
+          "commit": "0ba597e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:51+01:00"
+      "updated_at": "2026-12-06T17:54:13+01:00"
     },
     {
       "id": "R-013",
@@ -864,10 +886,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:54:13+01:00",
+          "report_id": "cc62899a8622",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Honestly recorded as not yet feasible: no verified licensed songs, manifest 0 items; separation deferred to later phase 1 re-plan.",
+          "commit": "0ba597e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:04+01:00"
+      "updated_at": "2026-12-06T17:54:13+01:00"
     },
     {
       "id": "R-014",
@@ -985,10 +1018,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:54:13+01:00",
+          "report_id": "cc62899a8622",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same repair task: fix loader roundtrip comparisons to[:,0] + shape (n,1), provenance keys per StemData.",
+          "commit": "0ba597e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:51+01:00"
+      "updated_at": "2026-12-06T17:54:13+01:00"
     },
     {
       "id": "R-015",
@@ -1106,10 +1150,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:54:13+01:00",
+          "report_id": "cc62899a8622",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same repair task: stem['file']->stem['filename'], 30-session >=85% check with numeric result required.",
+          "commit": "0ba597e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:51+01:00"
+      "updated_at": "2026-12-06T17:54:13+01:00"
     },
     {
       "id": "R-016",
@@ -1227,10 +1282,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:54:13+01:00",
+          "report_id": "cc62899a8622",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same repair task: descriptor keys exactly contract §5, finite + reproducible to 1e-6.",
+          "commit": "0ba597e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:51+01:00"
+      "updated_at": "2026-12-06T17:54:13+01:00"
     },
     {
       "id": "R-017",
@@ -1633,10 +1699,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:54:13+01:00",
+          "report_id": "cc62899a8622",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "ci_smoke + determinism evidence requested in same repair task; native builds still pending.",
+          "commit": "0ba597e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:51+01:00"
+      "updated_at": "2026-12-06T17:54:13+01:00"
     },
     {
       "id": "R-031",
@@ -1924,5 +2001,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:53:51+01:00"
+  "updated_at": "2026-12-06T17:54:13+01:00"
 }

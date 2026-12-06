@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 1 done, waiting for a test · 7 in progress · 23 open · 0 failed a test
+2 of 33 verified · 0 done, waiting for a test · 8 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -104,15 +104,15 @@ Done when:
 
 Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
-## [x] R-011 Data acquisition
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-011 Data acquisition
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: done by nexus (build), report 0eb41dbcae2d: data-hunt: tests/test_acquire.py 20 passed; acquire.py proves fail-closed rejection, size-cap, SHA256, resume/skip on mocked fixtures; manifest stays empty (0 items) pending verified licences
+Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: Previously fixed and green (tests/test_acquire.py 20 passed by data-hunt); final verification deferred to independent evaluate after R-012/014/015/016 land.
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: done by nexus (build), report 0eb41dbcae2d: data-hunt: tests/te
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: Identified synth test/contract mismatches; not fixed or tested.
+Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: One tightly-scoped repair assigned (synth-core): align tests to contract §3/loader shape; OOM root cause pinned to np.allclose broadcasting (n,1) vs (n,). Awaiting per-file green runs.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: Identif
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: data-hunt recorded honestly: no licensed free songs verified yet, so no separation run done; not feasible until R-011 yields permitted items
+Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: Honestly recorded as not yet feasible: no verified licensed songs, manifest 0 items; separation deferred to later phase 1 re-plan.
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: data-hunt re
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: Identified loader broadcasting OOM in test_wav_roundtrip; not fixed or tested.
+Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: Same repair task: fix loader roundtrip comparisons to[:,0] + shape (n,1), provenance keys per StemData.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: Identif
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: Identified stem['file'] vs stem['filename']; accuracy not measured.
+Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: Same repair task: stem['file']->stem['filename'], 30-session >=85% check with numeric result required.
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: Identif
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: Identified descriptor test mismatches vs contract §5; not fixed or tested.
+Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: Same repair task: descriptor keys exactly contract §5, finite + reproducible to 1e-6.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: CLI/pytest smoke not run; determinism and ci_smoke not verified.
+Latest evidence: in_progress by nexus (build), report cc62899a8622, commit 0ba597e: ci_smoke + determinism evidence requested in same repair task; native builds still pending.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
