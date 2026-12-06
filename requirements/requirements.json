@@ -4011,10 +4011,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:24:08+01:00",
+          "report_id": "b88117ce37d7",
+          "agent": "excerpts-fix3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No files changed; not regressed by this agent. Existing test_sections_cover_3 passed pre-change.",
+          "commit": "a013da1",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:20:15+01:00"
+      "updated_at": "2026-12-06T19:24:08+01:00"
     },
     {
       "id": "R-037",
@@ -4132,10 +4143,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:24:08+01:00",
+          "report_id": "b88117ce37d7",
+          "agent": "excerpts-fix3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No files changed; not regressed by this agent. Existing test_iteration_fast_and_offline passed pre-change.",
+          "commit": "a013da1",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:20:15+01:00"
+      "updated_at": "2026-12-06T19:24:08+01:00"
     },
     {
       "id": "R-038",
@@ -4242,10 +4264,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:24:08+01:00",
+          "report_id": "b88117ce37d7",
+          "agent": "excerpts-fix3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No fix implemented (steps exhausted). Probes: mix0 LUFS -33.08, peak/TP -3.66, need +19.1dB to -14 → TP-safe likely infeasible without anti-loop fallback. Pre-change pytest: 2 pass, test_approve_parity fails on LUFS.",
+          "commit": "a013da1",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:20:15+01:00"
+      "updated_at": "2026-12-06T19:24:08+01:00"
     },
     {
       "id": "R-039",
@@ -4443,5 +4476,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:20:15+01:00"
+  "updated_at": "2026-12-06T19:24:08+01:00"
 }
