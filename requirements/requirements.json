@@ -3143,17 +3143,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T20:28:33+01:00",
-          "report_id": "0fc94cdd17bd",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "code written wake 66, not yet verified",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T20:29:25+01:00",
           "report_id": "2765b91797bf",
           "agent": "verify-phase3-retry",
@@ -3361,10 +3350,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:33:26+01:00",
+          "report_id": "3ed3b6624c88",
+          "agent": "fix-edits-verify",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mixer/parser.py created with exact-token EN+ES phrases; parse_command returns None for unknown, but some test phrases (volumen alto, silenciar pista) still return None — not yet passing.",
+          "commit": "710cc51",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:27:57+01:00"
+      "updated_at": "2026-12-06T23:33:26+01:00"
     },
     {
       "id": "R-023",
@@ -3384,17 +3384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:28:33+01:00",
-          "report_id": "0fc94cdd17bd",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "code written wake 66, not yet verified",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:29:25+01:00",
           "report_id": "2765b91797bf",
@@ -3603,10 +3592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:33:26+01:00",
+          "report_id": "3ed3b6624c88",
+          "agent": "fix-edits-verify",
+          "role": "build",
+          "status": "in_progress",
+          "note": "tests/test_edits.py shadows removed and imports production edits; mixer/edits.py legacy ctor compat added. test_edits.py re-run: exit 1, FF (0 pass/2 fail). test_r020.py not run.",
+          "commit": "710cc51",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:27:57+01:00"
+      "updated_at": "2026-12-06T23:33:26+01:00"
     },
     {
       "id": "R-024",
@@ -5569,5 +5569,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T23:27:57+01:00"
+  "updated_at": "2026-12-06T23:33:26+01:00"
 }

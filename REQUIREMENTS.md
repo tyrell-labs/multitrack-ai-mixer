@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report d82879cc2b84: fix-edits-verify completing mixer/parser.py if missing and verifying test_edits + test_r020 exit 0
+Latest evidence: in_progress by fix-edits-verify (build), report 3ed3b6624c88, commit 710cc51: mixer/parser.py created with exact-token EN+ES phrases; parse_command returns None for unknown, but some test phrases (volumen alto, silenciar pista) still return None — not yet passing.
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: in_progress by nexus (build), report d82879cc2b84: fix-edits-ve
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report d82879cc2b84: same agent verifying undo-all exact baseline fix
+Latest evidence: in_progress by fix-edits-verify (build), report 3ed3b6624c88, commit 710cc51: tests/test_edits.py shadows removed and imports production edits; mixer/edits.py legacy ctor compat added. test_edits.py re-run: exit 1, FF (0 pass/2 fail). test_r020.py not run.
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
