@@ -122,7 +122,7 @@ Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede24
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: synth generator exists, determinism unproven; fix/verify assigned to synth-core, pending
+Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read synth.py vs contract §3; suspected manifest/labels vs test field-name mismatch (stem['file'], labels dict) not yet fixed or tested.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede24
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: loader tests killed exit -9 previously; shape/resample fix assigned, pending
+Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read loader.py vs contract §2 (mono is (n,1) 2-D, correct). -9 kill not isolated; no single-test runs done.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede24
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: detect test KeyError 'file', 30-session accuracy never measured; fix assigned, pending
+Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read detect.py; contract §4 allows StemData|str|Path. No 30-session accuracy measured.
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede24
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: descriptors 3 tests passed previously; re-verify in full pytest assigned, pending
+Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read descriptors.py; no reproducibility run performed.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: packaging/CI/install smoke never run; assigned to synth-core, pending
+Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read pyproject/ci_smoke.sh; no ci_smoke, manifest_gate, venv or CLI runs performed.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
