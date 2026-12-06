@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mixer/mix-edit.schema.json",
+  "title": "mix-edit",
+  "description": "Schema for per-track edit dicts (R-023).",
+  "type": "object",
+  "required": ["version", "op", "track_id"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "op": {
+      "type": "string",
+      "enum": ["trim", "gain", "pan", "mute", "solo", "cut", "fade"]
+    },
+    "track_id": {
+      "type": "string"
+    },
+    "params": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "start_s": {
+          "type": "number"
+        },
+        "end_s": {
+          "type": "number"
+        },
+        "gain_db": {
+          "type": "number"
+        },
+        "pan": {
+          "type": "number"
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "soloed": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["in", "out"]
+        },
+        "gain_start_db": {
+          "type": "number"
+        },
+        "gain_end_db": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
