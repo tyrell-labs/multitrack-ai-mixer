@@ -1,6 +1,6 @@
 # Requirements
 
-16 of 33 verified · 6 done, waiting for a test · 5 in progress · 6 open · 0 failed a test
+16 of 33 verified · 7 done, waiting for a test · 4 in progress · 6 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -244,15 +244,15 @@ Done when:
 
 Latest evidence: verified by verify-edits-025 (evaluate), report 037eaddf93a8: PASS spot-check: test_profiles 19/19 exit 0 incl test_show_output+test_reset, no regression
 
-## [~] R-025 Album consistency report
-*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-025 Album consistency report
+*done · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #17] loudness spread and tonal distance across songs.
 
 Done when:
 - loudness spread and tonal distance across songs.
 
-Latest evidence: in_progress by nexus (build), report b5580a41bac4, commit 5ae84af: build-consistency assigned: mixer/consistency.py album report + tests/test_consistency.py, 3 synthetic songs 5s @22050Hz
+Latest evidence: done by build-consistency (build), report 52d9e7ecde85, commit 7e70ea9: Loudness spread + tonal distance report built in mixer/consistency.py; 3-song test green via script and pytest.
 
 ## [✓] R-026 Plan output
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*

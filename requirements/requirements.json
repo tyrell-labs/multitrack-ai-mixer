@@ -3727,7 +3727,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -3823,10 +3823,21 @@
           "commit": "5ae84af",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:54:27+01:00",
+          "report_id": "52d9e7ecde85",
+          "agent": "build-consistency",
+          "role": "build",
+          "status": "done",
+          "note": "Loudness spread + tonal distance report built in mixer/consistency.py; 3-song test green via script and pytest.",
+          "commit": "7e70ea9",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:51:46+01:00"
+      "updated_at": "2026-12-06T23:54:27+01:00"
     },
     {
       "id": "R-026",
@@ -5648,5 +5659,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T23:51:46+01:00"
+  "updated_at": "2026-12-06T23:54:27+01:00"
 }
