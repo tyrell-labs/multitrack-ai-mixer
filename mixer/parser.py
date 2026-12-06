@@ -36,9 +36,9 @@ ENGLISH_PHRASES: List[str] = [
 ]
 
 SPANISH_PHRASES: List[str] = [
-    "baja el volumen", "sube el volumen", "bajar el volumen", "subir el volumen",
+    "baja el volumen", "sube el volumen", "bajar el volumen", "subir el volumen", "volumen alto", "volumen bajo",
     "menos volumen", "mas volumen", "hazlo mas flojo", "hazlo mas fuerte",
-    "silencia", "silencio", "apaga", "apagalo", "enceciende",
+    "silencia", "silencio", "silenciar", "silenciar pista", "apaga", "apagalo", "enceciende",
     "muevelo a la izquierda", "muevelo a la derecha", "mas a la izquierda",
     "mas a la derecha", "mas graves", "menos graves", "mas agudos",
     "menos agudos", "deshaz todo", "borra la pista", "quita la pista",
@@ -126,9 +126,9 @@ def parse_command(text: str) -> Optional[Dict]:
     neg = _neg(tokens)
     has = lambda *words: all(w in tokens for w in words)
 
-    # --- mute / unmute -------------------------------------------------
-    if has("mute") or has("silence", "silencia") or has("silencio") or has("silence"):
-        if neg:
+    # --- mute / unmute (any-of exact tokens; never substring) --------
+    if has("mute") or has("silence") or has("silencia") or has("silencio") or has("silenciar") or has("unmute"):
+        if neg or has("unmute"):
             return {"version": 1, "op": "unmute", "track_id": track_id, "params": {}}
         return {"version": 1, "op": "mute", "track_id": track_id, "params": {"muted": True}}
 
@@ -139,8 +139,6 @@ def parse_command(text: str) -> Optional[Dict]:
         return {"version": 1, "op": "mute", "track_id": track_id, "params": {"muted": True}}
     if has("enceciende") or has("turn", "on") or has("turn", "it", "on"):
         return {"version": 1, "op": "unmute", "track_id": track_id, "params": {}}
-    if has("silencia"):
-        return {"version": 1, "op": "mute", "track_id": track_id, "params": {"muted": True}}
 
     # --- remove / delete ------------------------------------------------
     if has("remove", "the", "track") or has("delete", "the", "track") or has("borra", "la", "pista") or has("quita", "la", "pista"):
@@ -169,7 +167,7 @@ def parse_command(text: str) -> Optional[Dict]:
 
     # --- volume / level --------------------------------------------------
     if has("volume") or has("volumen") or has("quieter") or has("louder") or has("flojo") or has("fuerte"):
-        if has("less") or has("menos") or has("decrease") or has("lower") or has("quieter") or has("baja") or has("flojo") or has("down"):
+        if has("less") or has("menos") or has("decrease") or has("lower") or has("quieter") or has("baja") or has("bajar") or has("bajo") or has("flojo") or has("down"):
             params: Dict = {}
             if number is not None:
                 params["gain_db"] = -abs(number)
@@ -178,7 +176,7 @@ def parse_command(text: str) -> Optional[Dict]:
                 params["unit"] = "db"
             params.setdefault("direction", "down")
             return {"version": 1, "op": "gain", "track_id": track_id, "params": params}
-        if has("more") or has("mas") or has("increase") or has("raise") or has("louder") or has("sube") or has("fuerte") or has("up"):
+        if has("more") or has("mas") or has("increase") or has("raise") or has("louder") or has("sube") or has("subir") or has("alto") or has("fuerte") or has("up"):
             params = {}
             if number is not None:
                 params["gain_db"] = abs(number)

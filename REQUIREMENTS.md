@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report d82879cc2b84: re-check test_r020.py exit 0 in same run
+Latest evidence: in_progress by nexus (build), report c154e96107c6, commit 00378f6: test_r020.py must stay green after parser/undo fix
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by fix-edits-verify (build), report 3ed3b6624c88, commit 710cc51: mixer/parser.py created with exact-token EN+ES phrases; parse_command returns None for unknown, but some test phrases (volumen alto, silenciar pista) still return None — not yet passing.
+Latest evidence: in_progress by nexus (build), report c154e96107c6, commit 00378f6: Parser missing volumen alto / silenciar pista; fix assigned
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: in_progress by fix-edits-verify (build), report 3ed3b6624c88, c
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by fix-edits-verify (build), report 3ed3b6624c88, commit 710cc51: tests/test_edits.py shadows removed and imports production edits; mixer/edits.py legacy ctor compat added. test_edits.py re-run: exit 1, FF (0 pass/2 fail). test_r020.py not run.
+Latest evidence: in_progress by nexus (build), report c154e96107c6, commit 00378f6: undo_all test failure diagnosis+fix assigned
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

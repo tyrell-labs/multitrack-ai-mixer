@@ -355,9 +355,23 @@ class EditManager:
     """Manages edits for multiple tracks with per-track undo stacks."""
 
     def __init__(self, sample_rate: int = 44100,
-                 add_track=None) -> None:
+                 add_track=None, *, tracks=None) -> None:
+        # Accept a {track_id: audio} mapping flexibly (used by tests/docs):
+        # as first positional arg, as add_track, or as tracks= kwarg.
+        _tracks = None
+        if isinstance(sample_rate, dict):
+            _tracks = sample_rate
+            sample_rate = 44100
+        elif isinstance(add_track, dict):
+            _tracks = add_track
+            add_track = None
+        if tracks is not None:
+            _tracks = tracks
         self.sample_rate = int(sample_rate)
         self.tracks: Dict[str, TrackState] = {}
+        if _tracks:
+            for _tid, _audio in _tracks.items():
+                self.add_track(_tid, _audio)
         # Legacy compatibility: some callers pass a callable or
         # positional track registration via add_track kwarg.
         if add_track is not None:

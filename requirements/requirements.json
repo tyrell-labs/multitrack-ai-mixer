@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T20:28:33+01:00",
-          "report_id": "0fc94cdd17bd",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "targeting code written but unverified",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T20:30:16+01:00",
           "report_id": "91d5ff12bb18",
           "agent": "nexus",
@@ -2921,10 +2910,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:34:10+01:00",
+          "report_id": "c154e96107c6",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "test_r020.py must stay green after parser/undo fix",
+          "commit": "00378f6",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:27:57+01:00"
+      "updated_at": "2026-12-06T23:34:10+01:00"
     },
     {
       "id": "R-021",
@@ -3143,17 +3143,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T20:29:25+01:00",
-          "report_id": "2765b91797bf",
-          "agent": "verify-phase3-retry",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "pytest collection failed; tests never ran",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T20:30:16+01:00",
           "report_id": "91d5ff12bb18",
           "agent": "nexus",
@@ -3361,10 +3350,21 @@
           "commit": "710cc51",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:34:10+01:00",
+          "report_id": "c154e96107c6",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Parser missing volumen alto / silenciar pista; fix assigned",
+          "commit": "00378f6",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:33:26+01:00"
+      "updated_at": "2026-12-06T23:34:10+01:00"
     },
     {
       "id": "R-023",
@@ -3384,17 +3384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:29:25+01:00",
-          "report_id": "2765b91797bf",
-          "agent": "verify-phase3-retry",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "pytest collection failed; tests never ran",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:30:16+01:00",
           "report_id": "91d5ff12bb18",
@@ -3603,10 +3592,21 @@
           "commit": "710cc51",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:34:10+01:00",
+          "report_id": "c154e96107c6",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "undo_all test failure diagnosis+fix assigned",
+          "commit": "00378f6",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:33:26+01:00"
+      "updated_at": "2026-12-06T23:34:10+01:00"
     },
     {
       "id": "R-024",
@@ -5569,5 +5569,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T23:33:26+01:00"
+  "updated_at": "2026-12-06T23:34:10+01:00"
 }
