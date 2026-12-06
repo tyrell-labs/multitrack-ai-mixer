@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report 53206f7931d5, commit b545573: Syn
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 53206f7931d5, commit b545573: Separation 'separated' tag + quality numbers not evidenced; phase1-eval2 pending.
+Latest evidence: in_progress by nexus (build), report c1a038a2c637, commit 2acccc7: No separation evidence yet.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: verified by loader-eval (evaluate), report 9ba2949598cc, commit
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by detect-fix5 (build), report 73f5c402eb97, commit a9c2c23: Implemented detector rules remain pending; only feature probes were completed.
+Latest evidence: in_progress by nexus (build), report c1a038a2c637, commit 2acccc7: Detector at 115/180 (0.639); detect-fix6 assigned to reach >=153/180.
 
 ## [x] R-016 Reference descriptors
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 53206f7931d5, commit b545573: Cross-platform workflow not independently checked this turn; phase1-eval2 pending.
+Latest evidence: in_progress by nexus (build), report c1a038a2c637, commit 2acccc7: No native build smoke evidence yet.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

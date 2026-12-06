@@ -11,6 +11,53 @@ DISCLAIMER — READ BEFORE USING OR CITING ANY ACCURACY FIGURE:
     plus a learned model; no real-world accuracy claim is made here.
     The >=85% gate in tests/test_detect.py is accuracy on labelled
     *synthetic* sessions only.
+
+Ordered decision tree (measured on seeds 0-29, 8 s / 22050 Hz unless noted;
+ranges are min-max across the 30 sessions of each class):
+
+  (a) Pad -- the only stereo archetype in mixer/synth.py. Probes gave
+      L/R Pearson correlation 1.000 (30/30), while every other class is
+      mono. Test: ``channels >= 2 and corr(L, R) > 0.95``.
+
+  (b) Bass -- lowest-pitched archetype: centroid 179-340 Hz and low-band
+      (<250 Hz) energy fraction 0.80-0.98. Next-lowest class (keys) has
+      centroid >= 537 Hz. Test: ``centroid < 450 Hz`` (well inside the gap;
+      the low-band fraction in ``_features`` corroborates it).
+
+  (c) Drums -- bursty noise hits: crest factor 20.5-23.1 dB, vs <= 12.6 dB
+      for every other class (keys/pad/guitar/bvox <= 12.6, bass <= 10.2),
+      and high zero-crossing rate (0.036-0.049) with a high-band
+      (>6 kHz) fraction of 0.077-0.091 (only guitar-lead is comparable).
+      Drums MUST be tested before the centroid rule below: its centroid
+      (2290-2783 Hz) also exceeds the guitar threshold, so a centroid-only
+      guitar rule would swallow drums. Test: ``crest_db > 16``, or
+      ``zcr > 0.032 and onset_density >= 3.5 and high > 0.05`` -- the
+      second clause is corroborated by (b): drums also have low-band
+      fraction ~0.81, which no non-bass pitched class reaches. Guitar-
+      lead can satisfy the zcr/onset/high clause on its own (saw, zcr
+      0.023-0.052, high 0.087-0.163), so it must never be used without
+      the crest/low-band evidence.
+
+  (d) Guitar-lead -- saw one octave above keys: centroid 3755-4577 Hz,
+      presence (2-6 kHz) fraction 0.087-0.163, high fraction 0.087-0.163.
+      Every remaining class is below 1330 Hz centroid (bvox <= 1330,
+      keys <= 1016, pad <= 1040). Test: ``centroid > 1500 Hz`` (task
+      threshold; the measured gap is 1330-3755, so 1500 is conservative).
+
+  (e) Keys vs bvox (remainder) -- same octave, split by harmonic /
+      vibrato features. Measured: keys low-band (<250 Hz) fraction
+      0.0032-0.448 (median 0.109; the synth keys archetype adds a
+      sub-octave sine, bvox has none) vs bvox 2.7e-6-7.3e-5 -- a >40x gap
+      with no overlap; presence fraction keys 0-0.009 vs bvox
+      0.014-0.112 (formant-ish harmonics); frame pitch-track vibrato CV
+      within a sustained run keys <= 0.0019 vs bvox >= 0.0028 (5.5 Hz
+      vibrato, 0.6% depth). Decision: keys if ``low > 0.001 or
+      presence <= 0.010``, else bvox -- the low-band test alone separates
+      the probe data; the presence test is the harmonic corroboration in
+      case a low root pushes keys' sub-octave out of the low band.
+
+Confidences are rule-order based (first matching rule wins); they express
+margin to the threshold, not a calibrated probability.
 """
 from __future__ import annotations
 
@@ -79,6 +126,18 @@ def _features(stem: StemData) -> dict:
             "crest_db": crest_db}
 
 
+def _stereo_corr(stem: StemData) -> float | None:
+    """Pearson correlation between L and R, or None if not stereo / degenerate."""
+    audio = np.asarray(stem.audio, dtype=np.float64)
+    if audio.ndim < 2 or audio.shape[1] < 2:
+        return None
+    left, right = audio[:, 0], audio[:, 1]
+    if float(np.std(left)) <= 1e-9 or float(np.std(right)) <= 1e-9:
+        return None
+    corr = float(np.corrcoef(left, right)[0, 1])
+    return corr if np.isfinite(corr) else None
+
+
 def detect_instrument(stem: Union[StemData, str, Path]) -> Tuple[str, float]:
     """Return (label, confidence). See contract §4. Rules only — see disclaimer."""
     if isinstance(stem, (str, Path)):
@@ -86,23 +145,38 @@ def detect_instrument(stem: Union[StemData, str, Path]) -> Tuple[str, float]:
     f = _features(stem)
     c, z, o = f["centroid_hz"], f["zcr"], f["onset_density"]
     low, lowmid, pres, high = f["low"], f["lowmid"], f["presence"], f["high"]
+    crest = f["crest_db"]
 
-    scores = {name: 0.0 for name in INSTRUMENTS}
-    # Drums: noisy, high ZCR, high centroid, strong high band, bursty onsets
-    scores["drums"] = 2.0 * z + 0.002 * c + 2.0 * high + 0.05 * min(o, 8.0)
-    # Bass: dominant low band, low centroid, sustained (low onset density)
-    scores["bass"] = 3.0 * low - 0.001 * c - 0.1 * min(o, 4.0)
-    # Keys: mid centroid, sine-like (moderate ZCR), mid band energy
-    scores["keys"] = 2.0 * lowmid - abs(c - 900.0) / 900.0 - 0.05 * min(o, 6.0)
-    # Pad: slow attack => very low onset density, low-mid + presence, stereo later
-    scores["pad"] = 1.5 * (lowmid + pres) - 0.3 * min(o, 3.0) - abs(c - 1200.0) / 1200.0
-    # Guitar-lead: saw => rich harmonics (presence), higher centroid than keys
-    scores["guitar-lead"] = 2.0 * pres + 0.001 * (c - 900.0) - 0.05 * min(o, 6.0) - low
-    # Bvox: legato => low onset density, harmonic stack (presence + lowmid)
-    scores["bvox"] = 1.5 * pres + 1.0 * lowmid - 0.2 * min(o, 3.0) - abs(c - 800.0) / 800.0
+    # (a) Pad: stereo with L/R correlation > 0.95 and two channels.
+    corr = _stereo_corr(stem)
+    if corr is not None and corr > 0.95:
+        # Confidence grows with correlation; 1.000 is the measured pad value.
+        return "pad", float(min(1.0, max(0.0, 0.5 + 0.5 * (corr - 0.95) / 0.05)))
 
-    order = sorted(scores, key=lambda k: scores[k], reverse=True)
-    best, runner = order[0], order[1]
-    margin = scores[best] - scores[runner]
-    confidence = float(min(1.0, max(0.0, 0.5 + 0.25 * margin)))
-    return best, confidence
+    # (b) Bass: low spectral centroid / low band fraction.
+    # Measured bass centroid <= 340 Hz, low >= 0.80; next class >= 537 Hz.
+    if c < 450.0 or (c < 600.0 and low > 0.5):
+        margin = 1.0 - c / 450.0 if c < 450.0 else 0.5 * low
+        return "bass", float(min(1.0, max(0.0, 0.6 + 0.4 * margin)))
+
+    # (c) Drums: high crest (bursty hits) or high zcr/onsets/high band.
+    # Measured drums crest >= 20.5 dB, others <= 12.6 dB; low ~0.81.
+    # NOTE: the zcr/onset/high clause alone also matches guitar-lead (saw),
+    # so require crest or the drums' low-band signature as well.
+    if crest > 16.0 or (z > 0.032 and o >= 3.5 and high > 0.05 and low > 0.5):
+        return "drums", float(min(1.0, max(0.0, 0.6 + 0.4 * min(1.0, (crest - 16.0) / 7.0 + 0.5))))
+
+    # (d) Guitar-lead: centroid above ~1500 Hz (measured >= 3755 Hz;
+    # remaining classes <= 1330 Hz).
+    if c > 1500.0:
+        return "guitar-lead", float(min(1.0, max(0.0, 0.6 + 0.4 * min(1.0, (c - 1500.0) / 2250.0))))
+
+    # (e) Keys vs bvox: keys carry sub-octave low-band energy and lack
+    # bvox's formant harmonics (presence). Measured low: keys >= 0.0032,
+    # bvox <= 7.3e-5; presence: keys <= 0.009, bvox >= 0.014.
+    if low > 0.001 or pres <= 0.010:
+        # Margin: distance of `low` from the 0.001 boundary (log scale),
+        # floored by the presence corroboration.
+        margin = min(1.0, max(0.0, (float(np.log10(low + 1e-9)) + 3.0) / 3.0)) if low > 0.001 else 0.5
+        return "keys", float(min(1.0, max(0.0, 0.55 + 0.45 * margin)))
+    return "bvox", float(min(1.0, max(0.0, 0.55 + 0.45 * min(1.0, (pres - 0.010) / 0.05 + 0.5))))

@@ -1205,10 +1205,21 @@
           "commit": "b545573",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:10:55+01:00",
+          "report_id": "c1a038a2c637",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No separation evidence yet.",
+          "commit": "2acccc7",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:10:44+01:00"
+      "updated_at": "2026-12-06T18:10:55+01:00"
     },
     {
       "id": "R-014",
@@ -1471,17 +1482,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:42:10+01:00",
-          "report_id": "17cf14c68f77",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned to synth-core: instrument detection >=85% on labelled sessions, in progress.",
-          "commit": "fa68a3a",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:45:15+01:00",
           "report_id": "9394d323d5e7",
           "agent": "synth-core",
@@ -1689,10 +1689,21 @@
           "commit": "a9c2c23",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:10:55+01:00",
+          "report_id": "c1a038a2c637",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Detector at 115/180 (0.639); detect-fix6 assigned to reach >=153/180.",
+          "commit": "2acccc7",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:08:48+01:00"
+      "updated_at": "2026-12-06T18:10:55+01:00"
     },
     {
       "id": "R-016",
@@ -2251,17 +2262,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:47:15+01:00",
-          "report_id": "a1f7f103528a",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CLI synth succeeded; smoke, gate, editable install, info and detect pending.",
-          "commit": "f43efb9",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:49:09+01:00",
           "report_id": "fcc30a202c8d",
           "agent": "nexus",
@@ -2469,10 +2469,21 @@
           "commit": "b545573",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:10:55+01:00",
+          "report_id": "c1a038a2c637",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No native build smoke evidence yet.",
+          "commit": "2acccc7",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:10:44+01:00"
+      "updated_at": "2026-12-06T18:10:55+01:00"
     },
     {
       "id": "R-031",
@@ -2760,5 +2771,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:10:44+01:00"
+  "updated_at": "2026-12-06T18:10:55+01:00"
 }
