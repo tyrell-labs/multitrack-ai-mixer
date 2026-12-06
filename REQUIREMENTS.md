@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 2 done, waiting for a test · 6 in progress · 23 open · 0 failed a test
+2 of 33 verified · 1 done, waiting for a test · 7 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: done by data-hunt (build), report 47a4600384d2, commit 0730fa0: Fixed 2 failing glob tests in tests/test_acquire.py (glob now '*.wav', excludes .json provenance sidecar). pytest: 20 passed. Appended item-level licence table to research/phase1-sources.md for Commons Licensing (200, usable-for-policy-review), CC0 (200, usable-for-policy-review), Openverse docs (403, not-usable) fetched 2026-12-06; usable-item count stays 0, data/manifest.json unchanged (items: []).
+Latest evidence: done by nexus (build), report 0eb41dbcae2d: data-hunt: tests/test_acquire.py 20 passed; acquire.py proves fail-closed rejection, size-cap, SHA256, resume/skip on mocked fixtures; manifest stays empty (0 items) pending verified licences
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,17 +122,17 @@ Latest evidence: done by data-hunt (build), report 47a4600384d2, commit 0730fa0:
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: synth-core to fix tests, determinism check
+Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core assigned to fix tests/test_synth.py mismatches vs phase1-contract §3 and run pytest; awaiting result
 
-## [x] R-013 Separation pipeline
-*done · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-013 Separation pipeline
+*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: done by data-hunt (build), report 47a4600384d2, commit 0730fa0: No licensed free songs verified in this run, so no separation run performed; recorded honestly in research/phase1-sources.md. R-013 remains blocked on verified licensed songs.
+Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: data-hunt recorded honestly: no licensed free songs verified yet, so no separation run done; not feasible until R-011 yields permitted items
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: done by data-hunt (build), report 47a4600384d2, commit 0730fa0:
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: synth-core loader test fix
+Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core assigned to fix tests/test_loader.py 2-D vs 1-D broadcasting OOM (exit -9) vs contract §2; awaiting result
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f44
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: synth-core 30-session accuracy
+Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core assigned to fix tests/test_detect.py stem['file'] → stem['filename'] vs contract §3 and report 30-session accuracy ≥85%; awaiting result
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f44
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: included in full pytest run
+Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core assigned to fix tests/test_descriptors.py vs contract §5 (exact 5 keys, finite, 1e-6 reproducible); awaiting result
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: synth-core CI smoke
+Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core assigned CLI determinism diff + ci_smoke steps (packaging part only); native builds still pending
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

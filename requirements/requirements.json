@@ -622,10 +622,21 @@
           "commit": "0730fa0",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:04+01:00",
+          "report_id": "0eb41dbcae2d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "data-hunt: tests/test_acquire.py 20 passed; acquire.py proves fail-closed rejection, size-cap, SHA256, resume/skip on mocked fixtures; manifest stays empty (0 items) pending verified licences",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:52:46+01:00"
+      "updated_at": "2026-12-06T17:53:04+01:00"
     },
     {
       "id": "R-012",
@@ -721,10 +732,21 @@
           "commit": "46f445d",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:04+01:00",
+          "report_id": "0eb41dbcae2d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "synth-core assigned to fix tests/test_synth.py mismatches vs phase1-contract §3 and run pytest; awaiting result",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:51:46+01:00"
+      "updated_at": "2026-12-06T17:53:04+01:00"
     },
     {
       "id": "R-013",
@@ -735,7 +757,7 @@
       ],
       "priority": "should",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -820,10 +842,21 @@
           "commit": "0730fa0",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:04+01:00",
+          "report_id": "0eb41dbcae2d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "data-hunt recorded honestly: no licensed free songs verified yet, so no separation run done; not feasible until R-011 yields permitted items",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:52:46+01:00"
+      "updated_at": "2026-12-06T17:53:04+01:00"
     },
     {
       "id": "R-014",
@@ -919,10 +952,21 @@
           "commit": "46f445d",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:04+01:00",
+          "report_id": "0eb41dbcae2d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "synth-core assigned to fix tests/test_loader.py 2-D vs 1-D broadcasting OOM (exit -9) vs contract §2; awaiting result",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:51:46+01:00"
+      "updated_at": "2026-12-06T17:53:04+01:00"
     },
     {
       "id": "R-015",
@@ -1018,10 +1062,21 @@
           "commit": "46f445d",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:04+01:00",
+          "report_id": "0eb41dbcae2d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "synth-core assigned to fix tests/test_detect.py stem['file'] → stem['filename'] vs contract §3 and report 30-session accuracy ≥85%; awaiting result",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:51:46+01:00"
+      "updated_at": "2026-12-06T17:53:04+01:00"
     },
     {
       "id": "R-016",
@@ -1117,10 +1172,21 @@
           "commit": "46f445d",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:04+01:00",
+          "report_id": "0eb41dbcae2d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "synth-core assigned to fix tests/test_descriptors.py vs contract §5 (exact 5 keys, finite, 1e-6 reproducible); awaiting result",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:51:46+01:00"
+      "updated_at": "2026-12-06T17:53:04+01:00"
     },
     {
       "id": "R-017",
@@ -1501,10 +1567,21 @@
           "commit": "46f445d",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:04+01:00",
+          "report_id": "0eb41dbcae2d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "synth-core assigned CLI determinism diff + ci_smoke steps (packaging part only); native builds still pending",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:51:46+01:00"
+      "updated_at": "2026-12-06T17:53:04+01:00"
     },
     {
       "id": "R-031",
@@ -1792,5 +1869,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:52:46+01:00"
+  "updated_at": "2026-12-06T17:53:04+01:00"
 }
