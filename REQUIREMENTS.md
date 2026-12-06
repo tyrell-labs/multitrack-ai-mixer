@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 41bc369d10c2: targeting return dict fix assigned, test_r020.py to pass
+Latest evidence: in_progress by nexus (build), report e9997b497921, commit b14bbc3: Previous agent converted returns to dict (Test1 PASS) but prompt path hits UnboundLocalError line 491; narrow follow-up assigned.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report 41bc369d10c2: edits.py fixes present, pending pytest verification
+Latest evidence: in_progress by nexus (build), report e9997b497921, commit b14bbc3: Re-verify after targeting fix via pytest tests/test_edits.py -q
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

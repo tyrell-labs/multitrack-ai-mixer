@@ -2877,10 +2877,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T22:11:24+01:00",
+          "report_id": "e9997b497921",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Previous agent converted returns to dict (Test1 PASS) but prompt path hits UnboundLocalError line 491; narrow follow-up assigned.",
+          "commit": "b14bbc3",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:43:41+01:00"
+      "updated_at": "2026-12-06T22:11:24+01:00"
     },
     {
       "id": "R-021",
@@ -3099,17 +3110,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T20:07:38+01:00",
-          "report_id": "f54da89fd928",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Edits/NL parser built by edit-core; needs test verification",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T20:14:20+01:00",
           "report_id": "5b4a47978a01",
           "agent": "nexus",
@@ -3317,10 +3317,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T22:11:24+01:00",
+          "report_id": "e9997b497921",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-verify after targeting fix via pytest tests/test_edits.py -q",
+          "commit": "b14bbc3",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:43:41+01:00"
+      "updated_at": "2026-12-06T22:11:24+01:00"
     },
     {
       "id": "R-023",
@@ -5525,5 +5536,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T22:10:03+01:00"
+  "updated_at": "2026-12-06T22:11:24+01:00"
 }

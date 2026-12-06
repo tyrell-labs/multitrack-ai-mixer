@@ -431,7 +431,6 @@ def target_to_prompt(
         if verbose:
             print("  No recognised prompt tokens; returning unchanged mix.")
         # Return result with zero adjustments
-        from mixer.descriptors import reference_descriptors
         mixed_raw = np.zeros_like(
             apply_chain(stems[0].audio, sample_rate, initial_chains[0])[0],
             dtype=np.float64,
