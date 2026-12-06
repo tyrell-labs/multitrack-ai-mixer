@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report afd26edc8fab, commit 65e4e2e: Bui
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 2218590786ba: mixer/separate.py + tests/test_separate.py landed (static soft log-frequency Gaussian filterbank, SI-SDR); docs/separation.md and independent verification assigned; synthetic-only, real songs still gated on manifest+human review
+Latest evidence: in_progress by sep-docs (build), report 9ae54b839e68, commit 8c70fa1: docs/separation.md written with measured tiny-scale SI-SDR from python3 -m pytest tests/test_separate.py -q -s. Full suite exit 1 (3 failed / 10 passed); quality test passed. Real-song gate (manifest + human review) still open per DECISIONS.md; do not treat synthetic numbers as real-song results. No code fixed per task instruction.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
