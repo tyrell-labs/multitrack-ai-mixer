@@ -182,7 +182,7 @@ Latest evidence: verified by evaluator-phase2 (evaluate), report 8965a961f587: p
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by nexus (build), report 8b6997b4cd93: evaluator: compute_balance [0,0,0] so balanced==unity; engine-fix3 assigned to reproduce/fix
+Latest evidence: in_progress by engine-fix3 (build), report 8ce3a29f7894: Reproduced: disk compute_balance(dicts) returns non-zero ducking gains [-11.92,-5.25,-11.87]; [0,0,0] not reproduced. Raw-ndarray input raises AttributeError at engine.py:261. No fix made (time-boxed).
 
 ## [~] R-019 Master
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -192,7 +192,7 @@ Latest evidence: in_progress by nexus (build), report 8b6997b4cd93: evaluator: c
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by nexus (build), report 8b6997b4cd93: evaluator: master_mix raw unity sum -0.72dBTP/raises, configurable target; engine-fix3 assigned
+Latest evidence: in_progress by engine-fix3 (build), report 8ce3a29f7894: Reproduced: master_mix unity sum LUFS -14.029/TP -1.217 (default), LUFS -10.469/TP -1.001 (target -10), no raise. Evaluator -0.72 dBTP/raise not reproduced on disk code. No fix made (time-boxed).
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
