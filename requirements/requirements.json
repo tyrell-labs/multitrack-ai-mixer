@@ -2833,10 +2833,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:28:46+01:00",
+          "report_id": "4133ab6205ea",
+          "agent": "fix-phase3-final",
+          "role": "build",
+          "status": "in_progress",
+          "note": "target_to_reference/target_to_prompt still return TargetingResult dataclass; test_r020.py expects dict with chains[].gain_db and chains_updated. Not changed.",
+          "commit": "ec8c644",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:26:03+01:00"
+      "updated_at": "2026-12-06T21:28:46+01:00"
     },
     {
       "id": "R-021",
@@ -3262,10 +3273,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:28:46+01:00",
+          "report_id": "4133ab6205ea",
+          "agent": "fix-phase3-final",
+          "role": "build",
+          "status": "in_progress",
+          "note": "test_undo_single and test_multiple_edits_sequence PASS in current code; no edit made by me.",
+          "commit": "ec8c644",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:26:03+01:00"
+      "updated_at": "2026-12-06T21:28:46+01:00"
     },
     {
       "id": "R-023",
@@ -3285,17 +3307,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T19:32:50+01:00",
-          "report_id": "3c9b892eedfa",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned edit-core: mix-edit.schema.json + validated undoable apply_edits/EditHistory; tests pending",
-          "commit": "ec43c78",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T19:59:25+01:00",
           "report_id": "9f0bf7757597",
@@ -3504,10 +3515,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:28:46+01:00",
+          "report_id": "4133ab6205ea",
+          "agent": "fix-phase3-final",
+          "role": "build",
+          "status": "in_progress",
+          "note": "test_undo_all_exact_baseline FAILS (undo_all render diff -200 dB, edited render silent). Not fixed.",
+          "commit": "ec8c644",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:26:03+01:00"
+      "updated_at": "2026-12-06T21:28:46+01:00"
     },
     {
       "id": "R-024",
@@ -5470,5 +5492,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T21:26:03+01:00"
+  "updated_at": "2026-12-06T21:28:46+01:00"
 }
