@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by data-hunt (build), report 9dc6b73b0e43, commit d2f13b1: acquire.py executed with mocked tests: (a),(b),(c),(d-skip) passed; 2 failures are a test glob bug (matches .json sidecar), acquire stdout shows sha256 ok + Range resume. Fix tests/test_acquire.py glob and re-run to close.
+Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: data-hunt fixing test_acquire glob, rerunning 20 tests
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: in_progress by data-hunt (build), report 9dc6b73b0e43, commit d
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read synth.py vs contract §3; suspected manifest/labels vs test field-name mismatch (stem['file'], labels dict) not yet fixed or tested.
+Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: synth-core to fix tests, determinism check
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by data-hunt (build), report 9dc6b73b0e43, commit d
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read loader.py vs contract §2 (mono is (n,1) 2-D, correct). -9 kill not isolated; no single-test runs done.
+Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: synth-core loader test fix
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read lo
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read detect.py; contract §4 allows StemData|str|Path. No 30-session accuracy measured.
+Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: synth-core 30-session accuracy
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read de
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read descriptors.py; no reproducibility run performed.
+Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: included in full pytest run
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read pyproject/ci_smoke.sh; no ci_smoke, manifest_gate, venv or CLI runs performed.
+Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: synth-core CI smoke
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
