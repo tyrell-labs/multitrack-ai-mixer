@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f15401e: Not verified; no independent evaluation this wake-up.
+Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Acquisition scripts not yet verified; no manifest items admitted.
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f1540
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f15401e: test_synth.py still mismatched/confirmed unmodified; fix not saved.
+Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Generator exists; tests/test_synth.py mismatches contract; synth-desc-fix2 assigned.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f1540
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by one-song (build), report 98d2f3dfb038, commit 5363ce3: Single-file record saved to research/phase1-one-song.md; no download/hash/manifest change
+Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Separation pipeline not yet verified.
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by one-song (build), report 98d2f3dfb038, commit 53
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f15401e: Earlier loader fix saved but not re-verified this wake-up.
+Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Loader OOM test fix saved; not yet independently verified.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f1540
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: filename fix saved; accuracy 60/180=0.333, mixer/detect.py over-predicts drums; detect-fix2 assigned to fix classifier
+Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Classifier still at 0.333 (60/180); detect-fix3 assigned to rewrite mixer/detect.py to reach >=0.85.
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd71
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f15401e: test_descriptors.py mismatch not fixed/saved.
+Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Descriptors exist; tests/test_descriptors.py mismatches contract; synth-desc-fix2 assigned.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f15401e: package.yml saved earlier but no native build evidence/evaluation this wake-up.
+Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: package.yml native matrix CI saved; not yet run or verified.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

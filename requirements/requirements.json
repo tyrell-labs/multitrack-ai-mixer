@@ -699,10 +699,21 @@
           "commit": "f15401e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:00:26+01:00",
+          "report_id": "d5d81fd42ac5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Acquisition scripts not yet verified; no manifest items admitted.",
+          "commit": "fae1496",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:59:46+01:00"
+      "updated_at": "2026-12-06T18:00:26+01:00"
     },
     {
       "id": "R-012",
@@ -875,10 +886,21 @@
           "commit": "f15401e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:00:26+01:00",
+          "report_id": "d5d81fd42ac5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Generator exists; tests/test_synth.py mismatches contract; synth-desc-fix2 assigned.",
+          "commit": "fae1496",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:59:46+01:00"
+      "updated_at": "2026-12-06T18:00:26+01:00"
     },
     {
       "id": "R-013",
@@ -1029,10 +1051,21 @@
           "commit": "5363ce3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:00:26+01:00",
+          "report_id": "d5d81fd42ac5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Separation pipeline not yet verified.",
+          "commit": "fae1496",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:59:26+01:00"
+      "updated_at": "2026-12-06T18:00:26+01:00"
     },
     {
       "id": "R-014",
@@ -1227,10 +1260,21 @@
           "commit": "f15401e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:00:26+01:00",
+          "report_id": "d5d81fd42ac5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Loader OOM test fix saved; not yet independently verified.",
+          "commit": "fae1496",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:59:46+01:00"
+      "updated_at": "2026-12-06T18:00:26+01:00"
     },
     {
       "id": "R-015",
@@ -1414,10 +1458,21 @@
           "commit": "fbd7151",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:00:26+01:00",
+          "report_id": "d5d81fd42ac5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Classifier still at 0.333 (60/180); detect-fix3 assigned to rewrite mixer/detect.py to reach >=0.85.",
+          "commit": "fae1496",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:57:23+01:00"
+      "updated_at": "2026-12-06T18:00:26+01:00"
     },
     {
       "id": "R-016",
@@ -1590,10 +1645,21 @@
           "commit": "f15401e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:00:26+01:00",
+          "report_id": "d5d81fd42ac5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Descriptors exist; tests/test_descriptors.py mismatches contract; synth-desc-fix2 assigned.",
+          "commit": "fae1496",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:59:46+01:00"
+      "updated_at": "2026-12-06T18:00:26+01:00"
     },
     {
       "id": "R-017",
@@ -2073,10 +2139,21 @@
           "commit": "f15401e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:00:26+01:00",
+          "report_id": "d5d81fd42ac5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "package.yml native matrix CI saved; not yet run or verified.",
+          "commit": "fae1496",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:59:46+01:00"
+      "updated_at": "2026-12-06T18:00:26+01:00"
     },
     {
       "id": "R-031",
@@ -2364,5 +2441,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:59:46+01:00"
+  "updated_at": "2026-12-06T18:00:26+01:00"
 }
