@@ -248,10 +248,21 @@
           "commit": "b98dd2f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T11:54:54+01:00",
+          "report_id": "3a0f0a3ae05b",
+          "agent": "datasources",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Landscape + licence evidence drafted, >=10 candidates, many upstream licences unverified (404/403), fail-closed; zero audio.",
+          "commit": "95259df",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:53:38+01:00"
+      "updated_at": "2026-12-06T11:54:54+01:00"
     },
     {
       "id": "R-010",
@@ -292,10 +303,21 @@
           "commit": "b98dd2f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T11:54:54+01:00",
+          "report_id": "3a0f0a3ae05b",
+          "agent": "datasources",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Synthetic fixtures proposed as likely primary path; real-music/holdout sufficiency not proven, needs verification before manifest/gate.",
+          "commit": "95259df",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:53:38+01:00"
+      "updated_at": "2026-12-06T11:54:54+01:00"
     },
     {
       "id": "R-011",
@@ -1003,5 +1025,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T11:53:38+01:00"
+  "updated_at": "2026-12-06T11:54:54+01:00"
 }

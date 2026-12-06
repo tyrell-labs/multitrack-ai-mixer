@@ -92,7 +92,7 @@ Done when:
 Done when:
 - with sources and licences, one verdict per capability.
 
-Latest evidence: in_progress by nexus (build), report 9ca7debcef96, commit b98dd2f: Assigned the per-capability verdict and licensed prior-art review.
+Latest evidence: in_progress by datasources (build), report 3a0f0a3ae05b, commit 95259df: Landscape + licence evidence drafted, >=10 candidates, many upstream licences unverified (404/403), fail-closed; zero audio.
 
 ## [~] R-010 Data manifest and licence gate
 *in_progress · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -102,7 +102,7 @@ Latest evidence: in_progress by nexus (build), report 9ca7debcef96, commit b98dd
 Done when:
 - every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
 
-Latest evidence: in_progress by nexus (build), report 9ca7debcef96, commit b98dd2f: Assigned the licence evidence survey; manifest and gate implementation await review.
+Latest evidence: in_progress by datasources (build), report 3a0f0a3ae05b, commit 95259df: Synthetic fixtures proposed as likely primary path; real-music/holdout sufficiency not proven, needs verification before manifest/gate.
 
 ## [ ] R-011 Data acquisition
 *open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
