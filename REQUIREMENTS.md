@@ -1,6 +1,6 @@
 # Requirements
 
-8 of 33 verified · 7 done, waiting for a test · 1 in progress · 17 open · 0 failed a test
+8 of 33 verified · 7 done, waiting for a test · 6 in progress · 12 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,13 +274,15 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: doub
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-## [ ] R-029 A/B listening pack
-*open · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-029 A/B listening pack
+*in_progress · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #21] per phase, levels matched within 0.5 LU.
 
 Done when:
 - per phase, levels matched within 0.5 LU.
+
+Latest evidence: in_progress by nexus (build), report ba7dae550f3b: Not built/verified in this wake
 
 ## [x] R-030 Cross-platform builds and releases
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -332,29 +334,35 @@ Done when:
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-## [ ] R-036 Excerpt selection
-*open · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [~] R-036 Excerpt selection
+*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #28] The tool picks 3 to 5 representative excerpts of 10 to 20 s (different sections, loudest and quietest parts); the user can move, resize, add or remove them.
 
 Done when:
 - On test songs the picks cover at least 3 different sections; edits to the list are kept.
 
-## [ ] R-037 Iterate on excerpts
-*open · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+Latest evidence: in_progress by nexus (build), report ba7dae550f3b: Not built/verified in this wake
+
+## [~] R-037 Iterate on excerpts
+*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #29] All edits, re-runs and enhancement work on the excerpts only, with the time and cost of each iteration shown and what was saved versus the full song.
 
 Done when:
 - A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
 
-## [ ] R-038 Approve and apply to the whole song
-*open · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+Latest evidence: in_progress by nexus (build), report ba7dae550f3b: Not built/verified in this wake
+
+## [~] R-038 Approve and apply to the whole song
+*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #30] One action applies the approved chains, mix, enhancement and master to the full song, after showing a time and cost estimate.
 
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
+
+Latest evidence: in_progress by nexus (build), report ba7dae550f3b: Not built/verified in this wake
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
@@ -372,11 +380,13 @@ Done when:
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-## [ ] R-041 Respect control per track
-*open · must · phase 2 · version 1 · from mockup 2e2d00f78154*
+## [~] R-041 Respect control per track
+*in_progress · must · phase 2 · version 1 · from mockup 2e2d00f78154*
 
 [spec #33] Per track, a respect value from 0 to 100% plus allowed adjustments (level, pan, EQ, compression, reverb or delay send), in the interface, by command and in natural language, saved in the plan and the profile. At 100% only the allowed adjustments are applied.
 
 Done when:
 - At 100% with only EQ allowed, the output differs from the input by the EQ alone (difference within -60 dB of the expected filter result); at 50% the parameters are halfway between untouched and the tool's proposal.
+
+Latest evidence: in_progress by nexus (build), report ba7dae550f3b: Not built/verified in this wake
 
