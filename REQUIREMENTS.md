@@ -1,6 +1,6 @@
 # Requirements
 
-5 of 33 verified · 2 done, waiting for a test · 3 in progress · 23 open · 0 failed a test
+5 of 33 verified · 2 done, waiting for a test · 1 in progress · 23 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: done by nexus (build), report afd26edc8fab, commit 65e4e2e: Builder done, deterministic labelled synth; awaits independent tester verification
 
-## [~] R-013 Separation pipeline
-*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-013 Separation pipeline
+*failed · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by sep-docs (build), report 9ae54b839e68, commit 8c70fa1: docs/separation.md written with measured tiny-scale SI-SDR from python3 -m pytest tests/test_separate.py -q -s. Full suite exit 1 (3 failed / 10 passed); quality test passed. Real-song gate (manifest + human review) still open per DECISIONS.md; do not treat synthetic numbers as real-song results. No code fixed per task instruction.
+Latest evidence: failed by phase1-verify2 (evaluate), report eaa93229f826, commit c061c29: pytest tests/test_separate.py -q: 10 passed 3 failed (si_sdr inf); docs/separation.md exists and matches code; numpy/stdlib only; synthetic-only, no free-licence songs
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -270,15 +270,15 @@ Done when:
 Done when:
 - per phase, levels matched within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-030 Cross-platform builds and releases
+*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 2218590786ba: formula/mixer.rb, README Installing section, package.yml header updated by pack-fix1; one local wheel+sidecar+venv smoke builder-reported; independent verification assigned, native macOS/Windows runs still pending
+Latest evidence: failed by phase1-verify2 (evaluate), report eaa93229f826, commit c061c29: formula/mixer.rb placeholder, package.yml 3-OS+SHA256+venv smoke, README Installing present statically; no native macOS/Windows, no release, wheel/venv not rerun
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
