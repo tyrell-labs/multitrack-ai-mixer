@@ -282,7 +282,7 @@ Done when:
 Done when:
 - per phase, levels matched within 0.5 LU.
 
-Latest evidence: in_progress by respect-ab (build), report 751cc467f700: Not built; mixer/ab.py not created.
+Latest evidence: in_progress by nexus (build), report 73b8fb8d2e43, commit a4ba3d1: Assigned to respect-ab: mixer/ab.py level-matched A/B pack, awaiting build + test evidence
 
 ## [x] R-030 Cross-platform builds and releases
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -342,7 +342,7 @@ Done when:
 Done when:
 - On test songs the picks cover at least 3 different sections; edits to the list are kept.
 
-Latest evidence: in_progress by excerpts-build (build), report 598cbe8a31c9: Not built; probed only
+Latest evidence: in_progress by excerpts-build (build), report b8d27b7c2e10, commit 013bc1f: detect_sections/ExcerptList implemented; test_sections_cover_3 passed (>=3 non-overlapping, save/load round-trip)
 
 ## [~] R-037 Iterate on excerpts
 *in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -352,7 +352,7 @@ Latest evidence: in_progress by excerpts-build (build), report 598cbe8a31c9: Not
 Done when:
 - A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
 
-Latest evidence: in_progress by excerpts-build (build), report 598cbe8a31c9: Not built; probed only
+Latest evidence: in_progress by excerpts-build (build), report b8d27b7c2e10, commit 013bc1f: render_excerpts with global gains, no compute_balance/master_mix, offline source check; test_iteration_fast_and_offline passed but final timing ratio not captured verbatim
 
 ## [~] R-038 Approve and apply to the whole song
 *in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -362,7 +362,7 @@ Latest evidence: in_progress by excerpts-build (build), report 598cbe8a31c9: Not
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
-Latest evidence: in_progress by excerpts-build (build), report 598cbe8a31c9: Not built; probed only
+Latest evidence: in_progress by nexus (build), report 73b8fb8d2e43, commit a4ba3d1: Assigned to excerpts-build: approve_and_apply single global master, parity checks
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
@@ -388,5 +388,5 @@ Done when:
 Done when:
 - At 100% with only EQ allowed, the output differs from the input by the EQ alone (difference within -60 dB of the expected filter result); at 50% the parameters are halfway between untouched and the tool's proposal.
 
-Latest evidence: in_progress by respect-ab (build), report 751cc467f700: Not built; only surveyed engine APIs and identity-chain behaviour.
+Latest evidence: in_progress by nexus (build), report 73b8fb8d2e43, commit a4ba3d1: Assigned to respect-ab: interpolate/effective chain, EQ-only -60dB at 100%, halfway at 50%
 

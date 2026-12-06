@@ -3499,10 +3499,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:13:37+01:00",
+          "report_id": "73b8fb8d2e43",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned to respect-ab: mixer/ab.py level-matched A/B pack, awaiting build + test evidence",
+          "commit": "a4ba3d1",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:09:38+01:00"
+      "updated_at": "2026-12-06T19:13:37+01:00"
     },
     {
       "id": "R-030",
@@ -3901,10 +3912,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:13:37+01:00",
+          "report_id": "73b8fb8d2e43",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned to excerpts-build: detect_sections + persistent ExcerptList",
+          "commit": "a4ba3d1",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-06T19:15:37+01:00",
+          "report_id": "b8d27b7c2e10",
+          "agent": "excerpts-build",
+          "role": "build",
+          "status": "in_progress",
+          "note": "detect_sections/ExcerptList implemented; test_sections_cover_3 passed (>=3 non-overlapping, save/load round-trip)",
+          "commit": "013bc1f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:12:48+01:00"
+      "updated_at": "2026-12-06T19:15:37+01:00"
     },
     {
       "id": "R-037",
@@ -3956,10 +3989,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:13:37+01:00",
+          "report_id": "73b8fb8d2e43",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned to excerpts-build: excerpt-only iteration <25% time, no network",
+          "commit": "a4ba3d1",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-06T19:15:37+01:00",
+          "report_id": "b8d27b7c2e10",
+          "agent": "excerpts-build",
+          "role": "build",
+          "status": "in_progress",
+          "note": "render_excerpts with global gains, no compute_balance/master_mix, offline source check; test_iteration_fast_and_offline passed but final timing ratio not captured verbatim",
+          "commit": "013bc1f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:12:48+01:00"
+      "updated_at": "2026-12-06T19:15:37+01:00"
     },
     {
       "id": "R-038",
@@ -4011,10 +4066,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:13:37+01:00",
+          "report_id": "73b8fb8d2e43",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned to excerpts-build: approve_and_apply single global master, parity checks",
+          "commit": "a4ba3d1",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:12:48+01:00"
+      "updated_at": "2026-12-06T19:13:37+01:00"
     },
     {
       "id": "R-039",
@@ -4108,10 +4174,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:13:37+01:00",
+          "report_id": "73b8fb8d2e43",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned to respect-ab: interpolate/effective chain, EQ-only -60dB at 100%, halfway at 50%",
+          "commit": "a4ba3d1",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-06T19:09:38+01:00"
+      "updated_at": "2026-12-06T19:13:37+01:00"
     }
   ],
   "inputs": [
@@ -4168,5 +4245,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:12:48+01:00"
+  "updated_at": "2026-12-06T19:15:37+01:00"
 }
