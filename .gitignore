@@ -1,0 +1,18 @@
+# secrets: never committed
+.env
+*.env
+*.key
+*.token
+keys/
+
+# Tyrell runtime (tasks, outbox, artifacts) stays on the server
+.tyrell/
+
+# downloaded data (large, third-party licences): only data/downloads.jsonl and the manifest are kept in git
+data/cache/
+
+# build leftovers
+__pycache__/
+*.pyc
+*.tmp
+node_modules/
