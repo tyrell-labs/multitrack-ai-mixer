@@ -1,6 +1,6 @@
 # Requirements
 
-8 of 33 verified · 7 done, waiting for a test · 6 in progress · 12 open · 0 failed a test
+10 of 33 verified · 7 done, waiting for a test · 4 in progress · 12 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,15 +274,15 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: doub
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-## [~] R-029 A/B listening pack
-*in_progress · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-029 A/B listening pack
+*verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #21] per phase, levels matched within 0.5 LU.
 
 Done when:
 - per phase, levels matched within 0.5 LU.
 
-Latest evidence: in_progress by nexus (build), report a81438057ef2: mixer/ab.py level-matched A/B pack built; verification assigned to evaluate-respect.
+Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
 ## [x] R-030 Cross-platform builds and releases
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -380,13 +380,13 @@ Done when:
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-## [~] R-041 Respect control per track
-*in_progress · must · phase 2 · version 1 · from mockup 2e2d00f78154*
+## [✓] R-041 Respect control per track
+*verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
 
 [spec #33] Per track, a respect value from 0 to 100% plus allowed adjustments (level, pan, EQ, compression, reverb or delay send), in the interface, by command and in natural language, saved in the plan and the profile. At 100% only the allowed adjustments are applied.
 
 Done when:
 - At 100% with only EQ allowed, the output differs from the input by the EQ alone (difference within -60 dB of the expected filter result); at 50% the parameters are halfway between untouched and the tool's proposal.
 
-Latest evidence: in_progress by nexus (build), report a81438057ef2: Built in wave 52 (mixer/engine.py respect additions, tests/test_respect_ab.py); independent verification assigned to evaluate-respect.
+Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
