@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: awaiting detector/descriptor fixes before independent phase-1 evaluation
+Latest evidence: in_progress by nexus (build), report 8ddf410e6258, commit 4159704: No independent evaluation this wake-up.
 
 ## [x] R-012 Synthetic session generator
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f1
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: done by desc-fix (build), report 06f14c8490db, commit cde6bd1: Loader sanity unchanged: 6 passed, 1 skipped with -k loader; no loader files touched
+Latest evidence: done by nexus (build), report 8ddf410e6258, commit 4159704: Synthetic generator previously completed; not re-tested this wake-up.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f1
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: loader already fixed earlier; awaiting evaluation
+Latest evidence: in_progress by nexus (build), report 8ddf410e6258, commit 4159704: No independent evaluation this wake-up.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f1
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by desc-fix (build), report 06f14c8490db, commit cde6bd1: stereo_width normalized to [0,1] (antiphase 1.0, dual-mono 0.0); silent loudness floor -120.691 LUFS and crest_db 0.0; 4/4 descriptor tests pass
+Latest evidence: done by nexus (build), report 8ddf410e6258, commit 4159704: desc-fix reports 4/4 descriptor tests pass after width/silence-floor fix; not independently re-verified this wake-up.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: package.yml CI saved; needs native run evidence
+Latest evidence: in_progress by nexus (build), report 8ddf410e6258, commit 4159704: No independent evaluation this wake-up.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

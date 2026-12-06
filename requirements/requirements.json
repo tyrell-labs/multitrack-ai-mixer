@@ -721,10 +721,21 @@
           "commit": "677f16a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:06:46+01:00",
+          "report_id": "8ddf410e6258",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No independent evaluation this wake-up.",
+          "commit": "4159704",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:03:54+01:00"
+      "updated_at": "2026-12-06T18:06:46+01:00"
     },
     {
       "id": "R-012",
@@ -941,10 +952,21 @@
           "commit": "cde6bd1",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:06:46+01:00",
+          "report_id": "8ddf410e6258",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Synthetic generator previously completed; not re-tested this wake-up.",
+          "commit": "4159704",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:04:32+01:00"
+      "updated_at": "2026-12-06T18:06:46+01:00"
     },
     {
       "id": "R-013",
@@ -1337,10 +1359,21 @@
           "commit": "677f16a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:06:46+01:00",
+          "report_id": "8ddf410e6258",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No independent evaluation this wake-up.",
+          "commit": "4159704",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:03:54+01:00"
+      "updated_at": "2026-12-06T18:06:46+01:00"
     },
     {
       "id": "R-015",
@@ -1777,10 +1810,21 @@
           "commit": "cde6bd1",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:06:46+01:00",
+          "report_id": "8ddf410e6258",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "desc-fix reports 4/4 descriptor tests pass after width/silence-floor fix; not independently re-verified this wake-up.",
+          "commit": "4159704",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:04:32+01:00"
+      "updated_at": "2026-12-06T18:06:46+01:00"
     },
     {
       "id": "R-017",
@@ -2293,10 +2337,21 @@
           "commit": "677f16a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:06:46+01:00",
+          "report_id": "8ddf410e6258",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No independent evaluation this wake-up.",
+          "commit": "4159704",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:03:54+01:00"
+      "updated_at": "2026-12-06T18:06:46+01:00"
     },
     {
       "id": "R-031",
@@ -2584,5 +2639,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:06:07+01:00"
+  "updated_at": "2026-12-06T18:06:46+01:00"
 }
