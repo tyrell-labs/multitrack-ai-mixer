@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multitrack AI Mixer: mockup</title>
+<style>
+  :root {
+    --bg: #14161a; --panel: #1b1e24; --panel2: #22262e; --line: #2d323c; --ink: #e7e9ee; --mute: #8b93a3;
+    --amber: #f2b34a; --teal: #4cc9b0; --red: #e5594f; --blue: #6aa6ff;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { margin: 0; font-size: 15px; white-space: nowrap; letter-spacing: .08em; text-transform: uppercase; }
+  header .sess { color: var(--mute); font-family: var(--mono); font-size: 12px; }
+  header .sp { flex: 1; }
+  .chip { white-space: nowrap; display: inline-block; padding: 2px 8px; border: 1px solid var(--line); border-radius: 10px; font-size: 11px; color: var(--mute); }
+  .chip.ok { color: var(--teal); border-color: #2c5f56; } .chip.warn { color: var(--amber); border-color: #6b5420; }
+  .steps { display: flex; gap: 0; padding: 10px 18px; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .step { flex: 1; text-align: center; font-size: 11px; color: var(--mute); padding: 6px 4px; border-bottom: 2px solid var(--line); }
+  .step b { display: block; font-size: 12px; color: var(--ink); } .step.done { border-color: var(--teal); } .step.done b { color: var(--teal); }
+  .step.now { border-color: var(--amber); } .step.now b { color: var(--amber); }
+  main { display: grid; grid-template-columns: 1fr 290px; gap: 14px; padding: 14px 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  .card h2 { margin: 0; padding: 9px 12px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .card .body { padding: 10px 12px; }
+  table.tracks { width: 100%; border-collapse: collapse; }
+  table.tracks th { text-align: left; font-weight: 500; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  table.tracks td { padding: 7px 8px; border-bottom: 1px solid #23272f; vertical-align: middle; }
+  .tn { font-weight: 600; } .tf { color: var(--mute); font-family: var(--mono); font-size: 10.5px; }
+  .conf { font-family: var(--mono); font-size: 11px; } .conf.hi { color: var(--teal); } .conf.mid { color: var(--amber); }
+  .fx { display: flex; flex-wrap: wrap; gap: 4px; }
+  .fx span { background: var(--panel2); border: 1px solid var(--line); border-radius: 3px; padding: 1px 6px; font-family: var(--mono); font-size: 10.5px; }
+  .fx span i { font-style: normal; color: var(--amber); }
+  .fx span.enh { border-color: #2c5f56; color: var(--teal); } .poor { font-size: 10.5px; color: var(--amber); }
+  .pan { position: relative; width: 64px; height: 6px; background: var(--panel2); border-radius: 3px; }
+  .pan::after { content: ""; position: absolute; top: -3px; width: 3px; height: 12px; background: var(--blue); left: var(--p); }
+  .pan::before { content: ""; position: absolute; left: 50%; top: -2px; width: 1px; height: 10px; background: var(--line); }
+  .fader { position: relative; width: 110px; height: 8px; background: var(--panel2); border-radius: 4px; }
+  .fader i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #2c5f56, var(--teal)); border-radius: 4px; width: var(--v); }
+  .fader b { position: absolute; top: -4px; left: var(--v); width: 8px; height: 16px; margin-left: -4px; background: var(--ink); border-radius: 2px; }
+  .db { font-family: var(--mono); font-size: 11px; color: var(--mute); margin-left: 6px; }
+  .meter { display: flex; gap: 2px; align-items: flex-end; height: 22px; }
+  .meter i { width: 5px; background: var(--teal); opacity: .85; } .meter i.hot { background: var(--amber); }
+  .btns { display: flex; gap: 3px; } .btns span { width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 3px; text-align: center; font-size: 10px; line-height: 16px; color: var(--mute); }
+  .btns span.on { color: #14161a; background: var(--amber); border-color: var(--amber); }
+  aside { display: flex; flex-direction: column; gap: 14px; }
+  label.f { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin: 8px 0 3px; }
+  .drop { border: 1px dashed #4a5163; border-radius: 5px; padding: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--ink); display: flex; justify-content: space-between; }
+  textarea { width: 100%; background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding: 8px; font: 12.5px/1.4 inherit; min-height: 88px; resize: none; }
+  select { width: 100%; background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding: 6px; }
+  .btn { display: inline-block; padding: 7px 14px; border-radius: 5px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); font-size: 12px; font-weight: 600; }
+  .btn.primary { background: var(--amber); color: #14161a; border-color: var(--amber); }
+  .desc { display: grid; grid-template-columns: 78px 1fr 44px; gap: 6px 8px; align-items: center; font-size: 11.5px; }
+  .bar { position: relative; height: 8px; background: var(--panel2); border-radius: 4px; }
+  .bar i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--c); background: var(--blue); border-radius: 4px; opacity: .85; }
+  .bar b { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--amber); left: var(--t); }
+  .num { font-family: var(--mono); font-size: 11px; text-align: right; color: var(--mute); }
+  .bottom { grid-column: 1 / -1; display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 14px; }
+  svg { display: block; width: 100%; height: 130px; }
+  .lufs { font-family: var(--mono); font-size: 30px; color: var(--teal); } .lufs small { font-size: 12px; color: var(--mute); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 12px; } .kv span:nth-child(odd) { color: var(--mute); }
+  .ab { display: inline-flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; } .ab span { padding: 5px 14px; font-size: 12px; color: var(--mute); } .ab span.on { background: var(--amber); color: #14161a; font-weight: 700; }
+  .log { font-family: var(--mono); font-size: 11px; color: var(--mute); line-height: 1.6; } .log b { color: var(--ink); font-weight: 500; }
+  .cmd { grid-column: 1 / -1; }
+  .cmdbar { display: flex; gap: 8px; } .cmdbar .in { flex: 1; background: var(--panel2); border: 1px solid #4a5163; border-radius: 5px; padding: 9px 11px; color: var(--ink); font-size: 13px; }
+  .cmdbar .in em { color: var(--mute); font-style: normal; }
+  .edits { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; align-items: center; }
+  .edit { background: var(--panel2); border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 4px; padding: 5px 9px; font-size: 12px; }
+  .edit b { font-family: var(--mono); font-weight: 500; color: var(--amber); } .edit s { color: var(--mute); }
+  .hist { color: var(--mute); font-size: 11px; margin-left: auto; }
+  .pref { display: grid; grid-template-columns: 16px 1fr; gap: 5px 8px; font-size: 12px; align-items: center; }
+  .pref i { width: 13px; height: 13px; border: 1px solid #4a5163; border-radius: 3px; display: block; } .pref i.on { background: var(--teal); border-color: var(--teal); }
+  .excerpts { grid-column: 1 / -1; }
+  .tl { position: relative; height: 34px; background: var(--panel2); border-radius: 4px; overflow: hidden; margin-bottom: 8px; display: flex; font-size: 10px; color: var(--mute); }
+  .tl span { padding: 3px 6px; border-right: 1px solid var(--bg); white-space: nowrap; overflow: hidden; }
+  .tl i { position: absolute; top: 18px; height: 14px; background: rgba(242,179,74,.55); border: 1px solid var(--amber); border-radius: 3px; }
+  .exrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ex { background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; font-size: 12px; } .ex.on { border-color: var(--amber); } .ex b { color: var(--amber); font-family: var(--mono); font-weight: 500; }
+  .foot { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Multitrack AI Mixer</h1>
+  <span class="sess">session: <b style="color:var(--ink)">sunday-demo</b> &nbsp;·&nbsp; 10 stems &nbsp;·&nbsp; 48 kHz / 24-bit &nbsp;·&nbsp; 4:12</span>
+  <span class="sp"></span>
+  <span class="chip ok">profile: Sunday LP · 3 songs</span>
+  <span class="chip">cloud AI: off · local only</span>
+  <span class="chip ok">analysis done</span>
+  <span class="chip warn">phase 2 · rule-based baseline</span>
+  <span class="chip warn">working on 4 excerpts · 62 s of 4:12</span>
+  <span class="chip">runs on CPU · 9 s per iteration</span>
+</header>
+
+<div class="steps">
+  <div class="step done"><b>1 Load</b>stems folder</div>
+  <div class="step done"><b>2 Target</b>reference + prompt</div>
+  <div class="step done"><b>3 Analyze</b>instruments, descriptors</div>
+  <div class="step now"><b>4 Chains &amp; mix</b>review, tweak, re-run</div>
+  <div class="step"><b>5 Master</b>loudness, tone</div>
+  <div class="step"><b>6 Export</b>wav + plan</div>
+</div>
+
+<main>
+  <!-- excerpts: iterate on the most relevant parts, then apply to the whole song -->
+  <section class="card excerpts">
+    <h2><span>Excerpts · iterate here, then apply to the whole song</span><span class="chip ok">saved ≈ 76% of the time and AI cost</span></h2>
+    <div class="body">
+      <div class="tl"><span style="width:8%">Intro</span><span style="width:24%">Verse 1</span><span style="width:20%">Chorus</span><span style="width:20%">Verse 2</span><span style="width:12%">Bridge</span><span style="width:16%">Chorus · outro</span>
+        <i style="left:10%;width:6%"></i><i style="left:34%;width:6%"></i><i style="left:62%;width:6%"></i><i style="left:84%;width:6%"></i></div>
+      <div class="exrow">
+        <span class="ex on"><b>1</b> Verse 1 · 0:32–0:47</span><span class="ex"><b>2</b> Chorus · 1:12–1:30</span><span class="ex"><b>3</b> Bridge · 2:40–2:53</span><span class="ex"><b>4</b> Final chorus · 3:30–3:50</span>
+        <span class="btn">+ Add excerpt</span><span class="btn">▶ Loop</span>
+        <span style="flex:1"></span>
+        <span class="btn primary">Approve and apply to the whole song</span>
+        <span class="chip">estimate: 38 s · local · €0.00</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- fine-tune: natural language and manual controls -->
+  <section class="card cmd">
+    <h2><span>Fine-tune · tell the mixer what to change</span><span class="chip">works offline for common commands · optional AI for free text</span></h2>
+    <div class="body">
+      <div class="cmdbar"><div class="in">vocal 2 dB louder, acoustic guitar a bit more to the left <em>&nbsp;· e.g. "more room on the drums", "less harsh cymbals", "pan the piano right"</em></div><span class="btn primary">Apply</span></div>
+      <div class="edits">
+        <span class="edit">Lead vocal · level <b>−5.0 → −3.0 dB</b></span>
+        <span class="edit">Acoustic guitar · pan <b>28% L → 20% L</b></span>
+        <span class="btn">Undo</span><span class="btn">Redo</span>
+        <span class="hist">3 edits this session · saved as overrides in mix-plan.json · you can also drag any fader or pan in the table</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- tracks: detected instrument, chain, level, pan, meter -->
+  <section class="card">
+    <h2><span>Tracks · detected instrument and chain</span><span class="chip">click a chain to see why</span></h2>
+    <table class="tracks">
+      <thead><tr><th>Track</th><th>Detected</th><th>Chain (parameters set by the tool)</th><th>Pan</th><th>Level</th><th>Meter</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><div class="tn">Kick</div><div class="tf">kick_in.wav</div></td><td>kick <span class="conf hi">98%</span></td>
+          <td><div class="fx"><span>HPF <i>30 Hz</i></span><span>EQ <i>+3 dB @ 60 Hz</i></span><span>EQ <i>−4 dB @ 350 Hz</i></span><span>Comp <i>4:1 · 8 ms</i></span></div></td>
+          <td><div class="pan" style="--p:50%"></div></td><td><div class="fader" style="--v:78%"><i></i><b></b></div><span class="db">−6.5</span></td>
+          <td><div class="meter"><i style="height:90%"></i><i style="height:75%"></i></div></td><td><div class="btns"><span>M</span><span>S</span></div></td></tr>
+        <tr><td><div class="tn">Snare</div><div class="tf">snare_top.wav</div></td><td>snare <span class="conf hi">96%</span></td>
+          <td><div class="fx"><span>HPF <i>80 Hz</i></span><span>EQ <i>+2.5 dB @ 4 kHz</i></span><span>Comp <i>3:1 · 12 ms</i></span><span>Send <i>plate −18</i></span></div></td>
+          <td><div class="pan" style="--p:52%"></div></td><td><div class="fader" style="--v:72%"><i></i><b></b></div><span class="db">−8.0</span></td>
+          <td><div class="meter"><i style="height:80%"></i><i style="height:70%"></i></div></td><td><div class="btns"><span>M</span><span>S</span></div></td></tr>
+        <tr><td><div class="tn">Overheads</div><div class="tf">oh_stereo.wav</div></td><td>drum overheads <span class="conf hi">91%</span></td>
+          <td><div class="fx"><span>HPF <i>200 Hz</i></span><span>EQ <i>+1.5 dB @ 10 kHz</i></span><span>Width <i>110%</i></span></div></td>
+          <td><div class="pan" style="--p:50%"></div></td><td><div class="fader" style="--v:60%"><i></i><b></b></div><span class="db">−12.0</span></td>
+          <td><div class="meter"><i style="height:55%"></i><i style="height:58%"></i></div></td><td><div class="btns"><span>M</span><span>S</span></div></td></tr>
+        <tr><td><div class="tn">Bass DI</div><div class="tf">bass_di.wav</div></td><td>bass <span class="conf hi">97%</span></td>
+          <td><div class="fx"><span>EQ <i>+2 dB @ 90 Hz</i></span><span>Comp <i>5:1 · 20 ms</i></span><span>Sat <i>tape 12%</i></span></div></td>
+          <td><div class="pan" style="--p:50%"></div></td><td><div class="fader" style="--v:74%"><i></i><b></b></div><span class="db">−7.5</span></td>
+          <td><div class="meter"><i style="height:85%"></i><i style="height:80%"></i></div></td><td><div class="btns"><span>M</span><span>S</span></div></td></tr>
+        <tr><td><div class="tn">Acoustic guitar</div><div class="tf">ac_gtr.wav</div></td><td>acoustic guitar <span class="conf hi">93%</span></td>
+          <td><div class="fx"><span>HPF <i>90 Hz</i></span><span>EQ <i>−2 dB @ 250 Hz</i></span><span>EQ <i>+2 dB @ 7 kHz</i></span><span>Comp <i>2.5:1</i></span><span class="enh">Enhance <i>tone match</i></span></div></td>
+          <td><div class="pan" style="--p:28%"></div></td><td><div class="fader" style="--v:64%"><i></i><b></b></div><span class="db">−10.0</span></td>
+          <td><div class="meter"><i style="height:62%"></i><i style="height:50%"></i></div></td><td><div class="btns"><span>M</span><span>S</span></div></td></tr>
+        <tr><td><div class="tn">Electric guitar</div><div class="tf">el_gtr_L.wav · el_gtr_R.wav</div></td><td>electric guitar <span class="conf mid">84%</span></td>
+          <td><div class="fx"><span>HPF <i>100 Hz</i></span><span>EQ <i>−3 dB @ 400 Hz</i></span><span>Sat <i>amp 20%</i></span><span>Delay <i>1/8 · −20</i></span></div></td>
+          <td><div class="pan" style="--p:85%"></div></td><td><div class="fader" style="--v:62%"><i></i><b></b></div><span class="db">−11.0</span></td>
+          <td><div class="meter"><i style="height:66%"></i><i style="height:60%"></i></div></td><td><div class="btns"><span>M</span><span>S</span></div></td></tr>
+        <tr><td><div class="tn">Piano</div><div class="tf">piano.wav</div></td><td>piano <span class="conf hi">95%</span></td>
+          <td><div class="fx"><span>HPF <i>60 Hz</i></span><span>EQ <i>−2 dB @ 300 Hz</i></span><span>Room <i>1.2 s · −22</i></span></div></td>
+          <td><div class="pan" style="--p:68%"></div></td><td><div class="fader" style="--v:58%"><i></i><b></b></div><span class="db">−13.0</span></td>
+          <td><div class="meter"><i style="height:48%"></i><i style="height:52%"></i></div></td><td><div class="btns"><span>M</span><span>S</span></div></td></tr>
+        <tr><td><div class="tn">Lead vocal</div><div class="tf">vox_lead.wav</div></td><td>lead vocal <span class="conf hi">99%</span></td>
+          <td><div class="fx"><span>HPF <i>100 Hz</i></span><span>De-ess <i>6.5 kHz</i></span><span>Comp <i>3:1 · 15 ms</i></span><span>EQ <i>+2 dB @ 3 kHz</i></span><span>Send <i>plate −16</i></span></div></td>
+          <td><div class="pan" style="--p:50%"></div></td><td><div class="fader" style="--v:80%"><i></i><b></b></div><span class="db">−5.0</span></td>
+          <td><div class="meter"><i style="height:88%"></i><i style="height:84%"></i></div></td><td><div class="btns"><span>M</span><span class="on">S</span></div></td></tr>
+        <tr><td><div class="tn">Harmony vocal</div><div class="tf">vox_harm.wav</div></td><td>backing vocal <span class="conf mid">79%</span><br><span class="poor">poor recording</span></td>
+          <td><div class="fx"><span class="enh">Enhance <i>denoise · dereverb · air</i></span><span>HPF <i>140 Hz</i></span><span>Comp <i>4:1</i></span><span>Width <i>130%</i></span><span>Send <i>plate −14</i></span></div></td>
+          <td><div class="pan" style="--p:50%"></div></td><td><div class="fader" style="--v:56%"><i></i><b></b></div><span class="db">−14.0</span></td>
+          <td><div class="meter"><i style="height:50%"></i><i style="height:46%"></i></div></td><td><div class="btns"><span>M</span><span>S</span></div></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <aside>
+    <!-- target -->
+    <section class="card">
+      <h2><span>Target</span></h2>
+      <div class="body">
+        <label class="f" style="margin-top:0">Reference (descriptors only, audio is not kept)</label>
+        <div class="drop"><span>reference_album_track.wav</span><span style="color:var(--teal)">✓ analysed</span></div>
+        <label class="f">Prompt</label>
+        <textarea readonly>Warm and loose, like the last Wilco record. Lots of room on drums, vocal a bit quiet and intimate.</textarea>
+        <label class="f">Preset</label>
+        <select><option>Indie rock · live room</option></select>
+        <div class="pref" style="margin-top:12px"><i class="on"></i><span>Enhance poor recordings (original kept, A/B)</span></div>
+        <div class="kv" style="margin-top:6px"><span>Where</span><span>Local · cloud option shows what is sent and the cost first</span></div>
+        <div style="margin-top:12px;display:flex;gap:8px"><span class="btn primary">Re-run mix</span><span class="btn">Reset to baseline</span></div>
+      </div>
+    </section>
+    <!-- descriptors -->
+    <section class="card">
+      <h2><span>Current vs target</span><span class="chip ok">distance 0.18 ↓</span></h2>
+      <div class="body desc">
+        <span>Low end</span><div class="bar" style="--c:62%;--t:66%"><i></i><b></b></div><span class="num">−0.6</span>
+        <span>Warmth</span><div class="bar" style="--c:71%;--t:74%"><i></i><b></b></div><span class="num">−0.3</span>
+        <span>Presence</span><div class="bar" style="--c:55%;--t:48%"><i></i><b></b></div><span class="num">+0.7</span>
+        <span>Air</span><div class="bar" style="--c:40%;--t:38%"><i></i><b></b></div><span class="num">+0.2</span>
+        <span>Dynamics</span><div class="bar" style="--c:58%;--t:60%"><i></i><b></b></div><span class="num">−0.2</span>
+        <span>Width</span><div class="bar" style="--c:66%;--t:70%"><i></i><b></b></div><span class="num">−0.4</span>
+        <span>Room</span><div class="bar" style="--c:44%;--t:52%"><i></i><b></b></div><span class="num">−0.8</span>
+        <div style="grid-column:1/-1;color:var(--mute);font-size:11px">blue = your mix · amber tick = target</div>
+      </div>
+    </section>
+    <!-- preferences / profile -->
+    <section class="card">
+      <h2><span>Profile · Sunday LP</span><span class="chip ok">3 songs</span></h2>
+      <div class="body">
+        <div class="pref"><i class="on"></i><span>Start from this profile's mix and master settings</span>
+          <i class="on"></i><span>Learn from my manual edits</span>
+          <i></i><span>Use the previous song as the target</span></div>
+        <div class="kv" style="margin-top:10px"><span>Learned</span><span>vocal +2 dB · acoustic gtr 20% L · drums room +1</span>
+          <span>Consistency</span><span style="color:var(--teal)">loudness spread 0.4 LU ✓ · tone distance 0.07</span></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><span class="btn">Update profile</span><span class="btn">Show / reset learned</span><span class="btn">Export profile</span></div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- bottom: master, compare, decisions -->
+  <div class="bottom">
+    <section class="card">
+      <h2><span>Master · spectrum</span><span class="chip">mix (blue) vs reference (amber)</span></h2>
+      <div class="body">
+        <svg viewBox="0 0 600 130" preserveAspectRatio="none" aria-label="spectrum">
+          <g stroke="#2d323c" stroke-width="1"><path d="M0 32H600M0 65H600M0 98H600"/><path d="M60 0V130M150 0V130M240 0V130M330 0V130M420 0V130M510 0V130"/></g>
+          <path d="M0 40C40 30 80 24 130 38S230 60 300 62 420 84 520 96 580 110 600 118" fill="none" stroke="#f2b34a" stroke-width="2"/>
+          <path d="M0 46C40 34 80 28 130 40S230 66 300 66 420 80 520 100 580 114 600 120" fill="none" stroke="#6aa6ff" stroke-width="2"/>
+          <g fill="#8b93a3" font-size="9" font-family="monospace"><text x="4" y="126">20 Hz</text><text x="150" y="126">200</text><text x="330" y="126">2 k</text><text x="560" y="126">20 k</text></g>
+        </svg>
+        <div style="margin-top:8px"><span class="ab"><span>A · baseline</span><span class="on">B · tool mix</span></span> &nbsp; <span class="chip">levels matched for fair listening</span></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2><span>Master · loudness</span></h2>
+      <div class="body">
+        <div class="lufs">−14.2 <small>LUFS integrated</small></div>
+        <div class="kv" style="margin-top:8px"><span>Target</span><span>−14.0 ± 1 LU ✓</span><span>True peak</span><span>−1.3 dBTP ✓</span>
+          <span>Crest</span><span>11.4 dB</span><span>Stereo width</span><span>0.66</span><span>Masking</span><span>low (vocal / guitar 2.1 kHz)</span></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2><span>Decisions taken</span></h2>
+      <div class="body log">
+        <b>R-005</b> acoustic gtr panned left: matches reference width<br>
+        <b>R-006</b> lead vocal level −5 dB: prompt "intimate" lowers it 1 dB<br>
+        <b>R-007</b> default loudness target used (−14 LUFS)<br>
+        <b>R-024</b> harmony vocal: noisy room detected, enhanced; pitch and timing unchanged<br>
+        <span style="color:var(--amber)">no questions pending</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot">
+    <span class="btn primary">Export mix.wav + master.wav</span>
+    <span class="btn">Export mix-plan.json</span>
+    <span class="btn">Export mix-plan.md · steps for Logic Pro</span>
+    <span class="btn">Open A/B listening pack</span>
+    <span style="flex:1"></span>
+    <span class="chip">same input → same output (deterministic)</span>
+  </div>
+</main>
+</body>
+</html>

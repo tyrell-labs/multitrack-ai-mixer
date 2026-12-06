@@ -775,6 +775,69 @@
       "evidence": [],
       "created_at": "2026-12-06T11:38:52+01:00",
       "updated_at": "2026-12-06T11:38:52+01:00"
+    },
+    {
+      "id": "R-036",
+      "title": "Excerpt selection",
+      "description": "[spec #28] The tool picks 3 to 5 representative excerpts of 10 to 20 s (different sections, loudest and quietest parts); the user can move, resize, add or remove them.",
+      "acceptance": [
+        "On test songs the picks cover at least 3 different sections; edits to the list are kept."
+      ],
+      "priority": "must",
+      "phase": 2,
+      "status": "open",
+      "version": 1,
+      "sources": [
+        {
+          "kind": "mockup",
+          "id": "1c5a14e814c6"
+        }
+      ],
+      "evidence": [],
+      "created_at": "2026-12-06T11:44:58+01:00",
+      "updated_at": "2026-12-06T11:44:58+01:00"
+    },
+    {
+      "id": "R-037",
+      "title": "Iterate on excerpts",
+      "description": "[spec #29] All edits, re-runs and enhancement work on the excerpts only, with the time and cost of each iteration shown and what was saved versus the full song.",
+      "acceptance": [
+        "A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts."
+      ],
+      "priority": "must",
+      "phase": 2,
+      "status": "open",
+      "version": 1,
+      "sources": [
+        {
+          "kind": "mockup",
+          "id": "1c5a14e814c6"
+        }
+      ],
+      "evidence": [],
+      "created_at": "2026-12-06T11:44:58+01:00",
+      "updated_at": "2026-12-06T11:44:58+01:00"
+    },
+    {
+      "id": "R-038",
+      "title": "Approve and apply to the whole song",
+      "description": "[spec #30] One action applies the approved chains, mix, enhancement and master to the full song, after showing a time and cost estimate.",
+      "acceptance": [
+        "Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance."
+      ],
+      "priority": "must",
+      "phase": 2,
+      "status": "open",
+      "version": 1,
+      "sources": [
+        {
+          "kind": "mockup",
+          "id": "1c5a14e814c6"
+        }
+      ],
+      "evidence": [],
+      "created_at": "2026-12-06T11:44:58+01:00",
+      "updated_at": "2026-12-06T11:44:58+01:00"
     }
   ],
   "inputs": [
@@ -803,7 +866,20 @@
       ],
       "screenshot": "multitrack-ai-mixer/inputs/9bc5c8a5bbfa-mockup.png",
       "mockup_html": "multitrack-ai-mixer/inputs/9bc5c8a5bbfa-mockup.html"
+    },
+    {
+      "id": "1c5a14e814c6",
+      "kind": "mockup",
+      "at": "2026-12-06T11:44:56+01:00",
+      "text": "Spec v0.6 and mockup: new requirement, iterate on 10-20 s excerpts of the song and apply to the whole song once approved. Draft: do not start.",
+      "files": [
+        "mockup.html",
+        "prompt.md",
+        "spec.md"
+      ],
+      "screenshot": "multitrack-ai-mixer/inputs/1c5a14e814c6-mockup.png",
+      "mockup_html": "multitrack-ai-mixer/inputs/1c5a14e814c6-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T11:42:53+01:00"
+  "updated_at": "2026-12-06T11:44:58+01:00"
 }

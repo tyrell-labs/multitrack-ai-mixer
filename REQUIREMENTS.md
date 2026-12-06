@@ -1,6 +1,6 @@
 # Requirements
 
-0 of 27 verified · 0 done, waiting for a test · 0 in progress · 27 open · 0 failed a test
+0 of 30 verified · 0 done, waiting for a test · 0 in progress · 30 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -299,4 +299,28 @@ Done when:
 
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
+
+## [ ] R-036 Excerpt selection
+*open · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+
+[spec #28] The tool picks 3 to 5 representative excerpts of 10 to 20 s (different sections, loudest and quietest parts); the user can move, resize, add or remove them.
+
+Done when:
+- On test songs the picks cover at least 3 different sections; edits to the list are kept.
+
+## [ ] R-037 Iterate on excerpts
+*open · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+
+[spec #29] All edits, re-runs and enhancement work on the excerpts only, with the time and cost of each iteration shown and what was saved versus the full song.
+
+Done when:
+- A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
+
+## [ ] R-038 Approve and apply to the whole song
+*open · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+
+[spec #30] One action applies the approved chains, mix, enhancement and master to the full song, after showing a time and cost estimate.
+
+Done when:
+- Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
