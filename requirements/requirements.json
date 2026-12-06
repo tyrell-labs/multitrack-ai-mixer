@@ -1469,10 +1469,21 @@
           "commit": "fae1496",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:02:07+01:00",
+          "report_id": "e01104813d61",
+          "agent": "detect-fix3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No code changed; baseline script crashed on wrong manifest key ('file' vs 'filename'); accuracy not measured, 0.85 target not met. Needs rewrite of mixer/detect.py and full 30-session test.",
+          "commit": "1b51072",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:00:26+01:00"
+      "updated_at": "2026-12-06T18:02:07+01:00"
     },
     {
       "id": "R-016",
@@ -2441,5 +2452,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:00:26+01:00"
+  "updated_at": "2026-12-06T18:02:07+01:00"
 }

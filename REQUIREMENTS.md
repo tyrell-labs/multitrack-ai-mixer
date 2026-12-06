@@ -152,7 +152,7 @@ Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae14
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Classifier still at 0.333 (60/180); detect-fix3 assigned to rewrite mixer/detect.py to reach >=0.85.
+Latest evidence: in_progress by detect-fix3 (build), report e01104813d61, commit 1b51072: No code changed; baseline script crashed on wrong manifest key ('file' vs 'filename'); accuracy not measured, 0.85 target not met. Needs rewrite of mixer/detect.py and full 30-session test.
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
