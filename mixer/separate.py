@@ -197,10 +197,10 @@ def si_sdr(estimate: np.ndarray, reference: np.ndarray) -> float:
     residual = est - target
     num = float(np.dot(target, target))
     den = float(np.dot(residual, residual))
-    if den <= 0.0:
-        return float("inf")
     if num <= 0.0:
         return float("-inf")
+    if den <= 0.0:
+        return float("inf")
     return float(10.0 * np.log10(num / den))
 
 

@@ -94,3 +94,32 @@ Code read: `mixer/loader.py` — `InvalidAudioFileError`/`UnsupportedFormatError
 - R-014 re-confirmation is tiny-scale only (2 s/16 kHz mono; + existing pytest suite). Full mixed-format matrix (AIFF/FLAC/MP3, 24-bit, resampling) relies on the prior loader-eval verification cited in REQUIREMENTS.md, not re-run here.
 - R-030: workflow/smoke files read, not executed; local Linux-only environment in any case.
 - No product code or REQUIREMENTS.md edited; only this file added. Fixtures were in /tmp, not committed.
+
+## Errata — R-013 SI-SDR zero-check fix (appended)
+
+The R-013 verdict above ("FAIL: missing evidence") predates the separation
+pipeline. Since then `mixer/separate.py` was implemented and a test–code
+mismatch was fixed by a minimal 2-line reorder in `si_sdr()`: the
+projection-zero check (`num <= 0` → `-inf`) now runs before the
+residual-zero check (`den <= 0` → `+inf`), so a zero estimate returns
+`-inf` (rejected) rather than `+inf`, per the documented semantics
+(+inf when residual is exactly zero, -inf when projection is zero).
+Verified edges: `si_sdr(zeros, ref)` is `-inf`; `si_sdr(ref, ref)` is
+`+inf`. Only `mixer/separate.py`, `docs/separation.md` and this errata
+were touched; no tests, manifests or requirements were edited.
+
+Final green numbers (verbatim, tiny scale only — 2.0 s @ 16 kHz,
+seeds 0–2, the test suite's own scale; no larger run):
+
+```
+$ python3 -m pytest tests/test_separate.py -q
+.............                                                            [100%]
+13 passed in 12.36s
+EXIT:0
+$ python3 -m pytest -q
+..............................s..................                        [100%]
+48 passed, 1 skipped in 13.58s
+EXIT:0
+```
+
+Exit codes 0 and 0; full suite 48 passed, 1 skipped, 0 failures.

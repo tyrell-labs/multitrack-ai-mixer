@@ -122,7 +122,7 @@ Latest evidence: verified by phase1-eval (evaluate), report 5c6ae80825f9, commit
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: done by nexus (build), report afd26edc8fab, commit 65e4e2e: Builder done, deterministic labelled synth; awaits independent tester verification
+Latest evidence: done by nexus (build), report 099ce47ec83a, commit ba2e5be: Deterministic synthetic session generator previously built and checked; unchanged this wake-up.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report afd26edc8fab, commit 65e4e2e: Bui
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 2bb3a2d81835, commit 541d04c: 3/13 tests failing with diagnosed causes; sep-fix2 assigned to fix root causes and green the suite at tiny scale.
+Latest evidence: in_progress by nexus (build), report 099ce47ec83a, commit ba2e5be: 1 test failing pre-fix (SI-SDR zero-estimate ordering); 2-line fix assigned to sep-fix3, not yet run/verified in this wake-up. Synthetic-only; real free-licence songs unproven.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: verified by phase1-verify (evaluate), report ff303198bbe4, comm
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by nexus (build), report afd26edc8fab, commit 65e4e2e: Builder done, numeric reproducible descriptors; awaits independent tester verification
+Latest evidence: done by nexus (build), report 099ce47ec83a, commit ba2e5be: Numeric reference descriptors previously built and checked; unchanged this wake-up.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by pack-verify2 (build), report 32b6b12e2018, commit e4ca424: Local Linux PASS: wheel+sidecar+install+CLI verified (docs/phase1-evaluation-r030d.md, hash 08b327...). Fresh venv impossible on this host (ensurepip missing) — fallback used, not claimed as venv success. macOS/Windows native unverified, no release.
+Latest evidence: in_progress by nexus (build), report 099ce47ec83a, commit ba2e5be: Linux local wheel+SHA256+install smoke PASS (docs/phase1-evaluation-r030d.md); native macOS/Windows not verified, no release, formula url/sha256 placeholders.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
