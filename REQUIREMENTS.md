@@ -172,7 +172,7 @@ Latest evidence: done by nexus (build), report 1839f8b34b25: Descriptor values a
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only in docs/phase2-design.md; mixer/engine.py not yet built.
+Latest evidence: in_progress by nexus (build), report cab149896bea: engine-core building mixer/engine.py chains at 5s@22050 small scale
 
 ## [~] R-018 Mix balance
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -182,7 +182,7 @@ Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only; no engine code or tonal/masking measurement yet.
+Latest evidence: in_progress by nexus (build), report cab149896bea: engine-core building balance (dominant-band duck + bus ceiling) vs unity baseline
 
 ## [~] R-019 Master
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -192,7 +192,7 @@ Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only;
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only; no master render measured yet.
+Latest evidence: in_progress by nexus (build), report cab149896bea: engine-core building master to -14 LUFS ±1, TP ≤-1 dBTP
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -210,7 +210,7 @@ Done when:
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only; mixer set not yet built.
+Latest evidence: in_progress by nexus (build), report cab149896bea: queued: mixer set CLI after engine API frozen
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -254,7 +254,7 @@ Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only; mix-plan.json/md not yet generated.
+Latest evidence: in_progress by nexus (build), report cab149896bea: queued: mix-plan schema/plan after engine API frozen
 
 ## [~] R-027 Deterministic render
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -264,7 +264,7 @@ Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only;
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: in_progress by nexus (build), report 1839f8b34b25: Design only; mixer run / deterministic render not yet built.
+Latest evidence: in_progress by nexus (build), report cab149896bea: queued: mixer run deterministic render after engine API frozen
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
