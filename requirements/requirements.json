@@ -788,7 +788,8 @@
         "prompt.md",
         "spec.md"
       ],
-      "screenshot": "multitrack-ai-mixer/inputs/0dd127b5e6ef-mockup.png"
+      "screenshot": "multitrack-ai-mixer/inputs/0dd127b5e6ef-mockup.png",
+      "mockup_html": "multitrack-ai-mixer/inputs/0dd127b5e6ef-mockup.html"
     },
     {
       "id": "9bc5c8a5bbfa",
@@ -800,8 +801,9 @@
         "prompt.md",
         "spec.md"
       ],
-      "screenshot": "multitrack-ai-mixer/inputs/9bc5c8a5bbfa-mockup.png"
+      "screenshot": "multitrack-ai-mixer/inputs/9bc5c8a5bbfa-mockup.png",
+      "mockup_html": "multitrack-ai-mixer/inputs/9bc5c8a5bbfa-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T11:38:52+01:00"
+  "updated_at": "2026-12-06T11:42:53+01:00"
 }
