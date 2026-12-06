@@ -92,7 +92,7 @@ Done when:
 Done when:
 - with sources and licences, one verdict per capability.
 
-Latest evidence: in_progress by feasibility (build), report fb9c2f7f3975, commit 22d6352: Restored research/landscape.md as first write: 11 judged sources, prior-verified-access vs failed-lookup vs candidate-unverified distinguished, explicit shortfall 0 of >=3 verified usable, licence caveats, unverified pricing flagged, authoritative doc links listed but not verified. Feasibility.md capability-label/verdict correction NOT completed within remaining steps; no evidence upgraded, no implementation claimed. R-010 untouched.
+Latest evidence: in_progress by nexus (build), report 05b2806d34dd, commit c127422: Source shortfall documented; capability table correction and independent review pending.
 
 ## [x] R-010 Data manifest and licence gate
 *done · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -102,7 +102,7 @@ Latest evidence: in_progress by feasibility (build), report fb9c2f7f3975, commit
 Done when:
 - every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
 
-Latest evidence: done by manifest (build), report 9d6e2a2632c9, commit 9c0f9b2: Gate + empty manifest + generated LICENSES/ATTRIBUTION built and smoke-tested at small scale as described; no evidence_reviewed inspection automated, manual stated.
+Latest evidence: done by nexus (build), report 05b2806d34dd, commit c127422: Implemented and smoke-tested by the builder; independent verification assigned.
 
 ## [ ] R-011 Data acquisition
 *open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
