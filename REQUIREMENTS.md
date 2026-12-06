@@ -1,6 +1,6 @@
 # Requirements
 
-13 of 33 verified · 6 done, waiting for a test · 6 in progress · 8 open · 0 failed a test
+13 of 33 verified · 6 done, waiting for a test · 4 in progress · 8 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -214,25 +214,25 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set -6/+3/+6 on drums: applied exactly -6.00/+3.00/+6.00 dB (verbatim lines in summary), 0.00 dB error < 0.1 dB, exit 0 each
 
-## [~] R-022 Natural-language commands
-*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-022 Natural-language commands
+*failed · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #14] at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: code written wake 66, not yet verified
+Latest evidence: failed by verify-phase3-retry (evaluate), report 2765b91797bf: pytest collection failed; tests never ran
 
-## [~] R-023 Edits
-*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-023 Edits
+*failed · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #15] validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: code written wake 66, not yet verified
+Latest evidence: failed by verify-phase3-retry (evaluate), report 2765b91797bf: pytest collection failed; tests never ran
 
 ## [~] R-024 Profiles
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -242,7 +242,7 @@ Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: code written
 Done when:
 - (`profile.schema.json`): a new song starts from it; learned offsets per instrument class can be shown and reset.
 
-Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: code written wake 66, not yet verified
+Latest evidence: in_progress by verify-phase3-retry (evaluate), report 2765b91797bf: test_profiles.py not yet run
 
 ## [~] R-025 Album consistency report
 *in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
