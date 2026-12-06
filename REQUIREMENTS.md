@@ -1,6 +1,6 @@
 # Requirements
 
-3 of 33 verified · 7 done, waiting for a test · 3 in progress · 17 open · 3 failed a test
+3 of 33 verified · 7 done, waiting for a test · 6 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -182,7 +182,7 @@ Latest evidence: verified by evaluator-phase2 (evaluate), report 8965a961f587: p
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by engine-fix3 (build), report 8ce3a29f7894: Reproduced: disk compute_balance(dicts) returns non-zero ducking gains [-11.92,-5.25,-11.87]; [0,0,0] not reproduced. Raw-ndarray input raises AttributeError at engine.py:261. No fix made (time-boxed).
+Latest evidence: in_progress by nexus (build), report d6b5b4e0ee66, commit 6da599b: engine-fix4 assigned: compute_balance ndarray-shape fix in mixer/engine.py only; disk dict-input gains already non-zero per engine-fix3
 
 ## [~] R-019 Master
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -192,7 +192,7 @@ Latest evidence: in_progress by engine-fix3 (build), report 8ce3a29f7894: Reprod
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by engine-fix3 (build), report 8ce3a29f7894: Reproduced: master_mix unity sum LUFS -14.029/TP -1.217 (default), LUFS -10.469/TP -1.001 (target -10), no raise. Evaluator -0.72 dBTP/raise not reproduced on disk code. No fix made (time-boxed).
+Latest evidence: in_progress by nexus (build), report d6b5b4e0ee66, commit 6da599b: engine-fix4 assigned: true-peak safety margin for borderline -1.001 dBTP at target -10 LUFS
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -202,15 +202,15 @@ Latest evidence: in_progress by engine-fix3 (build), report 8ce3a29f7894: Reprod
 Done when:
 - move the result in the stated direction.
 
-## [!] R-021 Manual controls
-*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-021 Manual controls
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #13] per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: failed by evaluator-phase2 (evaluate), report 8965a961f587: Not tested: no mixer set runs in this session (step/time limit)
+Latest evidence: in_progress by nexus (build), report d6b5b4e0ee66, commit 6da599b: mixer set verified within 0.1 dB by cli-verify; run determinism still unverified, next wake
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -246,25 +246,25 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e2e: No album consistency report deliverable found in repo this wake-up
 
-## [!] R-026 Plan output
-*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-026 Plan output
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #18] `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: failed by evaluator-phase2 (evaluate), report 8965a961f587: Not tested: no mixer run / mix-plan.json schema validation / mix-plan.md Logic plugin check
+Latest evidence: in_progress by nexus (build), report d6b5b4e0ee66, commit 6da599b: mix-plan generation code present; determinism/schema re-verify deferred until engine fix lands
 
-## [!] R-027 Deterministic render
-*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-027 Deterministic render
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #19] of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: failed by evaluator-phase2 (evaluate), report 8965a961f587: Not tested: no double mixer run sha256 determinism check
+Latest evidence: in_progress by nexus (build), report d6b5b4e0ee66, commit 6da599b: mixer run determinism unverified; run_render likely crashes on compute_balance ndarray input, engine-fix4 will fix
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
