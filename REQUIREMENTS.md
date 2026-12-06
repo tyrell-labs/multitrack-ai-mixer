@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report 21f8fb2bdd4d: 28/30 in test_edits.py; test_parser_rejects_unknown pending fix-edits-last
+Latest evidence: in_progress by fix-edits-last (build), report fd734efcaf71, commit caa4fdc: Diagnosed: failure is test-local simple_parse/SPANISH_PHRASES inconsistency re 'silenciar pista'; no production parser exists and test does not import one, so no mixer-only fix can pass. Not verified.
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: in_progress by nexus (build), report 21f8fb2bdd4d: 28/30 in tes
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report 21f8fb2bdd4d: test_undo_all_exact_baseline pending fix-edits-last
+Latest evidence: in_progress by fix-edits-last (build), report fd734efcaf71, commit caa4fdc: Diagnosed: mixer/edits.py edits_to_baseline_db already returns 0.0 for exact match; failure is shadowed test-local edits_to_baseline_db returning -200 dB. Not verified.
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

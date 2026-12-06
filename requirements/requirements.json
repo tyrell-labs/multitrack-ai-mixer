@@ -3132,17 +3132,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T20:15:57+01:00",
-          "report_id": "c04f2cd5915e",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "edits.py and tests rewritten; independent verification queued via verify-edits2",
-          "commit": "55ae5d2",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T20:26:08+01:00",
           "report_id": "b526b88e7b15",
           "agent": "nexus",
@@ -3350,10 +3339,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:06:11+01:00",
+          "report_id": "fd734efcaf71",
+          "agent": "fix-edits-last",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Diagnosed: failure is test-local simple_parse/SPANISH_PHRASES inconsistency re 'silenciar pista'; no production parser exists and test does not import one, so no mixer-only fix can pass. Not verified.",
+          "commit": "caa4fdc",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T22:40:32+01:00"
+      "updated_at": "2026-12-06T23:06:11+01:00"
     },
     {
       "id": "R-023",
@@ -3373,17 +3373,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:15:57+01:00",
-          "report_id": "c04f2cd5915e",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "edits.py and tests rewritten; independent verification queued via verify-edits2",
-          "commit": "55ae5d2",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:26:08+01:00",
           "report_id": "b526b88e7b15",
@@ -3592,10 +3581,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:06:11+01:00",
+          "report_id": "fd734efcaf71",
+          "agent": "fix-edits-last",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Diagnosed: mixer/edits.py edits_to_baseline_db already returns 0.0 for exact match; failure is shadowed test-local edits_to_baseline_db returning -200 dB. Not verified.",
+          "commit": "caa4fdc",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T22:40:32+01:00"
+      "updated_at": "2026-12-06T23:06:11+01:00"
     },
     {
       "id": "R-024",
@@ -5558,5 +5558,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T22:40:32+01:00"
+  "updated_at": "2026-12-06T23:06:11+01:00"
 }
