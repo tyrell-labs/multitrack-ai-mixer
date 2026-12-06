@@ -1,0 +1,147 @@
+# Package — R-030 first saved increment.
+#
+# What this workflow does (on every push + manual dispatch):
+#   native Linux / macOS / Windows matrix -> build a universal wheel ->
+#   wrap it in a per-platform bundle (with a README stating there is no
+#   standalone binary) -> generate SHA-256 checksum sidecars ->
+#   install the wheel into a FRESH venv -> run the installed `mixer --help`
+#   entry point and a tiny Python/tempfile smoke (synth 2 s @ 22050 Hz)
+#   -> upload the bundle + wheel + checksums as workflow artifacts.
+#
+# What it deliberately does NOT do (follow-ups, do not add here yet):
+#   - no publish / no release / no tag / no PyPI or GitHub Release upload
+#   - no permanent download URL
+#   - no Homebrew formula (follow-up)
+#   - no claim of a standalone/native binary: the mixer wheel is a
+#     `py3-none-any` (universal) wheel because the package is pure Python
+#     + numpy; "platform-tagged" here means the *bundle* filename carries
+#     the runner OS tag, not a compiled binary per OS.
+#
+# The three OS legs are CONFIGURED jobs below. Each leg must actually run
+# on its native runner to count as evidence; a green Linux leg does not
+# prove macOS/Windows. Native CI evidence is a follow-up after this file
+# is saved and the Linux-equivalent smoke is run locally (see summary).
+
+name: Package
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  package:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Build universal wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel --outdir dist
+          ls -la dist
+
+      - name: Wrap wheel in per-platform bundle
+        run: |
+          python - <<'PY'
+          import glob, os, platform, zipfile
+          from pathlib import Path
+          wheels = sorted(glob.glob("dist/*.whl"))
+          assert wheels, "no wheel built in dist/"
+          wheel = Path(wheels[0])
+          os_tag = os.environ.get("RUNNER_OS", platform.system()).lower()
+          bundle = Path(f"dist/mixer-{os_tag}-py{platform.python_version()}-bundle.zip")
+          readme = (
+              "multitrack-ai-mixer — per-platform bundle (R-030 first increment)\n"
+              "\n"
+              "Contents: the universal mixer wheel (py3-none-any) built on\n"
+              f"{os_tag} / Python {platform.python_version()}.\n"
+              "\n"
+              "There is NO standalone binary in this bundle. Install the wheel\n"
+              "into a Python >=3.9 environment (numpy is the only runtime\n"
+              "dependency), then run `mixer --help` or `python -m mixer --help`.\n"
+              "Homebrew formula and native-binary releases are follow-ups.\n"
+          )
+          with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as z:
+              z.write(wheel, arcname=wheel.name)
+              z.writestr("BUNDLE-README.txt", readme)
+          print("bundle:", bundle, bundle.stat().st_size, "bytes")
+          print("wheel :", wheel, wheel.stat().st_size, "bytes")
+          PY
+
+      - name: Generate SHA-256 checksum sidecars
+        run: |
+          python - <<'PY'
+          import hashlib, glob
+          from pathlib import Path
+          files = sorted(glob.glob("dist/*.whl") + glob.glob("dist/*.zip"))
+          assert files, "nothing to checksum in dist/"
+          for f in files:
+              h = hashlib.sha256(Path(f).read_bytes()).hexdigest()
+              sidecar = f"{f}.sha256"
+              Path(sidecar).write_text(f"{h}  {Path(f).name}\n")
+              print(sidecar, h)
+          PY
+          ls -la dist
+
+      - name: Install wheel into clean env and smoke it
+        run: |
+          python - <<'PY'
+          import subprocess, sys, tempfile
+          from pathlib import Path
+          wheels = sorted(Path("dist").glob("*.whl"))
+          assert wheels, "no wheel to install"
+          wheel = wheels[0]
+          with tempfile.TemporaryDirectory() as tmp:
+              venv = Path(tmp) / "smoke-env"
+              subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
+              venv_python = venv / ("Scripts" if sys.platform == "win32" else "bin") / (
+                  "python.exe" if sys.platform == "win32" else "python"
+              )
+              assert venv_python.exists(), f"venv python missing: {venv_python}"
+              subprocess.run([str(venv_python), "-m", "pip", "install", "--no-cache-dir", str(wheel)], check=True)
+              # Installed entry point: mixer (mixer.exe on Windows), next to venv python.
+              mixer_entry = venv_python.parent / ("mixer.exe" if sys.platform == "win32" else "mixer")
+              assert mixer_entry.exists(), f"mixer entry point missing: {mixer_entry}"
+              subprocess.run([str(mixer_entry), "--help"], check=True)
+              out = Path(tmp) / "session"
+              subprocess.run(
+                  [str(venv_python), "-m", "mixer", "synth", "--seed", "1",
+                   "--duration", "2", "--sr", "22050", "--out", str(out)],
+                  check=True,
+              )
+              wavs = sorted(out.glob("*.wav"))
+              assert wavs, "synth produced no wav files"
+              subprocess.run([str(venv_python), "-m", "mixer", "info", str(wavs[0])], check=True)
+              print(f"smoke OK: {len(wavs)} wavs, {wavs[0].name}")
+          PY
+
+      - name: Upload bundle, wheel and checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: mixer-${{ matrix.os }}-py${{ matrix.python }}-bundle
+          path: |
+            dist/*.whl
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
+          retention-days: 30

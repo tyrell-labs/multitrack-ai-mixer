@@ -666,10 +666,21 @@
           "commit": "fbd7151",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:57:45+01:00",
+          "report_id": "fe6ea764db58",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Existing mocked fetch evidence does not demonstrate acquisition of a real allowed item; one exact candidate assigned for licence review.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:57:23+01:00"
+      "updated_at": "2026-12-06T17:57:45+01:00"
     },
     {
       "id": "R-012",
@@ -963,10 +974,21 @@
           "commit": "d697d29",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:57:45+01:00",
+          "report_id": "fe6ea764db58",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No verified recording or separation metrics yet; candidate research includes availability of matching clean stems.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:55:48+01:00"
+      "updated_at": "2026-12-06T17:57:45+01:00"
     },
     {
       "id": "R-014",
@@ -1952,10 +1974,21 @@
           "commit": "fbd7151",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:57:45+01:00",
+          "report_id": "fe6ea764db58",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Native matrix, install smoke and checksum artifacts assigned; Homebrew and actual three-platform evidence still outstanding.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:57:23+01:00"
+      "updated_at": "2026-12-06T17:57:45+01:00"
     },
     {
       "id": "R-031",
@@ -2243,5 +2276,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:57:23+01:00"
+  "updated_at": "2026-12-06T17:57:45+01:00"
 }

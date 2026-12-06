@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: unchanged: acquire tests pass on mocked fixtures, manifest 0 fetched items
+Latest evidence: in_progress by nexus (build), report fe6ea764db58: Existing mocked fetch evidence does not demonstrate acquisition of a real allowed item; one exact candidate assigned for licence review.
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd71
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: Honestly recorded as not yet feasible: no verified licensed free songs found, no separation run done.
+Latest evidence: in_progress by nexus (build), report fe6ea764db58: No verified recording or separation metrics yet; candidate research includes availability of matching clean stems.
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: unchanged: packaging/CI smoke not yet confirmed at full scale
+Latest evidence: in_progress by nexus (build), report fe6ea764db58: Native matrix, install smoke and checksum artifacts assigned; Homebrew and actual three-platform evidence still outstanding.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
