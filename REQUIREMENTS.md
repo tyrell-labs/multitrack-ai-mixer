@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 2bb3a2d81835, commit 541d04c: Formula/matrix/README present statically; local wheel+SHA256+venv smoke missing; pack-verify2 assigned to produce evidence.
+Latest evidence: in_progress by pack-verify2 (build), report 32b6b12e2018, commit e4ca424: Local Linux PASS: wheel+sidecar+install+CLI verified (docs/phase1-evaluation-r030d.md, hash 08b327...). Fresh venv impossible on this host (ensurepip missing) — fallback used, not claimed as venv success. macOS/Windows native unverified, no release.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
