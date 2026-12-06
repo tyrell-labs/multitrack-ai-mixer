@@ -1,6 +1,6 @@
 # Requirements
 
-16 of 33 verified · 6 done, waiting for a test · 5 in progress · 6 open · 0 failed a test
+16 of 33 verified · 6 done, waiting for a test · 2 in progress · 6 open · 3 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -194,15 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [~] R-020 Reference and prompt targeting
-*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-020 Reference and prompt targeting
+*failed · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report af85404d3e3d, commit 4741e5e: Verify-phase3 agent dispatched to locate and test targeting implementation and a small held-out directional check.
+Latest evidence: failed by verify-phase3 (evaluate), report 3db67ab6ec31: Not tested: mixer/targeting.py and test_r020.py read partially; targeting tests and held-out directional-movement check not executed, so direction not verified.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -244,15 +244,15 @@ Done when:
 
 Latest evidence: verified by verify-edits-025 (evaluate), report 037eaddf93a8: PASS spot-check: test_profiles 19/19 exit 0 incl test_show_output+test_reset, no regression
 
-## [~] R-025 Album consistency report
-*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-025 Album consistency report
+*failed · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #17] loudness spread and tonal distance across songs.
 
 Done when:
 - loudness spread and tonal distance across songs.
 
-Latest evidence: in_progress by nexus (build), report af85404d3e3d, commit 4741e5e: Builder reported done; verify-phase3 agent dispatched to independently run tests/test_consistency.py and report spread/distances.
+Latest evidence: failed by verify-phase3 (evaluate), report 3db67ab6ec31: Not tested: tests/test_consistency.py read but pytest/plain-script runs not executed; loudness spread, tonal distance, JSON-serializable and single-song edge case not measured in this run.
 
 ## [✓] R-026 Plan output
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -372,15 +372,15 @@ Done when:
 
 Latest evidence: verified by verify-excerpts (evaluate), report 8a57b603bc2f, commit 612ba48: LUFS -13.977 vs -14 target (0.023 dB diff); true_peak -3.110 dBTP; per-excerpt LUFS diff <= 0.092 dB; spectral distance <= 0.000000
 
-## [~] R-039 Rough mix as intent
-*in_progress · must · phase 3 · version 1 · from mockup 2e2d00f78154*
+## [!] R-039 Rough mix as intent
+*failed · must · phase 3 · version 1 · from mockup 2e2d00f78154*
 
 [spec #31] An optional stereo rough mix of the same song (made by the user in Logic) is analysed as a target and used to estimate each stem's starting level and pan; its weight against reference and prompt is adjustable from 0 to 100%.
 
 Done when:
 - On test songs whose rough mix is a known mix of the stems, estimated levels are within 1.5 dB and pan within 10% of the true values; at weight 100% the result is closer to the rough mix than the baseline is.
 
-Latest evidence: in_progress by nexus (build), report af85404d3e3d, commit 4741e5e: Builder reported fix verified: gain/pan errors 0.0 dB/0.0 pan, blend distances correct, both entry points exit 0 at 3 stems 5s@22050Hz seed42. Independent verify-phase3 agent dispatched to confirm.
+Latest evidence: failed by verify-phase3 (evaluate), report 3db67ab6ec31: Not tested: tests/test_roughmix.py read but pytest/plain-script runs not executed; level/pan errors and weight-100% closeness not measured.
 
 ## [~] R-040 Detect pre-processed tracks
 *in_progress · should · phase 3 · version 1 · from mockup 2e2d00f78154*

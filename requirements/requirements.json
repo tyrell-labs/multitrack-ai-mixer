@@ -2693,7 +2693,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2702,17 +2702,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:35:49+01:00",
-          "report_id": "6f93c9f1c676",
-          "agent": "verify-profiles-targeting",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "test_r020.py has API mismatch - calls reference_descriptors with 2 args but function takes 1; test cannot run to verify targeting",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:44:19+01:00",
           "report_id": "901492c3213b",
@@ -2921,10 +2910,21 @@
           "commit": "4741e5e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T00:13:24+01:00",
+          "report_id": "3db67ab6ec31",
+          "agent": "verify-phase3",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not tested: mixer/targeting.py and test_r020.py read partially; targeting tests and held-out directional-movement check not executed, so direction not verified.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T00:11:39+01:00"
+      "updated_at": "2026-12-07T00:13:24+01:00"
     },
     {
       "id": "R-021",
@@ -3727,7 +3727,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -3856,10 +3856,21 @@
           "commit": "4741e5e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T00:13:24+01:00",
+          "report_id": "3db67ab6ec31",
+          "agent": "verify-phase3",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not tested: tests/test_consistency.py read but pytest/plain-script runs not executed; loudness spread, tonal distance, JSON-serializable and single-song edge case not measured in this run.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T00:11:39+01:00"
+      "updated_at": "2026-12-07T00:13:24+01:00"
     },
     {
       "id": "R-026",
@@ -5459,7 +5470,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -5522,10 +5533,21 @@
           "commit": "4741e5e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T00:13:24+01:00",
+          "report_id": "3db67ab6ec31",
+          "agent": "verify-phase3",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not tested: tests/test_roughmix.py read but pytest/plain-script runs not executed; level/pan errors and weight-100% closeness not measured.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T00:11:39+01:00"
+      "updated_at": "2026-12-07T00:13:24+01:00"
     },
     {
       "id": "R-040",
@@ -5747,5 +5769,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T00:11:39+01:00"
+  "updated_at": "2026-12-07T00:13:24+01:00"
 }
