@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 7 done, waiting for a test · 7 in progress · 17 open · 0 failed a test
+5 of 33 verified · 7 done, waiting for a test · 4 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -202,15 +202,15 @@ Latest evidence: in_progress by nexus (build), report 267132ec9d4c: Re-verificat
 Done when:
 - move the result in the stated direction.
 
-## [~] R-021 Manual controls
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-021 Manual controls
+*verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #13] per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: in_progress by nexus (build), report 267132ec9d4c: Re-verification assigned (evaluator-cli)
+Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set -6/+3/+6 on drums: applied exactly -6.00/+3.00/+6.00 dB (verbatim lines in summary), 0.00 dB error < 0.1 dB, exit 0 each
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -246,25 +246,25 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e2e: No album consistency report deliverable found in repo this wake-up
 
-## [~] R-026 Plan output
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-026 Plan output
+*verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #18] `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: in_progress by nexus (build), report 267132ec9d4c: Re-verification assigned (evaluator-cli)
+Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: validate_mix_plan(run1/mix-plan.json) -> VALID (no exception, returned dict); mix-plan.md exists, grep -c Channel EQ=25 Compressor=6 Limiter=1, Logic stock steps present
 
-## [~] R-027 Deterministic render
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-027 Deterministic render
+*verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #19] of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: in_progress by nexus (build), report 267132ec9d4c: Re-verification assigned, double-run sha256 determinism
+Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
