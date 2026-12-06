@@ -167,7 +167,7 @@ can be called fully verified.
 - All numbers in §3 are for **synthetic labelled mixtures only**: six
   programmatically generated stems (`mixer.synth.generate_session`) summed into
   a mono mixture. They say nothing about real recordings.
-- Per `DECISIONS.md`, R-013's done-when is "for free-licence songs, tagged
+- Per `../DECISIONS.md` (repo-root `DECISIONS.md`; there is no `docs/DECISIONS.md`), R-013's done-when is "for free-licence songs, tagged
   'separated', with quality numbers", but `data/manifest.json` has **zero
   items and zero admitted audio** (human evidence review required, not done):
   there is currently **no licensed real song to separate**. Real free-licence

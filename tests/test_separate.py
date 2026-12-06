@@ -4,7 +4,7 @@ Tiny scale on purpose: 2.0 s @ 16 kHz, seeds 0-2, six synthetic stems from
 :func:`mixer.synth.generate_session`, mixture = sum of the mono (ch 0) stems.
 
 Honesty: these are *synthetic labelled* mixtures. Passing here says nothing
-about real free-licence songs, which remain open per docs/DECISIONS.md.
+about real free-licence songs, which remain open per DECISIONS.md.
 """
 from __future__ import annotations
 
@@ -82,9 +82,19 @@ def test_si_sdr_perfect_is_large_and_scale_invariant():
     rng = np.random.default_rng(0)
     ref = rng.standard_normal(8000)
     perfect = si_sdr(ref, ref)
-    assert perfect == math.inf  # exactly zero residual -> +inf
+    # +inf only when the floating-point residual is exactly zero; scaled
+    # copies (esp. 1e-3) can leave a tiny finite residual, so require >200 dB
+    # (which +inf also satisfies). si_sdr math semantics unchanged.
+    assert perfect > 200.0
     for g in (0.5, 2.0, -3.0, 1e-3):
-        assert si_sdr(g * ref, ref) == math.inf  # scale-invariant
+        assert si_sdr(g * ref, ref) > 200.0  # scale-invariant (inf allowed)
+    # Scale-invariance with tolerance on a noisy (finite-SDR) estimate:
+    # scaling estimate by g must not change the score.
+    noise_rng = np.random.default_rng(1)
+    noisy = ref + 1e-3 * noise_rng.standard_normal(ref.size)
+    base = si_sdr(noisy, ref)
+    for g in (0.5, 2.0, -3.0, 1e-3, 100.0):
+        assert np.isclose(si_sdr(g * noisy, ref), base, rtol=1e-9, atol=1e-9)
     # a nonzero, non-collinear perturbation is finite and large
     tiny = si_sdr(ref + 1e-9 * np.roll(ref, 1), ref)
     assert 100.0 < tiny < math.inf
@@ -126,13 +136,43 @@ def test_filterbank_is_partition_of_unity():
 
 
 def test_filterbank_centres_are_geometric():
+    """Band centres are geometric (equal-ratio), from separate.py defaults.
+
+    Root cause of the old failure: raw argmax peak-picking on filterbank
+    rows cannot recover the centres for the two edge bands — DC is forced
+    to band 0 and Nyquist truncates band N-1, so those Gaussians are
+    monotonic and their argmax lands on DC/Nyquist, not on the centre.
+    This test therefore (a) checks the production centres themselves are
+    exactly geomspace(f_min_ratio*sr, f_max_ratio*sr), (b) checks interior
+    rows peak within one FFT bin of their centre, (c) checks the edge rows
+    are monotonic as expected, and (d) checks nearest-bin centres are
+    geometric within bin-resolution tolerance.
+    """
+    import mixer.separate as sep
+
+    expected = np.geomspace(
+        sep.DEFAULT_F_MIN_RATIO * SR, sep.DEFAULT_F_MAX_RATIO * SR, N_STEMS
+    )
+    centres = sep._centres(
+        N_STEMS, SR, sep.DEFAULT_F_MIN_RATIO, sep.DEFAULT_F_MAX_RATIO
+    )
+    assert np.allclose(centres, expected, rtol=1e-12)
+    ratios = centres[1:] / centres[:-1]
+    assert np.allclose(ratios, ratios[0], rtol=1e-12)  # real geometric spacing
+    assert ratios[0] > 1.0
+
     fb = log_frequency_filterbank(N_STEMS, SR)
-    pos = np.fft.rfftfreq(1024, d=1.0 / SR)[1:]  # skip DC (assigned to band 0)
-    peaks = np.array([pos[np.argmax(row[1:])] for row in fb])
-    assert np.all(np.diff(peaks) > 0)
-    ratios = peaks[1:] / peaks[:-1]
-    assert np.allclose(ratios, ratios[0], rtol=0.35)
-    assert np.all(ratios > 1.0)
+    freqs = np.fft.rfftfreq(sep.DEFAULT_N_FFT, d=1.0 / SR)
+    bin_hz = freqs[1] - freqs[0]
+    for i in range(1, N_STEMS - 1):  # interior bands: peak near centre
+        peak = freqs[int(np.argmax(fb[i]))]
+        assert abs(peak - expected[i]) <= bin_hz + 1e-9
+    assert np.all(np.diff(fb[0]) <= 1e-12)   # lowest band: DC-truncated, monotone
+    assert np.all(np.diff(fb[-1]) >= -1e-12)  # highest band: Nyquist-truncated
+    nearest = np.array(
+        [freqs[int(np.argmin(np.abs(freqs - c)))] for c in expected]
+    )
+    assert np.allclose(nearest, expected, rtol=0.05)  # bin quantisation only
 
 
 # --------------------------------------------------------------------------- #
@@ -184,6 +224,13 @@ def test_value_errors(sessions):
         separate_mixture(mix, sr=SR, n_stems=0)
     with pytest.raises(ValueError):
         separate_mixture(mix, sr=SR, n_stems=6.5)
+    with pytest.raises(ValueError):
+        separate_mixture(mix, sr=SR, n_stems=True)  # bool is not a stem count
+    with pytest.raises(ValueError):
+        separate_mixture(mix, sr=SR, n_stems="6")  # strings are rejected
+    # Documented: int-like float 6.0 is accepted and coerced to int 6.
+    res = separate_mixture(mix, sr=SR, n_stems=6.0)
+    assert res["n_stems"] == 6
     with pytest.raises(ValueError):
         separate_mixture(mix, sr=0, n_stems=6)
     with pytest.raises(ValueError):

@@ -15,7 +15,7 @@ Quality is measured with :func:`si_sdr` (scale-invariant SDR, dB) against known
 ground truth. **Synthetic-mixture SI-SDR is not real-song ground truth**: the
 numbers you get here come from labelled synthetic stems
 (:mod:`mixer.synth`), not from free-licence songs. Real-song separation is out
-of scope for this module (see docs/separation.md and docs/DECISIONS.md).
+of scope for this module (see docs/separation.md and DECISIONS.md).
 
 Dependencies: numpy + stdlib only.
 """
@@ -211,8 +211,30 @@ def _freqs(sr: int, n_fft: int) -> np.ndarray:
     return np.fft.rfftfreq(n_fft, d=1.0 / sr)
 
 
+
+def _coerce_n_stems(value) -> int:
+    """Validate/coerce ``n_stems``.
+
+    Accepted: ``int`` (incl. numpy integers) and int-like floats such as
+    ``6.0`` (documented, coerced to ``int``). Rejected with ``ValueError``:
+    ``bool`` (a subclass of ``int`` but not a stem count), floats with a
+    fractional part (e.g. ``6.5`` — previously silently truncated by
+    ``int()``), strings and other types.
+    """
+    if isinstance(value, bool):
+        raise ValueError(f"n_stems must be an integer, got bool {value!r}")
+    if isinstance(value, (int, np.integer)):
+        return int(value)
+    if isinstance(value, (float, np.floating)) and float(value).is_integer():
+        return int(value)
+    raise ValueError(
+        f"n_stems must be an integer (or int-like float such as 6.0), got {value!r}"
+    )
+
+
 def _centres(n_stems: int, sr: int, f_min_ratio: float, f_max_ratio: float) -> np.ndarray:
     """Geometric (equal-ratio) band centres in Hz, ``n_stems`` of them."""
+    n_stems = _coerce_n_stems(n_stems)
     if n_stems < 1:
         raise ValueError(f"n_stems must be >= 1, got {n_stems}")
     nyq = sr / 2.0
@@ -265,7 +287,7 @@ def log_frequency_filterbank(n_stems: int, sr: int, n_fft: int = DEFAULT_N_FFT,
     """
     sr = int(sr)
     n_fft = int(n_fft)
-    n_stems = int(n_stems)
+    n_stems = _coerce_n_stems(n_stems)
     if sr <= 0:
         raise ValueError(f"sr must be a positive int, got {sr}")
     if n_fft < 2 or n_fft % 2 != 0:
@@ -309,6 +331,8 @@ def separate_mixture(mixture: np.ndarray, sr: int, n_stems: int = 6, *,
         Sample rate in Hz.
     n_stems : int
         Number of estimates (>= 1; ``6`` matches :data:`mixer.synth.INSTRUMENTS`).
+        Int-like floats (e.g. ``6.0``) are accepted and coerced; ``bool`` and
+        fractional floats (e.g. ``6.5``) raise ``ValueError``.
     n_fft, hop, sigma_octaves, f_min_ratio, f_max_ratio :
         Filterbank / STFT parameters (frozen defaults).
     references : sequence of array_like, optional
@@ -341,7 +365,7 @@ def separate_mixture(mixture: np.ndarray, sr: int, n_stems: int = 6, *,
         raise ValueError(
             f"mixture too short for n_fft={n_fft}: got {sig.size} samples "
             f"({sig.size / sr:.3f} s)")
-    n_stems = int(n_stems)
+    n_stems = _coerce_n_stems(n_stems)
     filterbank = log_frequency_filterbank(
         n_stems, sr, n_fft=n_fft, sigma_octaves=sigma_octaves,
         f_min_ratio=f_min_ratio, f_max_ratio=f_max_ratio)
