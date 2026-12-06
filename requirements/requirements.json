@@ -526,7 +526,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -535,17 +535,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:54:13+01:00",
-          "report_id": "cc62899a8622",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Previously fixed and green (tests/test_acquire.py 20 passed by data-hunt); final verification deferred to independent evaluate after R-012/014/015/016 land.",
-          "commit": "0ba597e",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:55:48+01:00",
           "report_id": "03c0c86fc87d",
@@ -754,10 +743,21 @@
           "commit": "ec43c78",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:34:01+01:00",
+          "report_id": "e7ed3f7b7d99",
+          "agent": "verify-phase2",
+          "role": "evaluate",
+          "status": "done",
+          "note": "pytest batch: 53 passed, 1 skipped overall",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:32:50+01:00"
+      "updated_at": "2026-12-06T19:34:01+01:00"
     },
     {
       "id": "R-012",
@@ -768,7 +768,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -777,17 +777,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:53:04+01:00",
-          "report_id": "0eb41dbcae2d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "synth-core assigned to fix tests/test_synth.py mismatches vs phase1-contract §3 and run pytest; awaiting result",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:53:51+01:00",
           "report_id": "d2c4fd0daade",
@@ -996,10 +985,21 @@
           "commit": "ec43c78",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:34:01+01:00",
+          "report_id": "e7ed3f7b7d99",
+          "agent": "verify-phase2",
+          "role": "evaluate",
+          "status": "done",
+          "note": "pytest batch: 53 passed, 1 skipped overall",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:32:50+01:00"
+      "updated_at": "2026-12-06T19:34:01+01:00"
     },
     {
       "id": "R-013",
@@ -1019,17 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:10:08+01:00",
-          "report_id": "53ec22e0b9ce",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Separation pipeline not evidenced this wake-up",
-          "commit": "f988194",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:10:44+01:00",
           "report_id": "53206f7931d5",
@@ -1238,10 +1227,21 @@
           "commit": "ec43c78",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:34:01+01:00",
+          "report_id": "e7ed3f7b7d99",
+          "agent": "verify-phase2",
+          "role": "evaluate",
+          "status": "in_progress",
+          "note": "test_separate.py not in rerun list this run",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:32:50+01:00"
+      "updated_at": "2026-12-06T19:34:01+01:00"
     },
     {
       "id": "R-014",
@@ -1252,7 +1252,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -1261,17 +1261,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:51:46+01:00",
-          "report_id": "06503c0fc2bd",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "synth-core loader test fix",
-          "commit": "46f445d",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:53:04+01:00",
           "report_id": "0eb41dbcae2d",
@@ -1480,10 +1469,21 @@
           "commit": "ec43c78",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:34:01+01:00",
+          "report_id": "e7ed3f7b7d99",
+          "agent": "verify-phase2",
+          "role": "evaluate",
+          "status": "done",
+          "note": "pytest batch: 53 passed, 1 skipped overall",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:32:50+01:00"
+      "updated_at": "2026-12-06T19:34:01+01:00"
     },
     {
       "id": "R-015",
@@ -1494,7 +1494,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -1503,17 +1503,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:55:14+01:00",
-          "report_id": "c132088a18d9",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Confirmed test_detect stem[file] vs filename mismatch; 30-session accuracy not run.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:55:48+01:00",
           "report_id": "03c0c86fc87d",
@@ -1722,10 +1711,21 @@
           "commit": "ec43c78",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:34:01+01:00",
+          "report_id": "e7ed3f7b7d99",
+          "agent": "verify-phase2",
+          "role": "evaluate",
+          "status": "done",
+          "note": "pytest batch: 53 passed, 1 skipped overall",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:32:50+01:00"
+      "updated_at": "2026-12-06T19:34:01+01:00"
     },
     {
       "id": "R-016",
@@ -1736,7 +1736,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -1745,17 +1745,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:55:48+01:00",
-          "report_id": "03c0c86fc87d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "tests/test_descriptors.py key/tolerance/StemData alignment not verified; contract §5 reproducibility not confirmed green.",
-          "commit": "d697d29",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:57:23+01:00",
           "report_id": "6bc69cbb9b7a",
@@ -1964,10 +1953,21 @@
           "commit": "ec43c78",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:34:01+01:00",
+          "report_id": "e7ed3f7b7d99",
+          "agent": "verify-phase2",
+          "role": "evaluate",
+          "status": "done",
+          "note": "pytest batch: 53 passed, 1 skipped overall",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:32:50+01:00"
+      "updated_at": "2026-12-06T19:34:01+01:00"
     },
     {
       "id": "R-017",
@@ -3928,7 +3928,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -4112,10 +4112,21 @@
           "commit": "ec43c78",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:34:01+01:00",
+          "report_id": "e7ed3f7b7d99",
+          "agent": "verify-phase2",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Independent probe not completed; only pytest suite (incl. test_excerpts) passed",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:32:50+01:00"
+      "updated_at": "2026-12-06T19:34:01+01:00"
     },
     {
       "id": "R-037",
@@ -4126,7 +4137,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -4310,10 +4321,21 @@
           "commit": "ec43c78",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:34:01+01:00",
+          "report_id": "e7ed3f7b7d99",
+          "agent": "verify-phase2",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Wall-time ratio and grep not independently rerun in probe; suite passed",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:32:50+01:00"
+      "updated_at": "2026-12-06T19:34:01+01:00"
     },
     {
       "id": "R-038",
@@ -4324,7 +4346,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -4508,10 +4530,21 @@
           "commit": "ec43c78",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:34:01+01:00",
+          "report_id": "e7ed3f7b7d99",
+          "agent": "verify-phase2",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Per-excerpt LUFS/spectral parity and true_peak_db not independently recomputed",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:32:50+01:00"
+      "updated_at": "2026-12-06T19:34:01+01:00"
     },
     {
       "id": "R-039",
@@ -4709,5 +4742,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:32:50+01:00"
+  "updated_at": "2026-12-06T19:34:01+01:00"
 }

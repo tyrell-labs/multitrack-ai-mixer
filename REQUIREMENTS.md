@@ -1,6 +1,6 @@
 # Requirements
 
-10 of 33 verified · 1 done, waiting for a test · 12 in progress · 10 open · 0 failed a test
+10 of 33 verified · 6 done, waiting for a test · 4 in progress · 10 open · 3 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -104,25 +104,25 @@ Done when:
 
 Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
-## [~] R-011 Data acquisition
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-011 Data acquisition
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun acquisition tests
+Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest batch: 53 passed, 1 skipped overall
 
-## [~] R-012 Synthetic session generator
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-012 Synthetic session generator
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #4] deterministic, labelled stems, small default scale.
 
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun synth/generator tests
+Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest batch: 53 passed, 1 skipped overall
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,37 +132,37 @@ Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun separation tests
+Latest evidence: in_progress by verify-phase2 (evaluate), report e7ed3f7b7d99: test_separate.py not in rerun list this run
 
-## [~] R-014 Stem loader
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-014 Stem loader
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #6] mixed formats and rates, clear error naming the bad file.
 
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun loader tests
+Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest batch: 53 passed, 1 skipped overall
 
-## [~] R-015 Instrument detection
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-015 Instrument detection
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #7] at least 85% correct on labelled test sessions.
 
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun detection accuracy tests
+Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest batch: 53 passed, 1 skipped overall
 
-## [~] R-016 Reference descriptors
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-016 Reference descriptors
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun descriptor tests
+Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest batch: 53 passed, 1 skipped overall
 
 ## [✓] R-017 Per-track chains
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,35 +338,35 @@ Done when:
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-## [~] R-036 Excerpt selection
-*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [!] R-036 Excerpt selection
+*failed · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #28] The tool picks 3 to 5 representative excerpts of 10 to 20 s (different sections, loudest and quietest parts); the user can move, resize, add or remove them.
 
 Done when:
 - On test songs the picks cover at least 3 different sections; edits to the list are kept.
 
-Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 for independent verification (>=3 sections, list edits kept)
+Latest evidence: failed by verify-phase2 (evaluate), report e7ed3f7b7d99: Independent probe not completed; only pytest suite (incl. test_excerpts) passed
 
-## [~] R-037 Iterate on excerpts
-*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [!] R-037 Iterate on excerpts
+*failed · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #29] All edits, re-runs and enhancement work on the excerpts only, with the time and cost of each iteration shown and what was saved versus the full song.
 
 Done when:
 - A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
 
-Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2: timing <25% and no cloud audio outside excerpts
+Latest evidence: failed by verify-phase2 (evaluate), report e7ed3f7b7d99: Wall-time ratio and grep not independently rerun in probe; suite passed
 
-## [~] R-038 Approve and apply to the whole song
-*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [!] R-038 Approve and apply to the whole song
+*failed · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #30] One action applies the approved chains, mix, enhancement and master to the full song, after showing a time and cost estimate.
 
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
-Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Builder fix reported done; assigned verify-phase2 to recompute parity <=0.5dB/<=0.1 spectral and true peak (builder noted +1.40 dBTP at -14 LUFS)
+Latest evidence: failed by verify-phase2 (evaluate), report e7ed3f7b7d99: Per-excerpt LUFS/spectral parity and true_peak_db not independently recomputed
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
