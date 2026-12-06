@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T21:18:04+01:00",
-          "report_id": "7abca6438c89",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "targeting.py bugs assigned to fix-phase3; awaiting test run",
-          "commit": "7f0972a",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T21:20:51+01:00",
           "report_id": "6797177ac6f7",
           "agent": "fix-phase3",
@@ -2921,10 +2910,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T00:45:24+01:00",
+          "report_id": "1e5b2dd69758",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Centroid prompt does not move (3072.78->3072.78Hz); fix-r020b dispatched with measured hypotheses, gate test_r020.py + pytest. Not yet verified.",
+          "commit": "e48e9be",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T00:38:29+01:00"
+      "updated_at": "2026-12-07T00:45:24+01:00"
     },
     {
       "id": "R-021",
@@ -5687,10 +5687,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T00:45:24+01:00",
+          "report_id": "1e5b2dd69758",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Detector saturates at 0.889 on dry after 3 failed attempts; fix-r040b dispatched with abandoned voting, max-of-three ramps tuned on pooled fixture. Not yet verified.",
+          "commit": "e48e9be",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T00:33:41+01:00"
+      "updated_at": "2026-12-07T00:45:24+01:00"
     },
     {
       "id": "R-041",
@@ -5846,5 +5857,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T00:44:25+01:00"
+  "updated_at": "2026-12-07T00:45:24+01:00"
 }

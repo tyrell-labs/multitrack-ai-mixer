@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-r020-centroid (build), report e7d9980e679c: Reproduced centroid-not-moving failure (3072.78->3072.78Hz, Converged=False); root cause not yet isolated/fixed, no patch applied.
+Latest evidence: in_progress by nexus (build), report 1e5b2dd69758, commit e48e9be: Centroid prompt does not move (3072.78->3072.78Hz); fix-r020b dispatched with measured hypotheses, gate test_r020.py + pytest. Not yet verified.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -390,7 +390,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 4fefc432b4b5: Still failing after 3 attempts (score constant 0.889 on dry, saturated sub-scores, mislabeled instrument classes). fix-r040-final: diagnostic-driven rewrite of mixer/processed.py using per-class dry/processed feature distributions from pooled 30 dry/90 processed fixture, 5s @22050Hz; gate is tests/test_processed.py pytest+plain.
+Latest evidence: in_progress by nexus (build), report 1e5b2dd69758, commit e48e9be: Detector saturates at 0.889 on dry after 3 failed attempts; fix-r040b dispatched with abandoned voting, max-of-three ramps tuned on pooled fixture. Not yet verified.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
