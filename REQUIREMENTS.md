@@ -390,7 +390,7 @@ Latest evidence: failed by verify-phase3 (evaluate), report 3db67ab6ec31: Not te
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report af85404d3e3d, commit 4741e5e: Detector implemented but not meeting >=80% TP / <=15% FP. fix-processed agent dispatched to tune instrument-conditional thresholds on the stated pooled fixture.
+Latest evidence: in_progress by fix-processed (build), report 551167716cf2, commit 24d028f: Rewrote mixer/processed.py with class-conditional tilt/gap-fill/headroom rules, but never ran acceptance tests on new code; pooled rates unknown, likely buggy. needs test+fix pass.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
