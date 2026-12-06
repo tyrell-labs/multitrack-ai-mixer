@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Acquisition scripts not yet verified; no manifest items admitted.
+Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: awaiting detector/descriptor fixes before independent phase-1 evaluation
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae14
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by synth-desc-fix2 (build), report fe94331ca131, commit ece3775: test_synth.py aligned (§3: filename key, labels {seed,tempo_bpm,key,sample_rate,duration,labels:[{instrument,filename,path}]}, manifest schema, determinism); 4/4 pass at small scale. Mixer code not edited.
+Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: tests aligned to contract in prior wake-up; awaiting final code fixes
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by synth-desc-fix2 (build), report fe94331ca131, co
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Separation pipeline not yet verified.
+Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: separation pipeline not started
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae14
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: Loader OOM test fix saved; not yet independently verified.
+Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: loader already fixed earlier; awaiting evaluation
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae14
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by detect-fix3 (build), report e01104813d61, commit 1b51072: No code changed; baseline script crashed on wrong manifest key ('file' vs 'filename'); accuracy not measured, 0.85 target not met. Needs rewrite of mixer/detect.py and full 30-session test.
+Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: detect-fix4 assigned: feature-based rewrite of mixer/detect.py targeting >=0.85 on 180 stems
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by detect-fix3 (build), report e01104813d61, commit
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by synth-desc-fix2 (build), report fe94331ca131, commit ece3775: test_descriptors.py aligned (§5: 5 keys, float/finite, bounds incl. mono width 0, silence floor, StemData(audio,sample_rate,channels,source_path,provenance) 2-D float32); 2/4 pass, 2 fail due mixer/descriptors.py stereo_width/silence bug — reported, not fixed.
+Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: desc-fix assigned: stereo_width normalization + silent loudness floor in mixer/descriptors.py
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -236,7 +236,7 @@ Done when:
 Done when:
 - loudness spread and tonal distance across songs.
 
-Latest evidence: in_progress by data-hunt (build), report ea1359ddfd42, commit c4fdf46: Supported only as groundwork: no real data admitted in this run.
+Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: album report not started
 
 ## [ ] R-026 Plan output
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report d5d81fd42ac5, commit fae1496: package.yml native matrix CI saved; not yet run or verified.
+Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: package.yml CI saved; needs native run evidence
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

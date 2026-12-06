@@ -62,7 +62,7 @@ def reference_descriptors(path: Union[str, Path, StemData]) -> Dict[str, float]:
 
     # loudness (K-weighting-lite, mean-square, -0.691 LU offset)
     weighted = _k_weight(mono, sr)
-    ms = float(np.mean(weighted ** 2)) + 1e-20
+    ms = max(float(np.mean(weighted ** 2)), 1e-12)
     loudness = -0.691 + 10.0 * math.log10(ms)
     # RMS only as a fallback sanity check; never mixed into loudness_lufs
     _rms = float(np.sqrt(np.mean(mono ** 2)))
@@ -81,13 +81,15 @@ def reference_descriptors(path: Union[str, Path, StemData]) -> Dict[str, float]:
     centroid = float(np.mean(cents)) if cents else 0.0
 
     peak = float(np.max(np.abs(audio)))
-    rms = float(np.sqrt(np.mean(mono ** 2))) + 1e-12
-    crest_db = float(max(0.0, 20.0 * math.log10((peak + 1e-12) / rms)))
+    rms = float(np.sqrt(np.mean(audio ** 2)))
+    crest_db = float(max(0.0, 20.0 * math.log10(peak / rms))) if peak > 0.0 and rms > 0.0 else 0.0
 
     if audio.shape[1] >= 2:
         left, right = audio[:, 0], audio[:, 1]
         mid, side = (left + right) / 2.0, (left - right) / 2.0
-        width = float(np.sqrt(np.mean(side ** 2)) / (np.sqrt(np.mean(mid ** 2)) + 1e-12))
+        mid_rms = float(np.sqrt(np.mean(mid ** 2)))
+        side_rms = float(np.sqrt(np.mean(side ** 2)))
+        width = float(side_rms / (mid_rms + side_rms + 1e-12))
     else:
         width = 0.0
 
