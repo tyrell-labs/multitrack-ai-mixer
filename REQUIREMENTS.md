@@ -1,6 +1,6 @@
 # Requirements
 
-0 of 33 verified · 0 done, waiting for a test · 0 in progress · 33 open · 0 failed a test
+0 of 33 verified · 0 done, waiting for a test · 2 in progress · 31 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -84,21 +84,25 @@ Done when:
 - Drag a fader/pan and use M/S on a fixture track and check level/pan/mute/solo update and are saved as overrides.
 - Run the interface with network disabled on the fixture and check it still loads and re-runs; note build smoke tests on 3 platforms are a scale check.
 
-## [ ] R-009 Feasibility report
-*open · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-009 Feasibility report
+*in_progress · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #1] with sources and licences, one verdict per capability.
 
 Done when:
 - with sources and licences, one verdict per capability.
 
-## [ ] R-010 Data manifest and licence gate
-*open · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by nexus (build), report 9a5135fb9d5f, commit be5c6ba: Assigned sourced per-capability feasibility research and reusable-library survey.
+
+## [~] R-010 Data manifest and licence gate
+*in_progress · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #2] every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
 
 Done when:
 - every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
+
+Latest evidence: in_progress by nexus (build), report 9a5135fb9d5f, commit be5c6ba: Assigned licence evidence gathering; manifest, generator, and gate remain unbuilt and untested.
 
 ## [ ] R-011 Data acquisition
 *open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
