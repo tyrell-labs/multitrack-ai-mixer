@@ -362,7 +362,7 @@ Latest evidence: in_progress by nexus (build), report a81438057ef2: Iteration-sp
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
-Latest evidence: in_progress by nexus (build), report a81438057ef2: Parity test failing (master gain off target); excerpts-fix assigned.
+Latest evidence: in_progress by excerpts-fix (build), report fff0116f18f5: Diagnosis only; approve_and_apply still returns LUFS ~-29.58, TP -0.86 dBTP. Fix (measure master on final trimmed/limited render) not implemented.
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
