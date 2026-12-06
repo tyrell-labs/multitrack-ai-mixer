@@ -1,6 +1,6 @@
 # Requirements
 
-0 of 33 verified · 0 done, waiting for a test · 2 in progress · 31 open · 0 failed a test
+0 of 33 verified · 1 done, waiting for a test · 1 in progress · 31 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -94,15 +94,15 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 9dfacdfa3721, commit 39fc608: Survey recovery and capability-verdict corrections assigned; three usable sources are not yet established.
 
-## [~] R-010 Data manifest and licence gate
-*in_progress · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-010 Data manifest and licence gate
+*done · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #2] every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
 
 Done when:
 - every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
 
-Latest evidence: in_progress by nexus (build), report 9dfacdfa3721, commit 39fc608: Minimal fail-closed gate, empty admission manifest, and generated licence and attribution files assigned.
+Latest evidence: done by manifest (build), report 9d6e2a2632c9, commit 9c0f9b2: Gate + empty manifest + generated LICENSES/ATTRIBUTION built and smoke-tested at small scale as described; no evidence_reviewed inspection automated, manual stated.
 
 ## [ ] R-011 Data acquisition
 *open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
