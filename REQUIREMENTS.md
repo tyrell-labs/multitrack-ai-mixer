@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 0 done, waiting for a test · 8 in progress · 23 open · 0 failed a test
+2 of 33 verified · 2 done, waiting for a test · 6 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -114,15 +114,15 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: awaiting detector/descriptor fixes before independent phase-1 evaluation
 
-## [~] R-012 Synthetic session generator
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-012 Synthetic session generator
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #4] deterministic, labelled stems, small default scale.
 
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: tests aligned to contract in prior wake-up; awaiting final code fixes
+Latest evidence: done by desc-fix (build), report 06f14c8490db, commit cde6bd1: Loader sanity unchanged: 6 passed, 1 skipped with -k loader; no loader files touched
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -154,15 +154,15 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: detect-fix4 assigned: feature-based rewrite of mixer/detect.py targeting >=0.85 on 180 stems
 
-## [~] R-016 Reference descriptors
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-016 Reference descriptors
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f16a: desc-fix assigned: stereo_width normalization + silent loudness floor in mixer/descriptors.py
+Latest evidence: done by desc-fix (build), report 06f14c8490db, commit cde6bd1: stereo_width normalized to [0,1] (antiphase 1.0, dual-mono 0.0); silent loudness floor -120.691 LUFS and crest_db 0.0; 4/4 descriptor tests pass
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
