@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 1e5b2dd69758, commit e48e9be: Centroid prompt does not move (3072.78->3072.78Hz); fix-r020b dispatched with measured hypotheses, gate test_r020.py + pytest. Not yet verified.
+Latest evidence: in_progress by fix-r020b (build), report 738712d3d059, commit 1e94acd: Investigated targeting.py + engine chain keys; diagnostic script, measured fix in mixer/targeting.py, and gate (test_r020.py + targeting tests, brighter up / darker down, Converged=True) NOT completed before timeout. No files changed.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
