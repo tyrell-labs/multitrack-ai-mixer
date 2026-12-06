@@ -92,7 +92,7 @@ Done when:
 Done when:
 - with sources and licences, one verdict per capability.
 
-Latest evidence: in_progress by nexus (build), report 9a5135fb9d5f, commit be5c6ba: Assigned sourced per-capability feasibility research and reusable-library survey.
+Latest evidence: in_progress by nexus (build), report 9ca7debcef96, commit b98dd2f: Assigned the per-capability verdict and licensed prior-art review.
 
 ## [~] R-010 Data manifest and licence gate
 *in_progress · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -102,7 +102,7 @@ Latest evidence: in_progress by nexus (build), report 9a5135fb9d5f, commit be5c6
 Done when:
 - every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
 
-Latest evidence: in_progress by nexus (build), report 9a5135fb9d5f, commit be5c6ba: Assigned licence evidence gathering; manifest, generator, and gate remain unbuilt and untested.
+Latest evidence: in_progress by nexus (build), report 9ca7debcef96, commit b98dd2f: Assigned the licence evidence survey; manifest and gate implementation await review.
 
 ## [ ] R-011 Data acquisition
 *open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
