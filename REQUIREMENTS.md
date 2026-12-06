@@ -92,7 +92,7 @@ Done when:
 Done when:
 - with sources and licences, one verdict per capability.
 
-Latest evidence: in_progress by nexus (build), report 50d4a4256ce6, commit dfefc55: Revised feasibility report and licence shortlist awaiting independent verification.
+Latest evidence: in_progress by nexus (build), report 729d6fe8c6d3: Report is written; independent check of verdict coverage and source/licence evidence is pending.
 
 ## [✓] R-010 Data manifest and licence gate
 *verified · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*

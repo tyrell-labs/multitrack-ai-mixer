@@ -380,10 +380,21 @@
           "commit": "dfefc55",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:37:14+01:00",
+          "report_id": "729d6fe8c6d3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Report is written; independent check of verdict coverage and source/licence evidence is pending.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:36:18+01:00"
+      "updated_at": "2026-12-06T17:37:14+01:00"
     },
     {
       "id": "R-010",
@@ -1201,5 +1212,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:36:18+01:00"
+  "updated_at": "2026-12-06T17:37:14+01:00"
 }
