@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by one-song (build), report 98d2f3dfb038, commit 5363ce3: One small CC0 file verified metadata-only; human evidence review still required before admission
+Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f15401e: Not verified; no independent evaluation this wake-up.
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: in_progress by one-song (build), report 98d2f3dfb038, commit 53
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: test_synth.py still mismatches contract §3 labels/manifest keys; synth-desc-fix assigned to align test only
+Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f15401e: test_synth.py still mismatched/confirmed unmodified; fix not saved.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by one-song (build), report 98d2f3dfb038, commit 53
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: OOM fix saved in test_loader.py (stem.audio[:,0], shape check); needs per-file pytest confirmation in next round
+Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f15401e: Earlier loader fix saved but not re-verified this wake-up.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd71
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report 6bc69cbb9b7a, commit fbd7151: test_descriptors.py StemData/keys/bounds still need contract §5 alignment; synth-desc-fix assigned
+Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f15401e: test_descriptors.py mismatch not fixed/saved.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by package-ci (build), report 17efcab86eeb, commit 73a06b8: First saved increment only: .github/workflows/package.yml created (push/manual native Linux/macOS/Windows matrix, universal-wheel-in-per-platform-bundle with no-binary disclaimer, clean-venv install + installed mixer --help + 2s/22050 tempfile smoke, SHA-256 sidecars, artifact upload; no publish/URL). Local Linux equivalent smoke passed; macOS/Windows legs configured but not executed. Homebrew + native CI evidence remain follow-ups.
+Latest evidence: in_progress by nexus (build), report e95a3fee3a51, commit f15401e: package.yml saved earlier but no native build evidence/evaluation this wake-up.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
