@@ -11,3 +11,10 @@
 
 ## Context
 14/33 requirements verified. R-024 profiles verified (19 tests). R-020, R-022, R-023 blocked by these bugs. Budget spent $4.817 of $38.
+
+## Wake 94 — decision
+- R-039 fix: rebuild estimate_levels_pans design as block rows [L frames; R frames] or two per-channel lstsq (keep constant-power pan law from mixer/edits.py). Keep API unchanged. Owner: fix-roughmix (mixer/roughmix.py + tests/test_roughmix.py only).
+- R-040: new heuristic detector mixer/processed.py (tilt + crest/dynamic-range + tail/occupancy + flatness), threshold tuned on synthetic stems with EQ/reverb/compression fixtures, reported with dry FP rate. Owner: build-processed (mixer/processed.py + tests/test_processed.py only). Parallel_ok: disjoint files.
+- R-025: mixer/consistency.py + tests/test_consistency.py landed in wake 93 (build-consistency done); needs independent verification next wake.
+- No release: phase 3 still open (R-020 verify, R-025 verify, R-039, R-040).
+- Reverse: revert the two new/changed modules; no other files touched.
