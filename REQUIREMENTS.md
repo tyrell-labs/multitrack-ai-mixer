@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: data/acquire.py written but only empty-manifest no-op proven; execution proof assigned to data-hunt, pending
+Latest evidence: in_progress by data-hunt (build), report 9dc6b73b0e43, commit d2f13b1: acquire.py executed with mocked tests: (a),(b),(c),(d-skip) passed; 2 failures are a test glob bug (matches .json sidecar), acquire stdout shows sha256 ok + Range resume. Fix tests/test_acquire.py glob and re-run to close.
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by synth-core (build), report e932ad3158a5: Read sy
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: no licensed separation item confirmed usable; data-hunt to report honestly, pending
+Latest evidence: in_progress by data-hunt (build), report 9dc6b73b0e43, commit d2f13b1: No separation performed and none faked. Usable count honestly 0; licence pages fetched (Commons 200, CC0 200, Openverse 403) but phase1-sources.md not yet updated due to step limit.
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
