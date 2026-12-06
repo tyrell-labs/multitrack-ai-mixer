@@ -325,10 +325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T12:01:35+01:00",
+          "report_id": "d0cd60b0b8f5",
+          "agent": "verdicts",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Verdict table rewritten with 33 rows, verdict/cost/data per row, links and no-performance/zero-usable-source statements; 5 placeholder rows (R-030-032, R-035, R-040) still need exact REQUIREMENTS.md titles/thresholds in follow-up",
+          "commit": "a49e327",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T12:01:22+01:00"
+      "updated_at": "2026-12-06T12:01:35+01:00"
     },
     {
       "id": "R-010",
@@ -1146,5 +1157,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T12:01:22+01:00"
+  "updated_at": "2026-12-06T12:01:35+01:00"
 }

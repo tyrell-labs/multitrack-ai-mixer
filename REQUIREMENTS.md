@@ -92,7 +92,7 @@ Done when:
 Done when:
 - with sources and licences, one verdict per capability.
 
-Latest evidence: in_progress by nexus (build), report 91c6e5772705: Capability mapping and source/licence evidence are being corrected before independent evaluation.
+Latest evidence: in_progress by verdicts (build), report d0cd60b0b8f5, commit a49e327: Verdict table rewritten with 33 rows, verdict/cost/data per row, links and no-performance/zero-usable-source statements; 5 placeholder rows (R-030-032, R-035, R-040) still need exact REQUIREMENTS.md titles/thresholds in follow-up
 
 ## [✓] R-010 Data manifest and licence gate
 *verified · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
