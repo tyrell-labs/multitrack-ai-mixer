@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report dd258c0a2831: data-hunt assigned to execute/verify acquire.py (never run last wake-up)
+Latest evidence: in_progress by data-hunt (build), report 8af5d709ae61: py_compile exit 0 and empty-manifest no-op exit 0 verified by execution; fixture tests (a)-(d), politeness execution, and bug fixes NOT done — bugs noted in summary, acquire.py unchanged.
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by synth-core (build), report a1f7f103528a, commit 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report dd258c0a2831: data-hunt to confirm no verified licensed sources unless item-level evidence found
+Latest evidence: in_progress by data-hunt (build), report 8af5d709ae61: Supports R-011 only; no licensed item admitted, manifest still empty, phase1-sources.md honestly states 0 verified usable — no new licence evidence fetched.
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
