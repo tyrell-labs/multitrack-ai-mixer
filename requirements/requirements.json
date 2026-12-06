@@ -2041,10 +2041,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:46:35+01:00",
+          "report_id": "3dda4dff213d",
+          "agent": "engine-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Engine part not implemented; design §4 read only.",
+          "commit": "8ab1c0f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:38+01:00"
+      "updated_at": "2026-12-06T18:46:35+01:00"
     },
     {
       "id": "R-018",
@@ -2118,10 +2129,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:46:35+01:00",
+          "report_id": "3dda4dff213d",
+          "agent": "engine-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "compute_balance not implemented; design §5.2 read only.",
+          "commit": "8ab1c0f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:38+01:00"
+      "updated_at": "2026-12-06T18:46:35+01:00"
     },
     {
       "id": "R-019",
@@ -2195,10 +2217,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:46:35+01:00",
+          "report_id": "3dda4dff213d",
+          "agent": "engine-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "master_mix not implemented; design §5.3 read only.",
+          "commit": "8ab1c0f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:38+01:00"
+      "updated_at": "2026-12-06T18:46:35+01:00"
     },
     {
       "id": "R-020",
@@ -3151,5 +3184,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:44:38+01:00"
+  "updated_at": "2026-12-06T18:46:35+01:00"
 }
