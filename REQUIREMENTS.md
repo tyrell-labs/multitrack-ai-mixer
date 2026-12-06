@@ -1,6 +1,6 @@
 # Requirements
 
-14 of 33 verified · 6 done, waiting for a test · 7 in progress · 6 open · 0 failed a test
+16 of 33 verified · 6 done, waiting for a test · 4 in progress · 6 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -214,25 +214,25 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set -6/+3/+6 on drums: applied exactly -6.00/+3.00/+6.00 dB (verbatim lines in summary), 0.00 dB error < 0.1 dB, exit 0 each
 
-## [~] R-022 Natural-language commands
-*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-022 Natural-language commands
+*verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #14] at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report 52795f4954eb: verify-edits-025 testing parser offline >=25 EN/ES phrases, unknown rejected
+Latest evidence: verified by verify-edits-025 (evaluate), report 037eaddf93a8: PASS: 32 EN+31 ES=63 phrases (>=25 each), all bare parse 32/32,31/31, unknowns->None, offline stdlib only, pytest 23 passed exit 0
 
-## [~] R-023 Edits
-*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-023 Edits
+*verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #15] validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report 52795f4954eb: verify-edits-025 testing undo_all exact baseline
+Latest evidence: verified by verify-edits-025 (evaluate), report 037eaddf93a8: PASS: 5s@22050Hz 3 stems, gain/mute edit differs, undo restores, undo_all bit-identical max_abs_diff 0.0dB
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -242,17 +242,17 @@ Latest evidence: in_progress by nexus (build), report 52795f4954eb: verify-edits
 Done when:
 - (`profile.schema.json`): a new song starts from it; learned offsets per instrument class can be shown and reset.
 
-Latest evidence: verified by verify-profiles-targeting (evaluate), report 6f93c9f1c676: All 19 pytest tests in tests/test_profiles.py passed
+Latest evidence: verified by verify-edits-025 (evaluate), report 037eaddf93a8: PASS spot-check: test_profiles 19/19 exit 0 incl test_show_output+test_reset, no regression
 
-## [~] R-025 Album consistency report
-*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-025 Album consistency report
+*failed · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #17] loudness spread and tonal distance across songs.
 
 Done when:
 - loudness spread and tonal distance across songs.
 
-Latest evidence: in_progress by nexus (build), report 52795f4954eb: verify-edits-025 checking album consistency impl presence
+Latest evidence: failed by verify-edits-025 (evaluate), report 037eaddf93a8: FAIL: no album-consistency/consistency-report code in mixer/; grep consistency|spread|tonal|album only profiles.py:1 album-preferences comment, no loudness spread/tonal distance report
 
 ## [✓] R-026 Plan output
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*

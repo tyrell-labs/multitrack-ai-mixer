@@ -3133,7 +3133,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -3142,17 +3142,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:59:20+01:00",
-          "report_id": "186d07822fe8",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Source bugs in edits.py block verification; fix assigned",
-          "commit": "c15ed05",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T21:09:32+01:00",
           "report_id": "f7300fd24586",
@@ -3361,10 +3350,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:42:12+01:00",
+          "report_id": "037eaddf93a8",
+          "agent": "verify-edits-025",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "PASS: 32 EN+31 ES=63 phrases (>=25 each), all bare parse 32/32,31/31, unknowns->None, offline stdlib only, pytest 23 passed exit 0",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:39:56+01:00"
+      "updated_at": "2026-12-06T23:42:12+01:00"
     },
     {
       "id": "R-023",
@@ -3375,7 +3375,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -3384,17 +3384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:44:19+01:00",
-          "report_id": "901492c3213b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "4 pre-existing test failures remain (undo semantics, schema edge cases) — not fixed yet.",
-          "commit": "fc8c5f1",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:59:20+01:00",
           "report_id": "186d07822fe8",
@@ -3603,10 +3592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:42:12+01:00",
+          "report_id": "037eaddf93a8",
+          "agent": "verify-edits-025",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "PASS: 5s@22050Hz 3 stems, gain/mute edit differs, undo restores, undo_all bit-identical max_abs_diff 0.0dB",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:39:56+01:00"
+      "updated_at": "2026-12-06T23:42:12+01:00"
     },
     {
       "id": "R-024",
@@ -3702,10 +3702,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:42:12+01:00",
+          "report_id": "037eaddf93a8",
+          "agent": "verify-edits-025",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "PASS spot-check: test_profiles 19/19 exit 0 incl test_show_output+test_reset, no regression",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:35:49+01:00"
+      "updated_at": "2026-12-06T23:42:12+01:00"
     },
     {
       "id": "R-025",
@@ -3716,7 +3727,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -3790,10 +3801,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:42:12+01:00",
+          "report_id": "037eaddf93a8",
+          "agent": "verify-edits-025",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "FAIL: no album-consistency/consistency-report code in mixer/; grep consistency|spread|tonal|album only profiles.py:1 album-preferences comment, no loudness spread/tonal distance report",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:39:56+01:00"
+      "updated_at": "2026-12-06T23:42:12+01:00"
     },
     {
       "id": "R-026",
@@ -5604,5 +5626,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T23:39:56+01:00"
+  "updated_at": "2026-12-06T23:42:12+01:00"
 }
