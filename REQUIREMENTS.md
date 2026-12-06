@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 0 done, waiting for a test · 8 in progress · 23 open · 0 failed a test
+2 of 33 verified · 1 done, waiting for a test · 7 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -122,7 +122,7 @@ Latest evidence: in_progress by nexus (build), report dd258c0a2831: data-hunt as
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report dd258c0a2831: synth-core assigned to fix imports and verify determinism + full pytest
+Latest evidence: in_progress by synth-core (build), report a1f7f103528a, commit f43efb9: Seed 0 generation passed; determinism not run.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report dd258c0a2831: data-hunt to
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report dd258c0a2831: synth-core assigned to fix loader exports and verify roundtrip/resample/error naming
+Latest evidence: in_progress by synth-core (build), report a1f7f103528a, commit f43efb9: Imports fixed; loader test process was killed, so roundtrip and mixed-rate checks remain unverified.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,17 +152,17 @@ Latest evidence: in_progress by nexus (build), report dd258c0a2831: synth-core a
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report dd258c0a2831: synth-core assigned to verify >=85% on 30 labelled sessions
+Latest evidence: in_progress by synth-core (build), report a1f7f103528a, commit f43efb9: Test failed on manifest key mismatch before scoring; 0/180 stems evaluated, no accuracy.
 
-## [~] R-016 Reference descriptors
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-016 Reference descriptors
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report dd258c0a2831: synth-core assigned to verify descriptor reproducibility
+Latest evidence: done by synth-core (build), report a1f7f103528a, commit f43efb9: All 3 descriptor tests passed.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report dd258c0a2831: synth-core assigned to run CI smoke and packaging checks
+Latest evidence: in_progress by synth-core (build), report a1f7f103528a, commit f43efb9: CLI synth succeeded; smoke, gate, editable install, info and detect pending.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
