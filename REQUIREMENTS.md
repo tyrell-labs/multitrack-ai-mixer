@@ -1,6 +1,6 @@
 # Requirements
 
-14 of 33 verified · 6 done, waiting for a test · 5 in progress · 8 open · 0 failed a test
+14 of 33 verified · 8 done, waiting for a test · 3 in progress · 8 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -214,25 +214,25 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set -6/+3/+6 on drums: applied exactly -6.00/+3.00/+6.00 dB (verbatim lines in summary), 0.00 dB error < 0.1 dB, exit 0 each
 
-## [~] R-022 Natural-language commands
-*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-022 Natural-language commands
+*done · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #14] at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report c154e96107c6, commit 00378f6: Parser missing volumen alto / silenciar pista; fix assigned
+Latest evidence: done by fix-parser-undo2 (build), report 8be5f25fae67, commit 2db02aa: alto->up, bajo/bajar->down, subir->up, silenciar->mute, cleaned any-of mute condition, bare unmute; added volumen alto/bajo + silenciar/silenciar pista to SPANISH_PHRASES; all listed EN+ES phrases non-None, xyzzy/foobar/asdfghjkl None; pytest 2 passed exit 0
 
-## [~] R-023 Edits
-*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-023 Edits
+*done · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #15] validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report c154e96107c6, commit 00378f6: undo_all test failure diagnosis+fix assigned
+Latest evidence: done by fix-parser-undo2 (build), report 8be5f25fae67, commit 2db02aa: Root cause: EditManager.__init__ int(sample_rate) crashed on dict {track:audio} arg from test (TypeError at edits.py:359) — production now accepts dict positional/add_track/tracks= and registers tracks via add_track(); undo_all baseline check passes with original abs(diff)<0.01 unchanged; pytest exit 0, test_r020.py exit 0
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

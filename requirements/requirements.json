@@ -3133,7 +3133,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -3142,17 +3142,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:30:16+01:00",
-          "report_id": "91d5ff12bb18",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "edits.py present but missing render_with_edits/render_baseline/edits_to_baseline_db; pytest collection fails; fix assigned",
-          "commit": "8e65fa5",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:34:17+01:00",
           "report_id": "cb6bf8949bec",
@@ -3361,10 +3350,21 @@
           "commit": "00378f6",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:38:55+01:00",
+          "report_id": "8be5f25fae67",
+          "agent": "fix-parser-undo2",
+          "role": "build",
+          "status": "done",
+          "note": "alto->up, bajo/bajar->down, subir->up, silenciar->mute, cleaned any-of mute condition, bare unmute; added volumen alto/bajo + silenciar/silenciar pista to SPANISH_PHRASES; all listed EN+ES phrases non-None, xyzzy/foobar/asdfghjkl None; pytest 2 passed exit 0",
+          "commit": "2db02aa",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:34:10+01:00"
+      "updated_at": "2026-12-06T23:38:55+01:00"
     },
     {
       "id": "R-023",
@@ -3375,7 +3375,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -3384,17 +3384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:30:16+01:00",
-          "report_id": "91d5ff12bb18",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "same blocker as R-022; fix assigned",
-          "commit": "8e65fa5",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:34:17+01:00",
           "report_id": "cb6bf8949bec",
@@ -3603,10 +3592,21 @@
           "commit": "00378f6",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:38:55+01:00",
+          "report_id": "8be5f25fae67",
+          "agent": "fix-parser-undo2",
+          "role": "build",
+          "status": "done",
+          "note": "Root cause: EditManager.__init__ int(sample_rate) crashed on dict {track:audio} arg from test (TypeError at edits.py:359) — production now accepts dict positional/add_track/tracks= and registers tracks via add_track(); undo_all baseline check passes with original abs(diff)<0.01 unchanged; pytest exit 0, test_r020.py exit 0",
+          "commit": "2db02aa",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:34:10+01:00"
+      "updated_at": "2026-12-06T23:38:55+01:00"
     },
     {
       "id": "R-024",
@@ -5569,5 +5569,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T23:34:10+01:00"
+  "updated_at": "2026-12-06T23:38:55+01:00"
 }
