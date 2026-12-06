@@ -1,6 +1,6 @@
 # Requirements
 
-10 of 33 verified · 8 done, waiting for a test · 3 in progress · 12 open · 0 failed a test
+10 of 33 verified · 1 done, waiting for a test · 12 in progress · 10 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -104,65 +104,65 @@ Done when:
 
 Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
-## [x] R-011 Data acquisition
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-011 Data acquisition
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: done by nexus (build), report 1839f8b34b25: Close-out evidence in docs/phase1-close-eval.md + probes doc; offline probe only, real-song acquisition not claimed.
+Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun acquisition tests
 
-## [x] R-012 Synthetic session generator
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-012 Synthetic session generator
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #4] deterministic, labelled stems, small default scale.
 
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: done by nexus (build), report 1839f8b34b25: Determinism evidence at 2s@16kHz seed 42 byte-identical, per close-eval doc.
+Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun synth/generator tests
 
-## [x] R-013 Separation pipeline
-*done · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-013 Separation pipeline
+*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: done by nexus (build), report 1839f8b34b25: Synthetic-only SI-SDR probes recorded; real free-licence song separation explicitly NOT measured.
+Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun separation tests
 
-## [x] R-014 Stem loader
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-014 Stem loader
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #6] mixed formats and rates, clear error naming the bad file.
 
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: done by nexus (build), report 1839f8b34b25: Loader probe (44100,1) at 16kHz resampled to 22050 per close-eval doc.
+Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun loader tests
 
-## [x] R-015 Instrument detection
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-015 Instrument detection
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #7] at least 85% correct on labelled test sessions.
 
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: done by nexus (build), report 1839f8b34b25: 26/30=86.7% synthetic-only with ARCHETYPES disclaimer.
+Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun detection accuracy tests
 
-## [x] R-016 Reference descriptors
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-016 Reference descriptors
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by nexus (build), report 1839f8b34b25: Descriptor values and reproducibility recorded in probes doc.
+Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 to rerun descriptor tests
 
 ## [✓] R-017 Per-track chains
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -212,21 +212,25 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set -6/+3/+6 on drums: applied exactly -6.00/+3.00/+6.00 dB (verbatim lines in summary), 0.00 dB error < 0.1 dB, exit 0 each
 
-## [ ] R-022 Natural-language commands
-*open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-022 Natural-language commands
+*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #14] at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-## [ ] R-023 Edits
-*open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned edit-core: offline EN/ES >=25-phrase parser, unknown rejected never guessed; tests pending
+
+## [~] R-023 Edits
+*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #15] validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
+
+Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned edit-core: mix-edit.schema.json + validated undoable apply_edits/EditHistory; tests pending
 
 ## [ ] R-024 Profiles
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -342,7 +346,7 @@ Done when:
 Done when:
 - On test songs the picks cover at least 3 different sections; edits to the list are kept.
 
-Latest evidence: in_progress by nexus (build), report f342d2e6a460: Excerpt selection built; independent verification pending
+Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2 for independent verification (>=3 sections, list edits kept)
 
 ## [~] R-037 Iterate on excerpts
 *in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -352,17 +356,17 @@ Latest evidence: in_progress by nexus (build), report f342d2e6a460: Excerpt sele
 Done when:
 - A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
 
-Latest evidence: in_progress by nexus (build), report f342d2e6a460: Excerpt iteration built; independent verification pending
+Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned verify-phase2: timing <25% and no cloud audio outside excerpts
 
-## [x] R-038 Approve and apply to the whole song
-*done · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [~] R-038 Approve and apply to the whole song
+*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #30] One action applies the approved chains, mix, enhancement and master to the full song, after showing a time and cost estimate.
 
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
-Latest evidence: done by nexus (build), report f342d2e6a460: Builder fix in mixer/excerpts.py (memoryless clip + iterative master gain); LUFS/parity claimed, not independently verified; true peak +1.40 dBTP caveat at -14 LUFS on seed-42 fixture
+Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Builder fix reported done; assigned verify-phase2 to recompute parity <=0.5dB/<=0.1 spectral and true peak (builder noted +1.40 dBTP at -14 LUFS)
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*

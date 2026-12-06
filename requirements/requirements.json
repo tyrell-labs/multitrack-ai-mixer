@@ -526,7 +526,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -535,17 +535,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:53:04+01:00",
-          "report_id": "0eb41dbcae2d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "done",
-          "note": "data-hunt: tests/test_acquire.py 20 passed; acquire.py proves fail-closed rejection, size-cap, SHA256, resume/skip on mocked fixtures; manifest stays empty (0 items) pending verified licences",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:54:13+01:00",
           "report_id": "cc62899a8622",
@@ -754,10 +743,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:32:50+01:00",
+          "report_id": "3c9b892eedfa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned verify-phase2 to rerun acquisition tests",
+          "commit": "ec43c78",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:22+01:00"
+      "updated_at": "2026-12-06T19:32:50+01:00"
     },
     {
       "id": "R-012",
@@ -768,7 +768,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -777,17 +777,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:51:46+01:00",
-          "report_id": "06503c0fc2bd",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "synth-core to fix tests, determinism check",
-          "commit": "46f445d",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:53:04+01:00",
           "report_id": "0eb41dbcae2d",
@@ -996,10 +985,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:32:50+01:00",
+          "report_id": "3c9b892eedfa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned verify-phase2 to rerun synth/generator tests",
+          "commit": "ec43c78",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:22+01:00"
+      "updated_at": "2026-12-06T19:32:50+01:00"
     },
     {
       "id": "R-013",
@@ -1010,7 +1010,7 @@
       ],
       "priority": "should",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -1019,17 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:07:34+01:00",
-          "report_id": "313d8e4ddac0",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Separation pipeline not yet evaluated.",
-          "commit": "3926058",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:10:08+01:00",
           "report_id": "53ec22e0b9ce",
@@ -1238,10 +1227,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:32:50+01:00",
+          "report_id": "3c9b892eedfa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned verify-phase2 to rerun separation tests",
+          "commit": "ec43c78",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:22+01:00"
+      "updated_at": "2026-12-06T19:32:50+01:00"
     },
     {
       "id": "R-014",
@@ -1252,7 +1252,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -1261,17 +1261,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:50:12+01:00",
-          "report_id": "e932ad3158a5",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Read loader.py vs contract §2 (mono is (n,1) 2-D, correct). -9 kill not isolated; no single-test runs done.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:51:46+01:00",
           "report_id": "06503c0fc2bd",
@@ -1480,10 +1469,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:32:50+01:00",
+          "report_id": "3c9b892eedfa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned verify-phase2 to rerun loader tests",
+          "commit": "ec43c78",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:22+01:00"
+      "updated_at": "2026-12-06T19:32:50+01:00"
     },
     {
       "id": "R-015",
@@ -1494,7 +1494,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -1503,17 +1503,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:54:13+01:00",
-          "report_id": "cc62899a8622",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same repair task: stem['file']->stem['filename'], 30-session >=85% check with numeric result required.",
-          "commit": "0ba597e",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:55:14+01:00",
           "report_id": "c132088a18d9",
@@ -1722,10 +1711,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:32:50+01:00",
+          "report_id": "3c9b892eedfa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned verify-phase2 to rerun detection accuracy tests",
+          "commit": "ec43c78",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:22+01:00"
+      "updated_at": "2026-12-06T19:32:50+01:00"
     },
     {
       "id": "R-016",
@@ -1736,7 +1736,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -1745,17 +1745,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:55:14+01:00",
-          "report_id": "c132088a18d9",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Reviewed test_descriptors expectations vs contract §5; no edit or test run completed.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:55:48+01:00",
           "report_id": "03c0c86fc87d",
@@ -1964,10 +1953,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:32:50+01:00",
+          "report_id": "3c9b892eedfa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned verify-phase2 to rerun descriptor tests",
+          "commit": "ec43c78",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:22+01:00"
+      "updated_at": "2026-12-06T19:32:50+01:00"
     },
     {
       "id": "R-017",
@@ -2912,7 +2912,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2920,9 +2920,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T19:32:50+01:00",
+          "report_id": "3c9b892eedfa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned edit-core: offline EN/ES >=25-phrase parser, unknown rejected never guessed; tests pending",
+          "commit": "ec43c78",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T19:32:50+01:00"
     },
     {
       "id": "R-023",
@@ -2933,7 +2945,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2941,9 +2953,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T19:32:50+01:00",
+          "report_id": "3c9b892eedfa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned edit-core: mix-edit.schema.json + validated undoable apply_edits/EditHistory; tests pending",
+          "commit": "ec43c78",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T19:32:50+01:00"
     },
     {
       "id": "R-024",
@@ -4077,10 +4101,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:32:50+01:00",
+          "report_id": "3c9b892eedfa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned verify-phase2 for independent verification (>=3 sections, list edits kept)",
+          "commit": "ec43c78",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:32:22+01:00"
+      "updated_at": "2026-12-06T19:32:50+01:00"
     },
     {
       "id": "R-037",
@@ -4264,10 +4299,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:32:50+01:00",
+          "report_id": "3c9b892eedfa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned verify-phase2: timing <25% and no cloud audio outside excerpts",
+          "commit": "ec43c78",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:32:22+01:00"
+      "updated_at": "2026-12-06T19:32:50+01:00"
     },
     {
       "id": "R-038",
@@ -4278,7 +4324,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -4451,10 +4497,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:32:50+01:00",
+          "report_id": "3c9b892eedfa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Builder fix reported done; assigned verify-phase2 to recompute parity <=0.5dB/<=0.1 spectral and true peak (builder noted +1.40 dBTP at -14 LUFS)",
+          "commit": "ec43c78",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:32:22+01:00"
+      "updated_at": "2026-12-06T19:32:50+01:00"
     },
     {
       "id": "R-039",
@@ -4652,5 +4709,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:32:22+01:00"
+  "updated_at": "2026-12-06T19:32:50+01:00"
 }
