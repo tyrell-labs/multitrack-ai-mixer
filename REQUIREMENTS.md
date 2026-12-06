@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 1 done, waiting for a test · 7 in progress · 23 open · 0 failed a test
+2 of 33 verified · 0 done, waiting for a test · 8 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by data-hunt (build), report 8af5d709ae61: py_compile exit 0 and empty-manifest no-op exit 0 verified by execution; fixture tests (a)-(d), politeness execution, and bug fixes NOT done — bugs noted in summary, acquire.py unchanged.
+Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: data/acquire.py written but only empty-manifest no-op proven; execution proof assigned to data-hunt, pending
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: in_progress by data-hunt (build), report 8af5d709ae61: py_compi
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by synth-core (build), report a1f7f103528a, commit f43efb9: Seed 0 generation passed; determinism not run.
+Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: synth generator exists, determinism unproven; fix/verify assigned to synth-core, pending
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by synth-core (build), report a1f7f103528a, commit 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by data-hunt (build), report 8af5d709ae61: Supports R-011 only; no licensed item admitted, manifest still empty, phase1-sources.md honestly states 0 verified usable — no new licence evidence fetched.
+Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: no licensed separation item confirmed usable; data-hunt to report honestly, pending
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by data-hunt (build), report 8af5d709ae61: Supports
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by synth-core (build), report a1f7f103528a, commit f43efb9: Imports fixed; loader test process was killed, so roundtrip and mixed-rate checks remain unverified.
+Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: loader tests killed exit -9 previously; shape/resample fix assigned, pending
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,17 +152,17 @@ Latest evidence: in_progress by synth-core (build), report a1f7f103528a, commit 
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by synth-core (build), report a1f7f103528a, commit f43efb9: Test failed on manifest key mismatch before scoring; 0/180 stems evaluated, no accuracy.
+Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: detect test KeyError 'file', 30-session accuracy never measured; fix assigned, pending
 
-## [x] R-016 Reference descriptors
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-016 Reference descriptors
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by synth-core (build), report a1f7f103528a, commit f43efb9: All 3 descriptor tests passed.
+Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: descriptors 3 tests passed previously; re-verify in full pytest assigned, pending
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by synth-core (build), report a1f7f103528a, commit f43efb9: CLI synth succeeded; smoke, gate, editable install, info and detect pending.
+Latest evidence: in_progress by nexus (build), report fcc30a202c8d, commit ede2413: packaging/CI/install smoke never run; assigned to synth-core, pending
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

@@ -578,10 +578,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:49:09+01:00",
+          "report_id": "fcc30a202c8d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "data/acquire.py written but only empty-manifest no-op proven; execution proof assigned to data-hunt, pending",
+          "commit": "ede2413",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:48:30+01:00"
+      "updated_at": "2026-12-06T17:49:09+01:00"
     },
     {
       "id": "R-012",
@@ -644,10 +655,21 @@
           "commit": "f43efb9",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:49:09+01:00",
+          "report_id": "fcc30a202c8d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "synth generator exists, determinism unproven; fix/verify assigned to synth-core, pending",
+          "commit": "ede2413",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:47:15+01:00"
+      "updated_at": "2026-12-06T17:49:09+01:00"
     },
     {
       "id": "R-013",
@@ -710,10 +732,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:49:09+01:00",
+          "report_id": "fcc30a202c8d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "no licensed separation item confirmed usable; data-hunt to report honestly, pending",
+          "commit": "ede2413",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:48:30+01:00"
+      "updated_at": "2026-12-06T17:49:09+01:00"
     },
     {
       "id": "R-014",
@@ -776,10 +809,21 @@
           "commit": "f43efb9",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:49:09+01:00",
+          "report_id": "fcc30a202c8d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "loader tests killed exit -9 previously; shape/resample fix assigned, pending",
+          "commit": "ede2413",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:47:15+01:00"
+      "updated_at": "2026-12-06T17:49:09+01:00"
     },
     {
       "id": "R-015",
@@ -842,10 +886,21 @@
           "commit": "f43efb9",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:49:09+01:00",
+          "report_id": "fcc30a202c8d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "detect test KeyError 'file', 30-session accuracy never measured; fix assigned, pending",
+          "commit": "ede2413",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:47:15+01:00"
+      "updated_at": "2026-12-06T17:49:09+01:00"
     },
     {
       "id": "R-016",
@@ -856,7 +911,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -908,10 +963,21 @@
           "commit": "f43efb9",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:49:09+01:00",
+          "report_id": "fcc30a202c8d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "descriptors 3 tests passed previously; re-verify in full pytest assigned, pending",
+          "commit": "ede2413",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:47:15+01:00"
+      "updated_at": "2026-12-06T17:49:09+01:00"
     },
     {
       "id": "R-017",
@@ -1259,10 +1325,21 @@
           "commit": "f43efb9",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:49:09+01:00",
+          "report_id": "fcc30a202c8d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "packaging/CI/install smoke never run; assigned to synth-core, pending",
+          "commit": "ede2413",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:47:15+01:00"
+      "updated_at": "2026-12-06T17:49:09+01:00"
     },
     {
       "id": "R-031",
@@ -1550,5 +1627,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:48:30+01:00"
+  "updated_at": "2026-12-06T17:49:09+01:00"
 }
