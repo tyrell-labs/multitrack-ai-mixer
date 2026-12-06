@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report 53206f7931d5, commit b545573: Syn
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report c1a038a2c637, commit 2acccc7: No separation evidence yet.
+Latest evidence: in_progress by nexus (build), report 2581dd3c12ca, commit 296cc13: phase1-eval2 assigned to check separation evidence offline
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: verified by loader-eval (evaluate), report 9ba2949598cc, commit
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by detect-fix6 (build), report 63ff05e4f70b, commit 4ff4f27: Decision tree built in mixer/detect.py and pytest passed once (>=153 gate), small-scale 16/18; bvox presence-OR bug in keys rule found, per-class full count not cleanly re-verified - needs that one-line fix and recount.
+Latest evidence: in_progress by nexus (build), report 2581dd3c12ca, commit 296cc13: detect-fix6 tree passed once >=153/180 but keys/bvox bug found; detect-fix7 assigned to fix branch and re-measure
 
 ## [x] R-016 Reference descriptors
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report c1a038a2c637, commit 2acccc7: No native build smoke evidence yet.
+Latest evidence: in_progress by nexus (build), report 2581dd3c12ca, commit 296cc13: phase1-eval2 assigned to check cross-platform build/checksum/formula evidence
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

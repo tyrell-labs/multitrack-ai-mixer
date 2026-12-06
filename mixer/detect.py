@@ -52,9 +52,12 @@ ranges are min-max across the 30 sessions of each class):
       0.014-0.112 (formant-ish harmonics); frame pitch-track vibrato CV
       within a sustained run keys <= 0.0019 vs bvox >= 0.0028 (5.5 Hz
       vibrato, 0.6% depth). Decision: keys if ``low > 0.001 or
-      presence <= 0.010``, else bvox -- the low-band test alone separates
-      the probe data; the presence test is the harmonic corroboration in
-      case a low root pushes keys' sub-octave out of the low band.
+      presence <= 0.011``, else bvox. BOTH tests are required
+      (``and``, not ``or``): ``low`` alone separates the probe data, while
+      the presence test is the corroboration in case a low root pushes
+      keys' sub-octave out of the low band. With ``or`` (detect-fix6),
+      every bvox with presence <= 0.010 fell into keys even when its low
+      band was orders of magnitude below any keys stem.
 
 Confidences are rule-order based (first matching rule wins); they express
 margin to the threshold, not a calibrated probability.
@@ -172,11 +175,15 @@ def detect_instrument(stem: Union[StemData, str, Path]) -> Tuple[str, float]:
         return "guitar-lead", float(min(1.0, max(0.0, 0.6 + 0.4 * min(1.0, (c - 1500.0) / 2250.0))))
 
     # (e) Keys vs bvox: keys carry sub-octave low-band energy and lack
-    # bvox's formant harmonics (presence). Measured low: keys >= 0.0032,
-    # bvox <= 7.3e-5; presence: keys <= 0.009, bvox >= 0.014.
-    if low > 0.001 or pres <= 0.010:
-        # Margin: distance of `low` from the 0.001 boundary (log scale),
-        # floored by the presence corroboration.
-        margin = min(1.0, max(0.0, (float(np.log10(low + 1e-9)) + 3.0) / 3.0)) if low > 0.001 else 0.5
+    # bvox's formant harmonics (presence). Probe (2 s/16 kHz, seeds 0-2)
+    # and the 180-stem sweep agree: low keys >= 0.0025 / >= 0.0032,
+    # bvox <= 1.6e-5 / <= 7.3e-5; presence keys <= 3e-4 / <= 0.009,
+    # bvox >= 0.002 / >= 0.014 (tiny/full). So `low` is the primary
+    # separator (0.0005 sits inside the >40x gap) and presence only
+    # corroborates: require BOTH. detect-fix6's `or` misrouted 12/60
+    # full-scale bvox with presence <= 0.010 to keys.
+    if low > 0.0005 and pres <= 0.011:
+        # Margin: distance of `low` from the 0.0005 boundary (log scale).
+        margin = min(1.0, max(0.0, (float(np.log10(low + 1e-9)) + 3.301) / 3.301))
         return "keys", float(min(1.0, max(0.0, 0.55 + 0.45 * margin)))
-    return "bvox", float(min(1.0, max(0.0, 0.55 + 0.45 * min(1.0, (pres - 0.010) / 0.05 + 0.5))))
+    return "bvox", float(min(1.0, max(0.0, 0.55 + 0.45 * min(1.0, (pres - 0.011) / 0.05 + 0.5))))

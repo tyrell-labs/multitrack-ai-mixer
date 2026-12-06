@@ -1216,10 +1216,21 @@
           "commit": "2acccc7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:15:02+01:00",
+          "report_id": "2581dd3c12ca",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "phase1-eval2 assigned to check separation evidence offline",
+          "commit": "296cc13",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:10:55+01:00"
+      "updated_at": "2026-12-06T18:15:02+01:00"
     },
     {
       "id": "R-014",
@@ -1482,17 +1493,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:46:12+01:00",
-          "report_id": "dd258c0a2831",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "synth-core assigned to verify >=85% on 30 labelled sessions",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:47:15+01:00",
           "report_id": "a1f7f103528a",
           "agent": "synth-core",
@@ -1700,10 +1700,21 @@
           "commit": "4ff4f27",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:15:02+01:00",
+          "report_id": "2581dd3c12ca",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "detect-fix6 tree passed once >=153/180 but keys/bvox bug found; detect-fix7 assigned to fix branch and re-measure",
+          "commit": "296cc13",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:14:07+01:00"
+      "updated_at": "2026-12-06T18:15:02+01:00"
     },
     {
       "id": "R-016",
@@ -2262,17 +2273,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:49:09+01:00",
-          "report_id": "fcc30a202c8d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "packaging/CI/install smoke never run; assigned to synth-core, pending",
-          "commit": "ede2413",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:50:12+01:00",
           "report_id": "e932ad3158a5",
           "agent": "synth-core",
@@ -2480,10 +2480,21 @@
           "commit": "2acccc7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:15:02+01:00",
+          "report_id": "2581dd3c12ca",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "phase1-eval2 assigned to check cross-platform build/checksum/formula evidence",
+          "commit": "296cc13",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:10:55+01:00"
+      "updated_at": "2026-12-06T18:15:02+01:00"
     },
     {
       "id": "R-031",
@@ -2771,5 +2782,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:14:54+01:00"
+  "updated_at": "2026-12-06T18:15:02+01:00"
 }
