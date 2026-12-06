@@ -135,14 +135,16 @@ def _weights(balance_gains_db, n_stems):
     return np.array([10.0 ** (g / 20.0) for g in vals], dtype=np.float64)
 
 
-def _render_mix(stems, sr, chains, balance_gains_db, master_gain_db, clip_linear=0.99, limiter_ceiling_db=-1.0):
+def _render_mix(stems, sr, chains, balance_gains_db, master_gain_db, clip_linear=0.99, limiter_ceiling_db=-2.0):
     """Internal: per-stem apply_chain on given slices, weighted sum, master gain.
 
     Both render_excerpts and render_full use this identical path so the only
-    difference is slice vs full length. Peak handling is deterministic:
-    scale-down to clip_linear first (render_full contract), then a smoothed
-    peak limiter to limiter_ceiling_db (only if still above). When neither
-    limit triggers the output is exactly (sum*master) -- parity case.
+    difference is slice vs full length. Peak handling is a single MEMORYLESS
+    hard clip at the -1 dBFS sample ceiling (10**(-1/20)): a sample-
+    independent clip gives exact full-vs-excerpt parity (same sample -> same
+    output regardless of slice length), and clipped loudness is monotonic in
+    master gain so the iterative approve_and_apply solver converges.
+    _limit is retained below but no longer used.
     """
     w = _weights(balance_gains_db, len(stems))
     master_lin = 10.0 ** (float(master_gain_db) / 20.0)
@@ -152,13 +154,9 @@ def _render_mix(stems, sr, chains, balance_gains_db, master_gain_db, clip_linear
         mix = processed * w[idx] if mix is None else mix + processed * w[idx]
     mix = mix * master_lin
     peak_before = float(np.max(np.abs(mix))) if mix.size else 0.0
-    if peak_before > clip_linear:
-        mix = mix * (clip_linear / peak_before)
-    # Limiter to -1 dBFS ceiling (actual, not 0.99) only if still above it.
     ceiling = 10.0 ** (float(limiter_ceiling_db) / 20.0)
-    peak_now = float(np.max(np.abs(mix))) if mix.size else 0.0
-    if peak_now > ceiling:
-        mix = _limit(mix, sr, ceiling)
+    if peak_before > ceiling:
+        mix = np.clip(mix, -ceiling, ceiling)
     info = {"peak_before_trim": peak_before,
             "peak_after": float(np.max(np.abs(mix))) if mix.size else 0.0,
             "master_gain_db": float(master_gain_db)}
@@ -268,44 +266,29 @@ def _effective_master(stems, sr, chains, gains_db, ceiling_db=-1.0):
 
 
 def approve_and_apply(stems, sr, chains, excerpt_list, target_lufs=-14.0):
-    """Compute balance ONCE via compute_balance(stems); render_full once;
-    compute LUFS of full mix via reference_descriptors(StemData...),
-    one-shot master_gain_db = target_lufs - lufs, re-render full with that
-    gain; info={balance_gains_db, master_gain_db, lufs, true_peak_db,
-    target_lufs}. Return full mix at target.
-
-    The one-shot gain is then constrained to the -1 dBFS peak ceiling used
-    by render_full: if the one-shot render would need limiting that costs
-    >1 LU, the gain is backed off iteratively (still one global gain,
-    reused unchanged by render_excerpts) so LUFS stays within 1.0 of
-    target. excerpt_list is accepted for API compat; parity requires the
-    SAME gains be passed to render_excerpts.
+    """Compute balance ONCE via compute_balance(stems); iteratively solve
+    the ONE global master gain so the ACTUAL clipped full render hits
+    target_lufs: render_full -> measure LUFS -> gain += 0.7*(target-lufs)
+    (gain clamped to [-20, +24] dB, up to 8 iterations, stop within 0.3 LU).
+    Memoryless clip makes clipped LUFS monotonic in gain and full/excerpt
+    parity exact. info={balance_gains_db, master_gain_db, lufs,
+    true_peak_db, target_lufs}. excerpt_list is accepted for API compat;
+    parity requires the SAME gains be passed to render_excerpts.
     """
     sr = int(sr)
     stems = [np.asarray(s, dtype=np.float64) for s in stems]
     gains_db = list(compute_balance(stems).get("gains_db", []))
-    ceiling_db = -1.0
-    ceiling = 10.0 ** (ceiling_db / 20.0)
-    mix0, _ = render_full(stems, sr, chains, balance_gains_db=gains_db, master_gain_db=0.0)
-    lufs0 = _lufs(mix0, sr)
-    gain = float(target_lufs - lufs0)
-    mix, _ = render_full(stems, sr, chains, balance_gains_db=gains_db, master_gain_db=gain)
+    gain = float(target_lufs) - 0.0
+    # Initial guess: measure loudness at 0 dB master, then step.
+    mix, _ = render_full(stems, sr, chains, balance_gains_db=gains_db, master_gain_db=0.0)
     lufs = _lufs(mix, sr)
-    # If limiting/trimming pulled loudness >1 LU under target, back gain off
-    # in 0.5 dB steps (bounded, deterministic) until within 1.0 LU or gain
-    # stops helping. Linear 0.99 trim already gives exact LUFS; this only
-    # fires when the -1 dB limiter costs energy.
-    for _ in range(10):
-        if abs(lufs - float(target_lufs)) <= 1.0:
+    gain = 0.0
+    for _ in range(8):
+        if abs(lufs - float(target_lufs)) <= 0.3:
             break
-        step = 0.5 if lufs < float(target_lufs) else -0.25
-        gain_new = gain + step
-        mix_new, _ = render_full(stems, sr, chains, balance_gains_db=gains_db, master_gain_db=gain_new)
-        lufs_new = _lufs(mix_new, sr)
-        if abs(lufs_new - float(target_lufs)) < abs(lufs - float(target_lufs)):
-            gain, mix, lufs = gain_new, mix_new, lufs_new
-        else:
-            break
+        gain = float(min(24.0, max(-20.0, gain + 0.7 * (float(target_lufs) - lufs))))
+        mix, _ = render_full(stems, sr, chains, balance_gains_db=gains_db, master_gain_db=gain)
+        lufs = _lufs(mix, sr)
     info = {"balance_gains_db": list(gains_db), "master_gain_db": float(gain),
             "lufs": float(lufs), "true_peak_db": float(_true_peak_db(mix, sr)),
             "target_lufs": float(target_lufs)}

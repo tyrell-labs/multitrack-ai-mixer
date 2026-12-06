@@ -4055,10 +4055,21 @@
           "commit": "30ffcb2",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:27:34+01:00",
+          "report_id": "56047e33a2b4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Excerpt tests passed previously; awaiting R-038 fix re-run to confirm no regression.",
+          "commit": "e838532",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:27:02+01:00"
+      "updated_at": "2026-12-06T19:27:34+01:00"
     },
     {
       "id": "R-037",
@@ -4220,10 +4231,21 @@
           "commit": "30ffcb2",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:27:34+01:00",
+          "report_id": "56047e33a2b4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Timing/offline tests passed previously; awaiting R-038 fix re-run.",
+          "commit": "e838532",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:27:02+01:00"
+      "updated_at": "2026-12-06T19:27:34+01:00"
     },
     {
       "id": "R-038",
@@ -4374,10 +4396,21 @@
           "commit": "30ffcb2",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:27:34+01:00",
+          "report_id": "56047e33a2b4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "excerpts-fix5 assigned: memoryless clip + iterative master-gain solver in mixer/excerpts.py; needs pytest tail and parity numbers.",
+          "commit": "e838532",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:27:02+01:00"
+      "updated_at": "2026-12-06T19:27:34+01:00"
     },
     {
       "id": "R-039",
@@ -4575,5 +4608,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:27:02+01:00"
+  "updated_at": "2026-12-06T19:27:34+01:00"
 }
