@@ -1,6 +1,6 @@
 # Requirements
 
-13 of 33 verified · 6 done, waiting for a test · 5 in progress · 9 open · 0 failed a test
+13 of 33 verified · 6 done, waiting for a test · 6 in progress · 8 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 9f0bf7757597: test_separate.py not in rerun list
+Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: in progress, separation pipeline
 
 ## [x] R-014 Stem loader
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -194,13 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [ ] R-020 Reference and prompt targeting
-*open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-020 Reference and prompt targeting
+*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
+
+Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: targeting code written but unverified
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -220,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report b526b88e7b15: edits.py and tests written in wake 66; pytest not re-run due to import collection failure
+Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: code written wake 66, not yet verified
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -230,7 +232,7 @@ Latest evidence: in_progress by nexus (build), report b526b88e7b15: edits.py and
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report b526b88e7b15: edits.py rewritten with strict schema validation; undo-all baseline restore implemented but unverified by test run
+Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: code written wake 66, not yet verified
 
 ## [~] R-024 Profiles
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -240,7 +242,7 @@ Latest evidence: in_progress by nexus (build), report b526b88e7b15: edits.py rew
 Done when:
 - (`profile.schema.json`): a new song starts from it; learned offsets per instrument class can be shown and reset.
 
-Latest evidence: in_progress by nexus (build), report b526b88e7b15: profiles.py + schema + tests written by phase-3-profiles agent; marked done but not independently verified
+Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: code written wake 66, not yet verified
 
 ## [~] R-025 Album consistency report
 *in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -250,7 +252,7 @@ Latest evidence: in_progress by nexus (build), report b526b88e7b15: profiles.py 
 Done when:
 - loudness spread and tonal distance across songs.
 
-Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e2e: No album consistency report deliverable found in repo this wake-up
+Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: album consistency report
 
 ## [✓] R-026 Plan output
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
