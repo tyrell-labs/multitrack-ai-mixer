@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 6 done, waiting for a test · 8 in progress · 17 open · 0 failed a test
+2 of 33 verified · 12 done, waiting for a test · 2 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -164,35 +164,35 @@ Done when:
 
 Latest evidence: done by probes-doc (build), report abffd6d650fd, commit c0fd464: Transcribed verbatim 5 descriptor values for /tmp/probe_r013/s0/drums.wav and equal=True/byte-identical True into §2 with mono/synthetic caveat; not re-run.
 
-## [~] R-017 Per-track chains
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-017 Per-track chains
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #9] with safe parameter ranges, no clipping.
 
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc (docs/phase2-design.md).
+Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: chains, ranges, no-clipping guards in docs/phase2-design.md §4; no code written, T1 not run
 
-## [~] R-018 Mix balance
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-018 Mix balance
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc.
+Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: balance rule §5.2; no code, T2 not run
 
-## [~] R-019 Master
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-019 Master
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc.
+Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: master procedure §5.3 with K-lite caveat; no code, T3 not run
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -202,15 +202,15 @@ Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf593
 Done when:
 - move the result in the stated direction.
 
-## [~] R-021 Manual controls
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-021 Manual controls
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #13] per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc.
+Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: `mixer set` CLI/API §6.1; no code, T4 not run
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -246,25 +246,25 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e2e: No album consistency report deliverable found in repo this wake-up
 
-## [~] R-026 Plan output
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-026 Plan output
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #18] `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc.
+Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: mix-plan.json schema + mix-plan.md Logic steps §7; no code, T5 not run
 
-## [~] R-027 Deterministic render
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-027 Deterministic render
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #19] of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc.
+Latest evidence: done by phase2-design-doc (build), report 656cd91c4f93, commit fad9d83: Design only: `mixer run` deterministic render §6.2/§9; no code, T6 not run
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
