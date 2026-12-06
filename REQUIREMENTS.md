@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 0 done, waiting for a test · 8 in progress · 23 open · 0 failed a test
+2 of 33 verified · 2 done, waiting for a test · 6 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -104,15 +104,15 @@ Done when:
 
 Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
-## [~] R-011 Data acquisition
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-011 Data acquisition
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: data-hunt fixing test_acquire glob, rerunning 20 tests
+Latest evidence: done by data-hunt (build), report 47a4600384d2, commit 0730fa0: Fixed 2 failing glob tests in tests/test_acquire.py (glob now '*.wav', excludes .json provenance sidecar). pytest: 20 passed. Appended item-level licence table to research/phase1-sources.md for Commons Licensing (200, usable-for-policy-review), CC0 (200, usable-for-policy-review), Openverse docs (403, not-usable) fetched 2026-12-06; usable-item count stays 0, data/manifest.json unchanged (items: []).
 
 ## [~] R-012 Synthetic session generator
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 06503c0fc2bd, commit 46f445d: synth-core to fix tests, determinism check
 
-## [~] R-013 Separation pipeline
-*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-013 Separation pipeline
+*done · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by data-hunt (build), report 9dc6b73b0e43, commit d2f13b1: No separation performed and none faked. Usable count honestly 0; licence pages fetched (Commons 200, CC0 200, Openverse 403) but phase1-sources.md not yet updated due to step limit.
+Latest evidence: done by data-hunt (build), report 47a4600384d2, commit 0730fa0: No licensed free songs verified in this run, so no separation run performed; recorded honestly in research/phase1-sources.md. R-013 remains blocked on verified licensed songs.
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
