@@ -122,7 +122,7 @@ Latest evidence: done by nexus (build), report 0eb41dbcae2d: data-hunt: tests/te
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core assigned to fix tests/test_synth.py mismatches vs phase1-contract §3 and run pytest; awaiting result
+Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: Identified synth test/contract mismatches; not fixed or tested.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: data-hunt re
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core assigned to fix tests/test_loader.py 2-D vs 1-D broadcasting OOM (exit -9) vs contract §2; awaiting result
+Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: Identified loader broadcasting OOM in test_wav_roundtrip; not fixed or tested.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core a
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core assigned to fix tests/test_detect.py stem['file'] → stem['filename'] vs contract §3 and report 30-session accuracy ≥85%; awaiting result
+Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: Identified stem['file'] vs stem['filename']; accuracy not measured.
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core a
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core assigned to fix tests/test_descriptors.py vs contract §5 (exact 5 keys, finite, 1e-6 reproducible); awaiting result
+Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: Identified descriptor test mismatches vs contract §5; not fixed or tested.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 0eb41dbcae2d: synth-core assigned CLI determinism diff + ci_smoke steps (packaging part only); native builds still pending
+Latest evidence: in_progress by synth-core (build), report d2c4fd0daade: CLI/pytest smoke not run; determinism and ci_smoke not verified.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

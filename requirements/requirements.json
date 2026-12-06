@@ -743,10 +743,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:51+01:00",
+          "report_id": "d2c4fd0daade",
+          "agent": "synth-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Identified synth test/contract mismatches; not fixed or tested.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:04+01:00"
+      "updated_at": "2026-12-06T17:53:51+01:00"
     },
     {
       "id": "R-013",
@@ -963,10 +974,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:51+01:00",
+          "report_id": "d2c4fd0daade",
+          "agent": "synth-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Identified loader broadcasting OOM in test_wav_roundtrip; not fixed or tested.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:04+01:00"
+      "updated_at": "2026-12-06T17:53:51+01:00"
     },
     {
       "id": "R-015",
@@ -1073,10 +1095,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:51+01:00",
+          "report_id": "d2c4fd0daade",
+          "agent": "synth-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Identified stem['file'] vs stem['filename']; accuracy not measured.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:04+01:00"
+      "updated_at": "2026-12-06T17:53:51+01:00"
     },
     {
       "id": "R-016",
@@ -1183,10 +1216,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:51+01:00",
+          "report_id": "d2c4fd0daade",
+          "agent": "synth-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Identified descriptor test mismatches vs contract §5; not fixed or tested.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:04+01:00"
+      "updated_at": "2026-12-06T17:53:51+01:00"
     },
     {
       "id": "R-017",
@@ -1578,10 +1622,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:53:51+01:00",
+          "report_id": "d2c4fd0daade",
+          "agent": "synth-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CLI/pytest smoke not run; determinism and ci_smoke not verified.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:53:04+01:00"
+      "updated_at": "2026-12-06T17:53:51+01:00"
     },
     {
       "id": "R-031",
@@ -1869,5 +1924,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:53:04+01:00"
+  "updated_at": "2026-12-06T17:53:51+01:00"
 }
