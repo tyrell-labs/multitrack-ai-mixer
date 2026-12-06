@@ -1,6 +1,6 @@
 # Requirements
 
-5 of 33 verified · 3 done, waiting for a test · 2 in progress · 23 open · 0 failed a test
+2 of 33 verified · 0 done, waiting for a test · 1 in progress · 23 open · 7 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -104,65 +104,65 @@ Done when:
 
 Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
-## [✓] R-011 Data acquisition
-*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-011 Data acquisition
+*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: verified by phase1-eval (evaluate), report 5c6ae80825f9, commit 80d89ae: All 4 checks PASS offline: licence rejection, size cap, resume/skip (no re-fetch), politeness. Evidence in docs/phase1-evaluation-r011.md; pytest tests/test_acquire.py 20 passed.
+Latest evidence: failed by phase1-close (evaluate), report e4889d00a4df: Shipped acquire tests passed within 48-test run + offline validate_item probe (good=[], bad licence/http/sha refused). Resume/size-cap/politeness only via shipped tests, no independent probe, no network fetch, no doc written - not verified.
 
-## [x] R-012 Synthetic session generator
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-012 Synthetic session generator
+*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #4] deterministic, labelled stems, small default scale.
 
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: done by nexus (build), report 099ce47ec83a, commit ba2e5be: Deterministic synthetic session generator previously built and checked; unchanged this wake-up.
+Latest evidence: failed by phase1-close (evaluate), report e4889d00a4df: Shipped synth tests passed + probe determinism True (2s@16kHz seed42). Independent probe feasible/positive but docs file not written and verdict not formally closed - not claimed verified.
 
-## [x] R-013 Separation pipeline
-*done · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-013 Separation pipeline
+*failed · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: done by sep-fix3 (build), report 453f4f703b2f, commit 04e2455: si_sdr zero-check reorder (num before den); si_sdr(zeros,ref)=-inf, si_sdr(ref,ref)=+inf; tests/test_separate.py 13 passed exit 0, full suite 48 passed/1 skipped exit 0; both docs updated with verbatim numbers.
+Latest evidence: failed by phase1-close (evaluate), report e4889d00a4df: Shipped separate tests passed; no independent SI-SDR probe run by me. Synthetic-only separation measured by shipped tests, real-song separation NOT measured (manifest items ungated) - cannot verify as written.
 
-## [✓] R-014 Stem loader
-*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-014 Stem loader
+*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #6] mixed formats and rates, clear error naming the bad file.
 
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: verified by loader-eval (evaluate), report 9ba2949598cc, commit 0b6b55f: 1s 16kHz mono and 48kHz stereo/24-bit loaded: target_sr=None gives sr 16000/48000, ch 1/2, correct shapes; default resamples to 22050 with provenance preserving originals. bad_stem.wav raises InvalidAudioFileError naming bad_stem.wav.
+Latest evidence: failed by phase1-close (evaluate), report e4889d00a4df: Shipped descriptor tests passed; no independent descriptor probe run before step limit - not verified.
 
-## [✓] R-015 Instrument detection
-*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-015 Instrument detection
+*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #7] at least 85% correct on labelled test sessions.
 
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: verified by phase1-verify (evaluate), report ff303198bbe4, commit 0077e6a: pytest tests/test_detect.py 180/180=1.000 gate 153/180; tiny probe 18/18 2s@16kHz seeds0-2, 6 classes 3/3; disclaimer present in ARCHETYPES.md/detect.py
+Latest evidence: failed by phase1-close (evaluate), report e4889d00a4df: Probe 26/30=86.7% on 5 labelled synthetic sessions 2s@16kHz (keys/bvox 3/5), meets >=85% synthetic-only with ARCHETYPES non-generalisation disclaimer; shipped detect test also passed. Not formally verified (no doc, synthetic-only).
 
-## [x] R-016 Reference descriptors
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-016 Reference descriptors
+*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by nexus (build), report 099ce47ec83a, commit ba2e5be: Numeric reference descriptors previously built and checked; unchanged this wake-up.
+Latest evidence: failed by phase1-close (evaluate), report e4889d00a4df: Shipped loader tests passed + probe load/resample 16k->22050 shape (44100,1). No separate independent probe (e.g. FLAC/MP3/AIFF errors) run - not verified.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -270,15 +270,15 @@ Done when:
 Done when:
 - per phase, levels matched within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-030 Cross-platform builds and releases
+*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 099ce47ec83a, commit ba2e5be: Linux local wheel+SHA256+install smoke PASS (docs/phase1-evaluation-r030d.md); native macOS/Windows not verified, no release, formula url/sha256 placeholders.
+Latest evidence: failed by phase1-close (evaluate), report e4889d00a4df: Prebuilt wheel exists in dist/ and `python3 -m mixer --help` works from source, but I did NOT build wheel, pip-install it, or run CLI smoke from installed wheel; native macOS/Windows not run, no release - not verified.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
