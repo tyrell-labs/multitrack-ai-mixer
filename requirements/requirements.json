@@ -526,7 +526,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -534,9 +534,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T17:42:10+01:00",
+          "report_id": "17cf14c68f77",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned to data-hunt: acquisition pipeline + real-source re-survey, manifest-gated, in progress.",
+          "commit": "fa68a3a",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T17:42:10+01:00"
     },
     {
       "id": "R-012",
@@ -547,7 +559,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -555,9 +567,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T17:42:10+01:00",
+          "report_id": "17cf14c68f77",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned to synth-core: deterministic synthetic session generator, in progress.",
+          "commit": "fa68a3a",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T17:42:10+01:00"
     },
     {
       "id": "R-013",
@@ -568,7 +592,7 @@
       ],
       "priority": "should",
       "phase": 1,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -576,9 +600,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T17:42:10+01:00",
+          "report_id": "17cf14c68f77",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Deferred: separation needs real free-licence songs; depends on R-011 outcome. Will be decided after data-hunt reports.",
+          "commit": "fa68a3a",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T17:42:10+01:00"
     },
     {
       "id": "R-014",
@@ -589,7 +625,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -597,9 +633,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T17:42:10+01:00",
+          "report_id": "17cf14c68f77",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned to synth-core: stem loader with mixed formats/rates, in progress.",
+          "commit": "fa68a3a",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T17:42:10+01:00"
     },
     {
       "id": "R-015",
@@ -610,7 +658,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -618,9 +666,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T17:42:10+01:00",
+          "report_id": "17cf14c68f77",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned to synth-core: instrument detection >=85% on labelled sessions, in progress.",
+          "commit": "fa68a3a",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T17:42:10+01:00"
     },
     {
       "id": "R-016",
@@ -631,7 +691,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -639,9 +699,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T17:42:10+01:00",
+          "report_id": "17cf14c68f77",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned to synth-core: reproducible numeric reference descriptors, in progress.",
+          "commit": "fa68a3a",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T17:42:10+01:00"
     },
     {
       "id": "R-017",
@@ -925,7 +997,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -933,9 +1005,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T17:42:10+01:00",
+          "report_id": "17cf14c68f77",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned to synth-core: pyproject + CI smoke + checksums packaging part, in progress.",
+          "commit": "fa68a3a",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T17:42:10+01:00"
     },
     {
       "id": "R-031",
@@ -1223,5 +1307,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:37:58+01:00"
+  "updated_at": "2026-12-06T17:42:10+01:00"
 }

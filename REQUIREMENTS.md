@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 0 done, waiting for a test · 0 in progress · 31 open · 0 failed a test
+2 of 33 verified · 0 done, waiting for a test · 7 in progress · 24 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -104,53 +104,65 @@ Done when:
 
 Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
-## [ ] R-011 Data acquisition
-*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-011 Data acquisition
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-## [ ] R-012 Synthetic session generator
-*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to data-hunt: acquisition pipeline + real-source re-survey, manifest-gated, in progress.
+
+## [~] R-012 Synthetic session generator
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #4] deterministic, labelled stems, small default scale.
 
 Done when:
 - deterministic, labelled stems, small default scale.
 
-## [ ] R-013 Separation pipeline
-*open · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to synth-core: deterministic synthetic session generator, in progress.
+
+## [~] R-013 Separation pipeline
+*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-## [ ] R-014 Stem loader
-*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Deferred: separation needs real free-licence songs; depends on R-011 outcome. Will be decided after data-hunt reports.
+
+## [~] R-014 Stem loader
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #6] mixed formats and rates, clear error naming the bad file.
 
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-## [ ] R-015 Instrument detection
-*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to synth-core: stem loader with mixed formats/rates, in progress.
+
+## [~] R-015 Instrument detection
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #7] at least 85% correct on labelled test sessions.
 
 Done when:
 - at least 85% correct on labelled test sessions.
 
-## [ ] R-016 Reference descriptors
-*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to synth-core: instrument detection >=85% on labelled sessions, in progress.
+
+## [~] R-016 Reference descriptors
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
+
+Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to synth-core: reproducible numeric reference descriptors, in progress.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -256,13 +268,15 @@ Done when:
 Done when:
 - per phase, levels matched within 0.5 LU.
 
-## [ ] R-030 Cross-platform builds and releases
-*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
+
+Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to synth-core: pyproject + CI smoke + checksums packaging part, in progress.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
