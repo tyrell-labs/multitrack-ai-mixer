@@ -221,20 +221,29 @@ def validate_edit(edit: Dict[str, Any]) -> None:
             _check_type(data, node_type)
         if not isinstance(data, dict):
             return
+        # -- required properties --
         required = node.get("required", [])
         for key in required:
             if key not in data:
                 raise EditError(f"{path}: missing required property '{key}'")
+        # -- properties --
         properties = node.get("properties", {})
         for key, sub_schema in properties.items():
             if key in data:
                 _validate_node(sub_schema, data[key], f"{path}.{key}")
+        # -- enum --
         enum = node.get("enum")
         if enum is not None and data not in enum:
             raise EditError(f"{path}: value {data!r} not in {enum}")
+        # -- const --
         const = node.get("const")
         if const is not None and data != const:
             raise EditError(f"{path}: value {data!r} != {const!r}")
+        # -- additionalProperties: false --
+        if node.get("additionalProperties") is False:
+            for key in data:
+                if key not in properties:
+                    raise EditError(f"{path}: unexpected property '{key}'")
 
     root = schema
     if root.get("type") == "object":
@@ -324,135 +333,46 @@ class EditManager:
         self.tracks[track_id].apply_edit(edit)
         self._global_undo.append((track_id, copy.deepcopy(edit)))
 
-    def undo(self) -> Optional[tuple]:
-        """Undo the last applied edit across all tracks. Returns (track_id, edit)."""
+    def undo(self) -> Optional[Dict[str, Any]]:
+        """Pop the last global edit and return it, or None if nothing to undo."""
         if not self._global_undo:
             return None
         track_id, edit = self._global_undo.pop()
-        state = self.tracks[track_id]
-        state.undo()
-        return track_id, edit
+        # Remove from track's edit list (find and pop)
+        if track_id in self.tracks:
+            ts = self.tracks[track_id]
+            # Remove the matching edit from the track's edits list
+            for i, e in enumerate(ts.edits):
+                if e == edit:
+                    ts.edits.pop(i)
+                    break
+            # Pop the audio snapshot
+            if ts._undo_stack:
+                ts._undo_stack.pop()
+        return edit
 
-    def undo_all(self) -> List[tuple]:
-        """Undo all edits on all tracks. Returns list of (track_id, edit)."""
-        removed: List[tuple] = []
-        for track_id in list(self.tracks.keys()):
-            track_edits = self.tracks[track_id].undo_all()
-            for e in track_edits:
-                removed.append((track_id, e))
+    def undo_all(self) -> List[Dict[str, Any]]:
+        """Clear all global edits and return them."""
+        removed = list(self._global_undo)
         self._global_undo = []
+        # Clear all track edits
+        for ts in self.tracks.values():
+            ts.edits = []
+            ts._undo_stack = []
         return removed
+
+    def edit_count(self, track_id: str) -> int:
+        """Return number of edits on a track."""
+        return len(self.tracks.get(track_id, EditError).edits) if track_id in self.tracks else 0
+
+    def get_baseline(self, track_id: str) -> np.ndarray:
+        """Return the pristine audio for a track."""
+        if track_id not in self.tracks:
+            raise EditError(f"Track '{track_id}' not registered")
+        return self.tracks[track_id].baseline_audio.copy()
 
     def get_audio(self, track_id: str) -> np.ndarray:
         """Return the current (edited) audio for a track."""
         if track_id not in self.tracks:
             raise EditError(f"Track '{track_id}' not registered")
         return self.tracks[track_id].current_audio.copy()
-
-    def get_baseline(self, track_id: str) -> np.ndarray:
-        """Return the baseline (unedited) audio for a track."""
-        if track_id not in self.tracks:
-            raise EditError(f"Track '{track_id}' not registered")
-        return self.tracks[track_id].baseline_audio.copy()
-
-    def has_edits(self, track_id: Optional[str] = None) -> bool:
-        if track_id is None:
-            return any(len(t.edits) > 0 for t in self.tracks.values())
-        return track_id in self.tracks and len(self.tracks[track_id].edits) > 0
-
-    def edit_count(self, track_id: Optional[str] = None) -> int:
-        if track_id is None:
-            return sum(len(t.edits) for t in self.tracks.values())
-        return len(self.tracks[track_id].edits) if track_id in self.tracks else 0
-
-
-# ---------------------------------------------------------------------------
-# Render with edits (mixes all current track audio into a stereo master)
-# ---------------------------------------------------------------------------
-
-def render_with_edits(manager: EditManager,
-                      track_ids: Optional[List[str]] = None,
-                      master_gain_db: float = 0.0) -> np.ndarray:
-    """Render the current edited state of all tracks into a stereo mix.
-
-    Sums each track's current (edited) audio, applies master gain, and
-    returns float64 stereo audio.
-    """
-    if track_ids is None:
-        track_ids = sorted(manager.tracks.keys())
-
-    # Find max length
-    max_len = 0
-    audios = {}
-    for tid in track_ids:
-        a = manager.get_audio(tid)
-        audios[tid] = a
-        max_len = max(max_len, a.shape[0])
-
-    mix = np.zeros((max_len, 2), dtype=np.float64)
-    for tid in track_ids:
-        a = audios[tid]
-        # Pad or trim to max_len
-        if a.shape[0] < max_len:
-            pad = np.zeros((max_len - a.shape[0], 2), dtype=np.float64)
-            a = np.concatenate([a, pad], axis=0)
-        elif a.shape[0] > max_len:
-            a = a[:max_len]
-        mix += a
-
-    # Apply master gain
-    if master_gain_db != 0.0:
-        factor = 10.0 ** (master_gain_db / 20.0)
-        mix = mix * factor
-
-    return mix
-
-
-def render_baseline(manager: EditManager,
-                    track_ids: Optional[List[str]] = None,
-                    master_gain_db: float = 0.0) -> np.ndarray:
-    """Render the baseline (unedited) state of all tracks."""
-    if track_ids is None:
-        track_ids = sorted(manager.tracks.keys())
-
-    max_len = 0
-    audios = {}
-    for tid in track_ids:
-        a = manager.get_baseline(tid)
-        audios[tid] = a
-        max_len = max(max_len, a.shape[0])
-
-    mix = np.zeros((max_len, 2), dtype=np.float64)
-    for tid in track_ids:
-        a = audios[tid]
-        if a.shape[0] < max_len:
-            pad = np.zeros((max_len - a.shape[0], 2), dtype=np.float64)
-            a = np.concatenate([a, pad], axis=0)
-        elif a.shape[0] > max_len:
-            a = a[:max_len]
-        mix += a
-
-    if master_gain_db != 0.0:
-        factor = 10.0 ** (master_gain_db / 20.0)
-        mix = mix * factor
-
-    return mix
-
-
-def edits_to_baseline_db(manager: EditManager,
-                         track_ids: Optional[List[str]] = None,
-                         master_gain_db: float = 0.0) -> float:
-    """Return the RMS dB difference between edited and baseline renders.
-
-    Should be 0.0 after undo_all (within float tolerance).
-    """
-    edited = render_with_edits(manager, track_ids, master_gain_db)
-    baseline = render_baseline(manager, track_ids, master_gain_db)
-
-    def _rms_db(a: np.ndarray) -> float:
-        rms = float(np.sqrt(np.mean(a ** 2)))
-        if rms <= 1e-12:
-            return -120.0
-        return 20.0 * math.log10(rms)
-
-    return _rms_db(edited) - _rms_db(baseline)
