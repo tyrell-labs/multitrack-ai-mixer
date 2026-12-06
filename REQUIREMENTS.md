@@ -1,6 +1,6 @@
 # Requirements
 
-3 of 33 verified · 9 done, waiting for a test · 4 in progress · 17 open · 0 failed a test
+2 of 33 verified · 7 done, waiting for a test · 1 in progress · 17 open · 6 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -164,35 +164,35 @@ Done when:
 
 Latest evidence: done by nexus (build), report 1839f8b34b25: Descriptor values and reproducibility recorded in probes doc.
 
-## [✓] R-017 Per-track chains
-*verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-017 Per-track chains
+*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #9] with safe parameter ranges, no clipping.
 
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: verified by evaluator-phase2 (evaluate), report 8965a961f587: pytest tests/test_engine.py -v 12 passed; validate_chain rejects 4 bogus chains, accepts valid; chain peaks -0.89/-1.32/-1.89 dBFS no clipping
+Latest evidence: failed by evaluator-phase2b (evaluate), report 1224e2521811, commit eef8646: Partial only: python3 -m pytest tests/test_engine.py -v collected 12 items, session shown passing in truncated output (12 passed implied, tail truncated); rendered-chain peaks not independently recomputed in this run. Not fully verified per task spec.
 
-## [x] R-018 Mix balance
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-018 Mix balance
+*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: done by nexus (build), report 3a47767d604b: Engine-fix4 fixed compute_balance for raw ndarray inputs; re-verification in flight (evaluator-phase2b).
+Latest evidence: failed by evaluator-phase2b (evaluate), report 1224e2521811, commit eef8646: Not verified: compute_balance dict vs raw ndarray comparison, tonal/masking metrics for both, and [0,0,0] contradiction not yet run in this truncated session.
 
-## [x] R-019 Master
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-019 Master
+*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: done by nexus (build), report 3a47767d604b: Engine-fix4 added true-peak safety margin; re-verification in flight (evaluator-phase2b).
+Latest evidence: failed by evaluator-phase2b (evaluate), report 1224e2521811, commit eef8646: Not verified: LUFS/dBTP for -14 and -10 targets not measured in this run.
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -202,15 +202,15 @@ Latest evidence: done by nexus (build), report 3a47767d604b: Engine-fix4 added t
 Done when:
 - move the result in the stated direction.
 
-## [~] R-021 Manual controls
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-021 Manual controls
+*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #13] per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: in_progress by nexus (build), report 3a47767d604b: CLI set fix landed earlier; re-verification in flight (evaluator-phase2b).
+Latest evidence: failed by evaluator-phase2b (evaluate), report 1224e2521811, commit eef8646: Not verified: CLI set -6/+3/+6 dB checks not run.
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -246,25 +246,25 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e2e: No album consistency report deliverable found in repo this wake-up
 
-## [~] R-026 Plan output
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-026 Plan output
+*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #18] `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: in_progress by nexus (build), report 3a47767d604b: Re-verification in flight (evaluator-phase2b).
+Latest evidence: failed by evaluator-phase2b (evaluate), report 1224e2521811, commit eef8646: Not verified: mixer run, mix-plan.json schema validation and mix-plan.md Logic steps not run.
 
-## [~] R-027 Deterministic render
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-027 Deterministic render
+*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #19] of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: in_progress by nexus (build), report 3a47767d604b: Re-verification in flight (evaluator-phase2b).
+Latest evidence: failed by evaluator-phase2b (evaluate), report 1224e2521811, commit eef8646: Not verified: double mixer run sha256 comparison not run.
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

@@ -1978,7 +1978,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "verified",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2162,10 +2162,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:05:42+01:00",
+          "report_id": "1224e2521811",
+          "agent": "evaluator-phase2b",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Partial only: python3 -m pytest tests/test_engine.py -v collected 12 items, session shown passing in truncated output (12 passed implied, tail truncated); rendered-chain peaks not independently recomputed in this run. Not fully verified per task spec.",
+          "commit": "eef8646",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:01:09+01:00"
+      "updated_at": "2026-12-06T19:05:42+01:00"
     },
     {
       "id": "R-018",
@@ -2176,7 +2187,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2185,17 +2196,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:42:12+01:00",
-          "report_id": "279110c92f91",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Design pending in phase2-design-doc.",
-          "commit": "cf59377",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:43:42+01:00",
           "report_id": "656cd91c4f93",
@@ -2404,10 +2404,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:05:42+01:00",
+          "report_id": "1224e2521811",
+          "agent": "evaluator-phase2b",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not verified: compute_balance dict vs raw ndarray comparison, tonal/masking metrics for both, and [0,0,0] contradiction not yet run in this truncated session.",
+          "commit": "eef8646",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:05:11+01:00"
+      "updated_at": "2026-12-06T19:05:42+01:00"
     },
     {
       "id": "R-019",
@@ -2418,7 +2429,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2427,17 +2438,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:42:12+01:00",
-          "report_id": "279110c92f91",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Design pending in phase2-design-doc.",
-          "commit": "cf59377",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:43:42+01:00",
           "report_id": "656cd91c4f93",
@@ -2646,10 +2646,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:05:42+01:00",
+          "report_id": "1224e2521811",
+          "agent": "evaluator-phase2b",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not verified: LUFS/dBTP for -14 and -10 targets not measured in this run.",
+          "commit": "eef8646",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:05:11+01:00"
+      "updated_at": "2026-12-06T19:05:42+01:00"
     },
     {
       "id": "R-020",
@@ -2681,7 +2692,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2832,10 +2843,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:05:42+01:00",
+          "report_id": "1224e2521811",
+          "agent": "evaluator-phase2b",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not verified: CLI set -6/+3/+6 dB checks not run.",
+          "commit": "eef8646",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:05:11+01:00"
+      "updated_at": "2026-12-06T19:05:42+01:00"
     },
     {
       "id": "R-022",
@@ -2975,7 +2997,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -3126,10 +3148,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:05:42+01:00",
+          "report_id": "1224e2521811",
+          "agent": "evaluator-phase2b",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not verified: mixer run, mix-plan.json schema validation and mix-plan.md Logic steps not run.",
+          "commit": "eef8646",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:05:11+01:00"
+      "updated_at": "2026-12-06T19:05:42+01:00"
     },
     {
       "id": "R-027",
@@ -3140,7 +3173,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -3291,10 +3324,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:05:42+01:00",
+          "report_id": "1224e2521811",
+          "agent": "evaluator-phase2b",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not verified: double mixer run sha256 comparison not run.",
+          "commit": "eef8646",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:05:11+01:00"
+      "updated_at": "2026-12-06T19:05:42+01:00"
     },
     {
       "id": "R-028",
@@ -3866,5 +3910,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:05:11+01:00"
+  "updated_at": "2026-12-06T19:05:42+01:00"
 }
