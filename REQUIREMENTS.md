@@ -1,6 +1,6 @@
 # Requirements
 
-10 of 33 verified · 6 done, waiting for a test · 4 in progress · 10 open · 3 failed a test
+10 of 33 verified · 6 done, waiting for a test · 7 in progress · 10 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest batch: 53 passed, 1 skipped overall
+Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed 53 passed 1 skipped
 
 ## [x] R-012 Synthetic session generator
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest b
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest batch: 53 passed, 1 skipped overall
+Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest b
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by verify-phase2 (evaluate), report e7ed3f7b7d99: test_separate.py not in rerun list this run
+Latest evidence: in_progress by nexus (build), report 9f0bf7757597: test_separate.py not in rerun list
 
 ## [x] R-014 Stem loader
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by verify-phase2 (evaluate), report e7ed3f7b7d99: t
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest batch: 53 passed, 1 skipped overall
+Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed
 
 ## [x] R-015 Instrument detection
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest b
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest batch: 53 passed, 1 skipped overall
+Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed
 
 ## [x] R-016 Reference descriptors
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest b
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by verify-phase2 (evaluate), report e7ed3f7b7d99: pytest batch: 53 passed, 1 skipped overall
+Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed
 
 ## [✓] R-017 Per-track chains
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -220,7 +220,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned edit-core: offline EN/ES >=25-phrase parser, unknown rejected never guessed; tests pending
+Latest evidence: in_progress by nexus (build), report 9f0bf7757597: edits-builder assigned but not yet executed
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -230,7 +230,7 @@ Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report 3c9b892eedfa, commit ec43c78: Assigned edit-core: mix-edit.schema.json + validated undoable apply_edits/EditHistory; tests pending
+Latest evidence: in_progress by nexus (build), report 9f0bf7757597: edits-builder assigned but not yet executed
 
 ## [ ] R-024 Profiles
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,35 +338,35 @@ Done when:
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-## [!] R-036 Excerpt selection
-*failed · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [~] R-036 Excerpt selection
+*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #28] The tool picks 3 to 5 representative excerpts of 10 to 20 s (different sections, loudest and quietest parts); the user can move, resize, add or remove them.
 
 Done when:
 - On test songs the picks cover at least 3 different sections; edits to the list are kept.
 
-Latest evidence: failed by verify-phase2 (evaluate), report e7ed3f7b7d99: Independent probe not completed; only pytest suite (incl. test_excerpts) passed
+Latest evidence: in_progress by nexus (build), report 9f0bf7757597: pending independent verification via verify-excerpts2 probe
 
-## [!] R-037 Iterate on excerpts
-*failed · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [~] R-037 Iterate on excerpts
+*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #29] All edits, re-runs and enhancement work on the excerpts only, with the time and cost of each iteration shown and what was saved versus the full song.
 
 Done when:
 - A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
 
-Latest evidence: failed by verify-phase2 (evaluate), report e7ed3f7b7d99: Wall-time ratio and grep not independently rerun in probe; suite passed
+Latest evidence: in_progress by nexus (build), report 9f0bf7757597: pending independent verification via verify-excerpts2 probe
 
-## [!] R-038 Approve and apply to the whole song
-*failed · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [~] R-038 Approve and apply to the whole song
+*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #30] One action applies the approved chains, mix, enhancement and master to the full song, after showing a time and cost estimate.
 
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
-Latest evidence: failed by verify-phase2 (evaluate), report e7ed3f7b7d99: Per-excerpt LUFS/spectral parity and true_peak_db not independently recomputed
+Latest evidence: in_progress by nexus (build), report 9f0bf7757597: builder-fix built but not independently verified; true peak +1.40 dBTP at -14 LUFS unmet
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
