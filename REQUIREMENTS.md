@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report f7300fd24586: targeting.py has signature bugs - needs fix
+Latest evidence: in_progress by nexus (build), report a1bf45eb302d, commit 3817539: fix-phase3 assigned to fix targeting.py bugs and run test_r020.py
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report f7300fd24586: edits.py undo/schema bugs - needs fix
+Latest evidence: in_progress by nexus (build), report a1bf45eb302d, commit 3817539: fix-phase3 assigned to fix edits.py bugs and run test_edits.py
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: in_progress by nexus (build), report f7300fd24586: edits.py und
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report f7300fd24586: same as R-022
+Latest evidence: in_progress by nexus (build), report a1bf45eb302d, commit 3817539: fix-phase3 assigned to fix edits.py bugs and run test_edits.py
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
