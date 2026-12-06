@@ -1978,7 +1978,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -2129,10 +2129,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:58:58+01:00",
+          "report_id": "e452f59b6d2b",
+          "agent": "test-fix-neg",
+          "role": "build",
+          "status": "done",
+          "note": "tests/test_engine.py flipped test passes; part of 12/12 engine and 60 passed full suite",
+          "commit": "4d5e2e5",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:58:10+01:00"
+      "updated_at": "2026-12-06T18:58:58+01:00"
     },
     {
       "id": "R-018",
@@ -2143,7 +2154,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -2294,10 +2305,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:58:58+01:00",
+          "report_id": "e452f59b6d2b",
+          "agent": "test-fix-neg",
+          "role": "build",
+          "status": "done",
+          "note": "flipped test asserts LUFS -14±1 (got -14.029) and TP<=-1 dBTP (got -1.217)",
+          "commit": "4d5e2e5",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:58:10+01:00"
+      "updated_at": "2026-12-06T18:58:58+01:00"
     },
     {
       "id": "R-019",
@@ -2308,7 +2330,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -2459,10 +2481,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:58:58+01:00",
+          "report_id": "e452f59b6d2b",
+          "agent": "test-fix-neg",
+          "role": "build",
+          "status": "done",
+          "note": "only tests/test_engine.py modified; full pytest -q: 60 passed, 1 skipped",
+          "commit": "4d5e2e5",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:58:10+01:00"
+      "updated_at": "2026-12-06T18:58:58+01:00"
     },
     {
       "id": "R-020",
@@ -3514,5 +3547,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:58:10+01:00"
+  "updated_at": "2026-12-06T18:58:58+01:00"
 }
