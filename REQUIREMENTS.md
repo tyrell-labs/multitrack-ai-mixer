@@ -1,6 +1,6 @@
 # Requirements
 
-14 of 33 verified · 8 done, waiting for a test · 2 in progress · 8 open · 1 failed a test
+14 of 33 verified · 7 done, waiting for a test · 4 in progress · 8 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -194,15 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [!] R-020 Reference and prompt targeting
-*failed · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-020 Reference and prompt targeting
+*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: failed by verify-profiles-targeting (evaluate), report 6f93c9f1c676: test_r020.py has API mismatch - calls reference_descriptors with 2 args but function takes 1; test cannot run to verify targeting
+Latest evidence: in_progress by nexus (build), report 901492c3213b, commit fc8c5f1: Test file fixed (signature bug), not yet executed. Needs run confirmation.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -224,15 +224,15 @@ Done when:
 
 Latest evidence: done by fix-edits (build), report cb6bf8949bec, commit 67e80ca: render_with_edits, render_baseline, edits_to_baseline_db functions are present in mixer/edits.py and importable
 
-## [x] R-023 Edits
-*done · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-023 Edits
+*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #15] validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: done by fix-edits (build), report cb6bf8949bec, commit 67e80ca: EditManager and edit functions exist; render functions verified importable
+Latest evidence: in_progress by nexus (build), report 901492c3213b, commit fc8c5f1: 4 pre-existing test failures remain (undo semantics, schema edge cases) — not fixed yet.
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
