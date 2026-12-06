@@ -83,7 +83,9 @@ def test_basic_targeting():
          "comp_threshold_db": -18.0, "comp_ratio": 2.0, "gain_db": 0.0},
     ]
 
-    result = target_to_reference(stems, ref_audio, 16000, initial_chains, max_steps=5, verbose=True)
+    # FIX: wrap ref_audio in StemData and pass single object to target_to_reference()
+    ref_stem = StemData(ref_audio, 16000, 2, "/tmp/ref_audio", "synthetic reference")
+    result = target_to_reference(stems, ref_stem, 16000, initial_chains, max_steps=5, verbose=True)
 
     loudness_improvement = abs(result['chains'][0]['gain_db'])  # simplified
     print(f"\nTargeting result - loudness gain: {loudness_improvement:.2f} dB")
@@ -102,7 +104,7 @@ def test_prompt_targeting():
     stem2 = make_multi_stem(10.0, 16000, seed=200)
     stems = [stem1, stem2]
 
-    # Prompt-based targeting
+    # Prompt-based targeting - no reference_descriptors() call needed
     result = target_to_prompt(stems, "make it louder and brighter", 16000, initial_chains=[
         {"hpf_freq_hz": 20.0, "low_shelf_gain_db": 0.0, "peak_gain_db": 0.0,
          "comp_threshold_db": -18.0, "comp_ratio": 2.0, "gain_db": 0.0},
