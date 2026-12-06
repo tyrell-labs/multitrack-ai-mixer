@@ -21,6 +21,7 @@ __all__ = [
     "MixerError", "CHAIN_RANGES", "validate_chain", "default_chain_for",
     "apply_chain", "compute_balance", "master_mix", "master",
     "write_wav", "design_biquad", "apply_biquad", "true_peak_db",
+    "untouched_chain", "interpolate_chain", "effective_chain", "apply_chain_respect",
 ]
 
 # ---------------------------------------------------------------- CHAIN_RANGES
@@ -469,3 +470,77 @@ def write_wav(path: Union[str, Path], audio: Any, sr: int) -> str:
         w.setframerate(int(sr))
         w.writeframes(pcm.tobytes())
     return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+# ---------------------------------------------------------------- respect (R-041)
+_RESPECT_GROUPS = {
+    "eq": ("hpf_freq_hz", "low_shelf_freq_hz", "low_shelf_gain_db", "peak_freq_hz", "peak_gain_db", "peak_q", "high_shelf_freq_hz", "high_shelf_gain_db"),
+    "comp": ("comp_threshold_db", "comp_ratio", "comp_attack_ms", "comp_release_ms"),
+    "gain": ("gain_db",),
+}
+_RESPECT_ALIASES = {"eq": "eq", "equaliser": "eq", "equalizer": "eq", "comp": "comp", "compressor": "comp", "gain": "gain"}
+
+def untouched_chain(proposal: Optional[dict] = None) -> dict:
+    """Validated chain with all gain params 0.0, comp_ratio 1.0, gain_db 0.0.
+
+    This is the untouched baseline. Freq/Q/threshold/attack/release are
+    taken from proposal if given, else defaults; all gains are neutral
+    (low/high shelf and peak gains 0.0) and comp_ratio is 1.0 (no
+    compression) and gain_db is 0.0.
+    """
+    base = validate_chain(proposal if proposal is not None else {})
+    base["low_shelf_gain_db"] = 0.0
+    base["peak_gain_db"] = 0.0
+    base["high_shelf_gain_db"] = 0.0
+    base["comp_ratio"] = 1.0
+    base["gain_db"] = 0.0
+    return validate_chain(base)
+
+def interpolate_chain(base: dict, proposal: dict, t: float) -> dict:
+    """Per-parameter linear interpolation base+(proposal-base)*t for every chain key."""
+    try:
+        t = float(t)
+    except Exception:
+        raise MixerError(f"t must be a number in [0,1], got {t!r}")
+    if not (0.0 <= t <= 1.0):
+        raise MixerError(f"t must be in [0,1], got {t!r}")
+    b = validate_chain(base)
+    p = validate_chain(proposal)
+    out = {k: float(b[k] + (p[k] - b[k]) * t) for k in CHAIN_RANGES}
+    return validate_chain(out)
+
+def effective_chain(proposal: dict, respect_pct: float = 100.0, allowed: Any = ("eq", "comp", "gain")) -> dict:
+    """Chain where only allowed groups move from untouched toward proposal by respect_pct."""
+    try:
+        respect_pct = float(respect_pct)
+    except Exception:
+        raise MixerError(f"respect_pct must be a number in [0,100], got {respect_pct!r}")
+    if not (0.0 <= respect_pct <= 100.0):
+        raise MixerError(f"respect_pct must be in [0,100], got {respect_pct!r}")
+    if isinstance(allowed, str):
+        allowed = (allowed,)
+    norm = []
+    for g in allowed:
+        key = _RESPECT_ALIASES.get(str(g).strip().lower())
+        if key is None:
+            raise MixerError(f"unknown respect group: {g!r}")
+        if key not in norm:
+            norm.append(key)
+    untouched = untouched_chain(proposal)
+    prop = validate_chain(proposal)
+    interp = interpolate_chain(untouched, prop, respect_pct / 100.0)
+    out = dict(untouched)
+    for g in norm:
+        for k in _RESPECT_GROUPS[g]:
+            out[k] = float(interp[k])
+    return validate_chain(out)
+
+def apply_chain_respect(audio: Any, sr: int, proposal: dict, respect_pct: float = 100.0, allowed: Any = ("eq",)) -> Tuple[np.ndarray, dict]:
+    """Render apply_chain with effective_chain(proposal, respect_pct, allowed)."""
+    eff = effective_chain(proposal, respect_pct=respect_pct, allowed=allowed)
+    out, info = apply_chain(audio, sr, eff)
+    info = dict(info)
+    info["respect_pct"] = float(respect_pct)
+    info["allowed"] = allowed
+    info["effective_chain"] = dict(eff)
+    return out, info
