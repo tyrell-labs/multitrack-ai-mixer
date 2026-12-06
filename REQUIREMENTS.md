@@ -1,6 +1,6 @@
 # Requirements
 
-0 of 30 verified · 0 done, waiting for a test · 0 in progress · 30 open · 0 failed a test
+0 of 33 verified · 0 done, waiting for a test · 0 in progress · 33 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -323,4 +323,28 @@ Done when:
 
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
+
+## [ ] R-039 Rough mix as intent
+*open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
+
+[spec #31] An optional stereo rough mix of the same song (made by the user in Logic) is analysed as a target and used to estimate each stem's starting level and pan; its weight against reference and prompt is adjustable from 0 to 100%.
+
+Done when:
+- On test songs whose rough mix is a known mix of the stems, estimated levels are within 1.5 dB and pan within 10% of the true values; at weight 100% the result is closer to the rough mix than the baseline is.
+
+## [ ] R-040 Detect pre-processed tracks
+*open · should · phase 3 · version 1 · from mockup 2e2d00f78154*
+
+[spec #32] Flag tracks that already carry delay, reverb or distortion and suggest a higher respect.
+
+Done when:
+- On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
+
+## [ ] R-041 Respect control per track
+*open · must · phase 2 · version 1 · from mockup 2e2d00f78154*
+
+[spec #33] Per track, a respect value from 0 to 100% plus allowed adjustments (level, pan, EQ, compression, reverb or delay send), in the interface, by command and in natural language, saved in the plan and the profile. At 100% only the allowed adjustments are applied.
+
+Done when:
+- At 100% with only EQ allowed, the output differs from the input by the EQ alone (difference within -60 dB of the expected filter result); at 50% the parameters are halfway between untouched and the tool's proposal.
 

@@ -838,6 +838,69 @@
       "evidence": [],
       "created_at": "2026-12-06T11:44:58+01:00",
       "updated_at": "2026-12-06T11:44:58+01:00"
+    },
+    {
+      "id": "R-039",
+      "title": "Rough mix as intent",
+      "description": "[spec #31] An optional stereo rough mix of the same song (made by the user in Logic) is analysed as a target and used to estimate each stem's starting level and pan; its weight against reference and prompt is adjustable from 0 to 100%.",
+      "acceptance": [
+        "On test songs whose rough mix is a known mix of the stems, estimated levels are within 1.5 dB and pan within 10% of the true values; at weight 100% the result is closer to the rough mix than the baseline is."
+      ],
+      "priority": "must",
+      "phase": 3,
+      "status": "open",
+      "version": 1,
+      "sources": [
+        {
+          "kind": "mockup",
+          "id": "2e2d00f78154"
+        }
+      ],
+      "evidence": [],
+      "created_at": "2026-12-06T11:48:39+01:00",
+      "updated_at": "2026-12-06T11:48:39+01:00"
+    },
+    {
+      "id": "R-040",
+      "title": "Detect pre-processed tracks",
+      "description": "[spec #32] Flag tracks that already carry delay, reverb or distortion and suggest a higher respect.",
+      "acceptance": [
+        "On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are."
+      ],
+      "priority": "should",
+      "phase": 3,
+      "status": "open",
+      "version": 1,
+      "sources": [
+        {
+          "kind": "mockup",
+          "id": "2e2d00f78154"
+        }
+      ],
+      "evidence": [],
+      "created_at": "2026-12-06T11:48:39+01:00",
+      "updated_at": "2026-12-06T11:48:39+01:00"
+    },
+    {
+      "id": "R-041",
+      "title": "Respect control per track",
+      "description": "[spec #33] Per track, a respect value from 0 to 100% plus allowed adjustments (level, pan, EQ, compression, reverb or delay send), in the interface, by command and in natural language, saved in the plan and the profile. At 100% only the allowed adjustments are applied.",
+      "acceptance": [
+        "At 100% with only EQ allowed, the output differs from the input by the EQ alone (difference within -60 dB of the expected filter result); at 50% the parameters are halfway between untouched and the tool's proposal."
+      ],
+      "priority": "must",
+      "phase": 2,
+      "status": "open",
+      "version": 1,
+      "sources": [
+        {
+          "kind": "mockup",
+          "id": "2e2d00f78154"
+        }
+      ],
+      "evidence": [],
+      "created_at": "2026-12-06T11:48:39+01:00",
+      "updated_at": "2026-12-06T11:48:39+01:00"
     }
   ],
   "inputs": [
@@ -879,7 +942,20 @@
       ],
       "screenshot": "multitrack-ai-mixer/inputs/1c5a14e814c6-mockup.png",
       "mockup_html": "multitrack-ai-mixer/inputs/1c5a14e814c6-mockup.html"
+    },
+    {
+      "id": "2e2d00f78154",
+      "kind": "mockup",
+      "at": "2026-12-06T11:48:37+01:00",
+      "text": "Spec v0.7 and mockup: the user can provide a rough mix of their own as intent, and set per-track respect from 0 to 100% for tracks that already carry effects. Draft: do not start.",
+      "files": [
+        "mockup.html",
+        "prompt.md",
+        "spec.md"
+      ],
+      "screenshot": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.png",
+      "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T11:44:58+01:00"
+  "updated_at": "2026-12-06T11:48:39+01:00"
 }
