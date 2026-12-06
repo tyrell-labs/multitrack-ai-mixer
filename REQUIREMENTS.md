@@ -1,6 +1,6 @@
 # Requirements
 
-14 of 33 verified · 7 done, waiting for a test · 4 in progress · 8 open · 0 failed a test
+14 of 33 verified · 6 done, waiting for a test · 5 in progress · 8 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -194,15 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [x] R-020 Reference and prompt targeting
-*done · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-020 Reference and prompt targeting
+*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: done by nexus (build), report 21f8fb2bdd4d: test_r020.py exits 0 after fix-targeting-unbound (dict return + UnboundLocalError fix)
+Latest evidence: in_progress by nexus (build), report d82879cc2b84: re-check test_r020.py exit 0 in same run
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by fix-edits-last (build), report fd734efcaf71, commit caa4fdc: Diagnosed: failure is test-local simple_parse/SPANISH_PHRASES inconsistency re 'silenciar pista'; no production parser exists and test does not import one, so no mixer-only fix can pass. Not verified.
+Latest evidence: in_progress by nexus (build), report d82879cc2b84: fix-edits-verify completing mixer/parser.py if missing and verifying test_edits + test_r020 exit 0
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: in_progress by fix-edits-last (build), report fd734efcaf71, com
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by fix-edits-last (build), report fd734efcaf71, commit caa4fdc: Diagnosed: mixer/edits.py edits_to_baseline_db already returns 0.0 for exact match; failure is shadowed test-local edits_to_baseline_db returning -200 dB. Not verified.
+Latest evidence: in_progress by nexus (build), report d82879cc2b84: same agent verifying undo-all exact baseline fix
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

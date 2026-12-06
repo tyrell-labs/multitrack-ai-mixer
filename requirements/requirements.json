@@ -2693,7 +2693,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2910,10 +2910,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:27:57+01:00",
+          "report_id": "d82879cc2b84",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "re-check test_r020.py exit 0 in same run",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T22:40:32+01:00"
+      "updated_at": "2026-12-06T23:27:57+01:00"
     },
     {
       "id": "R-021",
@@ -3132,17 +3143,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T20:26:08+01:00",
-          "report_id": "b526b88e7b15",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "edits.py and tests written in wake 66; pytest not re-run due to import collection failure",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T20:28:33+01:00",
           "report_id": "0fc94cdd17bd",
           "agent": "nexus",
@@ -3350,10 +3350,21 @@
           "commit": "caa4fdc",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:27:57+01:00",
+          "report_id": "d82879cc2b84",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "fix-edits-verify completing mixer/parser.py if missing and verifying test_edits + test_r020 exit 0",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:06:11+01:00"
+      "updated_at": "2026-12-06T23:27:57+01:00"
     },
     {
       "id": "R-023",
@@ -3373,17 +3384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:26:08+01:00",
-          "report_id": "b526b88e7b15",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "edits.py rewritten with strict schema validation; undo-all baseline restore implemented but unverified by test run",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:28:33+01:00",
           "report_id": "0fc94cdd17bd",
@@ -3592,10 +3592,21 @@
           "commit": "caa4fdc",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:27:57+01:00",
+          "report_id": "d82879cc2b84",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "same agent verifying undo-all exact baseline fix",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:06:11+01:00"
+      "updated_at": "2026-12-06T23:27:57+01:00"
     },
     {
       "id": "R-024",
@@ -5558,5 +5569,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T23:06:11+01:00"
+  "updated_at": "2026-12-06T23:27:57+01:00"
 }
