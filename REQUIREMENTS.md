@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: tests/test_loader.py still has (n,1) vs (n,) np.allclose broadcast causing OOM exit 137; fix not applied at last inspection.
+Latest evidence: in_progress by nexus (build), report 4cba19eb7c16, commit 3645e61: Assigned the loader assertion repair and isolated test run.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report 03c0c86fc87d, commit d697d29: tests/test_detect.py still uses stem['file'] vs contract filename/path; 30-session >=85% accuracy not verified.
+Latest evidence: in_progress by nexus (build), report 4cba19eb7c16, commit 3645e61: Assigned the detector fixture repair and held-out accuracy measurement.
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
