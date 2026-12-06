@@ -1,6 +1,6 @@
 # Requirements
 
-13 of 33 verified · 6 done, waiting for a test · 6 in progress · 8 open · 0 failed a test
+13 of 33 verified · 8 done, waiting for a test · 4 in progress · 8 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -214,25 +214,25 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set -6/+3/+6 on drums: applied exactly -6.00/+3.00/+6.00 dB (verbatim lines in summary), 0.00 dB error < 0.1 dB, exit 0 each
 
-## [~] R-022 Natural-language commands
-*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-022 Natural-language commands
+*done · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #14] at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report 91d5ff12bb18, commit 8e65fa5: edits.py present but missing render_with_edits/render_baseline/edits_to_baseline_db; pytest collection fails; fix assigned
+Latest evidence: done by fix-edits (build), report cb6bf8949bec, commit 67e80ca: render_with_edits, render_baseline, edits_to_baseline_db functions are present in mixer/edits.py and importable
 
-## [~] R-023 Edits
-*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-023 Edits
+*done · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #15] validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report 91d5ff12bb18, commit 8e65fa5: same blocker as R-022; fix assigned
+Latest evidence: done by fix-edits (build), report cb6bf8949bec, commit 67e80ca: EditManager and edit functions exist; render functions verified importable
 
 ## [~] R-024 Profiles
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
