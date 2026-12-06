@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 7 done, waiting for a test · 1 in progress · 23 open · 0 failed a test
+2 of 33 verified · 3 done, waiting for a test · 11 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -104,15 +104,15 @@ Done when:
 
 Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
-## [x] R-011 Data acquisition
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-011 Data acquisition
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996: PASS offline validate_item probe; no network fetch measured
+Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Mocked acquire tests 20 passed captured, cap/resume transcript incomplete, doc not written
 
 ## [x] R-012 Synthetic session generator
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996: PASS probe determinism seed 42 only
 
-## [x] R-013 Separation pipeline
-*done · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-013 Separation pipeline
+*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996: Synthetic-only; real free-licence songs NOT measured (manifest items=[], human licence gate), no real-song separation claimed
+Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Probe run 2s@16kHz seeds 0-2, numbers captured in summary, but docs/phase1-close-probes.md NOT written due to step limit
 
 ## [x] R-014 Stem loader
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -154,39 +154,45 @@ Done when:
 
 Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996: Synthetic-only 26/30=86.7% with ARCHETYPES disclaimer
 
-## [x] R-016 Reference descriptors
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-016 Reference descriptors
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996: PASS via suite 48/1 only; no numeric values invented
+Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Probe run values captured, doc not written
 
-## [ ] R-017 Per-track chains
-*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-017 Per-track chains
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #9] with safe parameter ranges, no clipping.
 
 Done when:
 - with safe parameter ranges, no clipping.
 
-## [ ] R-018 Mix balance
-*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written
+
+## [~] R-018 Mix balance
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-## [ ] R-019 Master
-*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written
+
+## [~] R-019 Master
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
+
+Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -196,13 +202,15 @@ Done when:
 Done when:
 - move the result in the stated direction.
 
-## [ ] R-021 Manual controls
-*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-021 Manual controls
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #13] per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
+
+Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -238,21 +246,25 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e2e: No album consistency report deliverable found in repo this wake-up
 
-## [ ] R-026 Plan output
-*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-026 Plan output
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #18] `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-## [ ] R-027 Deterministic render
-*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written; no mix-plan.schema.json found in repo
+
+## [~] R-027 Deterministic render
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #19] of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
+
+Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -270,15 +282,15 @@ Done when:
 Done when:
 - per phase, levels matched within 0.5 LU.
 
-## [x] R-030 Cross-platform builds and releases
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996: Linux-only; no macOS/Windows native run, no release; formula/mixer.rb, package.yml 3-OS matrix, README steps present
+Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Wheel+smoke exit 0 captured, doc not written
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

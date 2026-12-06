@@ -526,7 +526,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -535,17 +535,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:49:09+01:00",
-          "report_id": "fcc30a202c8d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "data/acquire.py written but only empty-manifest no-op proven; execution proof assigned to data-hunt, pending",
-          "commit": "ede2413",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:51:34+01:00",
           "report_id": "9dc6b73b0e43",
@@ -754,10 +743,21 @@
           "commit": "f1dd996",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:41:54+01:00",
+          "report_id": "13ae2afab927",
+          "agent": "probe-p2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Mocked acquire tests 20 passed captured, cap/resume transcript incomplete, doc not written",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:40:33+01:00"
+      "updated_at": "2026-12-06T18:41:54+01:00"
     },
     {
       "id": "R-012",
@@ -1010,7 +1010,7 @@
       ],
       "priority": "should",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -1019,17 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:57:45+01:00",
-          "report_id": "fe6ea764db58",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "No verified recording or separation metrics yet; candidate research includes availability of matching clean stems.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:59:26+01:00",
           "report_id": "98d2f3dfb038",
@@ -1238,10 +1227,21 @@
           "commit": "f1dd996",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:41:54+01:00",
+          "report_id": "13ae2afab927",
+          "agent": "probe-p2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Probe run 2s@16kHz seeds 0-2, numbers captured in summary, but docs/phase1-close-probes.md NOT written due to step limit",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:40:33+01:00"
+      "updated_at": "2026-12-06T18:41:54+01:00"
     },
     {
       "id": "R-014",
@@ -1736,7 +1736,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -1745,17 +1745,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:51:46+01:00",
-          "report_id": "06503c0fc2bd",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "included in full pytest run",
-          "commit": "46f445d",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:53:04+01:00",
           "report_id": "0eb41dbcae2d",
@@ -1964,10 +1953,21 @@
           "commit": "f1dd996",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:41:54+01:00",
+          "report_id": "13ae2afab927",
+          "agent": "probe-p2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Probe run values captured, doc not written",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:40:33+01:00"
+      "updated_at": "2026-12-06T18:41:54+01:00"
     },
     {
       "id": "R-017",
@@ -1978,7 +1978,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -1986,9 +1986,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T18:41:54+01:00",
+          "report_id": "13ae2afab927",
+          "agent": "probe-p2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design doc not written",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T18:41:54+01:00"
     },
     {
       "id": "R-018",
@@ -1999,7 +2011,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2007,9 +2019,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T18:41:54+01:00",
+          "report_id": "13ae2afab927",
+          "agent": "probe-p2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design doc not written",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T18:41:54+01:00"
     },
     {
       "id": "R-019",
@@ -2020,7 +2044,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2028,9 +2052,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T18:41:54+01:00",
+          "report_id": "13ae2afab927",
+          "agent": "probe-p2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design doc not written",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T18:41:54+01:00"
     },
     {
       "id": "R-020",
@@ -2062,7 +2098,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2070,9 +2106,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T18:41:54+01:00",
+          "report_id": "13ae2afab927",
+          "agent": "probe-p2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design doc not written",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T18:41:54+01:00"
     },
     {
       "id": "R-022",
@@ -2212,7 +2260,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2220,9 +2268,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T18:41:54+01:00",
+          "report_id": "13ae2afab927",
+          "agent": "probe-p2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design doc not written; no mix-plan.schema.json found in repo",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T18:41:54+01:00"
     },
     {
       "id": "R-027",
@@ -2233,7 +2293,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2241,9 +2301,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T18:41:54+01:00",
+          "report_id": "13ae2afab927",
+          "agent": "probe-p2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Design doc not written",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-06T18:41:54+01:00"
     },
     {
       "id": "R-028",
@@ -2296,7 +2368,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2305,17 +2377,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:59:46+01:00",
-          "report_id": "e95a3fee3a51",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "package.yml saved earlier but no native build evidence/evaluation this wake-up.",
-          "commit": "f15401e",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:00:26+01:00",
           "report_id": "d5d81fd42ac5",
@@ -2524,10 +2585,21 @@
           "commit": "f1dd996",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:41:54+01:00",
+          "report_id": "13ae2afab927",
+          "agent": "probe-p2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Wheel+smoke exit 0 captured, doc not written",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:40:33+01:00"
+      "updated_at": "2026-12-06T18:41:54+01:00"
     },
     {
       "id": "R-031",
@@ -2815,5 +2887,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:40:33+01:00"
+  "updated_at": "2026-12-06T18:41:54+01:00"
 }
