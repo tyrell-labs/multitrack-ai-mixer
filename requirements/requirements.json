@@ -2953,10 +2953,21 @@
           "commit": "cbdb4bf",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T20:07:38+01:00",
+          "report_id": "f54da89fd928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Edits/NL parser built by edit-core; needs test verification",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:02:46+01:00"
+      "updated_at": "2026-12-06T20:07:38+01:00"
     },
     {
       "id": "R-023",
@@ -3008,10 +3019,21 @@
           "commit": "cbdb4bf",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T20:07:38+01:00",
+          "report_id": "f54da89fd928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Edits system built by edit-core; needs test verification",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:02:46+01:00"
+      "updated_at": "2026-12-06T20:07:38+01:00"
     },
     {
       "id": "R-024",
@@ -4178,10 +4200,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T20:07:38+01:00",
+          "report_id": "f54da89fd928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Excerpt selection built; needs independent verification",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:59:25+01:00"
+      "updated_at": "2026-12-06T20:07:38+01:00"
     },
     {
       "id": "R-037",
@@ -4398,10 +4431,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T20:07:38+01:00",
+          "report_id": "f54da89fd928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Excerpt iteration built; needs independent verification",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:59:25+01:00"
+      "updated_at": "2026-12-06T20:07:38+01:00"
     },
     {
       "id": "R-038",
@@ -4618,10 +4662,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T20:07:38+01:00",
+          "report_id": "f54da89fd928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Approve-and-apply built; needs independent verification (reported TP +1.40 dBTP)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:59:25+01:00"
+      "updated_at": "2026-12-06T20:07:38+01:00"
     },
     {
       "id": "R-039",
@@ -4819,5 +4874,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T20:02:46+01:00"
+  "updated_at": "2026-12-06T20:07:38+01:00"
 }

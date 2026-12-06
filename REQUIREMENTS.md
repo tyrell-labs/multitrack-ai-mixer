@@ -220,7 +220,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by edits-builder (build), report 3e58310305bd, commit cbdb4bf: Phrase parser not yet created — tests/test_edits.py covers edits system but not the EN/ES phrase parser
+Latest evidence: in_progress by nexus (build), report f54da89fd928: Edits/NL parser built by edit-core; needs test verification
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -230,7 +230,7 @@ Latest evidence: in_progress by edits-builder (build), report 3e58310305bd, comm
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by edits-builder (build), report 3e58310305bd, commit cbdb4bf: Edit system and undo-all created; tests written but not yet confirmed passing (pytest interrupted by step limit)
+Latest evidence: in_progress by nexus (build), report f54da89fd928: Edits system built by edit-core; needs test verification
 
 ## [ ] R-024 Profiles
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -346,7 +346,7 @@ Done when:
 Done when:
 - On test songs the picks cover at least 3 different sections; edits to the list are kept.
 
-Latest evidence: in_progress by nexus (build), report 9f0bf7757597: pending independent verification via verify-excerpts2 probe
+Latest evidence: in_progress by nexus (build), report f54da89fd928: Excerpt selection built; needs independent verification
 
 ## [~] R-037 Iterate on excerpts
 *in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -356,7 +356,7 @@ Latest evidence: in_progress by nexus (build), report 9f0bf7757597: pending inde
 Done when:
 - A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
 
-Latest evidence: in_progress by nexus (build), report 9f0bf7757597: pending independent verification via verify-excerpts2 probe
+Latest evidence: in_progress by nexus (build), report f54da89fd928: Excerpt iteration built; needs independent verification
 
 ## [~] R-038 Approve and apply to the whole song
 *in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -366,7 +366,7 @@ Latest evidence: in_progress by nexus (build), report 9f0bf7757597: pending inde
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
-Latest evidence: in_progress by nexus (build), report 9f0bf7757597: builder-fix built but not independently verified; true peak +1.40 dBTP at -14 LUFS unmet
+Latest evidence: in_progress by nexus (build), report f54da89fd928: Approve-and-apply built; needs independent verification (reported TP +1.40 dBTP)
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
