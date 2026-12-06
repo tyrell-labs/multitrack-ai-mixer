@@ -1,6 +1,6 @@
 # Requirements
 
-10 of 33 verified · 6 done, waiting for a test · 7 in progress · 10 open · 0 failed a test
+13 of 33 verified · 6 done, waiting for a test · 4 in progress · 10 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -338,35 +338,35 @@ Done when:
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-## [~] R-036 Excerpt selection
-*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [✓] R-036 Excerpt selection
+*verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #28] The tool picks 3 to 5 representative excerpts of 10 to 20 s (different sections, loudest and quietest parts); the user can move, resize, add or remove them.
 
 Done when:
 - On test songs the picks cover at least 3 different sections; edits to the list are kept.
 
-Latest evidence: in_progress by nexus (build), report f54da89fd928: Excerpt selection built; needs independent verification
+Latest evidence: verified by verify-excerpts (evaluate), report 8a57b603bc2f, commit 612ba48: detect_sections covers >=3 sections; edits persisted via save/load
 
-## [~] R-037 Iterate on excerpts
-*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [✓] R-037 Iterate on excerpts
+*verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #29] All edits, re-runs and enhancement work on the excerpts only, with the time and cost of each iteration shown and what was saved versus the full song.
 
 Done when:
 - A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
 
-Latest evidence: in_progress by nexus (build), report f54da89fd928: Excerpt iteration built; needs independent verification
+Latest evidence: verified by verify-excerpts (evaluate), report 8a57b603bc2f, commit 612ba48: excerpt render ratio 0.147 < 0.25; no network imports
 
-## [~] R-038 Approve and apply to the whole song
-*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [✓] R-038 Approve and apply to the whole song
+*verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #30] One action applies the approved chains, mix, enhancement and master to the full song, after showing a time and cost estimate.
 
 Done when:
 - Loudness and peak targets hold on the full song; no clicks or jumps at section changes; each excerpt of the full render matches the approved excerpt result within 0.5 dB loudness and 0.1 spectral distance.
 
-Latest evidence: in_progress by nexus (build), report f54da89fd928: Approve-and-apply built; needs independent verification (reported TP +1.40 dBTP)
+Latest evidence: verified by verify-excerpts (evaluate), report 8a57b603bc2f, commit 612ba48: LUFS -13.977 vs -14 target (0.023 dB diff); true_peak -3.110 dBTP; per-excerpt LUFS diff <= 0.092 dB; spectral distance <= 0.000000
 
 ## [ ] R-039 Rough mix as intent
 *open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
