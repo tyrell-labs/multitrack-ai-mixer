@@ -1,6 +1,6 @@
 # Requirements
 
-10 of 33 verified · 7 done, waiting for a test · 4 in progress · 12 open · 0 failed a test
+10 of 33 verified · 9 done, waiting for a test · 2 in progress · 12 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -334,25 +334,25 @@ Done when:
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-## [~] R-036 Excerpt selection
-*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [x] R-036 Excerpt selection
+*done · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #28] The tool picks 3 to 5 representative excerpts of 10 to 20 s (different sections, loudest and quietest parts); the user can move, resize, add or remove them.
 
 Done when:
 - On test songs the picks cover at least 3 different sections; edits to the list are kept.
 
-Latest evidence: in_progress by nexus (build), report a81438057ef2: mixer/excerpts.py detect_sections and ExcerptList built; tests pass for section coverage.
+Latest evidence: done by nexus (build), report 4285b571391a, commit 95f3b79: detect_sections/ExcerptList built; test_sections_cover_3 passed
 
-## [~] R-037 Iterate on excerpts
-*in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
+## [x] R-037 Iterate on excerpts
+*done · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
 
 [spec #29] All edits, re-runs and enhancement work on the excerpts only, with the time and cost of each iteration shown and what was saved versus the full song.
 
 Done when:
 - A full iteration on 4 excerpts takes under 25% of the time of the full song, and no cloud request carries audio outside the excerpts.
 
-Latest evidence: in_progress by nexus (build), report a81438057ef2: Iteration-speed test passed at small scale; timing ratio to be re-measured after excerpts-fix.
+Latest evidence: done by nexus (build), report 4285b571391a, commit 95f3b79: render_excerpts built; test_iteration_fast_and_offline passed
 
 ## [~] R-038 Approve and apply to the whole song
 *in_progress · must · phase 2 · version 1 · from mockup 1c5a14e814c6*

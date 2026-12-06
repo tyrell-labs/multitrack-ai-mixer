@@ -3904,7 +3904,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -3978,10 +3978,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:19:43+01:00",
+          "report_id": "4285b571391a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "detect_sections/ExcerptList built; test_sections_cover_3 passed",
+          "commit": "95f3b79",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:15:58+01:00"
+      "updated_at": "2026-12-06T19:19:43+01:00"
     },
     {
       "id": "R-037",
@@ -3992,7 +4003,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -4066,10 +4077,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:19:43+01:00",
+          "report_id": "4285b571391a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "render_excerpts built; test_iteration_fast_and_offline passed",
+          "commit": "95f3b79",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:44:58+01:00",
-      "updated_at": "2026-12-06T19:15:58+01:00"
+      "updated_at": "2026-12-06T19:19:43+01:00"
     },
     {
       "id": "R-038",
@@ -4355,5 +4377,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:19:05+01:00"
+  "updated_at": "2026-12-06T19:19:43+01:00"
 }
