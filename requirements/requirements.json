@@ -3133,7 +3133,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -3142,17 +3142,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:34:17+01:00",
-          "report_id": "cb6bf8949bec",
-          "agent": "fix-edits",
-          "role": "build",
-          "status": "done",
-          "note": "render_with_edits, render_baseline, edits_to_baseline_db functions are present in mixer/edits.py and importable",
-          "commit": "67e80ca",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:59:20+01:00",
           "report_id": "186d07822fe8",
@@ -3361,10 +3350,21 @@
           "commit": "2db02aa",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:39:56+01:00",
+          "report_id": "52795f4954eb",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "verify-edits-025 testing parser offline >=25 EN/ES phrases, unknown rejected",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:38:55+01:00"
+      "updated_at": "2026-12-06T23:39:56+01:00"
     },
     {
       "id": "R-023",
@@ -3375,7 +3375,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -3384,17 +3384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:34:17+01:00",
-          "report_id": "cb6bf8949bec",
-          "agent": "fix-edits",
-          "role": "build",
-          "status": "done",
-          "note": "EditManager and edit functions exist; render functions verified importable",
-          "commit": "67e80ca",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:44:19+01:00",
           "report_id": "901492c3213b",
@@ -3603,10 +3592,21 @@
           "commit": "2db02aa",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:39:56+01:00",
+          "report_id": "52795f4954eb",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "verify-edits-025 testing undo_all exact baseline",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:38:55+01:00"
+      "updated_at": "2026-12-06T23:39:56+01:00"
     },
     {
       "id": "R-024",
@@ -3779,10 +3779,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:39:56+01:00",
+          "report_id": "52795f4954eb",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "verify-edits-025 checking album consistency impl presence",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:28:33+01:00"
+      "updated_at": "2026-12-06T23:39:56+01:00"
     },
     {
       "id": "R-026",
@@ -5382,7 +5393,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -5390,9 +5401,21 @@
           "id": "2e2d00f78154"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T23:39:56+01:00",
+          "report_id": "52795f4954eb",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "build-039-040 building rough-mix least-squares estimator",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-06T11:48:39+01:00"
+      "updated_at": "2026-12-06T23:39:56+01:00"
     },
     {
       "id": "R-040",
@@ -5403,7 +5426,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -5411,9 +5434,21 @@
           "id": "2e2d00f78154"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-06T23:39:56+01:00",
+          "report_id": "52795f4954eb",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "build-039-040 building processed-track detector",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-06T11:48:39+01:00"
+      "updated_at": "2026-12-06T23:39:56+01:00"
     },
     {
       "id": "R-041",
@@ -5569,5 +5604,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T23:38:55+01:00"
+  "updated_at": "2026-12-06T23:39:56+01:00"
 }

@@ -1,6 +1,6 @@
 # Requirements
 
-14 of 33 verified · 8 done, waiting for a test · 3 in progress · 8 open · 0 failed a test
+14 of 33 verified · 6 done, waiting for a test · 7 in progress · 6 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -214,25 +214,25 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set -6/+3/+6 on drums: applied exactly -6.00/+3.00/+6.00 dB (verbatim lines in summary), 0.00 dB error < 0.1 dB, exit 0 each
 
-## [x] R-022 Natural-language commands
-*done · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-022 Natural-language commands
+*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #14] at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: done by fix-parser-undo2 (build), report 8be5f25fae67, commit 2db02aa: alto->up, bajo/bajar->down, subir->up, silenciar->mute, cleaned any-of mute condition, bare unmute; added volumen alto/bajo + silenciar/silenciar pista to SPANISH_PHRASES; all listed EN+ES phrases non-None, xyzzy/foobar/asdfghjkl None; pytest 2 passed exit 0
+Latest evidence: in_progress by nexus (build), report 52795f4954eb: verify-edits-025 testing parser offline >=25 EN/ES phrases, unknown rejected
 
-## [x] R-023 Edits
-*done · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-023 Edits
+*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #15] validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: done by fix-parser-undo2 (build), report 8be5f25fae67, commit 2db02aa: Root cause: EditManager.__init__ int(sample_rate) crashed on dict {track:audio} arg from test (TypeError at edits.py:359) — production now accepts dict positional/add_track/tracks= and registers tracks via add_track(); undo_all baseline check passes with original abs(diff)<0.01 unchanged; pytest exit 0, test_r020.py exit 0
+Latest evidence: in_progress by nexus (build), report 52795f4954eb: verify-edits-025 testing undo_all exact baseline
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -252,7 +252,7 @@ Latest evidence: verified by verify-profiles-targeting (evaluate), report 6f93c9
 Done when:
 - loudness spread and tonal distance across songs.
 
-Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: album consistency report
+Latest evidence: in_progress by nexus (build), report 52795f4954eb: verify-edits-025 checking album consistency impl presence
 
 ## [✓] R-026 Plan output
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -372,21 +372,25 @@ Done when:
 
 Latest evidence: verified by verify-excerpts (evaluate), report 8a57b603bc2f, commit 612ba48: LUFS -13.977 vs -14 target (0.023 dB diff); true_peak -3.110 dBTP; per-excerpt LUFS diff <= 0.092 dB; spectral distance <= 0.000000
 
-## [ ] R-039 Rough mix as intent
-*open · must · phase 3 · version 1 · from mockup 2e2d00f78154*
+## [~] R-039 Rough mix as intent
+*in_progress · must · phase 3 · version 1 · from mockup 2e2d00f78154*
 
 [spec #31] An optional stereo rough mix of the same song (made by the user in Logic) is analysed as a target and used to estimate each stem's starting level and pan; its weight against reference and prompt is adjustable from 0 to 100%.
 
 Done when:
 - On test songs whose rough mix is a known mix of the stems, estimated levels are within 1.5 dB and pan within 10% of the true values; at weight 100% the result is closer to the rough mix than the baseline is.
 
-## [ ] R-040 Detect pre-processed tracks
-*open · should · phase 3 · version 1 · from mockup 2e2d00f78154*
+Latest evidence: in_progress by nexus (build), report 52795f4954eb: build-039-040 building rough-mix least-squares estimator
+
+## [~] R-040 Detect pre-processed tracks
+*in_progress · should · phase 3 · version 1 · from mockup 2e2d00f78154*
 
 [spec #32] Flag tracks that already carry delay, reverb or distortion and suggest a higher respect.
 
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
+
+Latest evidence: in_progress by nexus (build), report 52795f4954eb: build-039-040 building processed-track detector
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
