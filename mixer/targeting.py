@@ -151,6 +151,10 @@ def _step_size(delta: float, kind: str = "linear") -> float:
 # Core targeting: reference track
 # ---------------------------------------------------------------------------
 
+def _to_result_dict(steps, converged, before, after, adjustments, chains, initial_chains):
+    chains_copy=[dict(c) for c in chains]
+    return {"chains":chains_copy,"chains_updated":bool(adjustments) or chains_copy!=[dict(c) for c in initial_chains],"converged":bool(converged),"steps":int(steps),"adjustments":list(adjustments),"before":before,"after":after,"result":TargetingResult(steps=int(steps),converged=bool(converged),before=before,after=after,adjustments=list(adjustments))}
+
 def target_to_reference(
     stems: List[object],           # StemData objects (audio, sample_rate, channels)
     reference_audio: np.ndarray,  # mono or stereo float64 (N, C), same sr/ch
@@ -351,7 +355,7 @@ def target_to_reference(
                   f"{a.before:.2f} -> {a.after:.2f} (+{a.adjustment_db:.2f} dB) [{updates_str}]")
         print("  " + "=" * 50)
 
-    return result
+    return _to_result_dict(result.steps,result.converged,result.before,result.after,result.adjustments,current_chains,initial_chains)
 
 
 # ---------------------------------------------------------------------------
@@ -437,13 +441,7 @@ def target_to_prompt(
             mixed_raw += p[0]
         mixed_raw = mixed_raw / len(stems)
         init_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed_raw, sample_rate)))
-        return TargetingResult(
-            steps=0,
-            converged=True,
-            before=init_desc,
-            after=init_desc,
-            adjustments=[],
-        )
+        return _to_result_dict(0,True,init_desc,init_desc,[],initial_chains,initial_chains)
 
     if verbose:
         print(f"  Prompt parsed into intentions: {intentions}")
@@ -614,4 +612,4 @@ def target_to_prompt(
                   f"{a.before:.2f} -> {a.after:.2f} (+{a.adjustment_db:.2f} dB) [{updates_str}]")
         print("  " + "=" * 50)
 
-    return result
+    return _to_result_dict(result.steps,result.converged,result.before,result.after,result.adjustments,current_chains,initial_chains)

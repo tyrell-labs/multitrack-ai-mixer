@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report d8b4af952473, commit 1bc12ee: Targeting return type fix in progress
+Latest evidence: in_progress by nexus (build), report 41bc369d10c2: targeting return dict fix assigned, test_r020.py to pass
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report d8b4af952473, commit 1bc12ee: NL phrase parser fix in progress
+Latest evidence: in_progress by nexus (build), report 41bc369d10c2: edits.py fixes present, pending pytest verification
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: in_progress by nexus (build), report d8b4af952473, commit 1bc12
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report d8b4af952473, commit 1bc12ee: EditManager undo/aliasing fix in progress
+Latest evidence: in_progress by nexus (build), report 41bc369d10c2: edits.py fixes present, pending pytest verification
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
