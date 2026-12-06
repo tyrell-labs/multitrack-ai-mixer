@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Mocked acquire tests 20 passed captured, cap/resume transcript incomplete, doc not written
+Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Close-out doc written (close-doc); resume/size-cap probe transcript pending in probes-doc.
 
 ## [x] R-012 Synthetic session generator
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996:
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Probe run 2s@16kHz seeds 0-2, numbers captured in summary, but docs/phase1-close-probes.md NOT written due to step limit
+Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Suite green (sep-fix3); close-out probes collected but transcription pending in probes-doc; real free-licence songs remain NOT measured.
 
 ## [x] R-014 Stem loader
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: done by close-doc (build), report 788ea70d7625, commit f1dd996:
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Probe run values captured, doc not written
+Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Descriptor values collected in /tmp by probe-p2; transcription pending in probes-doc.
 
 ## [~] R-017 Per-track chains
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -172,7 +172,7 @@ Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Probe run
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written
+Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc (docs/phase2-design.md).
 
 ## [~] R-018 Mix balance
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -182,7 +182,7 @@ Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design do
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written
+Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc.
 
 ## [~] R-019 Master
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -192,7 +192,7 @@ Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design do
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written
+Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc.
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -210,7 +210,7 @@ Done when:
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written
+Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc.
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -254,7 +254,7 @@ Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written; no mix-plan.schema.json found in repo
+Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc.
 
 ## [~] R-027 Deterministic render
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -264,7 +264,7 @@ Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design do
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: in_progress by probe-p2 (build), report 13ae2afab927: Design doc not written
+Latest evidence: in_progress by nexus (build), report 279110c92f91, commit cf59377: Design pending in phase2-design-doc.
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
