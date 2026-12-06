@@ -1,40 +1,23 @@
 # Library candidates — multitrack AI mixer (phase 0, R-009)
 
-Status: DOCUMENTATION ONLY. No downloads/builds/tests. Licences below are from
-prior knowledge and MUST be re-verified against upstream LICENSE files at the
-phase-1/2 gates before any reuse; anything unverified fails closed (see
-`research/data-licence-evidence.md`). Model weights are judged separately from
-source code. Release/maintenance evidence is indicative, not verified this run.
+Evidence source: [upstream licence ledger](upstream-sources.md). **Observed** means the ledger records licence text for the linked source tree, not that a pinned release, dependency, wheel, or model has been cleared. **Provisional** rows give upstream pointers for a future check, not observed licence or maintenance evidence. No release, maintenance, package-size, or platform-support claim was verified for this table.
 
-## Candidates
+| Candidate | Upstream and licence evidence | Fit | Verdict and next check |
+|---|---|---|---|
+| librosa | [Upstream](https://github.com/librosa/librosa); licence provisional. | Spectral features and descriptors (R-016). | **Reuse conditionally** — check the pinned release and dependencies; test descriptor reproducibility on the small fixture. |
+| SoundFile (python-soundfile) | [LICENSE](https://raw.githubusercontent.com/bastibe/SoundFile/master/LICENSE): **observed** BSD-style 3-clause terms for SoundFile code; the file does not state an SPDX identifier. Bundled libsndfile is separate and was not assessed. | Mixed-format loading (R-014). | **Reuse conditionally** — check the pinned code and bundled libsndfile terms for the actual artifacts; wrap load failures so they name the bad file. |
+| Pedalboard (Spotify) | [Upstream](https://github.com/spotify/pedalboard); licence provisional. | DSP chain renderer (R-017/R-018). | **Build** a minimal deterministic chain by default; revisit adaptation only after confirming the pinned release's distribution terms and testing renderer parity. |
+| pyloudnorm | [LICENSE](https://raw.githubusercontent.com/csteinmetz1/pyloudnorm/master/LICENSE): **observed** MIT for library code. | BS.1770 integrated loudness for R-019; **not true peak**. | **Reuse conditionally** for loudness after checking the pinned release and measuring against a reference. **Build** a separate oversampled true-peak measurement path and validate it independently. |
+| Essentia | [Upstream](https://github.com/MTG/essentia); licence uncertain. Do not assume permissive terms or that any models share the code terms. | Optional descriptor or instrument features (R-015/R-016). | **Reject for the core path** — reconsider individual extractors only if the baseline falls short and the relevant code, model (if any), and distribution terms are verified. |
+| Demucs | [Upstream](https://github.com/facebookresearch/demucs); code licence provisional, pretrained weight terms unverified and separate. | Optional labelled separation (R-013). | **Reuse conditionally**, off the core path — require evidence for the exact checkpoint as well as pinned code, then measure separation quality before accepting outputs. |
+| TorchAudio | [Upstream](https://github.com/pytorch/audio); licence provisional; any selected model requires separate evidence. | Possible restoration or generation tooling (R-032/R-034). | **Reject by default** — revisit only if benchmarks justify adding the ML stack and the code and model terms are checked. |
+| Basic Pitch (Spotify) | [Upstream](https://github.com/spotify/basic-pitch); code and model terms provisional. | Pitch and note-onset features. | **Reject initially** — not needed for the descriptor baseline; reconsider only if instrument detection shows a specific gap. |
+| pretty_midi | [Upstream](https://github.com/craffel/pretty-midi); licence provisional. | MIDI fixture authoring. | **Reject** — deterministic audio fixtures suffice for the initial R-012 path. |
+| PyInstaller | [Attempted licence URL](https://raw.githubusercontent.com/pyinstaller/pyinstaller/develop/COPYING): lookup **FAILED** (HTTP 404); licence and any exception not established. | Packaging candidate (R-030); native packaging feasibility not established. | **Reject for now** — revisit after successful upstream licence and exception checks for the pinned release, then run native build and smoke checks on the required platforms. |
+| aubio | [Upstream](https://github.com/aubio/aubio); licence provisional. | Onset and tempo features. | **Reject** — overlaps the proposed analysis path; no demonstrated need for another dependency. |
+| CREPE | [Upstream](https://github.com/marl/crepe); code and weight terms provisional. | Pitch tracking. | **Reject** — no demonstrated need for pitch tracking in the mix descriptor baseline. |
 
-| Name | Licence (code / weights) | Release & maintenance evidence | Fit | Verdict | Rationale |
-|---|---|---|---|---|---|
-| librosa | ISC / n/a | Long-lived, widely used; recent releases | STFT, features, descriptors (R-016) | ADOPT (verify) | Standard, pure-Python, CPU; core for analysis. Pin version. |
-| python-soundfile (SoundFile.py) | BSD-3 / n/a | Active, wraps libsndfile | Mixed-format load (R-014) | ADOPT (verify) | Reliable format coverage; error must name bad file (wrap it). |
-| Pedalboard (Spotify) | GPL-3.0 / n/a | Active upstream | DSP chain renderer (R-017/018) | ADAPT or BUILD | GPL copyleft is the blocker for distribution; use only if full GPL compliance accepted, otherwise build chain on numpy/scipy. Decision needed before phase 2. |
-| pyloudnorm | Unverified (possibly LGPL/MIT — verify) | Small, low activity | Loudness/true-peak (R-018) | ADAPT or BUILD | Tiny surface; implementing BS.1770 loudness + oversampled TP in-house may be simpler than licensing unknown. Verify first. |
-| Essentia | Apache-2.0 / n/a | Active (MTG) | Descriptors, instrument/mood (R-015/016) | ADOPT selectively | Strong descriptor set; C++ dep adds packaging weight (R-030) — take only needed extractors. |
-| Demucs | Code: MIT-style open / weights: separate research allocation — verify | Active (Meta) | Optional separation (R-013) | ADOPT optional | Only for optional labelled separation; weights licence + model size are separate decisions. Not on core path. |
-| TorchTorchAudio | BSD-3 / weights separate | Active (PyTorch) | ML restoration/generation (R-032/034) | REJECT (default) | 200 MB+ dep, GPU pressure, weights licensing; only if conditional generative gate passes. |
-| Basic Pitch (Spotify) | Apache-2.0 / weights under same — verify | Active | Pitch/onset features | REJECT (initial) | Pitch not needed for mix descriptors; revisit if R-015 needs it. |
-| pretty_midi | MIT / n/a | Maintained | MIDI fixtures only | REJECT | No MIDI in scope; generated audio fixtures suffice (R-012). |
-| PyInstaller | GPL-2.0 (bootloader exception) / n/a | Active | Native packaging (R-030) | ADOPT (verify) | Cheapest cross-platform bundle path; signing/notarisation still per-OS work. |
-| aubio | GPL-3.0 / n/a | Slow maintenance | Onset/tempo | REJECT | GPL + stale vs librosa/Essentia overlap. |
-| crepe | MIT / weights: CC-BY-NC variants — verify | Inactive | Pitch tracking | REJECT | Non-commercial weights risk + no fit for mixing descriptors. |
+## Dependency evidence vs. item admission
 
-## Verdict summary
-
-Core adopt: librosa, python-soundfile, PyInstaller (all verify licence at gate).
-Selectively adopt: Essentia extractors, Demucs (optional only). Build in-house:
-DSP chain (unless GPL accepted for Pedalboard), loudness/true-peak, NL parser
-(R-022, rule-based, no LLM), profile/plan schemas. Reject by default:
-TorchAudio/ML restoration, Basic Pitch, aubio, crepe, pretty_midi — revisit only
-if a phase gate proves need.
-
-## Licence discipline
-
-Code licence ≠ weights licence ≠ training-data licence. Every adoption needs:
-upstream LICENSE URL, version pinned, weights/data licence recorded separately
-in the R-010 manifest, LICENSES.md/ATTRIBUTION.md regenerated. Unknown =
-rejected, fail closed. No candidate is approved for reuse until gate re-check.
+- **External dependencies:** Before reuse or distribution, pin the code and shipped artifacts, verify their licence terms and notice obligations, and check bundled native libraries and model weights separately. A code licence does not establish weight or training-data rights.
+- **R-010 item admission:** Internet-sourced test/training items must independently pass the item-level manifest gate with source, licence evidence, intended use, distribution terms, and checksum. Unknown terms fail closed. `LICENSES.md` and `ATTRIBUTION.md` are generated from the admitted item manifest, not from this dependency table. See [dataset licence evidence](data-licence-evidence.md).
