@@ -1,6 +1,6 @@
 # Requirements
 
-16 of 33 verified · 6 done, waiting for a test · 5 in progress · 6 open · 0 failed a test
+16 of 33 verified · 7 done, waiting for a test · 4 in progress · 6 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -372,15 +372,15 @@ Done when:
 
 Latest evidence: verified by verify-excerpts (evaluate), report 8a57b603bc2f, commit 612ba48: LUFS -13.977 vs -14 target (0.023 dB diff); true_peak -3.110 dBTP; per-excerpt LUFS diff <= 0.092 dB; spectral distance <= 0.000000
 
-## [~] R-039 Rough mix as intent
-*in_progress · must · phase 3 · version 1 · from mockup 2e2d00f78154*
+## [x] R-039 Rough mix as intent
+*done · must · phase 3 · version 1 · from mockup 2e2d00f78154*
 
 [spec #31] An optional stereo rough mix of the same song (made by the user in Logic) is analysed as a target and used to estimate each stem's starting level and pan; its weight against reference and prompt is adjustable from 0 to 100%.
 
 Done when:
 - On test songs whose rough mix is a known mix of the stems, estimated levels are within 1.5 dB and pan within 10% of the true values; at weight 100% the result is closer to the rough mix than the baseline is.
 
-Latest evidence: in_progress by nexus (build), report e1bc1305b48a, commit 3523cb4: mixer/roughmix.py exists but estimate_levels_pans design-matrix bug; fix-roughmix assigned to rebuild block design, verify <=1.5dB/<=0.10 pan
+Latest evidence: done by fix-roughmix (build), report 1f6660de3633, commit 82e2b5a: Fixed estimate_levels_pans via two per-channel lstsq (L: rough_L vs stem-L, R: rough_R vs stem-R), avoiding (T,) vs (2T,) mismatch. Kept API, angle=(pan+1)*pi/4, hypot gain, 20*log10, _GAIN_FLOOR, clip pan [-1,1]. Added sys.path insert to test. Errors: gain [0,0,0]dB, pan [0,0,0]; blend w=1 RMS 0.0 < unity 0.1917. pytest+plain exit 0.
 
 ## [~] R-040 Detect pre-processed tracks
 *in_progress · should · phase 3 · version 1 · from mockup 2e2d00f78154*

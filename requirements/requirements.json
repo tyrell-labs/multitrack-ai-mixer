@@ -5448,7 +5448,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -5489,10 +5489,21 @@
           "commit": "3523cb4",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T23:59:22+01:00",
+          "report_id": "1f6660de3633",
+          "agent": "fix-roughmix",
+          "role": "build",
+          "status": "done",
+          "note": "Fixed estimate_levels_pans via two per-channel lstsq (L: rough_L vs stem-L, R: rough_R vs stem-R), avoiding (T,) vs (2T,) mismatch. Kept API, angle=(pan+1)*pi/4, hypot gain, 20*log10, _GAIN_FLOOR, clip pan [-1,1]. Added sys.path insert to test. Errors: gain [0,0,0]dB, pan [0,0,0]; blend w=1 RMS 0.0 < unity 0.1917. pytest+plain exit 0.",
+          "commit": "82e2b5a",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-06T23:58:23+01:00"
+      "updated_at": "2026-12-06T23:59:22+01:00"
     },
     {
       "id": "R-040",
@@ -5692,5 +5703,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T23:58:23+01:00"
+  "updated_at": "2026-12-06T23:59:22+01:00"
 }
