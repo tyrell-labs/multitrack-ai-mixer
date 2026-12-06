@@ -152,7 +152,7 @@ Latest evidence: verified by loader-eval (evaluate), report 9ba2949598cc, commit
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report c1a038a2c637, commit 2acccc7: Detector at 115/180 (0.639); detect-fix6 assigned to reach >=153/180.
+Latest evidence: in_progress by detect-fix6 (build), report 63ff05e4f70b, commit 4ff4f27: Decision tree built in mixer/detect.py and pytest passed once (>=153 gate), small-scale 16/18; bvox presence-OR bug in keys rule found, per-class full count not cleanly re-verified - needs that one-line fix and recount.
 
 ## [x] R-016 Reference descriptors
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
