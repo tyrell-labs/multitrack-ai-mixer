@@ -92,7 +92,7 @@ def run_render(stems, out, sr=22050, plan_path=None, master_lufs=-14.0):
         plan=None
     files=_stem_files(stems)
     if not files: raise MixerError("no stems found")
-    stems_data=[load_stem(f, sr=sr) for f in files]
+    stems_data=[load_stem(f, target_sr=sr) for f in files]
     tracks=[]; processed=[]; names=[]
     for sd in stems_data:
         name=Path(sd.source_path).stem
@@ -136,8 +136,15 @@ def run_render(stems, out, sr=22050, plan_path=None, master_lufs=-14.0):
 def run_set(track, gain_db, sr=22050, stems=None):
     # Applied-level check on a sine reference signal (deterministic, stdlib+numpy).
     import math as _m
-    t=np.arange(int(sr)*2)/float(sr); src=(0.5*np.sin(2*_m.pi*440.0*t))[:,None]
-    chain=validate_chain({**default_chain_for("drums"),"gain_db":float(gain_db)})
+    # Gain-only path: default_chain_for adds EQ/comp which shifts RMS by
+    # several dB (was -6.57 dB error at 440 Hz) and its limiter trims hot
+    # peaks, so "applied level" must be measured on a neutral chain.
+    # Low source level (0.1) keeps +24 dB max gain below the limiter ceiling.
+    t=np.arange(int(sr)*2)/float(sr); src=(0.1*np.sin(2*_m.pi*440.0*t))[:,None]
+    neutral=default_chain_for("drums")
+    neutral.update({"low_shelf_gain_db":0.0,"peak_gain_db":0.0,"high_shelf_gain_db":0.0,
+                    "comp_ratio":1.0,"comp_threshold_db":0.0,"gain_db":float(gain_db)})
+    chain=validate_chain(neutral)
     y,_=apply_chain(src, sr, chain)
     r0,r1=_rms(src),_rms(y)
     applied=20*math.log10(r1/r0) if r0>0 and r1>0 else 0.0
