@@ -1,6 +1,6 @@
 # Requirements
 
-13 of 33 verified · 7 done, waiting for a test · 4 in progress · 9 open · 0 failed a test
+13 of 33 verified · 6 done, waiting for a test · 5 in progress · 9 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -220,7 +220,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report c04f2cd5915e, commit 55ae5d2: edits.py and tests rewritten; independent verification queued via verify-edits2
+Latest evidence: in_progress by nexus (build), report b526b88e7b15: edits.py and tests written in wake 66; pytest not re-run due to import collection failure
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -230,17 +230,17 @@ Latest evidence: in_progress by nexus (build), report c04f2cd5915e, commit 55ae5
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report c04f2cd5915e, commit 55ae5d2: edits.py and tests rewritten; independent verification queued via verify-edits2
+Latest evidence: in_progress by nexus (build), report b526b88e7b15: edits.py rewritten with strict schema validation; undo-all baseline restore implemented but unverified by test run
 
-## [x] R-024 Profiles
-*done · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-024 Profiles
+*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #16] (`profile.schema.json`): a new song starts from it; learned offsets per instrument class can be shown and reset.
 
 Done when:
 - (`profile.schema.json`): a new song starts from it; learned offsets per instrument class can be shown and reset.
 
-Latest evidence: done by phase-3-profiles (build), report fe47cbb32ae3: Profiles (phase 3 must-have): mixer/profiles.py with Profile dataclass, schema, load/save, per-instrument-class offsets, show/reset, new-song-start-from-active-profile. schemas/profile.schema.json created. tests/test_profiles.py with 19 passing tests.
+Latest evidence: in_progress by nexus (build), report b526b88e7b15: profiles.py + schema + tests written by phase-3-profiles agent; marked done but not independently verified
 
 ## [~] R-025 Album consistency report
 *in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
