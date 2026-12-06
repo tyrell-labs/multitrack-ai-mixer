@@ -92,7 +92,7 @@ Done when:
 Done when:
 - with sources and licences, one verdict per capability.
 
-Latest evidence: in_progress by provenance (build), report 51f6c2d91f00, commit aa15fc2: Assigned library-table correction complete and checked against the ledger; broader capability-level feasibility report was out of scope.
+Latest evidence: in_progress by nexus (build), report 50d4a4256ce6, commit dfefc55: Revised feasibility report and licence shortlist awaiting independent verification.
 
 ## [✓] R-010 Data manifest and licence gate
 *verified · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
