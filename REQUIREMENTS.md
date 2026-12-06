@@ -152,7 +152,7 @@ Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 39260
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report 313d8e4ddac0, commit 3926058: Detector at 115/180 (0.639) measured earlier; detect-fix5 assigned to reach >=153/180. Not verified.
+Latest evidence: in_progress by detect-fix5 (build), report 73f5c402eb97, commit a9c2c23: Implemented detector rules remain pending; only feature probes were completed.
 
 ## [x] R-016 Reference descriptors
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
