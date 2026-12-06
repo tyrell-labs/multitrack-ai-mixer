@@ -1,11 +1,11 @@
 # Requirements
 
-0 of 8 verified · 0 done, waiting for a test · 0 in progress · 8 open · 0 failed a test
+0 of 27 verified · 0 done, waiting for a test · 0 in progress · 27 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
-## [ ] R-001 Feasibility report and licensed data manifest
-*open · must · version 1 · from mockup 0dd127b5e6ef*
+## [-] R-001 Feasibility report and licensed data manifest
+*dropped · must · version 1 · from mockup 0dd127b5e6ef, mockup 9bc5c8a5bbfa*
 
 Produce a feasibility verdict per capability with cost and data sufficiency, judging at least 10 sources. Every test/training item found on the internet is recorded in data/manifest.json with source, licence and URL, type, allowed use and checksum; unknown licences are refused and LICENSES.md/ATTRIBUTION.md are generated.
 
@@ -14,8 +14,8 @@ Done when:
 - Run the download tool on a fixture item with unknown licence and check it is refused.
 - Check manifest entries for a short sample have licence URL, allowed use and checksum, and generated attribution files match.
 
-## [ ] R-002 Stem analysis: loading, detection, descriptors
-*open · must · version 1 · from mockup 0dd127b5e6ef*
+## [-] R-002 Stem analysis: loading, detection, descriptors
+*dropped · must · version 1 · from mockup 0dd127b5e6ef, mockup 9bc5c8a5bbfa*
 
 Load stems in mixed formats and rates with errors naming the bad file, detect instruments at at least 85% on labelled sessions, and extract reproducible numeric descriptors (loudness, tone, dynamics, width) for stems and reference. Reference audio is analysed to numbers only and not kept.
 
@@ -24,8 +24,8 @@ Done when:
 - Run detection on a small labelled fixture and check accuracy is at least 85%.
 - Re-run descriptor extraction and check identical numbers and no reference audio file is retained.
 
-## [ ] R-003 Per-track chains, mix and master rendering
-*open · must · version 1 · from mockup 0dd127b5e6ef*
+## [-] R-003 Per-track chains, mix and master rendering
+*dropped · must · version 1 · from mockup 0dd127b5e6ef, mockup 9bc5c8a5bbfa*
 
 Build a per-track chain with safe parameter ranges and no clipping, a mix beating the all-unity baseline on tonal balance and masking, and a master at -14 LUFS within +/-1 LU with true peak at or below -1 dBTP. Rendering mix.wav and master.wav via one-command CLI is deterministic.
 
@@ -34,8 +34,8 @@ Done when:
 - Compare the fixture mix against the unity baseline and check tonal/masking metrics improve.
 - Re-run the same fixture and check mix.wav and master.wav are identical.
 
-## [ ] R-004 Reference, preset and prompt targeting
-*open · must · version 1 · from mockup 0dd127b5e6ef*
+## [-] R-004 Reference, preset and prompt targeting
+*dropped · must · version 1 · from mockup 0dd127b5e6ef, mockup 9bc5c8a5bbfa*
 
 Accept a reference, a preset, or a prompt as target and move the mix descriptors in the stated direction, closer to the reference than the baseline on held-out small sessions. No audio leaves the machine.
 
@@ -44,8 +44,8 @@ Done when:
 - Run with a prompt such as 'more room on the drums' on a short fixture and check the room descriptor moves in that direction.
 - Select a preset in the interface and check re-running changes the mix accordingly.
 
-## [ ] R-005 Manual and natural-language fine-tuning with undo
-*open · must · version 1 · from mockup 0dd127b5e6ef*
+## [-] R-005 Manual and natural-language fine-tuning with undo
+*dropped · must · version 1 · from mockup 0dd127b5e6ef, mockup 9bc5c8a5bbfa*
 
 Allow per-track level, pan, mute and solo by hand in the interface and via mixer set, and at least 25 common English and Spanish phrases offline. Edits are validated, shown, and undoable; unknown phrases are rejected, never guessed, and undo-all restores the exact baseline render.
 
@@ -54,8 +54,8 @@ Done when:
 - Run a known phrase fixture (e.g. 'vocal 2 dB louder') and check the edit is applied and shown; run an unknown phrase and check it is rejected.
 - Undo all edits on the fixture and check the render matches the baseline render.
 
-## [ ] R-006 Album profiles carry preferences across songs
-*open · must · version 1 · from mockup 0dd127b5e6ef*
+## [-] R-006 Album profiles carry preferences across songs
+*dropped · must · version 1 · from mockup 0dd127b5e6ef, mockup 9bc5c8a5bbfa*
 
 Store preferences per album as numbers: target, master settings, and offsets learned from user edits per instrument class. A new song starts from the profile, learned offsets can be shown and reset, and a consistency report compares loudness spread and tonal distance across songs.
 
@@ -64,8 +64,8 @@ Done when:
 - Show learned offsets per instrument class and reset them, checking they return to zero/default.
 - Generate the consistency report for 2 short songs and check loudness spread and tonal distance are reported.
 
-## [ ] R-007 Logic Pro plan and static report output
-*open · should · version 1 · from mockup 0dd127b5e6ef*
+## [-] R-007 Logic Pro plan and static report output
+*dropped · should · version 1 · from mockup 0dd127b5e6ef, mockup 9bc5c8a5bbfa*
 
 Output schema-validated mix-plan.json and mix-plan.md with Logic Pro stock-plugin steps to recreate the mix, plus a static HTML report via mixer report. README explains exporting stems from Logic and applying the plan.
 
@@ -74,8 +74,8 @@ Done when:
 - Open mix-plan.md and check it lists per-track Logic stock-plugin steps matching the rendered chain.
 - Open the static HTML report offline and check it shows mix/master results for the fixture.
 
-## [ ] R-008 Cross-platform offline interface as in mockup
-*open · must · version 1 · from mockup 0dd127b5e6ef*
+## [-] R-008 Cross-platform offline interface as in mockup
+*dropped · must · version 1 · from mockup 0dd127b5e6ef, mockup 9bc5c8a5bbfa*
 
 Provide one self-contained program for macOS (Apple silicon and Intel), Linux and Windows with dependencies working on all three. The local web interface matches mockup 0dd127b5e6ef: steps, fine-tune bar, tracks table with detected instrument, chain, pan, level, meter and M/S, target, current vs target, profile, and master spectrum, and works offline.
 
@@ -83,4 +83,220 @@ Done when:
 - Open the interface on a small fixture session and check elements match mockup 0dd127b5e6ef (steps, tracks table, target, profile, master spectrum).
 - Drag a fader/pan and use M/S on a fixture track and check level/pan/mute/solo update and are saved as overrides.
 - Run the interface with network disabled on the fixture and check it still loads and re-runs; note build smoke tests on 3 platforms are a scale check.
+
+## [ ] R-009 Feasibility report
+*open · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #1] with sources and licences, one verdict per capability.
+
+Done when:
+- with sources and licences, one verdict per capability.
+
+## [ ] R-010 Data manifest and licence gate
+*open · must · phase 0 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #2] every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
+
+Done when:
+- every dataset item has a recorded licence; `LICENSES.md` and `ATTRIBUTION.md` are generated from it.
+
+## [ ] R-011 Data acquisition
+*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
+
+Done when:
+- scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
+
+## [ ] R-012 Synthetic session generator
+*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #4] deterministic, labelled stems, small default scale.
+
+Done when:
+- deterministic, labelled stems, small default scale.
+
+## [ ] R-013 Separation pipeline
+*open · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #5] for free-licence songs, tagged "separated", with quality numbers.
+
+Done when:
+- for free-licence songs, tagged "separated", with quality numbers.
+
+## [ ] R-014 Stem loader
+*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #6] mixed formats and rates, clear error naming the bad file.
+
+Done when:
+- mixed formats and rates, clear error naming the bad file.
+
+## [ ] R-015 Instrument detection
+*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #7] at least 85% correct on labelled test sessions.
+
+Done when:
+- at least 85% correct on labelled test sessions.
+
+## [ ] R-016 Reference descriptors
+*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
+
+Done when:
+- (loudness, tone, dynamics, width) as numbers only, reproducible.
+
+## [ ] R-017 Per-track chains
+*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #9] with safe parameter ranges, no clipping.
+
+Done when:
+- with safe parameter ranges, no clipping.
+
+## [ ] R-018 Mix balance
+*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
+
+Done when:
+- beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
+
+## [ ] R-019 Master
+*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
+
+Done when:
+- at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
+
+## [ ] R-020 Reference and prompt targeting
+*open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #12] move the result in the stated direction.
+
+Done when:
+- move the result in the stated direction.
+
+## [ ] R-021 Manual controls
+*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #13] per track (level within 0.1 dB of the request), in the interface and `mixer set`.
+
+Done when:
+- per track (level within 0.1 dB of the request), in the interface and `mixer set`.
+
+## [ ] R-022 Natural-language commands
+*open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #14] at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
+
+Done when:
+- at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
+
+## [ ] R-023 Edits
+*open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #15] validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
+
+Done when:
+- validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
+
+## [ ] R-024 Profiles
+*open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #16] (`profile.schema.json`): a new song starts from it; learned offsets per instrument class can be shown and reset.
+
+Done when:
+- (`profile.schema.json`): a new song starts from it; learned offsets per instrument class can be shown and reset.
+
+## [ ] R-025 Album consistency report
+*open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #17] loudness spread and tonal distance across songs.
+
+Done when:
+- loudness spread and tonal distance across songs.
+
+## [ ] R-026 Plan output
+*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #18] `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
+
+Done when:
+- `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
+
+## [ ] R-027 Deterministic render
+*open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #19] of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
+
+Done when:
+- of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
+
+## [ ] R-028 Static HTML report
+*open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #20] (`mixer report`) and **interactive local interface** matching the mockup; works offline.
+
+Done when:
+- (`mixer report`) and **interactive local interface** matching the mockup; works offline.
+
+## [ ] R-029 A/B listening pack
+*open · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #21] per phase, levels matched within 0.5 LU.
+
+Done when:
+- per phase, levels matched within 0.5 LU.
+
+## [ ] R-030 Cross-platform builds and releases
+*open · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
+
+Done when:
+- macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
+
+## [ ] R-031 Cost and speed report
+*open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #23] per run; README with how to export stems from Logic and apply the plan.
+
+Done when:
+- per run; README with how to export stems from Logic and apply the plan.
+
+## [ ] R-032 Enhancement, restoration tier
+*open · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #24] per-track denoise, dereverb, bandwidth extension and tone matching.
+
+Done when:
+- on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
+
+## [ ] R-033 Enhancement, generative tier (research)
+*open · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #25] regenerate the sound of a poor recording with an AI model, if the phase 0 verdict says feasible.
+
+Done when:
+- beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
+
+## [ ] R-034 Fidelity guard
+*open · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #26] enhancement never changes the performance.
+
+Done when:
+- pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
+
+## [ ] R-035 Optional cloud backend
+*open · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+
+[spec #27] a provider interface with OpenRouter (language models) and at least one GPU audio service if phase 0 finds one; key in the OS keychain; consent and cost estimate before any upload; per-run cap.
+
+Done when:
+- with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
