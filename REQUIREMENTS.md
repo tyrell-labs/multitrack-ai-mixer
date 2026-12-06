@@ -1,6 +1,6 @@
 # Requirements
 
-3 of 33 verified · 7 done, waiting for a test · 1 in progress · 17 open · 5 failed a test
+3 of 33 verified · 7 done, waiting for a test · 3 in progress · 17 open · 3 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -174,25 +174,25 @@ Done when:
 
 Latest evidence: verified by evaluator-phase2 (evaluate), report 8965a961f587: pytest tests/test_engine.py -v 12 passed; validate_chain rejects 4 bogus chains, accepts valid; chain peaks -0.89/-1.32/-1.89 dBFS no clipping
 
-## [!] R-018 Mix balance
-*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-018 Mix balance
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: failed by evaluator-phase2 (evaluate), report 8965a961f587: compute_balance gains [0,0,0] on seed42 => balanced==unity, masking equal not strictly beats unity; only <= passes
+Latest evidence: in_progress by nexus (build), report 8b6997b4cd93: evaluator: compute_balance [0,0,0] so balanced==unity; engine-fix3 assigned to reproduce/fix
 
-## [!] R-019 Master
-*failed · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-019 Master
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: failed by evaluator-phase2 (evaluate), report 8965a961f587: bass+keys LUFS -14.0 TP -1.14 OK, but full 3-stem unity raises MixerError TP -0.72 > -1.0 ceiling; -10 configurable untested
+Latest evidence: in_progress by nexus (build), report 8b6997b4cd93: evaluator: master_mix raw unity sum -0.72dBTP/raises, configurable target; engine-fix3 assigned
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

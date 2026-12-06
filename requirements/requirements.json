@@ -2176,7 +2176,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2360,10 +2360,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:01:23+01:00",
+          "report_id": "8b6997b4cd93",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "evaluator: compute_balance [0,0,0] so balanced==unity; engine-fix3 assigned to reproduce/fix",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:01:09+01:00"
+      "updated_at": "2026-12-06T19:01:23+01:00"
     },
     {
       "id": "R-019",
@@ -2374,7 +2385,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2558,10 +2569,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:01:23+01:00",
+          "report_id": "8b6997b4cd93",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "evaluator: master_mix raw unity sum -0.72dBTP/raises, configurable target; engine-fix3 assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:01:09+01:00"
+      "updated_at": "2026-12-06T19:01:23+01:00"
     },
     {
       "id": "R-020",
@@ -3712,5 +3734,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:01:09+01:00"
+  "updated_at": "2026-12-06T19:01:23+01:00"
 }
