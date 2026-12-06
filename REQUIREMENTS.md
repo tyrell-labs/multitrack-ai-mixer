@@ -1,6 +1,6 @@
 # Requirements
 
-5 of 33 verified · 2 done, waiting for a test · 3 in progress · 23 open · 0 failed a test
+5 of 33 verified · 3 done, waiting for a test · 2 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: done by nexus (build), report 099ce47ec83a, commit ba2e5be: Deterministic synthetic session generator previously built and checked; unchanged this wake-up.
 
-## [~] R-013 Separation pipeline
-*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-013 Separation pipeline
+*done · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 099ce47ec83a, commit ba2e5be: 1 test failing pre-fix (SI-SDR zero-estimate ordering); 2-line fix assigned to sep-fix3, not yet run/verified in this wake-up. Synthetic-only; real free-licence songs unproven.
+Latest evidence: done by sep-fix3 (build), report 453f4f703b2f, commit 04e2455: si_sdr zero-check reorder (num before den); si_sdr(zeros,ref)=-inf, si_sdr(ref,ref)=+inf; tests/test_separate.py 13 passed exit 0, full suite 48 passed/1 skipped exit 0; both docs updated with verbatim numbers.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

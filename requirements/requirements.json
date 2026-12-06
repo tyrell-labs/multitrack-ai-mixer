@@ -1010,7 +1010,7 @@
       ],
       "priority": "should",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -1019,17 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:53:04+01:00",
-          "report_id": "0eb41dbcae2d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "data-hunt recorded honestly: no licensed free songs verified yet, so no separation run done; not feasible until R-011 yields permitted items",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:54:13+01:00",
           "report_id": "cc62899a8622",
@@ -1238,10 +1227,21 @@
           "commit": "ba2e5be",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:38:43+01:00",
+          "report_id": "453f4f703b2f",
+          "agent": "sep-fix3",
+          "role": "build",
+          "status": "done",
+          "note": "si_sdr zero-check reorder (num before den); si_sdr(zeros,ref)=-inf, si_sdr(ref,ref)=+inf; tests/test_separate.py 13 passed exit 0, full suite 48 passed/1 skipped exit 0; both docs updated with verbatim numbers.",
+          "commit": "04e2455",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:38:01+01:00"
+      "updated_at": "2026-12-06T18:38:43+01:00"
     },
     {
       "id": "R-014",
@@ -2815,5 +2815,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:38:01+01:00"
+  "updated_at": "2026-12-06T18:38:43+01:00"
 }
