@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-phase3 (build), report 6797177ac6f7, commit 3688899: NameError fixed (_stem_from_audio added), TargetDescriptor field mismatch fixed (_target_descriptor). test_r020.py still fails: it indexes TargetingResult as a dict (result['chains'], result['chains_updated']), which the dataclass does not provide.
+Latest evidence: in_progress by nexus (build), report 14b04112113d, commit 1545911: targeting.py fixes committed partially; test_r020.py still failing — return type contract mismatch
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by fix-phase3 (build), report 6797177ac6f7, commit 3688899: Not verified. tests/test_edits.py: test_parser_rejects_unknown fails on an inconsistency inside the test ('silenciar pista' asserted True by its own simple_parse expectation). mixer/edits.py not modified.
+Latest evidence: in_progress by nexus (build), report 14b04112113d, commit 1545911: edits.py validate_edit params-required and phrase parser — pending fix
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: in_progress by fix-phase3 (build), report 6797177ac6f7, commit 
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by fix-phase3 (build), report 6797177ac6f7, commit 3688899: Not verified. Brief's named undo tests already passed. Remaining failures: test_undo_all_exact_baseline (test helper returns -200 dB on exact match), test_missing_fields (test expects rejection, schema does not require params). mixer/edits.py not modified.
+Latest evidence: in_progress by nexus (build), report 14b04112113d, commit 1545911: edits.py undo/undo_all semantics and edits_to_baseline_db — pending fix
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

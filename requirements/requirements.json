@@ -2800,10 +2800,21 @@
           "commit": "3688899",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:21:53+01:00",
+          "report_id": "14b04112113d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "targeting.py fixes committed partially; test_r020.py still failing — return type contract mismatch",
+          "commit": "1545911",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:20:51+01:00"
+      "updated_at": "2026-12-06T21:21:53+01:00"
     },
     {
       "id": "R-021",
@@ -3196,10 +3207,21 @@
           "commit": "3688899",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:21:53+01:00",
+          "report_id": "14b04112113d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "edits.py validate_edit params-required and phrase parser — pending fix",
+          "commit": "1545911",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:20:51+01:00"
+      "updated_at": "2026-12-06T21:21:53+01:00"
     },
     {
       "id": "R-023",
@@ -3405,10 +3427,21 @@
           "commit": "3688899",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:21:53+01:00",
+          "report_id": "14b04112113d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "edits.py undo/undo_all semantics and edits_to_baseline_db — pending fix",
+          "commit": "1545911",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:20:51+01:00"
+      "updated_at": "2026-12-06T21:21:53+01:00"
     },
     {
       "id": "R-024",
@@ -5371,5 +5404,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T21:20:51+01:00"
+  "updated_at": "2026-12-06T21:21:53+01:00"
 }

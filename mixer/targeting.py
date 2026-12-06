@@ -135,13 +135,14 @@ def _step_size(delta: float, kind: str = "linear") -> float:
       - dynamic range: 1 dB  ~  1 dB threshold change
       - width:     0.05  ~  0.01 width adjustment
     """
-    if kind == "loudness":
+    # Accept both the short names and the descriptor keys used by callers.
+    if kind in ("loudness", "loudness_lufs"):
         return max(-1.0, min(1.0, delta))  # capped ±1 LU per step
-    if kind == "centroid":
+    if kind in ("centroid", "spectral_centroid_hz"):
         return max(-2.0, min(2.0, delta * 0.8))  # scaled
-    if kind == "dynamic_range":
+    if kind in ("dynamic_range", "dynamic_range_db"):
         return max(-1.0, min(1.0, delta))
-    if kind == "width":
+    if kind in ("width", "stereo_width"):
         return max(-0.05, min(0.05, delta))
     return 0.0
 

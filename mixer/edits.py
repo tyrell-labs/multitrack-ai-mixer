@@ -236,6 +236,9 @@ def validate_edit(edit: Dict[str, Any]) -> None:
         raise EditError(f"additional properties not allowed: {sorted(extra)}")
     if "params" in edit and not isinstance(edit["params"], dict):
         raise EditError("params must be an object")
+    # The schema keeps params optional, but these ops cannot be applied without it.
+    if edit["op"] in ("gain", "trim", "cut", "pan", "fade") and "params" not in edit:
+        raise EditError(f"params is required for op {edit['op']!r}")
 
     schema = _load_schema()
 
@@ -469,5 +472,7 @@ def edits_to_baseline_db(mgr: EditManager) -> float:
         return 0.0
     # Max relative difference in dB
     rel = diff / (np.abs(baseline[:min_len]) + 1e-10)
-    max_rel = np.max(rel)
-    return 20 * np.log10(max_rel + 1e-10)
+    max_rel = float(np.max(rel))
+    if max_rel == 0.0:
+        return 0.0  # exact match: no difference in dB
+    return float(20 * np.log10(max_rel))
