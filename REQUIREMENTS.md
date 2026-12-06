@@ -172,7 +172,7 @@ Latest evidence: done by nexus (build), report 1839f8b34b25: Descriptor values a
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: in_progress by engine-fix (build), report 95504e03bb78: Diagnosed: 'gain' in _ALIASES defeats unknown-key check; no edit made
+Latest evidence: in_progress by nexus (build), report 72f4e7e8676f, commit 6d952ba: 1 of 12 engine tests failing (unknown-key); fix queued
 
 ## [~] R-018 Mix balance
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -182,7 +182,7 @@ Latest evidence: in_progress by engine-fix (build), report 95504e03bb78: Diagnos
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by engine-fix (build), report 95504e03bb78: Diagnosed centroid=1000Hz all stems, shares<=0.5, no ducking vs test band metric dominance 0.749/0.645/0.948; no edit made
+Latest evidence: in_progress by nexus (build), report 72f4e7e8676f, commit 6d952ba: balance returns [0,0,0], no ducking; per-band fix queued
 
 ## [~] R-019 Master
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -192,7 +192,7 @@ Latest evidence: in_progress by engine-fix (build), report 95504e03bb78: Diagnos
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by engine-fix (build), report 95504e03bb78: Diagnosed TP=-0.78 after LUFS gain, TP-prioritised gain gives LUFS=-14.22 within 1; no edit made
+Latest evidence: in_progress by nexus (build), report 72f4e7e8676f, commit 6d952ba: master_mix raises TP ceiling on full mix; limiter fix queued
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

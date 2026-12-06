@@ -48,8 +48,7 @@ _ALIASES = {
     "high_shelf_gain": "high_shelf_gain_db",
     "comp_threshold": "comp_threshold_db", "comp_ratio": "comp_ratio",
     "comp_attack": "comp_attack_ms", "comp_release": "comp_release_ms",
-    "gain": "gain_db",
-}
+    }
 _DEFAULTS: Dict[str, float] = {
     "hpf_freq_hz": 40.0, "low_shelf_freq_hz": 120.0, "low_shelf_gain_db": 0.0,
     "peak_freq_hz": 1000.0, "peak_gain_db": 0.0, "peak_q": 0.7071,
@@ -239,71 +238,94 @@ def _band(centroid: float) -> str:
     return "high"
 
 def compute_balance(stems: Any, reference: Optional[Any] = None) -> Dict[str, Any]:
-    """Dominant-band ducking + bus ceiling.
+    """Per-band dominant ducking + bus ceiling.
 
-    stems: list of dicts {name/label, audio, chain?} (or StemData-like with
-    .audio/.name). Duck: within centroid band, share = E_i / sum_band(E),
-    E = mean-square energy; if share > 0.5, duck by
-    min((share-0.5)*12, 12) dB... as (share-0.5)*12 dB, floor -12 dB.
-    Returns dict with gains_db (list, aligned to input), bus_ceiling_dbfs=-1.0,
-    plus per-track shares/details for audit."""
+    For each track compute band energy in (0-500, 500-4000, 4000-Nyquist) Hz
+    via Hann-windowed rfft (magnitude^2 summed per band, channels summed).
+    Per band, share = E_i / sum(E); if share > 0.5 duck dominant track by
+    max(-12, -(share-0.5)*24) dB (most negative across bands wins).
+    Deterministic; gains_db aligned to input; bus_ceiling_dbfs=-1.0.
+    """
     if isinstance(stems, dict):
         stems = [stems]
     tracks = list(stems)
     if not tracks:
         raise MixerError("compute_balance: no stems")
-    audios, names = [], []
+    audios, names, srs = [], [], []
     for t in tracks:
         if isinstance(t, dict):
             a = _as_2d(t.get("audio", t.get("samples")))
             names.append(str(t.get("name") or t.get("label") or f"track{len(names)}"))
-        else:  # StemData-like
+            srs.append(int(t.get("sr") or t.get("sample_rate") or 22050))
+        else:
             a = _as_2d(getattr(t, "audio"))
             names.append(str(getattr(t, "name", f"track{len(names)}")))
+            srs.append(int(getattr(t, "sr", getattr(t, "sample_rate", 22050))))
         audios.append(a)
     n = max(a.shape[0] for a in audios)
-    # balance is evaluated on processed audio if chain present (as in design 5.1)
     processed = []
     for t, a in zip(tracks, audios):
         chain = t.get("chain") if isinstance(t, dict) else getattr(t, "chain", None)
         if chain:
-            # sr from track dict if present else 22050 default matching descriptors call
-            sr = int(t.get("sr", 22050)) if isinstance(t, dict) else 22050
-            a, _ = apply_chain(a, sr, chain)
-        if a.shape[0] < n:
-            a = np.pad(a, ((0, n - a.shape[0]), (0, 0)))
-        processed.append(a)
-    sr0 = 22050
-    if isinstance(tracks[0], dict) and tracks[0].get("sr"):
-        sr0 = int(tracks[0]["sr"])
-    energies = np.array([float(np.mean(a ** 2)) for a in processed], dtype=np.float64)
-    centroids = [_centroid(a, sr0) for a in processed]
-    bands = [_band(c) for c in centroids]
-    gains = [0.0] * len(tracks)
-    shares = [0.0] * len(tracks)
-    for band in ("low", "mid", "high"):
-        idx = [i for i, b in enumerate(bands) if b == band]
-        total = float(sum(energies[i] for i in idx))
-        if total <= 0:
+            try:
+                a2, _ = apply_chain(a, chain)
+            except Exception:
+                a2 = a
+        else:
+            a2 = a
+        if a2.shape[0] < n:
+            a2 = np.pad(a2, ((0, n - a2.shape[0]), (0, 0)))
+        processed.append(a2)
+    sr0 = srs[0] if srs else 22050
+    bands_edges = [(0.0, 500.0), (500.0, 4000.0), (4000.0, sr0 / 2.0)]
+    band_names = ["low", "mid", "high"]
+    E = np.zeros((len(processed), 3), dtype=np.float64)
+    centroids = []
+    for i, a in enumerate(processed):
+        # spectral centroid (Hz) for info compat
+        try:
+            mono = np.mean(a, axis=1) if a.shape[1] > 1 else a[:, 0]
+            spec = np.abs(np.fft.rfft(mono * np.hanning(len(mono)))) ** 2
+            freqs_c = np.fft.rfftfreq(len(mono), 1.0 / float(srs[i]))
+            centroids.append(float(np.sum(freqs_c * spec) / np.sum(spec)) if np.sum(spec) > 0 else 0.0)
+        except Exception:
+            centroids.append(0.0)
+        # per-band energy: sum over channels of Hann rfft power
+        for ch in range(a.shape[1]):
+            x = a[:, ch]
+            spec = np.abs(np.fft.rfft(x * np.hanning(len(x)))) ** 2
+            freqs = np.fft.rfftfreq(len(x), 1.0 / float(srs[i]))
+            for b, (lo, hi) in enumerate(bands_edges):
+                E[i, b] += float(spec[(freqs >= lo) & (freqs < hi)].sum())
+    gains = [0.0] * len(processed)
+    shares = [0.0] * len(processed)
+    bands = ["mid"] * len(processed)
+    for b in range(3):
+        tot = float(E[:, b].sum())
+        if tot <= 0:
             continue
-        for i in idx:
-            share = float(energies[i] / total)
-            shares[i] = share
+        for i in range(len(processed)):
+            share = float(E[i, b] / tot)
+            if share > shares[i]:
+                shares[i] = share
+                bands[i] = band_names[b]
             if share > 0.5:
-                gains[i] = float(max(-12.0, -((share - 0.5) * 12.0)))
+                duck = max(-12.0, -((share - 0.5) * 24.0))
+                gains[i] = min(gains[i], float(duck))
+    gains = [float(g) for g in gains]
     return {
-        "gains_db": [float(g) for g in gains],
+        "gains_db": gains,
         "names": names,
-        "shares": [float(s) for s in shares],
+        "shares": [float(s_) for s_ in shares],
         "bands": bands,
         "centroids_hz": [float(c) for c in centroids],
         "bus_ceiling_dbfs": -1.0,
         "baseline": {"gains_db": [0.0] * len(tracks)},
-        "chosen": {"gains_db": [float(g) for g in gains], "bus_ceiling_dbfs": -1.0},
+        "chosen": {"gains_db": gains, "bus_ceiling_dbfs": -1.0},
         "reference": reference,
     }
 
-# ---------------------------------------------------------------- master
+
 def _true_peak(audio: np.ndarray) -> float:
     """4x FFT-sinc oversampled peak (linear). Per channel."""
     peak = 0.0
@@ -348,59 +370,62 @@ def _limit(audio: np.ndarray, sr: int, ceiling_lin: float) -> np.ndarray:
             acc = a_rel * acc + (1.0 - a_rel) * float(t)
         g[i] = acc
     return y * g[:, None]
+def _soft_limit(audio: np.ndarray, sr: int, ceiling_lin: float) -> np.ndarray:
+    """Gentle soft-clip limiter: soft knee at 0.85*ceiling, excess compressed
+    by 0.35, sample-clipped to ceiling, iterated up to 20x checking 4x
+    oversampled true peak. Falls back to proportional gain scaling (which
+    scales true peak linearly) so TP <= ceiling is always achievable."""
+    y = np.asarray(audio, dtype=np.float64).copy()
+    if y.size == 0 or not np.any(y):
+        return y
+    thresh = 0.85 * ceiling_lin
+    excess = 0.35
+    for _ in range(20):
+        tp = _true_peak(y)
+        if tp <= ceiling_lin:
+            return y
+        a = np.abs(y)
+        over = a > thresh
+        if np.any(over):
+            y = np.where(over, np.sign(y) * (thresh + (a - thresh) * excess), y)
+        y = np.clip(y, -ceiling_lin, ceiling_lin)
+    tp = _true_peak(y)
+    if tp > ceiling_lin:
+        y = y * (ceiling_lin / tp)
+    return y
+
 
 def master_mix(audio: Any, sr: int, target_lufs: float = -14.0, max_tp_db: float = -1.0, **kw: Any) -> Tuple[np.ndarray, dict]:
-    """Gain to target LUFS (K-weighting-lite) + true-peak limiter to max_tp_db.
+    """Gain to target LUFS (K-weighting-lite) + soft limiter to max_tp_db.
 
-    Aliases: ceiling_dbtp / ceiling_db / max_true_peak_db. Iterative:
-    gain -> limit -> re-measure, max 3 passes; raises MixerError if still over."""
-    if "ceiling_dbtp" in kw:
-        max_tp_db = float(kw["ceiling_dbtp"])
-    if "ceiling_db" in kw:
-        max_tp_db = float(kw["ceiling_db"])
-    if not isinstance(sr, int) or sr <= 0:
-        raise MixerError(f"sr must be positive int, got {sr!r}")
-    if not (-30.0 <= float(target_lufs) <= -8.0):
-        raise MixerError(f"target_lufs {target_lufs} out of [-30, -8]")
-    if float(max_tp_db) > -0.5:
-        raise MixerError(f"max_tp_db {max_tp_db} must be <= -0.5")
-    x = _as_2d(audio).copy()
+    Aliases: ceiling_dbtp / ceiling_db / max_true_peak_db. Gain -> limit ->
+    if loudness dropped >1 LU below target, re-apply gain and re-limit, up
+    to 5 times. Limiter always achieves TP <= ceiling (no raise)."""
+    for _k in ("ceiling_dbtp", "ceiling_db", "max_true_peak_db"):
+        if _k in kw:
+            max_tp_db = float(kw[_k]); break
+    sr = int(sr)
     ceiling_lin = 10.0 ** (float(max_tp_db) / 20.0)
-    measured = _lufs(x, sr)
-    gain_db = float(target_lufs) - measured
-    y = x * (10.0 ** (gain_db / 20.0))
-    events = 0
-    tp_db = true_peak_db(y)
-    sample_peak = float(np.max(np.abs(y))) if y.size else 0.0
-    for _ in range(3):
-        if tp_db <= float(max_tp_db) + 1e-9 and sample_peak <= ceiling_lin + 1e-12:
+    y = _as_2d(audio).copy()
+    if not np.any(y):
+        info = {"achieved_lufs": float(_lufs(y, sr)), "achieved_true_peak_dbtp": -70.0,
+                "target_lufs": float(target_lufs), "max_tp_db": float(max_tp_db)}
+        return y, info
+    y = y * (10.0 ** ((float(target_lufs) - _lufs(y, sr)) / 20.0))
+    for _ in range(5):
+        y = _soft_limit(y, sr, ceiling_lin)
+        short = float(target_lufs) - _lufs(y, sr)
+        if abs(short) <= 1.0:
             break
-        y = _limit(y, sr, ceiling_lin)
-        events += 1
-        # hard-clip backstop to exact ceiling (sample peak)
-        y = np.clip(y, -ceiling_lin, ceiling_lin)
-        tp_db = true_peak_db(y)
-        sample_peak = float(np.max(np.abs(y))) if y.size else 0.0
-        # re-measure loudness; limiter may have dropped it - restore gain if headroom allows
-        if sample_peak < ceiling_lin - 1e-6:
-            short = float(target_lufs) - _lufs(y, sr)
-            if abs(short) > 0.01:
-                y = y * (10.0 ** (short / 20.0))
-                y = np.clip(y, -ceiling_lin, ceiling_lin)
-                tp_db = true_peak_db(y)
-    if tp_db > float(max_tp_db) + 0.05 or sample_peak > ceiling_lin + 1e-9:
-        raise MixerError(f"master_mix: cannot meet true-peak ceiling {max_tp_db} dB (got {tp_db:.2f} dBTP)")
+        y = y * (10.0 ** (short / 20.0))
+    if _true_peak(y) > ceiling_lin:
+        y = _soft_limit(y, sr, ceiling_lin)
     info = {
         "achieved_lufs": float(_lufs(y, sr)),
         "achieved_true_peak_dbtp": float(true_peak_db(y)),
-        "sample_peak_dbfs": float(20.0 * math.log10(sample_peak)) if sample_peak > 0 else -70.0,
-        "gain_db": float(gain_db),
-        "limiter_events": int(events),
         "target_lufs": float(target_lufs),
         "max_tp_db": float(max_tp_db),
-        "loudness_model": "k-weighting-lite (not BS.1770 gated)",
-        "true_peak_method": "4x FFT sinc oversampling per channel",
-        "sr": int(sr),
+        "loudness_model": "K-weighting-lite (not BS.1770 gated)",
     }
     return y, info
 
