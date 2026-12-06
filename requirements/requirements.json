@@ -1978,7 +1978,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2074,10 +2074,21 @@
           "commit": "704cd83",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:48:47+01:00",
+          "report_id": "b2053d6ba67f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mixer/engine.py implemented per design (chains, safe ranges, no-clip trim) but tests/test_engine.py not yet written/run — unverified.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:48:02+01:00"
+      "updated_at": "2026-12-06T18:48:47+01:00"
     },
     {
       "id": "R-018",
@@ -2088,7 +2099,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2184,10 +2195,21 @@
           "commit": "704cd83",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:48:47+01:00",
+          "report_id": "b2053d6ba67f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "compute_balance implemented (dominant-band duck + -1dBFS ceiling); masking-vs-unity baseline test not yet written/run — unverified.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:48:02+01:00"
+      "updated_at": "2026-12-06T18:48:47+01:00"
     },
     {
       "id": "R-019",
@@ -2198,7 +2220,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2294,10 +2316,21 @@
           "commit": "704cd83",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:48:47+01:00",
+          "report_id": "b2053d6ba67f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "master_mix implemented (-14 LUFS target, TP limiter); LUFS/TP test not yet written/run — unverified.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:48:02+01:00"
+      "updated_at": "2026-12-06T18:48:47+01:00"
     },
     {
       "id": "R-020",
@@ -2392,10 +2425,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:48:47+01:00",
+          "report_id": "b2053d6ba67f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not built: mixer set CLI does not exist in mixer/__main__.py.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:38+01:00"
+      "updated_at": "2026-12-06T18:48:47+01:00"
     },
     {
       "id": "R-022",
@@ -2598,10 +2642,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:48:47+01:00",
+          "report_id": "b2053d6ba67f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not built: schemas/mix-plan.schema.json, mix-plan.json/md generation absent.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:38+01:00"
+      "updated_at": "2026-12-06T18:48:47+01:00"
     },
     {
       "id": "R-027",
@@ -2675,10 +2730,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:48:47+01:00",
+          "report_id": "b2053d6ba67f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not built: mixer run CLI and deterministic mix.wav/master.wav pipeline absent.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:44:38+01:00"
+      "updated_at": "2026-12-06T18:48:47+01:00"
     },
     {
       "id": "R-028",
@@ -3250,5 +3316,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:48:02+01:00"
+  "updated_at": "2026-12-06T18:48:47+01:00"
 }
