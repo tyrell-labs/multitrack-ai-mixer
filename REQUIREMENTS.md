@@ -122,7 +122,7 @@ Latest evidence: verified by phase1-eval (evaluate), report 5c6ae80825f9, commit
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: done by nexus (build), report 53206f7931d5, commit b545573: Synthetic generator present but not re-verified this turn.
+Latest evidence: done by nexus (build), report afd26edc8fab, commit 65e4e2e: Builder done, deterministic labelled synth; awaits independent tester verification
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: done by nexus (build), report 53206f7931d5, commit b545573: Syn
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by separate-build (build), report 59cba97153c4: No deliverable files written before interruption. Probing only: best blind method (soft log-freq filterbank, sigma 0.7, sr-ratio centres) beats baseline 14/18 stems at 2s/16kHz seeds 0-2. separate.py, test_separate.py, separation.md still to implement. Real admitted song still missing (manifest empty), so R-013 cannot be fully closed.
+Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e2e: No deliverable: separate-build interrupted with no files. Synthetic labelled-mixture plan recorded; real free-licence song ground truth still open pending manifest+human review
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: verified by phase1-verify (evaluate), report ff303198bbe4, comm
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by nexus (build), report 53206f7931d5, commit b545573: Descriptors fixed earlier (stereo_width normalized, silence -120.69 LUFS) but not re-tested this turn.
+Latest evidence: done by nexus (build), report afd26edc8fab, commit 65e4e2e: Builder done, numeric reproducible descriptors; awaits independent tester verification
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -236,7 +236,7 @@ Done when:
 Done when:
 - loudness spread and tonal distance across songs.
 
-Latest evidence: in_progress by nexus (build), report f90863aef5a4, commit 2deeba5: No work this wake-up; still needs album consistency (loudness spread, tonal distance)
+Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e2e: No album consistency report deliverable found in repo this wake-up
 
 ## [ ] R-026 Plan output
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*

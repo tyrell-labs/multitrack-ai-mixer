@@ -778,17 +778,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:45:15+01:00",
-          "report_id": "9394d323d5e7",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "synth.py written (6 archetypes, deterministic intent) but untested due to import failure",
-          "commit": "6bbd808",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:46:12+01:00",
           "report_id": "dd258c0a2831",
           "agent": "nexus",
@@ -996,10 +985,21 @@
           "commit": "b545573",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:21:55+01:00",
+          "report_id": "afd26edc8fab",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Builder done, deterministic labelled synth; awaits independent tester verification",
+          "commit": "65e4e2e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:10:44+01:00"
+      "updated_at": "2026-12-06T18:21:55+01:00"
     },
     {
       "id": "R-013",
@@ -1019,17 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:46:00+01:00",
-          "report_id": "ea1359ddfd42",
-          "agent": "data-hunt",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Supported only as groundwork: empty manifest + gated fetcher ready for later real-data use; no data admitted yet.",
-          "commit": "c4fdf46",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:46:12+01:00",
           "report_id": "dd258c0a2831",
@@ -1238,10 +1227,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:21:55+01:00",
+          "report_id": "afd26edc8fab",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No deliverable: separate-build interrupted with no files. Synthetic labelled-mixture plan recorded; real free-licence song ground truth still open pending manifest+human review",
+          "commit": "65e4e2e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:20:58+01:00"
+      "updated_at": "2026-12-06T18:21:55+01:00"
     },
     {
       "id": "R-014",
@@ -1746,17 +1746,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:46:12+01:00",
-          "report_id": "dd258c0a2831",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "synth-core assigned to verify descriptor reproducibility",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:47:15+01:00",
           "report_id": "a1f7f103528a",
           "agent": "synth-core",
@@ -1964,10 +1953,21 @@
           "commit": "b545573",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:21:55+01:00",
+          "report_id": "afd26edc8fab",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Builder done, numeric reproducible descriptors; awaits independent tester verification",
+          "commit": "65e4e2e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:10:44+01:00"
+      "updated_at": "2026-12-06T18:21:55+01:00"
     },
     {
       "id": "R-017",
@@ -2187,10 +2187,21 @@
           "commit": "2deeba5",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:21:55+01:00",
+          "report_id": "afd26edc8fab",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No album consistency report deliverable found in repo this wake-up",
+          "commit": "65e4e2e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:17:30+01:00"
+      "updated_at": "2026-12-06T18:21:55+01:00"
     },
     {
       "id": "R-026",
@@ -2804,5 +2815,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:20:58+01:00"
+  "updated_at": "2026-12-06T18:21:55+01:00"
 }
