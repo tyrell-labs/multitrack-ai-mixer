@@ -1978,7 +1978,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -2184,10 +2184,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:06:41+01:00",
+          "report_id": "94608d63606b",
+          "agent": "evaluator-engine",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "VERIFIED small scale: validate raised MixerError for {unknown_param:1},{gain:1},{gain_db:0,bogus:1}; {} ok; default_chain_for drums/bass/keys all validated; apply_chain +12dB hot chain peaks 9.062919/7.358483/8.253977 -> 0.99 finite <=0.99.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:06:11+01:00"
+      "updated_at": "2026-12-06T19:06:41+01:00"
     },
     {
       "id": "R-018",
@@ -2198,7 +2209,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -2207,17 +2218,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:44:22+01:00",
-          "report_id": "1839f8b34b25",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Design only; no engine code or tonal/masking measurement yet.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:44:38+01:00",
           "report_id": "cab149896bea",
@@ -2426,10 +2426,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:06:41+01:00",
+          "report_id": "94608d63606b",
+          "agent": "evaluator-engine",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "VERIFIED small scale: dict vs raw gains identical [-11.924,-5.255,-11.873] non-zero; masking unity=0.996846 balanced=0.996216 bands=[0.921633,0.992171,0.996216] balanced<unity; pytest bus_ceiling -1.0 also passed.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:06:11+01:00"
+      "updated_at": "2026-12-06T19:06:41+01:00"
     },
     {
       "id": "R-019",
@@ -2440,7 +2451,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -2449,17 +2460,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:44:22+01:00",
-          "report_id": "1839f8b34b25",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Design only; no master render measured yet.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:44:38+01:00",
           "report_id": "cab149896bea",
@@ -2668,10 +2668,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:06:41+01:00",
+          "report_id": "94608d63606b",
+          "agent": "evaluator-engine",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:06:11+01:00"
+      "updated_at": "2026-12-06T19:06:41+01:00"
     },
     {
       "id": "R-020",
@@ -3987,5 +3998,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:06:37+01:00"
+  "updated_at": "2026-12-06T19:06:41+01:00"
 }

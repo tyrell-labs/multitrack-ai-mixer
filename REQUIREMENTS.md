@@ -1,6 +1,6 @@
 # Requirements
 
-5 of 33 verified · 7 done, waiting for a test · 4 in progress · 17 open · 0 failed a test
+8 of 33 verified · 7 done, waiting for a test · 1 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -164,35 +164,35 @@ Done when:
 
 Latest evidence: done by nexus (build), report 1839f8b34b25: Descriptor values and reproducibility recorded in probes doc.
 
-## [~] R-017 Per-track chains
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-017 Per-track chains
+*verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #9] with safe parameter ranges, no clipping.
 
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: in_progress by nexus (build), report 267132ec9d4c: Re-verification assigned (evaluator-engine), previous VERIFIED on old code
+Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: validate raised MixerError for {unknown_param:1},{gain:1},{gain_db:0,bogus:1}; {} ok; default_chain_for drums/bass/keys all validated; apply_chain +12dB hot chain peaks 9.062919/7.358483/8.253977 -> 0.99 finite <=0.99.
 
-## [~] R-018 Mix balance
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-018 Mix balance
+*verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by nexus (build), report 267132ec9d4c: Re-verification assigned after engine-fix4 raw-ndarray fix
+Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: dict vs raw gains identical [-11.924,-5.255,-11.873] non-zero; masking unity=0.996846 balanced=0.996216 bands=[0.921633,0.992171,0.996216] balanced<unity; pytest bus_ceiling -1.0 also passed.
 
-## [~] R-019 Master
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-019 Master
+*verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by nexus (build), report 267132ec9d4c: Re-verification assigned, incl. configurable -10 LUFS target
+Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
