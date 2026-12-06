@@ -1,6 +1,6 @@
 # Requirements
 
-16 of 33 verified · 6 done, waiting for a test · 4 in progress · 6 open · 1 failed a test
+16 of 33 verified · 6 done, waiting for a test · 5 in progress · 6 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -244,15 +244,15 @@ Done when:
 
 Latest evidence: verified by verify-edits-025 (evaluate), report 037eaddf93a8: PASS spot-check: test_profiles 19/19 exit 0 incl test_show_output+test_reset, no regression
 
-## [!] R-025 Album consistency report
-*failed · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-025 Album consistency report
+*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #17] loudness spread and tonal distance across songs.
 
 Done when:
 - loudness spread and tonal distance across songs.
 
-Latest evidence: failed by verify-edits-025 (evaluate), report 037eaddf93a8: FAIL: no album-consistency/consistency-report code in mixer/; grep consistency|spread|tonal|album only profiles.py:1 album-preferences comment, no loudness spread/tonal distance report
+Latest evidence: in_progress by nexus (build), report b5580a41bac4, commit 5ae84af: build-consistency assigned: mixer/consistency.py album report + tests/test_consistency.py, 3 synthetic songs 5s @22050Hz
 
 ## [✓] R-026 Plan output
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -380,7 +380,7 @@ Latest evidence: verified by verify-excerpts (evaluate), report 8a57b603bc2f, co
 Done when:
 - On test songs whose rough mix is a known mix of the stems, estimated levels are within 1.5 dB and pan within 10% of the true values; at weight 100% the result is closer to the rough mix than the baseline is.
 
-Latest evidence: in_progress by nexus (build), report 52795f4954eb: build-039-040 building rough-mix least-squares estimator
+Latest evidence: in_progress by nexus (build), report b5580a41bac4, commit 5ae84af: build-roughmix assigned: mixer/roughmix.py LS estimator + tests/test_roughmix.py, 3 stems 5s @22050Hz seed42, thresholds 1.5dB / 0.10 pan
 
 ## [~] R-040 Detect pre-processed tracks
 *in_progress · should · phase 3 · version 1 · from mockup 2e2d00f78154*
