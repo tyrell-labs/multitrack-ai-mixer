@@ -1978,7 +1978,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2173,10 +2173,21 @@
           "commit": "eef8646",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:06:11+01:00",
+          "report_id": "267132ec9d4c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-verification assigned (evaluator-engine), previous VERIFIED on old code",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:05:42+01:00"
+      "updated_at": "2026-12-06T19:06:11+01:00"
     },
     {
       "id": "R-018",
@@ -2187,7 +2198,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2196,17 +2207,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:43:42+01:00",
-          "report_id": "656cd91c4f93",
-          "agent": "phase2-design-doc",
-          "role": "build",
-          "status": "done",
-          "note": "Design only: balance rule §5.2; no code, T2 not run",
-          "commit": "fad9d83",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:44:22+01:00",
           "report_id": "1839f8b34b25",
@@ -2415,10 +2415,21 @@
           "commit": "eef8646",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:06:11+01:00",
+          "report_id": "267132ec9d4c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-verification assigned after engine-fix4 raw-ndarray fix",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:05:42+01:00"
+      "updated_at": "2026-12-06T19:06:11+01:00"
     },
     {
       "id": "R-019",
@@ -2429,7 +2440,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2438,17 +2449,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:43:42+01:00",
-          "report_id": "656cd91c4f93",
-          "agent": "phase2-design-doc",
-          "role": "build",
-          "status": "done",
-          "note": "Design only: master procedure §5.3 with K-lite caveat; no code, T3 not run",
-          "commit": "fad9d83",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:44:22+01:00",
           "report_id": "1839f8b34b25",
@@ -2657,10 +2657,21 @@
           "commit": "eef8646",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:06:11+01:00",
+          "report_id": "267132ec9d4c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-verification assigned, incl. configurable -10 LUFS target",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:05:42+01:00"
+      "updated_at": "2026-12-06T19:06:11+01:00"
     },
     {
       "id": "R-020",
@@ -2692,7 +2703,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2854,10 +2865,21 @@
           "commit": "eef8646",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:06:11+01:00",
+          "report_id": "267132ec9d4c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-verification assigned (evaluator-cli)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:05:42+01:00"
+      "updated_at": "2026-12-06T19:06:11+01:00"
     },
     {
       "id": "R-022",
@@ -2997,7 +3019,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -3159,10 +3181,21 @@
           "commit": "eef8646",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:06:11+01:00",
+          "report_id": "267132ec9d4c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-verification assigned (evaluator-cli)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:05:42+01:00"
+      "updated_at": "2026-12-06T19:06:11+01:00"
     },
     {
       "id": "R-027",
@@ -3173,7 +3206,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -3335,10 +3368,21 @@
           "commit": "eef8646",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T19:06:11+01:00",
+          "report_id": "267132ec9d4c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-verification assigned, double-run sha256 determinism",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T19:05:42+01:00"
+      "updated_at": "2026-12-06T19:06:11+01:00"
     },
     {
       "id": "R-028",
@@ -3910,5 +3954,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T19:05:42+01:00"
+  "updated_at": "2026-12-06T19:06:11+01:00"
 }
