@@ -210,7 +210,7 @@ Done when:
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: in_progress by nexus (build), report b2053d6ba67f: Not built: mixer set CLI does not exist in mixer/__main__.py.
+Latest evidence: in_progress by cli-plan (build), report dcac0060a7c2, commit af25126: mixer set implemented in __main__.py (applied RMS check) but untested
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -254,7 +254,7 @@ Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: in_progress by nexus (build), report b2053d6ba67f: Not built: schemas/mix-plan.schema.json, mix-plan.json/md generation absent.
+Latest evidence: in_progress by cli-plan (build), report dcac0060a7c2, commit af25126: schema + mix-plan.json/md generation implemented but untested
 
 ## [~] R-027 Deterministic render
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -264,7 +264,7 @@ Latest evidence: in_progress by nexus (build), report b2053d6ba67f: Not built: s
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: in_progress by nexus (build), report b2053d6ba67f: Not built: mixer run CLI and deterministic mix.wav/master.wav pipeline absent.
+Latest evidence: in_progress by cli-plan (build), report dcac0060a7c2, commit af25126: mixer run implemented but determinism (run-twice sha256) and pytest not run due to step limit
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
