@@ -122,7 +122,7 @@ Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to synth-core: deterministic synthetic session generator, in progress.
+Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 6bbd808: synth.py written (6 archetypes, deterministic intent) but untested due to import failure
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to synth-core: stem loader with mixed formats/rates, in progress.
+Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 6bbd808: loader.py written (WAV/AIFF via stdlib, FLAC/MP3 soundfile-or-raise, resample) but import name mismatch breaks all use
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,7 +152,7 @@ Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to synth-core: instrument detection >=85% on labelled sessions, in progress.
+Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 6bbd808: detect.py written with disclaimer comment, untouched by any test run
 
 ## [~] R-016 Reference descriptors
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to synth-core: reproducible numeric reference descriptors, in progress.
+Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 6bbd808: descriptors.py written (K-weighting-lite, etc.) but untested
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -276,7 +276,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 17cf14c68f77, commit fa68a3a: Assigned to synth-core: pyproject + CI smoke + checksums packaging part, in progress.
+Latest evidence: in_progress by synth-core (build), report 9394d323d5e7, commit 6bbd808: pyproject.toml + tools/ci_smoke.sh written, never run
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

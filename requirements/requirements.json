@@ -578,10 +578,21 @@
           "commit": "fa68a3a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:45:15+01:00",
+          "report_id": "9394d323d5e7",
+          "agent": "synth-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "synth.py written (6 archetypes, deterministic intent) but untested due to import failure",
+          "commit": "6bbd808",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:42:10+01:00"
+      "updated_at": "2026-12-06T17:45:15+01:00"
     },
     {
       "id": "R-013",
@@ -644,10 +655,21 @@
           "commit": "fa68a3a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:45:15+01:00",
+          "report_id": "9394d323d5e7",
+          "agent": "synth-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "loader.py written (WAV/AIFF via stdlib, FLAC/MP3 soundfile-or-raise, resample) but import name mismatch breaks all use",
+          "commit": "6bbd808",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:42:10+01:00"
+      "updated_at": "2026-12-06T17:45:15+01:00"
     },
     {
       "id": "R-015",
@@ -677,10 +699,21 @@
           "commit": "fa68a3a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:45:15+01:00",
+          "report_id": "9394d323d5e7",
+          "agent": "synth-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "detect.py written with disclaimer comment, untouched by any test run",
+          "commit": "6bbd808",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:42:10+01:00"
+      "updated_at": "2026-12-06T17:45:15+01:00"
     },
     {
       "id": "R-016",
@@ -710,10 +743,21 @@
           "commit": "fa68a3a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:45:15+01:00",
+          "report_id": "9394d323d5e7",
+          "agent": "synth-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "descriptors.py written (K-weighting-lite, etc.) but untested",
+          "commit": "6bbd808",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:42:10+01:00"
+      "updated_at": "2026-12-06T17:45:15+01:00"
     },
     {
       "id": "R-017",
@@ -1016,10 +1060,21 @@
           "commit": "fa68a3a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T17:45:15+01:00",
+          "report_id": "9394d323d5e7",
+          "agent": "synth-core",
+          "role": "build",
+          "status": "in_progress",
+          "note": "pyproject.toml + tools/ci_smoke.sh written, never run",
+          "commit": "6bbd808",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T17:42:10+01:00"
+      "updated_at": "2026-12-06T17:45:15+01:00"
     },
     {
       "id": "R-031",
@@ -1307,5 +1362,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T17:42:10+01:00"
+  "updated_at": "2026-12-06T17:45:15+01:00"
 }
