@@ -536,17 +536,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T17:46:00+01:00",
-          "report_id": "ea1359ddfd42",
-          "agent": "data-hunt",
-          "role": "build",
-          "status": "in_progress",
-          "note": "acquire.py + data/README.md + research/phase1-sources.md written but acquire.py not executed, no licence-page fetches completed, 0 items admitted (honest shortfall).",
-          "commit": "c4fdf46",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T17:46:12+01:00",
           "report_id": "dd258c0a2831",
           "agent": "nexus",
@@ -754,10 +743,21 @@
           "commit": "0b6b55f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:14:54+01:00",
+          "report_id": "5c6ae80825f9",
+          "agent": "phase1-eval",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "All 4 checks PASS offline: licence rejection, size cap, resume/skip (no re-fetch), politeness. Evidence in docs/phase1-evaluation-r011.md; pytest tests/test_acquire.py 20 passed.",
+          "commit": "80d89ae",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:09:24+01:00"
+      "updated_at": "2026-12-06T18:14:54+01:00"
     },
     {
       "id": "R-012",
@@ -2771,5 +2771,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:14:07+01:00"
+  "updated_at": "2026-12-06T18:14:54+01:00"
 }

@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: verified by loader-eval (evaluate), report 9ba2949598cc, commit 0b6b55f: Instructed scope only (grep+offline validate_item, no download): ALLOWLIST CC0-1.0/CC-BY-4.0/CC-BY-3.0 refuses CC-BY-NC-4.0 as 'licence_id unknown/not allowlisted'; resumable via .part + Range header, 206/restart, skip-verified. Actual data/cache fetch not run per no-download instruction.
+Latest evidence: verified by phase1-eval (evaluate), report 5c6ae80825f9, commit 80d89ae: All 4 checks PASS offline: licence rejection, size cap, resume/skip (no re-fetch), politeness. Evidence in docs/phase1-evaluation-r011.md; pytest tests/test_acquire.py 20 passed.
 
 ## [x] R-012 Synthetic session generator
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
