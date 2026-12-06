@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 186d07822fe8, commit c15ed05: Source bugs in targeting.py block verification; fix assigned
+Latest evidence: in_progress by nexus (build), report f7300fd24586: targeting.py has signature bugs - needs fix
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report 186d07822fe8, commit c15ed05: Source bugs in edits.py block verification; fix assigned
+Latest evidence: in_progress by nexus (build), report f7300fd24586: edits.py undo/schema bugs - needs fix
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: in_progress by nexus (build), report 186d07822fe8, commit c15ed
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report 186d07822fe8, commit c15ed05: Source bugs in edits.py block verification; fix assigned
+Latest evidence: in_progress by nexus (build), report f7300fd24586: same as R-022
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

@@ -2756,10 +2756,21 @@
           "commit": "c15ed05",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:09:32+01:00",
+          "report_id": "f7300fd24586",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "targeting.py has signature bugs - needs fix",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:59:20+01:00"
+      "updated_at": "2026-12-06T21:09:32+01:00"
     },
     {
       "id": "R-021",
@@ -3108,10 +3119,21 @@
           "commit": "c15ed05",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:09:32+01:00",
+          "report_id": "f7300fd24586",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "edits.py undo/schema bugs - needs fix",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:59:20+01:00"
+      "updated_at": "2026-12-06T21:09:32+01:00"
     },
     {
       "id": "R-023",
@@ -3273,10 +3295,21 @@
           "commit": "c15ed05",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:09:32+01:00",
+          "report_id": "f7300fd24586",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "same as R-022",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T20:59:20+01:00"
+      "updated_at": "2026-12-06T21:09:32+01:00"
     },
     {
       "id": "R-024",
@@ -5239,5 +5272,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T20:59:20+01:00"
+  "updated_at": "2026-12-06T21:09:32+01:00"
 }
