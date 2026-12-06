@@ -172,7 +172,7 @@ Latest evidence: done by nexus (build), report 1839f8b34b25: Descriptor values a
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: in_progress by engine-core (build), report 3dda4dff213d, commit 8ab1c0f: Engine part not implemented; design §4 read only.
+Latest evidence: in_progress by nexus (build), report aa27f63781c0, commit a94d6cd: engine-py building mixer/engine.py chains, awaiting result
 
 ## [~] R-018 Mix balance
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -182,7 +182,7 @@ Latest evidence: in_progress by engine-core (build), report 3dda4dff213d, commit
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by engine-core (build), report 3dda4dff213d, commit 8ab1c0f: compute_balance not implemented; design §5.2 read only.
+Latest evidence: in_progress by nexus (build), report aa27f63781c0, commit a94d6cd: engine-py building balance, awaiting result
 
 ## [~] R-019 Master
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -192,7 +192,7 @@ Latest evidence: in_progress by engine-core (build), report 3dda4dff213d, commit
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by engine-core (build), report 3dda4dff213d, commit 8ab1c0f: master_mix not implemented; design §5.3 read only.
+Latest evidence: in_progress by nexus (build), report aa27f63781c0, commit a94d6cd: engine-py building master, awaiting result
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
