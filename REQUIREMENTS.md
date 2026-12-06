@@ -112,7 +112,7 @@ Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit c
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report 8ddf410e6258, commit 4159704: No independent evaluation this wake-up.
+Latest evidence: in_progress by nexus (build), report c743fde0f5d8, commit cd9580b: Acquisition scripts exist but no independent verification this wake-up.
 
 ## [x] R-012 Synthetic session generator
 *done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -122,7 +122,7 @@ Latest evidence: in_progress by nexus (build), report 8ddf410e6258, commit 41597
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: done by nexus (build), report 8ddf410e6258, commit 4159704: Synthetic generator previously completed; not re-tested this wake-up.
+Latest evidence: done by nexus (build), report c743fde0f5d8, commit cd9580b: Synthetic generator previously built; tests/test_synth.py 4/4 passed per synth-desc-fix2.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f1
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report 8ddf410e6258, commit 4159704: No independent evaluation this wake-up.
+Latest evidence: in_progress by nexus (build), report c743fde0f5d8, commit cd9580b: Loader exists but not independently verified in this (time-limited) wake-up.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -162,7 +162,7 @@ Latest evidence: in_progress by nexus (build), report b2c66b5800b0, commit 677f1
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by nexus (build), report 8ddf410e6258, commit 4159704: desc-fix reports 4/4 descriptor tests pass after width/silence-floor fix; not independently re-verified this wake-up.
+Latest evidence: done by nexus (build), report c743fde0f5d8, commit cd9580b: Descriptors fixed by desc-fix: stereo_width in [0,1], silence floor -120.69 LUFS; 4/4 descriptor tests passed.
 
 ## [ ] R-017 Per-track chains
 *open · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -278,7 +278,7 @@ Done when:
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 8ddf410e6258, commit 4159704: No independent evaluation this wake-up.
+Latest evidence: in_progress by nexus (build), report c743fde0f5d8, commit cd9580b: package.yml CI workflow exists but no independent build verification this wake-up.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

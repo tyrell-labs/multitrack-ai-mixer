@@ -732,10 +732,21 @@
           "commit": "4159704",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:07:19+01:00",
+          "report_id": "c743fde0f5d8",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Acquisition scripts exist but no independent verification this wake-up.",
+          "commit": "cd9580b",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:06:46+01:00"
+      "updated_at": "2026-12-06T18:07:19+01:00"
     },
     {
       "id": "R-012",
@@ -963,10 +974,21 @@
           "commit": "4159704",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:07:19+01:00",
+          "report_id": "c743fde0f5d8",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Synthetic generator previously built; tests/test_synth.py 4/4 passed per synth-desc-fix2.",
+          "commit": "cd9580b",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:06:46+01:00"
+      "updated_at": "2026-12-06T18:07:19+01:00"
     },
     {
       "id": "R-013",
@@ -1370,10 +1392,21 @@
           "commit": "4159704",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:07:19+01:00",
+          "report_id": "c743fde0f5d8",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Loader exists but not independently verified in this (time-limited) wake-up.",
+          "commit": "cd9580b",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:06:46+01:00"
+      "updated_at": "2026-12-06T18:07:19+01:00"
     },
     {
       "id": "R-015",
@@ -1821,10 +1854,21 @@
           "commit": "4159704",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:07:19+01:00",
+          "report_id": "c743fde0f5d8",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Descriptors fixed by desc-fix: stereo_width in [0,1], silence floor -120.69 LUFS; 4/4 descriptor tests passed.",
+          "commit": "cd9580b",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:06:46+01:00"
+      "updated_at": "2026-12-06T18:07:19+01:00"
     },
     {
       "id": "R-017",
@@ -2348,10 +2392,21 @@
           "commit": "4159704",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:07:19+01:00",
+          "report_id": "c743fde0f5d8",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "package.yml CI workflow exists but no independent build verification this wake-up.",
+          "commit": "cd9580b",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:06:46+01:00"
+      "updated_at": "2026-12-06T18:07:19+01:00"
     },
     {
       "id": "R-031",
@@ -2639,5 +2694,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:06:46+01:00"
+  "updated_at": "2026-12-06T18:07:19+01:00"
 }
