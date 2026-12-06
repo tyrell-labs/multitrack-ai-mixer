@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 745bc88e2c94, commit 4bafc41: targeting.py return type mismatch with test expectations
+Latest evidence: in_progress by nexus (build), report d8b4af952473, commit 1bc12ee: Targeting return type fix in progress
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -222,7 +222,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: in_progress by nexus (build), report 745bc88e2c94, commit 4bafc41: phrase parser accepts unknown phrases
+Latest evidence: in_progress by nexus (build), report d8b4af952473, commit 1bc12ee: NL phrase parser fix in progress
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: in_progress by nexus (build), report 745bc88e2c94, commit 4bafc
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report 745bc88e2c94, commit 4bafc41: undo_all baseline aliasing causes -200 dB diff instead of 0.0 dB
+Latest evidence: in_progress by nexus (build), report d8b4af952473, commit 1bc12ee: EditManager undo/aliasing fix in progress
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*

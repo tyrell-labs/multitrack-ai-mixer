@@ -2855,10 +2855,21 @@
           "commit": "4bafc41",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:30:36+01:00",
+          "report_id": "d8b4af952473",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Targeting return type fix in progress",
+          "commit": "1bc12ee",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:29:55+01:00"
+      "updated_at": "2026-12-06T21:30:36+01:00"
     },
     {
       "id": "R-021",
@@ -3077,17 +3088,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T19:59:25+01:00",
-          "report_id": "9f0bf7757597",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "edits-builder assigned but not yet executed",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T20:02:46+01:00",
           "report_id": "3e58310305bd",
           "agent": "edits-builder",
@@ -3295,10 +3295,21 @@
           "commit": "4bafc41",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:30:36+01:00",
+          "report_id": "d8b4af952473",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "NL phrase parser fix in progress",
+          "commit": "1bc12ee",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:29:55+01:00"
+      "updated_at": "2026-12-06T21:30:36+01:00"
     },
     {
       "id": "R-023",
@@ -3318,17 +3329,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T20:02:46+01:00",
-          "report_id": "3e58310305bd",
-          "agent": "edits-builder",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Edit system and undo-all created; tests written but not yet confirmed passing (pytest interrupted by step limit)",
-          "commit": "cbdb4bf",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T20:07:38+01:00",
           "report_id": "f54da89fd928",
@@ -3537,10 +3537,21 @@
           "commit": "4bafc41",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:30:36+01:00",
+          "report_id": "d8b4af952473",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "EditManager undo/aliasing fix in progress",
+          "commit": "1bc12ee",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:29:55+01:00"
+      "updated_at": "2026-12-06T21:30:36+01:00"
     },
     {
       "id": "R-024",
@@ -5503,5 +5514,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T21:29:55+01:00"
+  "updated_at": "2026-12-06T21:30:36+01:00"
 }
