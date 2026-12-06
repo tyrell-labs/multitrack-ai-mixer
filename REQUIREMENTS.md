@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 11 done, waiting for a test · 3 in progress · 17 open · 0 failed a test
+2 of 33 verified · 7 done, waiting for a test · 7 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -164,35 +164,35 @@ Done when:
 
 Latest evidence: done by nexus (build), report 1839f8b34b25: Descriptor values and reproducibility recorded in probes doc.
 
-## [x] R-017 Per-track chains
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-017 Per-track chains
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #9] with safe parameter ranges, no clipping.
 
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: done by test-fix-neg (build), report e452f59b6d2b, commit 4d5e2e5: tests/test_engine.py flipped test passes; part of 12/12 engine and 60 passed full suite
+Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting independent evaluation of validate_chain safe ranges/no clipping
 
-## [x] R-018 Mix balance
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-018 Mix balance
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: done by test-fix-neg (build), report e452f59b6d2b, commit 4d5e2e5: flipped test asserts LUFS -14±1 (got -14.029) and TP<=-1 dBTP (got -1.217)
+Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting evaluation unity vs balanced masking/tonal and peak
 
-## [x] R-019 Master
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-019 Master
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: done by test-fix-neg (build), report e452f59b6d2b, commit 4d5e2e5: only tests/test_engine.py modified; full pytest -q: 60 passed, 1 skipped
+Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting evaluation -14 LUFS±1 TP<=-1 on full mixes
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -202,15 +202,15 @@ Latest evidence: done by test-fix-neg (build), report e452f59b6d2b, commit 4d5e2
 Done when:
 - move the result in the stated direction.
 
-## [x] R-021 Manual controls
-*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-021 Manual controls
+*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #13] per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
 Done when:
 - per track (level within 0.1 dB of the request), in the interface and `mixer set`.
 
-Latest evidence: done by cli-verify (build), report a843f5a0aa6c, commit c21ce3d: mixer set fixed (neutral gain-only chain); verified -6/+3/+6 dB applied within 0.01dB, exit 0
+Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting evaluation mixer set within 0.1dB
 
 ## [ ] R-022 Natural-language commands
 *open · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -254,7 +254,7 @@ Latest evidence: in_progress by nexus (build), report afd26edc8fab, commit 65e4e
 Done when:
 - `mix-plan.json` (schema-validated) and `mix-plan.md` with Logic Pro stock-plugin steps.
 
-Latest evidence: in_progress by cli-verify (build), report a843f5a0aa6c, commit c21ce3d: load_stem kwarg fixed so run can proceed, but post-fix run determinism + plan schema/markdown not re-verified before timeout
+Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting evaluation mix-plan.json schema + mix-plan.md Logic steps
 
 ## [~] R-027 Deterministic render
 *in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -264,7 +264,7 @@ Latest evidence: in_progress by cli-verify (build), report a843f5a0aa6c, commit 
 Done when:
 - of `mix.wav` and `master.wav`; one-command CLI `mixer run`.
 
-Latest evidence: in_progress by cli-verify (build), report a843f5a0aa6c, commit c21ce3d: not verified: no post-fix run/master LUFS/TP measured before timeout
+Latest evidence: in_progress by nexus (build), report 013852e172a4: Awaiting evaluation mixer run determinism sha256 twice
 
 ## [ ] R-028 Static HTML report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
