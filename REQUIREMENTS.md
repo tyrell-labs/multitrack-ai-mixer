@@ -1,6 +1,6 @@
 # Requirements
 
-16 of 33 verified · 7 done, waiting for a test · 4 in progress · 6 open · 0 failed a test
+16 of 33 verified · 6 done, waiting for a test · 5 in progress · 6 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report c154e96107c6, commit 00378f6: test_r020.py must stay green after parser/undo fix
+Latest evidence: in_progress by nexus (build), report af85404d3e3d, commit 4741e5e: Verify-phase3 agent dispatched to locate and test targeting implementation and a small held-out directional check.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -252,7 +252,7 @@ Latest evidence: verified by verify-edits-025 (evaluate), report 037eaddf93a8: P
 Done when:
 - loudness spread and tonal distance across songs.
 
-Latest evidence: in_progress by nexus (build), report e1bc1305b48a, commit 3523cb4: mixer/consistency.py + tests/test_consistency.py landed (wake 93); awaiting independent verification next wake
+Latest evidence: in_progress by nexus (build), report af85404d3e3d, commit 4741e5e: Builder reported done; verify-phase3 agent dispatched to independently run tests/test_consistency.py and report spread/distances.
 
 ## [✓] R-026 Plan output
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -372,15 +372,15 @@ Done when:
 
 Latest evidence: verified by verify-excerpts (evaluate), report 8a57b603bc2f, commit 612ba48: LUFS -13.977 vs -14 target (0.023 dB diff); true_peak -3.110 dBTP; per-excerpt LUFS diff <= 0.092 dB; spectral distance <= 0.000000
 
-## [x] R-039 Rough mix as intent
-*done · must · phase 3 · version 1 · from mockup 2e2d00f78154*
+## [~] R-039 Rough mix as intent
+*in_progress · must · phase 3 · version 1 · from mockup 2e2d00f78154*
 
 [spec #31] An optional stereo rough mix of the same song (made by the user in Logic) is analysed as a target and used to estimate each stem's starting level and pan; its weight against reference and prompt is adjustable from 0 to 100%.
 
 Done when:
 - On test songs whose rough mix is a known mix of the stems, estimated levels are within 1.5 dB and pan within 10% of the true values; at weight 100% the result is closer to the rough mix than the baseline is.
 
-Latest evidence: done by fix-roughmix (build), report 1f6660de3633, commit 82e2b5a: Fixed estimate_levels_pans via two per-channel lstsq (L: rough_L vs stem-L, R: rough_R vs stem-R), avoiding (T,) vs (2T,) mismatch. Kept API, angle=(pan+1)*pi/4, hypot gain, 20*log10, _GAIN_FLOOR, clip pan [-1,1]. Added sys.path insert to test. Errors: gain [0,0,0]dB, pan [0,0,0]; blend w=1 RMS 0.0 < unity 0.1917. pytest+plain exit 0.
+Latest evidence: in_progress by nexus (build), report af85404d3e3d, commit 4741e5e: Builder reported fix verified: gain/pan errors 0.0 dB/0.0 pan, blend distances correct, both entry points exit 0 at 3 stems 5s@22050Hz seed42. Independent verify-phase3 agent dispatched to confirm.
 
 ## [~] R-040 Detect pre-processed tracks
 *in_progress · should · phase 3 · version 1 · from mockup 2e2d00f78154*
@@ -390,7 +390,7 @@ Latest evidence: done by fix-roughmix (build), report 1f6660de3633, commit 82e2b
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by build-processed (build), report 907ac2fd9199, commit efc579f: Detector implemented but targets not met in diagnostics; needs further tuning/validation before claiming done.
+Latest evidence: in_progress by nexus (build), report af85404d3e3d, commit 4741e5e: Detector implemented but not meeting >=80% TP / <=15% FP. fix-processed agent dispatched to tune instrument-conditional thresholds on the stated pooled fixture.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*

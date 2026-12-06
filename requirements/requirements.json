@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T20:30:16+01:00",
-          "report_id": "91d5ff12bb18",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "targeting.py + test_r020.py present from wake 67, unverified; verification assigned",
-          "commit": "8e65fa5",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T20:35:49+01:00",
           "report_id": "6f93c9f1c676",
           "agent": "verify-profiles-targeting",
@@ -2921,10 +2910,21 @@
           "commit": "00378f6",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T00:11:39+01:00",
+          "report_id": "af85404d3e3d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Verify-phase3 agent dispatched to locate and test targeting implementation and a small held-out directional check.",
+          "commit": "4741e5e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:34:10+01:00"
+      "updated_at": "2026-12-07T00:11:39+01:00"
     },
     {
       "id": "R-021",
@@ -3845,10 +3845,21 @@
           "commit": "3523cb4",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T00:11:39+01:00",
+          "report_id": "af85404d3e3d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Builder reported done; verify-phase3 agent dispatched to independently run tests/test_consistency.py and report spread/distances.",
+          "commit": "4741e5e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T23:58:23+01:00"
+      "updated_at": "2026-12-07T00:11:39+01:00"
     },
     {
       "id": "R-026",
@@ -5448,7 +5459,7 @@
       ],
       "priority": "must",
       "phase": 3,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -5500,10 +5511,21 @@
           "commit": "82e2b5a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T00:11:39+01:00",
+          "report_id": "af85404d3e3d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Builder reported fix verified: gain/pan errors 0.0 dB/0.0 pan, blend distances correct, both entry points exit 0 at 3 stems 5s@22050Hz seed42. Independent verify-phase3 agent dispatched to confirm.",
+          "commit": "4741e5e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-06T23:59:22+01:00"
+      "updated_at": "2026-12-07T00:11:39+01:00"
     },
     {
       "id": "R-040",
@@ -5555,10 +5577,21 @@
           "commit": "efc579f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T00:11:39+01:00",
+          "report_id": "af85404d3e3d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Detector implemented but not meeting >=80% TP / <=15% FP. fix-processed agent dispatched to tune instrument-conditional thresholds on the stated pooled fixture.",
+          "commit": "4741e5e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T00:09:55+01:00"
+      "updated_at": "2026-12-07T00:11:39+01:00"
     },
     {
       "id": "R-041",
@@ -5714,5 +5747,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T00:09:55+01:00"
+  "updated_at": "2026-12-07T00:11:39+01:00"
 }
