@@ -1,6 +1,6 @@
 # Requirements
 
-14 of 33 verified · 7 done, waiting for a test · 4 in progress · 8 open · 0 failed a test
+14 of 33 verified · 6 done, waiting for a test · 5 in progress · 8 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 901492c3213b, commit fc8c5f1: Test file fixed (signature bug), not yet executed. Needs run confirmation.
+Latest evidence: in_progress by nexus (build), report 186d07822fe8, commit c15ed05: Source bugs in targeting.py block verification; fix assigned
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -214,15 +214,15 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: set -6/+3/+6 on drums: applied exactly -6.00/+3.00/+6.00 dB (verbatim lines in summary), 0.00 dB error < 0.1 dB, exit 0 each
 
-## [x] R-022 Natural-language commands
-*done · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-022 Natural-language commands
+*in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #14] at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
 Done when:
 - at least 25 common phrases in English and Spanish, offline; unknown phrases are rejected, never guessed.
 
-Latest evidence: done by fix-edits (build), report cb6bf8949bec, commit 67e80ca: render_with_edits, render_baseline, edits_to_baseline_db functions are present in mixer/edits.py and importable
+Latest evidence: in_progress by nexus (build), report 186d07822fe8, commit c15ed05: Source bugs in edits.py block verification; fix assigned
 
 ## [~] R-023 Edits
 *in_progress · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -232,7 +232,7 @@ Latest evidence: done by fix-edits (build), report cb6bf8949bec, commit 67e80ca:
 Done when:
 - validated against `mix-edit.schema.json`, undoable; undo-all restores the exact baseline render.
 
-Latest evidence: in_progress by nexus (build), report 901492c3213b, commit fc8c5f1: 4 pre-existing test failures remain (undo semantics, schema edge cases) — not fixed yet.
+Latest evidence: in_progress by nexus (build), report 186d07822fe8, commit c15ed05: Source bugs in edits.py block verification; fix assigned
 
 ## [✓] R-024 Profiles
 *verified · must · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
