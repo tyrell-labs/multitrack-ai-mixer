@@ -2789,10 +2789,21 @@
           "commit": "7f0972a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:20:51+01:00",
+          "report_id": "6797177ac6f7",
+          "agent": "fix-phase3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "NameError fixed (_stem_from_audio added), TargetDescriptor field mismatch fixed (_target_descriptor). test_r020.py still fails: it indexes TargetingResult as a dict (result['chains'], result['chains_updated']), which the dataclass does not provide.",
+          "commit": "3688899",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:18:04+01:00"
+      "updated_at": "2026-12-06T21:20:51+01:00"
     },
     {
       "id": "R-021",
@@ -3174,10 +3185,21 @@
           "commit": "7f0972a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:20:51+01:00",
+          "report_id": "6797177ac6f7",
+          "agent": "fix-phase3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not verified. tests/test_edits.py: test_parser_rejects_unknown fails on an inconsistency inside the test ('silenciar pista' asserted True by its own simple_parse expectation). mixer/edits.py not modified.",
+          "commit": "3688899",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:18:04+01:00"
+      "updated_at": "2026-12-06T21:20:51+01:00"
     },
     {
       "id": "R-023",
@@ -3372,10 +3394,21 @@
           "commit": "7f0972a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T21:20:51+01:00",
+          "report_id": "6797177ac6f7",
+          "agent": "fix-phase3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not verified. Brief's named undo tests already passed. Remaining failures: test_undo_all_exact_baseline (test helper returns -200 dB on exact match), test_missing_fields (test expects rejection, schema does not require params). mixer/edits.py not modified.",
+          "commit": "3688899",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T21:18:04+01:00"
+      "updated_at": "2026-12-06T21:20:51+01:00"
     },
     {
       "id": "R-024",
@@ -5338,5 +5371,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T21:18:04+01:00"
+  "updated_at": "2026-12-06T21:20:51+01:00"
 }
