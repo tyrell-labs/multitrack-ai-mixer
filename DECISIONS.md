@@ -1,16 +1,13 @@
-# Wake 74 — phase 3 source fixes
+# DECISIONS.md (multitrack-ai-mixer)
+
+## Wake 80 — decision
+- Fix existing source bugs rather than rewrite modules (cheaper, keeps verified interfaces):
+  1. `mixer/targeting.py`: `reference_descriptors()` called with 2 positional args (signature takes 1: StemData or path) at lines ~191/197 — construct `StemData` and pass a single arg.
+  2. `mixer/targeting.py`: frozen `TargetDescriptor` mutated via `setattr` at ~line 448 — build a new instance via `dataclasses.replace`/constructor instead.
+  3. `mixer/edits.py`: `EditManager` undo/undo_all semantics + `validate_edit` schema edge cases fail `test_undo_single`, `test_undo_all_exact_baseline`, `test_multiple_edits_sequence`, `test_invalid_edits_rejected` — align implementation with `schemas/mix-edit.schema.json` and the test expectations.
+- Verification: `python /work/test_r020.py` (R-020) and `pytest /work/tests/test_edits.py -v` (R-022/R-023). Scale: 3-5 stems @ 16 kHz, 10 s (small, per PLAN.md testing rule).
+- Reuse: existing tests and schema are the contract; no new libraries.
+- Reverse: if fixes fail, revert `mixer/targeting.py` and `mixer/edits.py` to HEAD and report the failure to the user.
 
 ## Context
-R-024 verified last wake (19 tests). R-020, R-022, R-023 repeatedly blocked by genuine
-source-code bugs, not import issues. Prior agents were told not to edit source, so nothing
-was fixed.
-
-## Decisions
-- R-020 (targeting): fix mixer/targeting.py — wrong reference_descriptors() call signature
-  (2 args vs 1 StemData) at ~lines 191/197, and frozen-dataclass mutation at ~448.
-- R-022/R-023 (edits): fix mixer/edits.py EditManager undo/undo_all semantics and
-  validate_edit schema edge cases per tests/test_edits.py.
-- Assigned fix-phase3 (build, smart, $0.15) to fix BOTH source files and run
-  `python test_r020.py` + `pytest tests/test_edits.py -q`, reporting verbatim results.
-- No release request this wake; verification of R-020/R-022/R-023 pending an independent
-  evaluate agent next wake.
+14/33 requirements verified. R-024 profiles verified (19 tests). R-020, R-022, R-023 blocked by these bugs. Budget spent $4.817 of $38.
