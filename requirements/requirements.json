@@ -1978,7 +1978,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2118,10 +2118,21 @@
           "commit": "bc58ed0",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:58:10+01:00",
+          "report_id": "c803097c0606",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "engine-fix2 landed; awaiting test flip + pytest verbatim",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:57:56+01:00"
+      "updated_at": "2026-12-06T18:58:10+01:00"
     },
     {
       "id": "R-018",
@@ -2132,7 +2143,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2272,10 +2283,21 @@
           "commit": "bc58ed0",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:58:10+01:00",
+          "report_id": "c803097c0606",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "per-band ducking landed; awaiting pytest + CLI verify",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:57:56+01:00"
+      "updated_at": "2026-12-06T18:58:10+01:00"
     },
     {
       "id": "R-019",
@@ -2286,7 +2308,7 @@
       ],
       "priority": "must",
       "phase": 2,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -2426,10 +2448,21 @@
           "commit": "bc58ed0",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:58:10+01:00",
+          "report_id": "c803097c0606",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "iterative limiter landed; full-mix test flip queued",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:57:56+01:00"
+      "updated_at": "2026-12-06T18:58:10+01:00"
     },
     {
       "id": "R-020",
@@ -2546,10 +2579,21 @@
           "commit": "af25126",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:58:10+01:00",
+          "report_id": "c803097c0606",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CLI set/run built last wake, verification queued now",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:53:28+01:00"
+      "updated_at": "2026-12-06T18:58:10+01:00"
     },
     {
       "id": "R-022",
@@ -2774,10 +2818,21 @@
           "commit": "af25126",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:58:10+01:00",
+          "report_id": "c803097c0606",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mix-plan schema+gen built, verification queued",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:53:28+01:00"
+      "updated_at": "2026-12-06T18:58:10+01:00"
     },
     {
       "id": "R-027",
@@ -2873,10 +2928,21 @@
           "commit": "af25126",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-06T18:58:10+01:00",
+          "report_id": "c803097c0606",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mixer run built, determinism sha256 verify queued",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T18:53:28+01:00"
+      "updated_at": "2026-12-06T18:58:10+01:00"
     },
     {
       "id": "R-028",
@@ -3448,5 +3514,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-06T18:57:56+01:00"
+  "updated_at": "2026-12-06T18:58:10+01:00"
 }
