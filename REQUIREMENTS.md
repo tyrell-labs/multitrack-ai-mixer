@@ -1,6 +1,6 @@
 # Requirements
 
-5 of 33 verified · 2 done, waiting for a test · 2 in progress · 23 open · 1 failed a test
+5 of 33 verified · 3 done, waiting for a test · 2 in progress · 23 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -270,15 +270,15 @@ Done when:
 Done when:
 - per phase, levels matched within 0.5 LU.
 
-## [!] R-030 Cross-platform builds and releases
-*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-030 Cross-platform builds and releases
+*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: failed by phase1-verify (evaluate), report ff303198bbe4, commit 0077e6a: (a) SHA256 met static, (b) venv install met static not executed, (c) formula/mixer.rb MISSING -> fail, (d) matrix/actions/packaging met static (py3.11 only). Local offline wheel ok, no sidecar, venv smoke blocked ensurepip.
+Latest evidence: done by pack-fix1 (build), report 433f36613c10, commit a0d01b7: formula/mixer.rb added (placeholder url/sha256, license stanza deliberately omitted — no code licence declared), package.yml header updated, README Installing/SHA256-sidecar section added, wheel+sidecar+venv smoke verified locally. ruby -c not checkable (no ruby on host); plain venv failed on missing ensurepip as in prior eval, fallback venv smoke passed. macOS/Windows/Homebrew native install NOT tested.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
