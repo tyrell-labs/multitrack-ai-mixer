@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mixer/profile.schema.json",
+  "title": "profile",
+  "description": "Schema for mixer profiles (R-024). Per-instrument-class learned offsets applied to a new song at start.",
+  "type": "object",
+  "required": ["version", "instrument_offsets"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "instrument_offsets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Learned gain offset in dB per instrument class. Keys are instrument names from INSTRUMENTS list."
+    },
+    "target_loudness": {
+      "type": "number",
+      "description": "Target loudness in LUFS for the profile (k-weighting-lite)."
+    },
+    "master_gain_db": {
+      "type": "number",
+      "description": "Master gain offset in dB applied globally."
+    }
+  },
+  "additionalProperties": false
+}
