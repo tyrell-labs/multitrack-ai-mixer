@@ -1,0 +1,15 @@
+# secrets: never committed
+.env
+*.env
+*.key
+*.token
+keys/
+
+# Tyrell runtime (tasks, outbox, artifacts) stays on the server
+.tyrell/
+
+# build leftovers
+__pycache__/
+*.pyc
+*.tmp
+node_modules/
