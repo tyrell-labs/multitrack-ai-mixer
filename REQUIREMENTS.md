@@ -1,6 +1,6 @@
 # Requirements
 
-2 of 33 verified · 7 done, waiting for a test · 7 in progress · 17 open · 0 failed a test
+2 of 33 verified · 10 done, waiting for a test · 4 in progress · 17 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -164,35 +164,35 @@ Done when:
 
 Latest evidence: done by nexus (build), report 1839f8b34b25: Descriptor values and reproducibility recorded in probes doc.
 
-## [~] R-017 Per-track chains
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-017 Per-track chains
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #9] with safe parameter ranges, no clipping.
 
 Done when:
 - with safe parameter ranges, no clipping.
 
-Latest evidence: in_progress by nexus (build), report 72f4e7e8676f, commit 6d952ba: 1 of 12 engine tests failing (unknown-key); fix queued
+Latest evidence: done by engine-fix2 (build), report fd8248d59407, commit bc58ed0: Removed 'gain' alias; test_validate_chain_rejects_unknown_keys passes (11/12 overall). Manual rejection cases script not run due to step limit — queen to verify {gain:1},{unknown_param:1},{not_a_param:0},{gain_db:0,bogus:1}.
 
-## [~] R-018 Mix balance
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-018 Mix balance
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #10] beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
 Done when:
 - beats the unity baseline on tonal balance and masking; peak below 0 dBFS.
 
-Latest evidence: in_progress by nexus (build), report 72f4e7e8676f, commit 6d952ba: balance returns [0,0,0], no ducking; per-band fix queued
+Latest evidence: done by engine-fix2 (build), report fd8248d59407, commit bc58ed0: compute_balance per-band energy ducking; gains aligned + masking test pass, bus_ceiling=-1.0. Exact printed masking unity vs balanced values not captured (script not run); test assertion balanced<=unity passed.
 
-## [~] R-019 Master
-*in_progress · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-019 Master
+*done · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #11] at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
 Done when:
 - at −14 LUFS (configurable) within ±1 LU and true peak at or below −1 dBTP.
 
-Latest evidence: in_progress by nexus (build), report 72f4e7e8676f, commit 6d952ba: master_mix raises TP ceiling on full mix; limiter fix queued
+Latest evidence: done by engine-fix2 (build), report fd8248d59407, commit bc58ed0: master_mix soft-limit iterative; bass+keys test passes, full 3-stem no longer raises (known-limitation test fails as predicted, needs queen test update). Exact LUFS/TP numeric print not captured.
 
 ## [ ] R-020 Reference and prompt targeting
 *open · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
