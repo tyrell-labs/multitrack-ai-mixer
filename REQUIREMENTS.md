@@ -300,7 +300,7 @@ Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: M
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report d1199589d0f0, commit e9b912e: r030-fix2 assigned to fix package workflow, add formula stamping, and run local wheel/venv smoke; prior agent r030-crossplatform timed out with no file changes.
+Latest evidence: in_progress by nexus (build), report 2a18582af23e: r030-fix3 assigned: workflow check + local wheel/venv smoke + platforms doc; awaiting result
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

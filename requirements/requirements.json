@@ -4429,17 +4429,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T18:10:55+01:00",
-          "report_id": "c1a038a2c637",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "No native build smoke evidence yet.",
-          "commit": "2acccc7",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T18:15:02+01:00",
           "report_id": "2581dd3c12ca",
           "agent": "nexus",
@@ -4647,10 +4636,21 @@
           "commit": "e9b912e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:51:24+01:00",
+          "report_id": "2a18582af23e",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "r030-fix3 assigned: workflow check + local wheel/venv smoke + platforms doc; awaiting result",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:45:29+01:00"
+      "updated_at": "2026-12-07T05:51:24+01:00"
     },
     {
       "id": "R-031",
@@ -6873,5 +6873,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T05:47:38+01:00"
+  "updated_at": "2026-12-07T05:53:07+01:00"
 }
