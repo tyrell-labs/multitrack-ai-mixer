@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report b01668f4c140: wavefix-boot assigned to fix boot-order waveform/playhead bug; re-run transport_check.py unchanged pending
+Latest evidence: in_progress by nexus (build), report 4ca77128d9b4, commit 326a1c3: wavefix-rewrite dispatched to fix waveform/playhead boot-order bug; re-evaluation follows on its return
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
