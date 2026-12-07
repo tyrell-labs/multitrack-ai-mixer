@@ -1,0 +1,136 @@
+REVERIFY-246 fresh R-042/R-043 (tiny scale, rewritten waveform.js)
+Date: fresh run, no reuse of prior txt except as noted in header
+Servers: 8781/8782 detached on mixer/ui (see step2 curl note below)
+Scripts run UNCHANGED on port 8782 (BASE http://127.0.0.1:8782, path /mixer/ui/index.html = /index.html on 8781)
+
+
+===== transport_check.py =====
+$ /usr/bin/python3 docs/ui-evidence/transport_check.py
+check3 A master rms=0.15659 (-16.10 dBFS)
+check3 A master rms=0.15928 (-15.96 dBFS)
+check3 A master rms=0.15917 (-15.96 dBFS)
+check3 A master rms=0.15806 (-16.02 dBFS)
+check3 B master rms=0.15885 (-15.98 dBFS)
+check3 B master rms=0.15684 (-16.09 dBFS)
+check3 B master rms=0.15766 (-16.05 dBFS)
+check3 B master rms=0.15821 (-16.02 dBFS)
+R-042 transport check (headless Chromium, 900x600, synthetic 30 s sine tones 440/660/880 Hz)
+
+check1: PASS
+  {"baseline_rms_db": {"t1": -18.12, "t2": -18.0, "t3": -18.06}, "solo_rms_db": {"t1": -18.01, "t2": -200.0, "t3": -200.0}, "rule": "other tracks <= -60 dBFS while solo on track 1 (playing), solo track > -20 dBFS", "solo_button_state": true, "gain_nodes_after_solo": {"0": 0.5011872053146362, "1": 0, "2": 0}}
+check2: PASS
+  {"steps": [{"slider": "80->70", "requested_db": -2.0, "measured_db": -1.951, "error_db": 0.049}, {"slider": "70->85", "requested_db": 3.0, "measured_db": 3.027, "error_db": 0.027}], "rule": "|measured - requested| <= 0.1 dB"}
+check3: PASS
+  {"A_rms_db": -16.01, "B_rms_db": -16.03, "diff_db_approx_LU": 0.02, "b_buffer": {"peak": 0.5, "freqHz": 880, "duration": 30}, "ab_rms_samples_dbfs": {"A": [-16.1, -15.96, -15.96, -16.02], "B": [-15.98, -16.09, -16.05, -16.02]}, "note": "RMS proxy for loudness (no K-weighting/gating). B loaded via AudioEngine.setTrackBufferB with the same peak/RMS as A (different frequency)."}
+check4: PASS
+  {"dom": {"tracks": 3, "perTrack": [{"track": "1", "wave": true, "canvas": true, "inkPixels": 4560}, {"track": "2", "wave": true, "canvas": true, "inkPixels": 4560}, {"track": "3", "wave": true, "canvas": true, "inkPixels": 4560}], "playhead": true, "attachWaveformCalls": "function"}, "playhead_motion": {"t0_left_pct": 36.9391, "t1_left_pct": 43.5664, "delta_pct": 6.627, "t0_rect_left_px": 259.171875, "t1_rect_left_px": 271.765625}, "playhead_in_range_0_100": true, "note": "Ink-pixel canvas check plus playhead motion: .playhead style.left % sampled twice, 2 s apart, while playing (must increase and stay within 0-100)."}
+console_errors: []
+full results: {"inject": {"state": "running", "sampleRate": 44100}, "playing": true, "check1": {"pass": true, "baseline_rms_db": {"t1": -18.12, "t2": -18.0, "t3": -18.06}, "solo_rms_db": {"t1": -18.01, "t2": -200.0, "t3": -200.0}, "rule": "other tracks <= -60 dBFS while solo on track 1 (playing), solo track > -20 dBFS", "solo_button_state": true, "gain_nodes_after_solo": {"0": 0.5011872053146362, "1": 0, "2": 0}}, "check2": {"pass": true, "steps": [{"slider": "80->70", "requested_db": -2.0, "measured_db": -1.951, "error_db": 0.049}, {"slider": "70->85", "requested_db": 3.0, "measured_db": 3.027, "error_db": 0.027}], "rule": "|measured - requested| <= 0.1 dB"}, "check3": {"pass": true, "A_rms_db": -16.01, "B_rms_db": -16.03, "diff_db_approx_LU": 0.02, "b_buffer": {"peak": 0.5, "freqHz": 880, "duration": 30}, "ab_rms_samples_dbfs": {"A": [-16.1, -15.96, -15.96, -16.02], "B": [-15.98, -16.09, -16.05, -16.02]}, "note": "RMS proxy for loudness (no K-weighting/gating). B loaded via AudioEngine.setTrackBufferB with the same peak/RMS as A (different frequency)."}, "check4": {"pass": true, "dom": {"tracks": 3, "perTrack": [{"track": "1", "wave": true, "canvas": true, "inkPixels": 4560}, {"track": "2", "wave": true, "canvas": true, "inkPixels": 4560}, {"track": "3", "wave": true, "canvas": true, "inkPixels": 4560}], "playhead": true, "attachWaveformCalls": "function"}, "playhead_motion": {"t0_left_pct": 36.9391, "t1_left_pct": 43.5664, "delta_pct": 6.627, "t0_rect_left_px": 259.171875, "t1_rect_left_px": 271.765625}, "playhead_in_range_0_100": true, "note": "Ink-pixel canvas check plus playhead motion: .playhead style.left % sampled twice, 2 s apart, while playing (must increase and stay within 0-100)."}, "console_errors": []}
+
+[exit_code=0 elapsed=14.3s]
+
+===== transport_recheck.py =====
+$ /usr/bin/python3 docs/ui-evidence/transport_recheck.py
+loaded buffers: {"state": "running", "sr": 44100}
+PLAY clock: ctx.currentTime 0.441 -> 1.451 (delta 1.010 s over ~1 s) PASS
+PLAYHEAD left px: 198.453125 -> 230.8125 PASS
+A/B: A_rms_db=-18.08 B_rms_db=-18.03 diff=-0.05 dB (LU proxy, RMS) PASS
+console_errors: 0 []
+
+[exit_code=0 elapsed=4.3s]
+
+===== open-save-browser.py =====
+$ /usr/bin/python3 docs/ui-evidence/open-save-browser.py
+127.0.0.1 - - [07/Dec/2026 21:25:49] "GET /mixer/ui/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 21:25:49] "GET /mixer/ui/session.js HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 21:25:49] "GET /mixer/ui/audio.js HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 21:25:49] "GET /mixer/ui/waveform.js HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 21:25:49] "GET /mixer/ui/meter.js HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 21:25:49] "GET /mixer/ui/llm.js HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 21:25:49] "GET /mixer/ui/menu.js HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 21:25:49] "GET /mixer/ui/index.html HTTP/1.1" 304 -
+R-043 browser open/save/reopen/undo-redo/export - verdict
+test_scale: 2 tracks, 1s in-page synthetic sine buffers (440Hz, no downloaded stems), 1280x720, port 8783
+open/load via Session.loadSession(createSession fixture): PASS
+3 changes (level track-1=-3.5dB, pan track-2=0.4, mute track-2=true) + save/reload/reopen identical: PASS hash_before=7721553f0799a17a122d6484410015162b3eacc5fa79a188fbf03c2b1ee29dc2 hash_after=7721553f0799a17a122d6484410015162b3eacc5fa79a188fbf03c2b1ee29dc2
+Undo/Redo via menu: {'undo_steps_back': True, 'redo_steps_forward': True}
+Undo/Redo via keyboard Ctrl+Z/Ctrl+Shift+Z: {'undo_steps_back': True, 'redo_steps_forward': True}
+Export downloads: ['mix-plan.json', 'master.wav', 'mix.wav'] state_hash=b79619ff6763888ad2e991bb88ed1e1b4d06208768322390d0f3a749fc98da7b (see .py header: UI export is session-JSON only; no WAV to compare vs CLI hashes in open-save-reopen-check.txt)
+console_error_count: 0 errors=[]
+
+[exit_code=0 elapsed=4.0s]
+
+--- regenerated docs/ui-evidence/transport-check.txt verbatim ---
+R-042 transport check (headless Chromium, 900x600, synthetic 30 s sine tones 440/660/880 Hz)
+
+check1: PASS
+  {"baseline_rms_db": {"t1": -18.12, "t2": -18.0, "t3": -18.06}, "solo_rms_db": {"t1": -18.01, "t2": -200.0, "t3": -200.0}, "rule": "other tracks <= -60 dBFS while solo on track 1 (playing), solo track > -20 dBFS", "solo_button_state": true, "gain_nodes_after_solo": {"0": 0.5011872053146362, "1": 0, "2": 0}}
+check2: PASS
+  {"steps": [{"slider": "80->70", "requested_db": -2.0, "measured_db": -1.951, "error_db": 0.049}, {"slider": "70->85", "requested_db": 3.0, "measured_db": 3.027, "error_db": 0.027}], "rule": "|measured - requested| <= 0.1 dB"}
+check3: PASS
+  {"A_rms_db": -16.01, "B_rms_db": -16.03, "diff_db_approx_LU": 0.02, "b_buffer": {"peak": 0.5, "freqHz": 880, "duration": 30}, "ab_rms_samples_dbfs": {"A": [-16.1, -15.96, -15.96, -16.02], "B": [-15.98, -16.09, -16.05, -16.02]}, "note": "RMS proxy for loudness (no K-weighting/gating). B loaded via AudioEngine.setTrackBufferB with the same peak/RMS as A (different frequency)."}
+check4: PASS
+  {"dom": {"tracks": 3, "perTrack": [{"track": "1", "wave": true, "canvas": true, "inkPixels": 4560}, {"track": "2", "wave": true, "canvas": true, "inkPixels": 4560}, {"track": "3", "wave": true, "canvas": true, "inkPixels": 4560}], "playhead": true, "attachWaveformCalls": "function"}, "playhead_motion": {"t0_left_pct": 36.9391, "t1_left_pct": 43.5664, "delta_pct": 6.627, "t0_rect_left_px": 259.171875, "t1_rect_left_px": 271.765625}, "playhead_in_range_0_100": true, "note": "Ink-pixel canvas check plus playhead motion: .playhead style.left % sampled twice, 2 s apart, while playing (must increase and stay within 0-100)."}
+console_errors: []
+full results: {"inject": {"state": "running", "sampleRate": 44100}, "playing": true, "check1": {"pass": true, "baseline_rms_db": {"t1": -18.12, "t2": -18.0, "t3": -18.06}, "solo_rms_db": {"t1": -18.01, "t2": -200.0, "t3": -200.0}, "rule": "other tracks <= -60 dBFS while solo on track 1 (playing), solo track > -20 dBFS", "solo_button_state": true, "gain_nodes_after_solo": {"0": 0.5011872053146362, "1": 0, "2": 0}}, "check2": {"pass": true, "steps": [{"slider": "80->70", "requested_db": -2.0, "measured_db": -1.951, "error_db": 0.049}, {"slider": "70->85", "requested_db": 3.0, "measured_db": 3.027, "error_db": 0.027}], "rule": "|measured - requested| <= 0.1 dB"}, "check3": {"pass": true, "A_rms_db": -16.01, "B_rms_db": -16.03, "diff_db_approx_LU": 0.02, "b_buffer": {"peak": 0.5, "freqHz": 880, "duration": 30}, "ab_rms_samples_dbfs": {"A": [-16.1, -15.96, -15.96, -16.02], "B": [-15.98, -16.09, -16.05, -16.02]}, "note": "RMS proxy for loudness (no K-weighting/gating). B loaded via AudioEngine.setTrackBufferB with the same peak/RMS as A (different frequency)."}, "check4": {"pass": true, "dom": {"tracks": 3, "perTrack": [{"track": "1", "wave": true, "canvas": true, "inkPixels": 4560}, {"track": "2", "wave": true, "canvas": true, "inkPixels": 4560}, {"track": "3", "wave": true, "canvas": true, "inkPixels": 4560}], "playhead": true, "attachWaveformCalls": "function"}, "playhead_motion": {"t0_left_pct": 36.9391, "t1_left_pct": 43.5664, "delta_pct": 6.627, "t0_rect_left_px": 259.171875, "t1_rect_left_px": 271.765625}, "playhead_in_range_0_100": true, "note": "Ink-pixel canvas check plus playhead motion: .playhead style.left % sampled twice, 2 s apart, while playing (must increase and stay within 0-100)."}, "console_errors": []}
+
+--- regenerated docs/ui-evidence/transport-recheck.txt verbatim ---
+loaded buffers: {"state": "running", "sr": 44100}
+PLAY clock: ctx.currentTime 0.441 -> 1.451 (delta 1.010 s over ~1 s) PASS
+PLAYHEAD left px: 198.453125 -> 230.8125 PASS
+A/B: A_rms_db=-18.08 B_rms_db=-18.03 diff=-0.05 dB (LU proxy, RMS) PASS
+console_errors: 0 []
+
+--- regenerated docs/ui-evidence/open-save-browser.txt verbatim ---
+R-043 browser open/save/reopen/undo-redo/export - verdict
+test_scale: 2 tracks, 1s in-page synthetic sine buffers (440Hz, no downloaded stems), 1280x720, port 8783
+open/load via Session.loadSession(createSession fixture): PASS
+3 changes (level track-1=-3.5dB, pan track-2=0.4, mute track-2=true) + save/reload/reopen identical: PASS hash_before=7721553f0799a17a122d6484410015162b3eacc5fa79a188fbf03c2b1ee29dc2 hash_after=7721553f0799a17a122d6484410015162b3eacc5fa79a188fbf03c2b1ee29dc2
+Undo/Redo via menu: {'undo_steps_back': True, 'redo_steps_forward': True}
+Undo/Redo via keyboard Ctrl+Z/Ctrl+Shift+Z: {'undo_steps_back': True, 'redo_steps_forward': True}
+Export downloads: ['mix-plan.json', 'master.wav', 'mix.wav'] state_hash=b79619ff6763888ad2e991bb88ed1e1b4d06208768322390d0f3a749fc98da7b (see .py header: UI export is session-JSON only; no WAV to compare vs CLI hashes in open-save-reopen-check.txt)
+console_error_count: 0 errors=[]
+
+===== CLI-vs-export R-043 tiny check =====
+fixture: mixer synth --seed 1 --sr 22050 --duration 2, stems drums.wav+bass.wav (2 tracks, 2s, 22050Hz)
+$ /usr/bin/python3 -m mixer synth --seed 1 --out /tmp/cli246/synth --sr 22050 --duration 2
+exit=0 stdout="peak": 0.799957,
+      "sample_rate": 22050
+    },
+    {
+      "channels": 1,
+      "duration": 2.0,
+      "filename": "guitar-lead.wav",
+      "instrument": "guitar-lead",
+      "path": "guitar-lead.wav",
+      "peak": 0.799957,
+      "sample_rate": 22050
+    },
+    {
+      "channels": 1,
+      "duration": 2.0,
+      "filename": "bvox.wav",
+      "instrument": "bvox",
+      "path": "bvox.wav",
+      "peak": 0.799957,
+      "sample_rate": 22050
+    }
+  ],
+  "tempo_bpm": 100.0,
+  "version": 1
+}
+ stderr=
+$ /usr/bin/python3 -m mixer run --stems /tmp/cli246/stems --out /tmp/cli246/first --sr 22050
+exit=0 stdout=mix.wav sha256 673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b
+master.wav sha256 e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8
+{"master_wav": "/tmp/cli246/first/master.wav", "mix_plan_json": "/tmp/cli246/first/mix-plan.json", "mix_plan_md": "/tmp/cli246/first/mix-plan.md", "mix_wav": "/tmp/cli246/first/mix.wav"}
+ stderr=
+$ /usr/bin/python3 -m mixer run --stems /tmp/cli246/stems --out /tmp/cli246/reopen --sr 22050 --plan /tmp/cli246/first/mix-plan.json
+exit=0 stdout=mix.wav sha256 673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b
+master.wav sha256 e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8
+{"master_wav": "/tmp/cli246/reopen/master.wav", "mix_plan_json": "/tmp/cli246/reopen/mix-plan.json", "mix_plan_md": "/tmp/cli246/reopen/mix-plan.md", "mix_wav": "/tmp/cli246/reopen/mix.wav"}
+ stderr=
+mix.wav first_sha256=673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b reopen_sha256=673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b match=True
+master.wav first_sha256=e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8 reopen_sha256=e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8 match=True
+UI export from step4: open-save-browser.py records downloads list (filenames only, no WAV bytes saved to disk) - see appended open-save-browser.txt; therefore no UI WAV sha256 available to compare. CLI hashes above are the comparable determinism check.
+UI export downloads line verbatim: 3 changes (level track-1=-3.5dB, pan track-2=0.4, mute track-2=true) + save/reload/reopen identical: PASS hash_before=7721553f0799a17a122d6484410015162b3eacc5fa79a188fbf03c2b1ee29dc2 hash_after=7721553f0799a17a122d6484410015162b3eacc5fa79a188fbf03c2b1ee29dc2

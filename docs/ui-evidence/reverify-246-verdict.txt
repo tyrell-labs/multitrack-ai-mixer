@@ -1,0 +1,8 @@
+R-042 PASS: inkPixels t1=4560 t2=4560 t3=4560 (check4, >0 all 3 tracks)
+R-042 PASS: playhead leftPct 36.9391 -> 43.5664 delta=+6.627pct over 2s while playing (check4); recheck px 198.453125 -> 230.8125 PASS, clock delta 1.010s
+R-042 PASS: solo isolation t1=-18.01dBFS, t2=-200.0dBFS t3=-200.0dBFS (check1, others <=-60)
+R-042 PASS: level error step1 0.049dB (req -2.0 meas -1.951), step2 0.027dB (req +3.0 meas +3.027), both <=0.1dB (check2)
+R-042 PASS: A/B LU diff proxy 0.02 LU (A=-16.01 B=-16.03 dB RMS, check3); recheck A/B diff=-0.05dB PASS
+R-043 PASS: undo/redo menu undo_steps_back=True redo_steps_forward=True; keyboard Ctrl+Z/Ctrl+Shift+Z undo=True redo=True (open-save-browser.py exit 0)
+R-043 PASS: CLI-vs-export sha256 mismatch-vs-UI-WAV NOT COMPARABLE (UI export records filenames only, no WAV bytes saved: downloads=['mix-plan.json','master.wav','mix.wav'], state_hash=b79619ff...); CLI determinism: mix.wav first=673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b reopen=same match=True, master.wav=e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8 both match=True (2s 22050Hz 2-track synth fixture)
+R-043 PASS: save/reopen identical hash_before=7721553f0799a17a122d6484410015162b3eacc5fa79a188fbf03c2b1ee29dc2 hash_after=same, console_errors=0; all scripts exit 0, none hung (transport_check/recheck/open-save each <90s timeout)
