@@ -4315,28 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T06:17:10+01:00",
-          "report_id": "0da7c46ed882",
-          "agent": "report-fix",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Console-error fixed (see summary); sync() revert-on-slider still open, so not fully done.",
-          "commit": "bf5acdb",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T06:17:28+01:00",
-          "report_id": "bc070604b439",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Builder done, independent verification assigned",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T06:20:59+01:00",
           "report_id": "12dc6f43f020",
           "agent": "final-evaluator",
@@ -4533,10 +4511,32 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:17:00+01:00",
+          "report_id": "fabaa969c50b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "v2 UI not built; limitation being documented per ELDON (4 failed monolithic attempts). Not verified.",
+          "commit": "df699f9",
+          "attachment": null,
+          "version": 2
+        },
+        {
+          "at": "2026-12-07T10:18:57+01:00",
+          "report_id": "6df9f9dec28e",
+          "agent": "doc-limit",
+          "role": "build",
+          "status": "in_progress",
+          "note": "NOT verified/completed: limitation documented in docs/ui-limitation.md; interactive Web Audio graph, waveform/playhead, signal-measured solo and screenshot evidence still missing; README pointer not yet appended",
+          "commit": "9a96391",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:11:05+01:00"
+      "updated_at": "2026-12-07T10:18:57+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T05:51:24+01:00",
-          "report_id": "2a18582af23e",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "r030-fix3 assigned: workflow check + local wheel/venv smoke + platforms doc; awaiting result",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T05:57:23+01:00",
           "report_id": "2dfec047912e",
@@ -4880,10 +4869,21 @@
           "commit": "7b63c3d",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:17:00+01:00",
+          "report_id": "fabaa969c50b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Licence-gate part via commons-fix; Actions builds not in this wake.",
+          "commit": "df699f9",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:16:05+01:00"
+      "updated_at": "2026-12-07T10:17:00+01:00"
     },
     {
       "id": "R-031",
@@ -7216,10 +7216,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:17:00+01:00",
+          "report_id": "fabaa969c50b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same as R-028; limitation documentation assigned. Not verified.",
+          "commit": "df699f9",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T10:18:57+01:00",
+          "report_id": "6df9f9dec28e",
+          "agent": "doc-limit",
+          "role": "build",
+          "status": "in_progress",
+          "note": "NOT verified/completed: same limitation doc; no side-by-side screenshot evidence exists; README pointer not yet appended",
+          "commit": "9a96391",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:11:05+01:00"
+      "updated_at": "2026-12-07T10:18:57+01:00"
     },
     {
       "id": "R-043",
@@ -7488,10 +7510,21 @@
           "commit": "7b63c3d",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:17:00+01:00",
+          "report_id": "fabaa969c50b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Pixabay Clavier item unverifiable (403); replacement with fetchable Commons item + gate regeneration assigned. Master already -14.0 LUFS/-2.07 dBTP.",
+          "commit": "df699f9",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:16:05+01:00"
+      "updated_at": "2026-12-07T10:17:00+01:00"
     },
     {
       "id": "R-046",
@@ -7544,10 +7577,32 @@
           "commit": "512ffa1",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:17:00+01:00",
+          "report_id": "fabaa969c50b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "UI gap logged as a found problem in the limitation doc.",
+          "commit": "df699f9",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T10:18:57+01:00",
+          "report_id": "6df9f9dec28e",
+          "agent": "doc-limit",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Problem/stop reason logged in docs/ui-limitation.md (4 failed attempts, 42 steps burned, ELDON no-repeat order), but README append pending so logging is incomplete",
+          "commit": "9a96391",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T09:51:18+01:00"
+      "updated_at": "2026-12-07T10:18:57+01:00"
     }
   ],
   "inputs": [
@@ -7613,5 +7668,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T10:16:05+01:00"
+  "updated_at": "2026-12-07T10:18:57+01:00"
 }

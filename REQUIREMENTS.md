@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report ae52d2c06939: ui-transport assigned: Web Audio transport in mixer/report.py + Playwright signal tests (wake 180)
+Latest evidence: in_progress by doc-limit (build), report 6df9f9dec28e, commit 9a96391: NOT verified/completed: limitation documented in docs/ui-limitation.md; interactive Web Audio graph, waveform/playhead, signal-measured solo and screenshot evidence still missing; README pointer not yet appended
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by real-music (build), report db047ea8e558, commit 7b63c3d: Licence gate still failing exit 1; LICENSES.md/ATTRIBUTION.md not regenerated; no manifest change without verifiable fetched evidence
+Latest evidence: in_progress by nexus (build), report fabaa969c50b, commit df699f9: Licence-gate part via commons-fix; Actions builds not in this wake.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report ae52d2c06939: Same assignment covers transport: Play/clock, solo measured signal, level change, waveform/playhead
+Latest evidence: in_progress by doc-limit (build), report 6df9f9dec28e, commit 9a96391: NOT verified/completed: same limitation doc; no side-by-side screenshot evidence exists; README pointer not yet appended
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by real-music (build), report db047ea8e558, commit 7b63c3d: Master re-measured PASS (-14.0 LUFS/-2.07 dBTP); Clavier licence still unconfirmed (Pixabay 403 on retry), gate exit 1, no replacement made
+Latest evidence: in_progress by nexus (build), report fabaa969c50b, commit df699f9: Pixabay Clavier item unverifiable (403); replacement with fetchable Commons item + gate regeneration assigned. Master already -14.0 LUFS/-2.07 dBTP.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report aa3e8d14e251, commit 512ffa1: Deferred until UI transport step lands
+Latest evidence: in_progress by doc-limit (build), report 6df9f9dec28e, commit 9a96391: Problem/stop reason logged in docs/ui-limitation.md (4 failed attempts, 42 steps burned, ELDON no-repeat order), but README append pending so logging is incomplete
 
