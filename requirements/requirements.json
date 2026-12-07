@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:40:24+01:00",
-          "report_id": "29d1354ec6f1",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not retried — ELDON instruction against repeating the failed browser-UI approach stands.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:47:08+01:00",
           "report_id": "a47c71d79974",
@@ -4533,10 +4522,21 @@
           "commit": "422381c",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:54:17+01:00",
+          "report_id": "11b90ef37557",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Integration + llm.js assigned; headless evidence next wake-up",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:53:42+01:00"
+      "updated_at": "2026-12-07T19:54:17+01:00"
     },
     {
       "id": "R-029",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:25:06+01:00",
-          "report_id": "56dbb38868c5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "transport not built; browser approach forbidden this wake-up; documented limitation remains",
-          "commit": "33ba8f3",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:27:58+01:00",
           "report_id": "0994b5e7a5ed",
@@ -7359,10 +7348,21 @@
           "commit": "422381c",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:54:17+01:00",
+          "report_id": "11b90ef37557",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Transport wiring in integration task",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:53:42+01:00"
+      "updated_at": "2026-12-07T19:54:17+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:19:09+01:00",
-          "report_id": "9b219ee52630",
-          "agent": "r043-r045-recheck",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Engine/CLI tests pass (10 passed, exit 0). Menu and keyboard undo/redo not covered (no GUI code or tests). Pan not in persisted plan schema; mute/solo persistence unconfirmed.",
-          "commit": "f5bfb15",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:21:04+01:00",
           "report_id": "4153f241cd5d",
@@ -7603,10 +7592,21 @@
           "commit": "422381c",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:54:17+01:00",
+          "report_id": "11b90ef37557",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Session/menu modules landed; integration wiring assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:53:42+01:00"
+      "updated_at": "2026-12-07T19:54:17+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T19:53:42+01:00"
+  "updated_at": "2026-12-07T19:54:17+01:00"
 }
