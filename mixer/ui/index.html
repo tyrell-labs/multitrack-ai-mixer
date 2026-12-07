@@ -42,6 +42,9 @@
     <button id="menu-view" type="button" aria-haspopup="true" aria-expanded="false">View</button>
     <button id="menu-help" type="button" aria-haspopup="true" aria-expanded="false">Help</button>
   </nav>
+  <label for="load-audio">Load audio</label>
+  <input type="file" id="load-audio" accept="audio/*,.wav">
+  <div id="toast" class="mute" role="status" aria-live="polite"></div>
   <span class="sp"></span>
   <span id="session-name" class="mute">session: none</span><span id="session-meta" class="mute"></span><span id="profile-line" class="mute"></span><span id="analysis-status" class="mute"></span>
   <span id="time-display" class="mute">0:00 / 0:00</span>

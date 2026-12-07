@@ -1,7 +1,8 @@
 "use strict";
 /* mixer/ui/audio.js — Web Audio playback bound to index.html ids:
    btn-play, btn-pause, btn-stop, ab-a, ab-b, track-1-level, track-1-pan,
-   track-1-mute, track-1-solo, track-1-meter, master-meter, time-display.
+   track-1-mute, track-1-solo, track-1-meter, master-meter, time-display,
+   load-audio, toast (R-046).
    Page Track 1 is engine track 0. No deps, no imports. */
 const AudioEngine = {
   ctx: null, master: null, analyser: null, tracks: {},
@@ -166,6 +167,26 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
   on("track-1-pan", "input", e => AudioEngine.setPan(0, Number(e.target.value) / 100));
   on("track-1-mute", "click", () => { const t = AudioEngine._track(0); AudioEngine.setMute(0, !t.mute); });
   on("track-1-solo", "click", () => { const t = AudioEngine._track(0); AudioEngine.setSolo(0, !t.solo); });
+  async function loadAudioFile(file) {
+    const toast = $("toast");
+    const setToast = text => { if (toast) toast.textContent = text; };
+    if (!file) return;
+    const name = file.name || "audio";
+    try {
+      const ctx = AudioEngine.ensureCtx();
+      if (!ctx) { setToast("Audio not supported"); return; }
+      const buffer = await ctx.decodeAudioData(await file.arrayBuffer());
+      AudioEngine.setTrackBuffer(0, buffer);
+      const sn = $("session-name");
+      if (sn) sn.textContent = "session: " + name;
+      setToast("Loaded " + name + ", " + buffer.duration.toFixed(1) + "s");
+    } catch (e) { setToast("Could not load " + name); }
+  }
+  if (typeof window !== "undefined") window.loadAudioFile = loadAudioFile;
+  on("load-audio", "change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (file) loadAudioFile(file);
+  });
   AudioEngine._updateUI();
 });
 // R-028: expose chain globals for waveform.js (loaded before audio.js; guards use them at runtime)
