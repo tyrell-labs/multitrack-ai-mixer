@@ -4648,7 +4648,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T23:04:14+01:00",
-          "report_id": "46288ac4240f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "ci-evidence-253: audit CI runs, checksums, Homebrew formula evidence",
-          "commit": "6e169fe",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T23:08:51+01:00",
           "report_id": "b3763fd4bd9c",
@@ -4880,10 +4869,21 @@
           "commit": "efac42f",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T00:46:31+01:00",
+          "report_id": "90ef8c1b71ce",
+          "agent": "verify-r030-recheck",
+          "role": "evaluate",
+          "status": "done",
+          "note": "Clause 3 re-verified fresh: wheel sha256 51f81001...e3b8 recomputed, url lines 13/40 real tyrell-labs v0.1.1 URL, sha256 lines 14/41 exactly match, 0 stale 45559ffe matches, sha256sum -c SHA256SUMS.txt exit 0 10/10 OK. Evidence in docs/verification/r030-recheck.md. Homepage ELDON mismatch noted as observation, not failure. brew install not run.",
+          "commit": "0f11028",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T00:46:07+01:00"
+      "updated_at": "2026-12-08T00:46:31+01:00"
     },
     {
       "id": "R-031",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:46:07+01:00"
+  "updated_at": "2026-12-08T00:46:31+01:00"
 }

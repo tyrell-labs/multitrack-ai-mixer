@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
+35 of 38 verified · 1 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [x] R-030 Cross-platform builds and releases
+*done · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 5d3d84d4e1dc, commit efac42f: Clause 3 formula re-stamp committed and proven by builder; independent re-check (url real, sha256 == wheel hash, no stale hash, SHA256SUMS -c) assigned to verify-r030-recheck.
+Latest evidence: done by verify-r030-recheck (evaluate), report 90ef8c1b71ce, commit 0f11028: Clause 3 re-verified fresh: wheel sha256 51f81001...e3b8 recomputed, url lines 13/40 real tyrell-labs v0.1.1 URL, sha256 lines 14/41 exactly match, 0 stale 45559ffe matches, sha256sum -c SHA256SUMS.txt exit 0 10/10 OK. Evidence in docs/verification/r030-recheck.md. Homepage ELDON mismatch noted as observation, not failure. brew install not run.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
