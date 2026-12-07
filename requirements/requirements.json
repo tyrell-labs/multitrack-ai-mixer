@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:09:10+01:00",
-          "report_id": "3d91e2bf2963",
-          "agent": "llm-pan-fix",
-          "role": "build",
-          "status": "done",
-          "note": "applyCommand now calls session.setTrackPan / engine.setPan fallback and returns {applied:true} for pan actions; verified against fake session recording setTrackPan(vocal,-1) and (drums,1)",
-          "commit": "bf41cda",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T20:09:52+01:00",
           "report_id": "96ee673fbfa0",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:23:14+01:00",
+          "report_id": "40288eb43efc",
+          "agent": "audit-r028-245",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Audit incomplete: no checklist/screenshots/notes produced within budget; counts unknown. Evidence gathered (mockup vs UI read) summarized in summary only.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:22:43+01:00"
+      "updated_at": "2026-12-07T22:23:14+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:22:43+01:00"
+  "updated_at": "2026-12-07T22:23:14+01:00"
 }
