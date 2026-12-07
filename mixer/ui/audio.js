@@ -168,4 +168,9 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
   on("track-1-solo", "click", () => { const t = AudioEngine._track(0); AudioEngine.setSolo(0, !t.solo); });
   AudioEngine._updateUI();
 });
+// R-028: expose chain globals for waveform.js (loaded before audio.js; guards use them at runtime)
+if (typeof window !== "undefined") {
+  window.setChainEnabled = (i, step, enabled) => AudioEngine.setChainEnabled(i, step, enabled);
+  window.getChain = (i) => AudioEngine.getChain(i);
+}
 if (typeof module !== "undefined" && module.exports) module.exports = { AudioEngine };
