@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 33a2e80264ad, commit ce2da70: CLI/state-layer test assigned (save/reopen/export/undo-redo via CLI+edits, no GUI)
+Latest evidence: in_progress by state-r043 (build), report bbf6d06517df, commit 4de0992: Partial: CLI/state-layer tests written (tests/test_state_r043.py) but one test fails (likely mono/stereo WAV channel assumption, unconfirmed) and docs/state-evidence.md is not written. Missing in code: edit save/reopen API, redo, pan in plan. GUI shortcuts out of scope. Not verified.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
