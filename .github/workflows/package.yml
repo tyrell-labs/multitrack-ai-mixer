@@ -116,7 +116,12 @@ jobs:
           wheel = wheels[0]
           with tempfile.TemporaryDirectory() as tmp:
               venv = Path(tmp) / "smoke-env"
-              subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
+              try:
+                  subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
+              except subprocess.CalledProcessError:
+                  # Fresh env without ensurepip (e.g. some local images):
+                  # virtualenv is the same clean-env smoke.
+                  subprocess.run([sys.executable, "-m", "virtualenv", str(venv)], check=True)
               venv_python = venv / ("Scripts" if sys.platform == "win32" else "bin") / (
                   "python.exe" if sys.platform == "win32" else "python"
               )
