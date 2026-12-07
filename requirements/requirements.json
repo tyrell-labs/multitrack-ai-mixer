@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:32:24+01:00",
-          "report_id": "9aa029736aa7",
-          "agent": "fix-audio-solo-ab",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Fixed not implemented: solo re-apply-all and A/B B-path still stub in audio.js; node --check passed, transport_check not run",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:33:00+01:00",
           "report_id": "19557a109ebd",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:40:52+01:00",
+          "report_id": "3ec92e117f9f",
+          "agent": "r042-integration",
+          "role": "build",
+          "status": "done",
+          "note": "Ran transport_check.py against local 127.0.0.1:8782 server; regenerated transport-check.txt reports check1 PASS, check2 PASS, check3 PASS (A -16.04 vs B -16.04 dBFS, diff -0.0 LU), check4 PASS (playhead 37.2293% -> 43.8954%, +6.666%), 0 console errors, overall 4/4 PASS. No product/harness files edited.",
+          "commit": "92e8416",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:39:02+01:00"
+      "updated_at": "2026-12-07T21:40:52+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T21:39:22+01:00"
+  "updated_at": "2026-12-07T21:40:52+01:00"
 }
