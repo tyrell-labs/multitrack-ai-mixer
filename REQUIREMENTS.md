@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: manifest-agent-signoff assigned: agent_signoff in manifest_gate.py, manifest updated from licence-first.md, SHA-256 recomputed from files (licence-second hashes unverified).
+Latest evidence: in_progress by manifest-agent-signoff (build), report 19d7d5e3f9cb: Recomputation done and matches manifest; agent_signoff gate+manifest update+tests+licence-gate-update.md not yet implemented (step limit). Do not mark verified.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: cli-set-finish assigned to implement the mixer set persistence + plan gain_db fix and re-run the usability walkthrough.
+Latest evidence: in_progress by cli-set-finish (build), report 81c6d54384e5: Read test file, __main__.py/run_render/set handler, verdict.md, edits.py/parser.py and mapped required behaviour; no code change made before time cutoff, so fix remains undone.
 

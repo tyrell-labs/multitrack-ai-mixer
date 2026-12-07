@@ -7875,17 +7875,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:44:36+01:00",
-          "report_id": "d05393c31687",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Clause (a) manifest re-check assigned after UnicodeDecodeError failure",
-          "commit": "ad56ac1",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:45:30+01:00",
           "report_id": "f2d80d3e784d",
           "agent": "verify-r045-clause-a",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:45:22+01:00",
+          "report_id": "19d7d5e3f9cb",
+          "agent": "manifest-agent-signoff",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Recomputation done and matches manifest; agent_signoff gate+manifest update+tests+licence-gate-update.md not yet implemented (step limit). Do not mark verified.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:40:24+01:00"
+      "updated_at": "2026-12-07T11:45:22+01:00"
     },
     {
       "id": "R-046",
@@ -8314,10 +8314,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:45:19+01:00",
+          "report_id": "81c6d54384e5",
+          "agent": "cli-set-finish",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Read test file, __main__.py/run_render/set handler, verdict.md, edits.py/parser.py and mapped required behaviour; no code change made before time cutoff, so fix remains undone.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:40:24+01:00"
+      "updated_at": "2026-12-07T11:45:19+01:00"
     }
   ],
   "inputs": [
@@ -8383,5 +8394,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:40:24+01:00"
+  "updated_at": "2026-12-07T11:45:22+01:00"
 }
