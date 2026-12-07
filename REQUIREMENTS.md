@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 1 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
+35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by ci-recheck (build), report c973a4905a4e, commit 5a79775: Re-check done: newest Package 47940762040 queued on 3c66497, no adf7f5a run, no new macOS zip/sidecar, formula stamped real but placeholder wording remains — not verified yet.
+Latest evidence: in_progress by nexus (build), report 3fac3befd612: Assigned ci-wording-fix to commit docs/ci-status2.md and remove stale formula placeholder wording; green CI still pending
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,10 +455,10 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by ci-recheck (build), report c973a4905a4e, commit 5a79775: Re-check done: newest macos-app 47940762147 queued (0 artifacts), no new *-macos*.zip confirmed, .tyrell/ci/ unavailable in checkout — not verified yet.
+Latest evidence: in_progress by nexus (build), report 3fac3befd612: Same CI task as R-030; macos-app run still queued, no new *-macos*.zip yet
 
-## [x] R-045 Real music from the internet
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-045 Real music from the internet
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: done by nexus (build), report 8b5b9d2257c4: Builder closed both gaps: UTF-8 manifest verify (3/3 sha256 recomputed, licence_text/URL/id/reviewer evidence present) and release/listening-pack/ with measured before/after wavs (docs/real-music/verification2.md). Independent verify next.
+Latest evidence: in_progress by nexus (build), report 3fac3befd612: Assigned independent tester verification (verify-r045) against its 4 done-when clauses; result pending
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:16:14+01:00",
-          "report_id": "880b42e4e00f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "v2 checksums/Homebrew not proven",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T20:34:09+01:00",
           "report_id": "f9e0bff26f13",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "5a79775",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T00:11:32+01:00",
+          "report_id": "3fac3befd612",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned ci-wording-fix to commit docs/ci-status2.md and remove stale formula placeholder wording; green CI still pending",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T00:11:04+01:00"
+      "updated_at": "2026-12-08T00:11:32+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:34:09+01:00",
-          "report_id": "f9e0bff26f13",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned release-readiness audit (macos-app workflow, .app zip, install_check.sh)",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:37:24+01:00",
           "report_id": "7121c94b1b71",
           "agent": "check-release-readiness",
@@ -7848,10 +7837,21 @@
           "commit": "5a79775",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:11:32+01:00",
+          "report_id": "3fac3befd612",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same CI task as R-030; macos-app run still queued, no new *-macos*.zip yet",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:11:04+01:00"
+      "updated_at": "2026-12-08T00:11:32+01:00"
     },
     {
       "id": "R-045",
@@ -7865,7 +7865,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:19:43+01:00",
-          "report_id": "d8303e26b113",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Open items: full-length real song run, verbatim licence text check, bullet (d) failures-to-requirements.",
-          "commit": "e7b0ae7",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T18:54:47+01:00",
           "report_id": "856b9ee2710b",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:11:32+01:00",
+          "report_id": "3fac3befd612",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned independent tester verification (verify-r045) against its 4 done-when clauses; result pending",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:25:52+01:00"
+      "updated_at": "2026-12-08T00:11:32+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:11:04+01:00"
+  "updated_at": "2026-12-08T00:11:32+01:00"
 }
