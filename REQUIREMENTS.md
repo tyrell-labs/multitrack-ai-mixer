@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report a24a23b51662, commit b13cbf7: r030-merge-evidence assigned: re-verify merged v0.1.1 formula stamp and write missing evidence doc; live Actions runs still need user dispatch
+Latest evidence: in_progress by r030-merge-evidence (build), report 8feac26d5326: Documentation/evidence-record portion done: re-verified merge 9517181 on disk and wrote docs/r030-merge-evidence.md (committed a90c24f). Requirement stays in_progress pending user-dispatched live Actions runs; not verified.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

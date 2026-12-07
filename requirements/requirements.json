@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:01:14+01:00",
-          "report_id": "0494110376a3",
-          "agent": "real-music",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Clavier CC0-1.0 item recorded with licence URL, sha256 and evidence URL in the manifest and licence-texts.txt. Gate not passing, so LICENSES.md/ATTRIBUTION.md were not regenerated.",
-          "commit": "9b1deec",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T10:06:44+01:00",
           "report_id": "eca95975320f",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "b13cbf7",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:12:55+01:00",
+          "report_id": "8feac26d5326",
+          "agent": "r030-merge-evidence",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Documentation/evidence-record portion done: re-verified merge 9517181 on disk and wrote docs/r030-merge-evidence.md (committed a90c24f). Requirement stays in_progress pending user-dispatched live Actions runs; not verified.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:11:50+01:00"
+      "updated_at": "2026-12-07T11:12:55+01:00"
     },
     {
       "id": "R-031",
@@ -8229,5 +8229,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:11:50+01:00"
+  "updated_at": "2026-12-07T11:12:55+01:00"
 }
