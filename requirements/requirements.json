@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:02:40+01:00",
-          "report_id": "800c555f6149",
-          "agent": "llm-verify",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same unit evidence as R-022. Only a stub session was used; no browser or UI check. Pan command unsupported.",
-          "commit": "42911c4",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T20:02:59+01:00",
           "report_id": "956f019f4a37",
           "agent": "index-wire",
@@ -4533,10 +4522,21 @@
           "commit": "98e59ad",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T21:43:51+01:00",
+          "report_id": "851056dd66be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Blocked behind R-042/R-043 waveform+export fixes",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T21:38:07+01:00"
+      "updated_at": "2026-12-07T21:43:51+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:40:24+01:00",
-          "report_id": "29d1354ec6f1",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Per-OS/per-clause evidence gaps documented; needs user actions and new green runs, not assigned this wake.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:47:08+01:00",
           "report_id": "a47c71d79974",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T21:43:51+01:00",
+          "report_id": "851056dd66be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Awaiting return of dispatched tasks",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T21:07:19+01:00"
+      "updated_at": "2026-12-07T21:43:51+01:00"
     },
     {
       "id": "R-031",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:33:22+01:00",
-          "report_id": "3dd693b8274e",
-          "agent": "fix-audio",
-          "role": "build",
-          "status": "done",
-          "note": "solo now applies to all tracks via _applyAll; syntax checked only, not run in a browser",
-          "commit": "0f8419e",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:34:09+01:00",
           "report_id": "f9e0bff26f13",
@@ -7359,10 +7348,21 @@
           "commit": "f46e091",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:43:51+01:00",
+          "report_id": "851056dd66be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Per-track waveform evidence verdict dispatched (r042-eval-2); transport checks 1-4 otherwise PASS per evaluator",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:42:27+01:00"
+      "updated_at": "2026-12-07T21:43:51+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:09:52+01:00",
-          "report_id": "96ee673fbfa0",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Open/save/reopen/export wiring landed; browser verification pending",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:11:15+01:00",
           "report_id": "19d90b12ef80",
@@ -7603,10 +7592,21 @@
           "commit": "f46e091",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:43:51+01:00",
+          "report_id": "851056dd66be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "UI export CLI-identical WAV fix dispatched (r042-wavfix); open/save/reopen + undo/redo already PASS",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:42:27+01:00"
+      "updated_at": "2026-12-07T21:43:51+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:47:08+01:00",
-          "report_id": "a47c71d79974",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Still open; real macOS .app launch evidence pending.",
-          "commit": "001a265",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:09:47+01:00",
           "report_id": "de29aa6005a3",
@@ -7848,10 +7837,21 @@
           "commit": "98e59ad",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:43:51+01:00",
+          "report_id": "851056dd66be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Pending R-042/R-043 fixes",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:38:07+01:00"
+      "updated_at": "2026-12-07T21:43:51+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:47:08+01:00",
-          "report_id": "a47c71d79974",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "manifest-gate-impl2 assigned: agent_signoff acceptance in tools/manifest_gate.py, manifest population with hashlib-verified SHAs, negative test, new gate tests.",
-          "commit": "001a265",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:52:06+01:00",
           "report_id": "39e679fc4066",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:43:51+01:00",
+          "report_id": "851056dd66be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Awaiting return of dispatched tasks",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:07:19+01:00"
+      "updated_at": "2026-12-07T21:43:51+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:57:01+01:00",
-          "report_id": "5a55bbb70026",
-          "agent": "cli-set-impl3",
-          "role": "build",
-          "status": "in_progress",
-          "note": "set persistence and top-level gain_db applied; test_a audio check still fails due to compute_balance in engine.py (outside owned files)",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:57:29+01:00",
           "report_id": "e7b1bd758cee",
@@ -8336,10 +8325,21 @@
           "commit": "98e59ad",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:43:51+01:00",
+          "report_id": "851056dd66be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Pending R-042/R-043 fixes",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:38:07+01:00"
+      "updated_at": "2026-12-07T21:43:51+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T21:42:27+01:00"
+  "updated_at": "2026-12-07T21:43:51+01:00"
 }
