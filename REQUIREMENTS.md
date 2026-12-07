@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 591213b21e81: 4/5 clauses PASS on committed evidence (play/clock, solo measured, level within 0.1 dB, A/B within 0.5 LU). Waveform clause FAIL: only track 1 drawn (check4 DOM tracks=1). wavefix dispatched to draw every track's waveform + playhead.
+Latest evidence: in_progress by wavefix (build), report 94253847290f: Diagnosis done (only #track-1-wave / tracks[0] confirmed); code fix attempted but patches failed, no files modified, harness not run. Needs completion.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 591213b21e81: Open/save/reopen hash identical and undo/redo menu+keyboard all PASS. Export-FAIL: UI downloads session-JSON renamed to mix.wav/master.wav, never compared to CLI. wavfix-2 dispatched to render via existing mixer run pipeline over localhost.
+Latest evidence: in_progress by wavfix-2 (build), report e2f8c8328bde: Investigated root cause only; no implementation, smoke test, or byte-identical verification performed. POST /api/render still 501 and Export Mix/Master not wired to server render.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
