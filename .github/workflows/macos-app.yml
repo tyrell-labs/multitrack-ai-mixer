@@ -1,0 +1,74 @@
+# macOS app — R-044 (unsigned bundle, built headless on macos-latest).
+#
+# Runs on macOS / Python 3.11, builds the wheel, runs tools/make_app.py,
+# launches the bundle executable headless (the --help / report entrypoints
+# that work inside GitHub Actions without a GUI), loads a tiny synthetic
+# fixture and renders, uploads the *-macos*.zip artifact, prints a log excerpt.
+name: macos-app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  macos-app:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build wheel
+        run: |
+          python3 -m pip install --upgrade pip build
+          python3 -m build --wheel --outdir dist
+
+      - name: Install mixer (deps only)
+        run: |
+          python3 -m pip install numpy
+          python3 -m pip install --no-deps dist/*.whl
+
+      - name: Build MultitrackAIMixer.app bundle + zip
+        run: |
+          python3 tools/make_app.py --out dist --wheel dist/*.whl
+          ls -R dist/MultitrackAIMixer.app
+          unzip -l dist/MultitrackAIMixer-macos.zip | head -30
+
+      - name: Fixture session (synth)
+        run: |
+          python3 -m mixer synth --out fixture --seed 0
+
+      - name: Launch bundle headless (CI-safe --help path)
+        run: |
+          ./dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer --help | head -20
+
+      - name: Render tiny fixture + report (via bundle launcher)
+        run: |
+          python3 -m mixer run --stems fixture --out fixture_out --sr 16000
+          cat > fixture_plan.json <<'JSON'
+          {"track": "master", "song": "fixture"}
+          JSON
+          ./dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer \
+            fixture_plan.json fixture_report.html
+          head -50 fixture_report.html
+
+      - name: Print log excerpt
+        run: |
+          echo "=== bundle launcher --help (excerpt) ==="
+          ./dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer --help | head -15
+          echo "=== zip contents ==="
+          unzip -l dist/MultitrackAIMixer-macos.zip | head -40
+          echo "=== SHA256 ==="
+          shasum -a 256 dist/MultitrackAIMixer-macos.zip
+
+      - name: Upload *-macos*.zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MultitrackAIMixer-macos
+          path: dist/MultitrackAIMixer-macos.zip
+          if-no-files-found: error
