@@ -1,1 +1,35 @@
+server up: False
+[PASS] globals-exposed: {"hasSetChain": "function", "hasGetChain": "function", "hasAE": "object", "hasEngine": "undefined", "chainLen": 3}
+load: decode-err: engine is not defined
+[PASS] chain-chips-rendered: {"n": 3, "labels": ["EQ", "Comp", "Sat"], "off": [false, false, false], "chain": "[{\"label\":\"EQ\",\"enabled\":true},{\"label\":\"Comp\",\"enabled\":true},{\"label\":\"Sat\",\"enabled\":true}]", "gain": null, "type": null}
+[FAIL] chain-filter-default-6db: chainFilter.gain=None type=None expected 6dB peaking
+[PASS] chip-click-flips-enabled: before chain=[{"label":"EQ","enabled":true},{"label":"Comp","enabled":true},{"label":"Sat","enabled":true}] off=[False, False, False] -> after chain=[{"label":"EQ","enabled":false},{"label":"Comp","enabled":false},{"label":"Sat","enabled":false}] off=[True, False, False]
+[FAIL] chip-click-gain-6-to-0: chainFilter.gain None -> None (expect 6 -> 0)
+Traceback (most recent call last):
+  File "/work/.tyrell/wt/r028-globals/docs/ui-evidence/r028-probe-final.py", line 93, in <module>
+    chip_back = ev("() => ({gain: AudioEngine._track(0).chainFilter.gain.value, chain: JSON.stringify(window.getChain(0))})")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/.tyrell/wt/r028-globals/docs/ui-evidence/r028-probe-final.py", line 37, in <lambda>
+    ev = lambda s: pg.evaluate(s)
+                   ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/sync_api/_generated.py", line 8518, in evaluate
+    self._sync(
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/_page.py", line 467, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/_frame.py", line 278, in evaluate
+    await self._channel.send(
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/playwright/_impl/_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'gain')
+    at eval (eval at evaluate (:234:30), <anonymous>:1:48)
+    at UtilityScript.evaluate (<anonymous>:241:19)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+--- main 1-line failed-run note appended so neither side is lost ---
 python3: can't open file '/work/docs/ui-evidence/r028-probe-final.py': [Errno 2] No such file or directory

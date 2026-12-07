@@ -1,0 +1,25 @@
+R-028 final evidence (pass 2) — IN PROGRESS
+================================================
+Date: 2026-12-07 (UTC)
+Scale: 1x 3s 16kHz mono WAV (mixer/ui/data/tone.wav, 48000 frames @16kHz = 3.0s)
+Viewport: 1280x800 (app + mockup screenshots, same viewport)
+Server: http.server on port 8099 --directory mixer/ui
+Browser: Playwright/Chromium headless
+
+GAP UNDER TEST (from r028-final.txt):
+mixer/ui/audio.js already exposes AudioEngine.setChainEnabled(i,step,enabled)/
+getChain(i) with a real peaking BiquadFilter (gain 6dB -> 0dB on disable),
+and at the end of audio.js the globals window.setChainEnabled/window.getChain
+are already defined (found present at start of this pass, lines at file tail).
+waveform.js _renderTracks248 builds chain chips guarded by window.getChain /
+window.setChainEnabled. Prior probe reported "no-getChain -> no-getChain" probe
+artifact. This pass measures directly: window.getChain(0) enabled flag AND
+AudioEngine track chainFilter.gain.value (6 -> 0).
+
+Probe script: docs/ui-evidence/r028-probe-final.py
+Probe stdout: docs/ui-evidence/r028-probe-out2.txt
+
+[To be filled: measured chain toggle, console errors, Play advance, exports,
+ element checklist, verdict.]
+
+UPDATE (saved at limit): probe shows enabled flag flips on chip click (PASS), chainFilter.gain was None pre-play (FAIL/unproven 6->0). Screenshots/checklist NOT done. Verdict: R-028 NOT proven on filter-gain clause.
