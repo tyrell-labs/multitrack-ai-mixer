@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:04:49+01:00",
-          "report_id": "5ae9ff7cab0e",
-          "agent": "fix-r042-final",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Checks 3 and 4 still failing. Check 4 cause identified: playhead pins at 100% after 8 s because position() is not clamped to duration; test reads px via getComputedStyle. Check 3 diagnosis (a) (A+B source overlap) disproved: source count stays at 1 per track. Real check3 cause not found; master-analyser measurement suspected. No code changed.",
-          "commit": "3ac64a0",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:07:19+01:00",
           "report_id": "7b33f94a6260",
@@ -7359,10 +7348,21 @@
           "commit": "326a1c3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:21:28+01:00",
+          "report_id": "3ec59d8410b0",
+          "agent": "wavefix-rewrite",
+          "role": "build",
+          "status": "done",
+          "note": "check4 PASS in my run: inkPixels 9120/9120/9120, playhead 6.76%->13.43% (delta 6.67%), check1-3 PASS, no console errors. Builder marks done, not verified.",
+          "commit": "391c73b",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:19:15+01:00"
+      "updated_at": "2026-12-07T22:21:28+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:19:15+01:00"
+  "updated_at": "2026-12-07T22:21:28+01:00"
 }
