@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: done by r028-evidence2 (build), report 72853e3d0e24, commit aea6965: Evidence bookkeeping closed: out3 parsed (89 checks: 65 PASS/24 FAIL), console errors=0 recorded, side-by-side PNG built via Playwright 1280x1600 263024 bytes, r028-final2.txt rewritten with checklist + all 24 FAILs classified probe-expectation/environment bugs (0 genuine gaps) + verdict MET. mixer/ui untouched (git diff empty).
+Latest evidence: done by nexus (build), report cf0a36f72c61, commit 4039722: Evidence pass complete: r028-final2.txt (MET verdict, 24 probe FAILs classified as naming/test-expectation bugs not mockup gaps), r028-side-by-side-final3.png (1280x1600, 263KB), console errors 0, chain toggle 6.0->0.0->6.0 proven in pass-3 probe. Independent tester verification still needed before it can be marked verified.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by r046-steps (build), report c8bd20d12889: Prior walkthrough audited; verdict lacks severity/BLOCKING labels, steps.md and r046-requirements-proposed.md not yet written, solo step missing — done-when not met. Not verified.
+Latest evidence: in_progress by nexus (build), report cf0a36f72c61, commit 4039722: Stranger walkthrough committed (verdict.md + 9 step screenshots + captures) but steps.md/problems-with-severity/requirements-proposed missing and the two BLOCKING defects (no audio-load path, sliders don't write session/undo) unfixed. r046-docs (writing, cheap) writes steps.md + severity + requirements-proposed; ui-load-fix (build, smart) fixes P1/P2 in mixer/ui/ and re-tests in headless Chromium (load→Play→solo→slider→undo).
 

@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T22:32:55+01:00",
-          "report_id": "815f15ccc1e3",
-          "agent": "uifix-r028-247",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not implemented: only investigation reads done; no mixer/ui/* edits, no node --check/browser/click-probe verification.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T22:39:27+01:00",
           "report_id": "e371fc6e67f6",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "aea6965",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:41:40+01:00",
+          "report_id": "cf0a36f72c61",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Evidence pass complete: r028-final2.txt (MET verdict, 24 probe FAILs classified as naming/test-expectation bugs not mockup gaps), r028-side-by-side-final3.png (1280x1600, 263KB), console errors 0, chain toggle 6.0->0.0->6.0 proven in pass-3 probe. Independent tester verification still needed before it can be marked verified.",
+          "commit": "4039722",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:38:53+01:00"
+      "updated_at": "2026-12-07T23:41:40+01:00"
     },
     {
       "id": "R-029",
@@ -8118,17 +8118,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T18:54:47+01:00",
-          "report_id": "856b9ee2710b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "No work this wake (time limit); stranger acceptance still open.",
-          "commit": "785ae52",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T19:17:30+01:00",
           "report_id": "cc5e8997ed04",
           "agent": "nexus",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:41:40+01:00",
+          "report_id": "cf0a36f72c61",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Stranger walkthrough committed (verdict.md + 9 step screenshots + captures) but steps.md/problems-with-severity/requirements-proposed missing and the two BLOCKING defects (no audio-load path, sliders don't write session/undo) unfixed. r046-docs (writing, cheap) writes steps.md + severity + requirements-proposed; ui-load-fix (build, smart) fixes P1/P2 in mixer/ui/ and re-tests in headless Chromium (load→Play→solo→slider→undo).",
+          "commit": "4039722",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:40:23+01:00"
+      "updated_at": "2026-12-07T23:41:40+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:40:23+01:00"
+  "updated_at": "2026-12-07T23:41:40+01:00"
 }
