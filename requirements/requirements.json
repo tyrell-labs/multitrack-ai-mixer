@@ -4299,7 +4299,7 @@
       ],
       "priority": "should",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -4362,10 +4362,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:20:59+01:00",
+          "report_id": "12dc6f43f020",
+          "agent": "final-evaluator",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "pytest tests/test_report.py 5 passed and report/serve --help exist, but browser slider sync + zero console errors + no http URLs on a real tiny-run report not verified this run; manual run failed with wrong CLI arg --session (needs --stems).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:17:28+01:00"
+      "updated_at": "2026-12-07T06:20:59+01:00"
     },
     {
       "id": "R-029",
@@ -4475,7 +4486,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -4484,17 +4495,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:31:18+01:00",
-          "report_id": "eaa93229f826",
-          "agent": "phase1-verify2",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "formula/mixer.rb placeholder, package.yml 3-OS+SHA256+venv smoke, README Installing present statically; no native macOS/Windows, no release, wheel/venv not rerun",
-          "commit": "c061c29",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:31:38+01:00",
           "report_id": "2bb3a2d81835",
@@ -4703,10 +4703,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:20:59+01:00",
+          "report_id": "12dc6f43f020",
+          "agent": "final-evaluator",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Partial inspection of docs/phase-1-platforms.md + .github/workflows/package.yml only; ruby CI/Homebrew tap/approval overclaim audit incomplete; no mac/Win builds attempted per task.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:17:28+01:00"
+      "updated_at": "2026-12-07T06:20:59+01:00"
     },
     {
       "id": "R-031",
@@ -4717,7 +4728,7 @@
       ],
       "priority": "should",
       "phase": 5,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -4769,10 +4780,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:20:59+01:00",
+          "report_id": "12dc6f43f020",
+          "agent": "final-evaluator",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "pytest tests/test_cost_speed.py 6 passed; docs/cost-speed.md measured table wall 1.070s realtime 9.35x RSS 0.1MiB; README Logic stem-export + apply-plan steps present (grep verified).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:17:28+01:00"
+      "updated_at": "2026-12-07T06:20:59+01:00"
     },
     {
       "id": "R-032",
@@ -4792,17 +4814,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T02:18:39+01:00",
-          "report_id": "fe3763185c27",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Phase 4 restoration benchmark not started.",
-          "commit": "a35e3f7",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T02:55:43+01:00",
           "report_id": "128c8f0db72d",
@@ -5011,10 +5022,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:20:59+01:00",
+          "report_id": "12dc6f43f020",
+          "agent": "final-evaluator",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "pytest tests/test_enhance.py 3 passed; 5/6 stems SNR/dist improve (drums -0.12dB disclosed as fail), others +0.61 to +3.54dB.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:47:38+01:00"
+      "updated_at": "2026-12-07T06:20:59+01:00"
     },
     {
       "id": "R-033",
@@ -5277,17 +5299,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T04:30:18+01:00",
-          "report_id": "ad7f0d6eb979",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "phase4-restore2: fix fidelity guard test (pitch <=10 cents, onset <=10ms, no new notes, level-matched A/B)",
-          "commit": "627476a",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T04:34:50+01:00",
           "report_id": "13321789fcb0",
           "agent": "phase4-restore2",
@@ -5495,10 +5506,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:20:59+01:00",
+          "report_id": "12dc6f43f020",
+          "agent": "final-evaluator",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "test_enhance fidelity guard: max 0.63 cents, 0.00ms onset, 0 new note frames across 6 stems, 3 passed.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:47:38+01:00"
+      "updated_at": "2026-12-07T06:20:59+01:00"
     },
     {
       "id": "R-035",
@@ -6974,5 +6996,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T06:17:28+01:00"
+  "updated_at": "2026-12-07T06:20:59+01:00"
 }

@@ -1,6 +1,6 @@
 # Requirements
 
-29 of 33 verified · 0 done, waiting for a test · 3 in progress · 0 open · 1 failed a test
+30 of 33 verified · 0 done, waiting for a test · 0 in progress · 0 open · 3 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,15 +274,15 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [~] R-028 Static HTML report
-*in_progress · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-028 Static HTML report
+*failed · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #20] (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-Latest evidence: in_progress by nexus (build), report bc070604b439: Builder done, independent verification assigned
+Latest evidence: failed by final-evaluator (evaluate), report 12dc6f43f020: pytest tests/test_report.py 5 passed and report/serve --help exist, but browser slider sync + zero console errors + no http URLs on a real tiny-run report not verified this run; manual run failed with wrong CLI arg --session (needs --stems).
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -294,25 +294,25 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-030 Cross-platform builds and releases
+*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report bc070604b439: Independent verification of honest docs/gaps assigned
+Latest evidence: failed by final-evaluator (evaluate), report 12dc6f43f020: Partial inspection of docs/phase-1-platforms.md + .github/workflows/package.yml only; ruby CI/Homebrew tap/approval overclaim audit incomplete; no mac/Win builds attempted per task.
 
-## [~] R-031 Cost and speed report
-*in_progress · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-031 Cost and speed report
+*verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #23] per run; README with how to export stems from Logic and apply the plan.
 
 Done when:
 - per run; README with how to export stems from Logic and apply the plan.
 
-Latest evidence: in_progress by nexus (build), report bc070604b439: Builder done (pytest 6/6), independent verification assigned
+Latest evidence: verified by final-evaluator (evaluate), report 12dc6f43f020: pytest tests/test_cost_speed.py 6 passed; docs/cost-speed.md measured table wall 1.070s realtime 9.35x RSS 0.1MiB; README Logic stem-export + apply-plan steps present (grep verified).
 
 ## [✓] R-032 Enhancement, restoration tier
 *verified · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -322,7 +322,7 @@ Latest evidence: in_progress by nexus (build), report bc070604b439: Builder done
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: verified by verify-r034-final (evaluate), report b97cd0cb5438: Exit0, 5/6 both-improved (83.3%>=80%): drums fails both (5.83>5.71, 0.5902<0.6114), other 5 pass. docs/phase4.md table numbers do NOT match verbatim - docs need correction.
+Latest evidence: verified by final-evaluator (evaluate), report 12dc6f43f020: pytest tests/test_enhance.py 3 passed; 5/6 stems SNR/dist improve (drums -0.12dB disclosed as fail), others +0.61 to +3.54dB.
 
 ## [✓] R-033 Enhancement, generative tier (research)
 *verified · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -342,7 +342,7 @@ Latest evidence: verified by verify-r034-final (evaluate), report b97cd0cb5438: 
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: verified by verify-r034-final (evaluate), report b97cd0cb5438: All stems pitch<=0.63c<10c, onset 0.00ms, new_note_frames=0 incl drums (real guard.py), level-matched test PASSED. Docs claim 183 drums frames is NOT reproduced and is false in this run.
+Latest evidence: verified by final-evaluator (evaluate), report 12dc6f43f020: test_enhance fidelity guard: max 0.63 cents, 0.00ms onset, 0 new note frames across 6 stems, 3 passed.
 
 ## [✓] R-035 Optional cloud backend
 *verified · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
