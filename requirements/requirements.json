@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:11:15+01:00",
-          "report_id": "19d90b12ef80",
-          "agent": "ui-smoke",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "Not evaluated. I did not read its 'done when' text, so I cannot verify it.",
-          "commit": "de50e61",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:16:14+01:00",
           "report_id": "880b42e4e00f",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:09:23+01:00",
+          "report_id": "ecce571ad159",
+          "agent": "fix-r042-final2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not verified. Measured that position() is unclamped past duration and that B after the end is silent. Playhead RAF already clamps to 100% (the 190% was px vs %). The 2.6 dB A/B gap was not reproduced (0.04 dB on track 1). No files changed; evidence not regenerated.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:07:19+01:00"
+      "updated_at": "2026-12-07T21:09:23+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T21:07:19+01:00"
+  "updated_at": "2026-12-07T21:11:56+01:00"
 }

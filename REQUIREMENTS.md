@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 7b33f94a6260: check1/2 PASS, check3/4 FAIL per transport-check.txt; live-probe + fix dispatched, not re-verified
+Latest evidence: in_progress by fix-r042-final2 (build), report ecce571ad159: Not verified. Measured that position() is unclamped past duration and that B after the end is silent. Playhead RAF already clamps to 100% (the 190% was px vs %). The 2.6 dB A/B gap was not reproduced (0.04 dB on track 1). No files changed; evidence not regenerated.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
