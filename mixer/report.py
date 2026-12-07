@@ -88,22 +88,22 @@ function sync(row,slider,num,out,text){
   out.textContent=text;}
 document.querySelectorAll('input.level').forEach(function(el){
   el.addEventListener('input',function(){
-    var row=el.closest('[data-track]');
+    var row=el.closest('tr[data-track]');
     sync(row,el,row.querySelector('.level-num'),
          row.querySelector('.level-val'),fmtDb(el.value));});});
 document.querySelectorAll('input.pan').forEach(function(el){
   el.addEventListener('input',function(){
-    var row=el.closest('[data-track]');
+    var row=el.closest('tr[data-track]');
     sync(row,el,row.querySelector('.pan-num'),
          row.querySelector('.pan-val'),panLabel(el.value));});});
 document.querySelectorAll('input.level-num').forEach(function(el){
   el.addEventListener('input',function(){
-    var row=el.closest('[data-track]');
+    var row=el.closest('tr[data-track]');
     sync(row,row.querySelector('input.level'),el,
          row.querySelector('.level-val'),fmtDb(el.value));});});
 document.querySelectorAll('input.pan-num').forEach(function(el){
   el.addEventListener('input',function(){
-    var row=el.closest('[data-track]');
+    var row=el.closest('tr[data-track]');
     sync(row,row.querySelector('input.pan'),el,
          row.querySelector('.pan-val'),panLabel(el.value));});});
 """
