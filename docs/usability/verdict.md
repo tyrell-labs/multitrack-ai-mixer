@@ -26,3 +26,15 @@ Absent: console/page errors throughout (log: none), NL prompt works, Export down
 ## Verdict
 
 Would a stranger complete the flow? **No — they get stuck at step 2/3.** The single most likely losing step is **loading a session/stems (step 2)**: there's no evident "load audio" path, Open… silently does nothing with the only fixture in the repo, and Play then visibly does nothing (flat meters), so a first-time user has no reason to continue. The product itself may have a loader wired some other way (unverified), but as presented to a stranger it is a dead end. NL prompt, Export, and Save are the bright spots.
+
+## Problems with severity
+
+The problems below are findings from the walkthrough above (step-01.png … step-09.png and `captures/`), recorded as observed. They are not claimed as fixed: a separate UI fix and rerun are in flight, and `rerun.md` will update this verdict with the rerun results.
+
+- **P1 BLOCKING — no UI path to load audio/stems (Open… + tone.wav silent no-op, meta unchanged; evidence step-02/03.png + captures).**
+- **P2 BLOCKING — track level/pan sliders do not write session state or undo stack (undo unverifiable).**
+- **P3 MAJOR — undo/redo not demonstrated in walkthrough.**
+- **P4 MINOR — Open gives no feedback + terminology mismatch.**
+- **P5 MINOR — A/B toggle evidence weak.**
+
+Solo a track was never demonstrated in the walkthrough, so solo is UNVERIFIED (not passing).
