@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: targeting.py fix and test fixture fix assigned; tests not yet re-run
+Latest evidence: in_progress by fix-r020-test (build), report 0e6651c96244, commit c1a490b: test_spectral_centroid_targeting_increases still fails: NameError 'mixer' not bound in tests/test_targeting.py (the requested edit needs an import to work). No centroid shift measured.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
