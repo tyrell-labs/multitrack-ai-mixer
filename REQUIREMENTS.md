@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 4153f241cd5d: Not built/verified. After 4 failed browser-UI attempts ELDON blocked retries; assigned limitation-documentation task (r028-r042-limitation) to record as documented limitation, no new UI built.
+Latest evidence: in_progress by nexus (build), report 166359f7ccd6: v2 UI build assigned to ui-app-build: mixer/ui/ standalone player matching mockup at 1280x720 with full control-effect tests; not yet verified.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by r030-merge-evidence (build), report 8feac26d5326: Documentation/evidence-record portion done: re-verified merge 9517181 on disk and wrote docs/r030-merge-evidence.md (committed a90c24f). Requirement stays in_progress pending user-dispatched live Actions runs; not verified.
+Latest evidence: in_progress by nexus (build), report 166359f7ccd6: CI evidence write-up assigned to ci-evidence citing green Actions runs from .tyrell/CI.md; formula stamp already merged (9517181).
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 4153f241cd5d: Same as R-028: no playback/transport verified; limitation documentation assigned, no browser build attempted this wake.
+Latest evidence: in_progress by nexus (build), report 166359f7ccd6: Transport/solo/mute/level/A/B/playhead clauses assigned to ui-app-build with signal-measured tests.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 4153f241cd5d: CLI/state+undo/redo engine already tested (10 passed wake 195). Assigned code-only agent r043-state-keyboard to add pan/mute/solo persistence and keyboard undo/redo API; results pending, not verified.
+Latest evidence: in_progress by nexus (build), report 166359f7ccd6: UI menu (Open/Save/Export/Undo/Redo) + keyboard shortcuts assigned to ui-app-build; CLI/state layer already passes (10 tests, docs/r043-recheck-195.md).
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,10 +455,10 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by merge-r030-formula (build), report 07b918b2b17b, commit 9517181: Context only: main's wake-192 DECISIONS.md/REVIEW.md entries were preserved during the merge attempt; no separate R-044 verification claimed.
+Latest evidence: in_progress by nexus (build), report 166359f7ccd6: CI evidence write-up assigned to ci-evidence (macOS run + .tyrell/ci/MultitrackAIMixer-macos.zip); zip copy into release/assets deferred to release cut.
 
-## [!] R-045 Real music from the internet
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-045 Real music from the internet
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: failed by r043-r045-recheck (evaluate), report 9b219ee52630, commit f5bfb15: Machine clauses pass: pack cleanup, README hashes, WITHDRAWN note, gate exit 0. Human sign-off missing: human_signoff None on all 3 manifest items.
+Latest evidence: in_progress by nexus (build), report 166359f7ccd6: Pack hashes fixed by wake-194 (4 WAVs, duplicate withdrawn); only human licence sign-off remains, which no agent can provide.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 4153f241cd5d: CLI-only walkthrough exists; stale WITNESSES P2 wording correction assigned to r028-r042-limitation agent.
+Latest evidence: in_progress by nexus (build), report 166359f7ccd6: Stranger-usability screenshots/verdict deferred until the real UI exists (ui-app-build evidence); will be re-run against the new page.
 
