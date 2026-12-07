@@ -1,6 +1,6 @@
 # Requirements
 
-19 of 33 verified · 6 done, waiting for a test · 6 in progress · 2 open · 0 failed a test
+19 of 33 verified · 0 done, waiting for a test · 12 in progress · 2 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -104,25 +104,25 @@ Done when:
 
 Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
-## [x] R-011 Data acquisition
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-011 Data acquisition
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed 53 passed 1 skipped
+Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Evaluation of resumable/polite/size-capped acquisition pending (evaluate-phase1).
 
-## [x] R-012 Synthetic session generator
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-012 Synthetic session generator
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #4] deterministic, labelled stems, small default scale.
 
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed
+Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Determinism and labelling check pending (evaluate-phase1).
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,37 +132,37 @@ Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 0fc94cdd17bd: in progress, separation pipeline
+Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Needs free-licence song and quality numbers; evaluation pending.
 
-## [x] R-014 Stem loader
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-014 Stem loader
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #6] mixed formats and rates, clear error naming the bad file.
 
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed
+Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Loader error-naming check pending (evaluate-phase1).
 
-## [x] R-015 Instrument detection
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-015 Instrument detection
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #7] at least 85% correct on labelled test sessions.
 
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed
+Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Accuracy measurement >=85% pending (evaluate-phase1).
 
-## [x] R-016 Reference descriptors
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-016 Reference descriptors
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: done by nexus (build), report 9f0bf7757597: pytest passed
+Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Reproducibility check pending (evaluate-phase1).
 
 ## [✓] R-017 Per-track chains
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-r020e (build), report 7f484089d17c: Redesign not implemented - no file changed. Only diagnostic probes run; prescribed template found sign-inverted on this fixture (needs low_shelf positive to darken).
+Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Last measured centroid shift 32.5 Hz vs 100 Hz required; fix-r020f pending.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -292,15 +292,15 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [x] R-030 Cross-platform builds and releases
-*done · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: done by nexus (build), report 1839f8b34b25: Linux-only wheel evidence per close-eval doc; macOS/Windows not measured, no release claimed.
+Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Linux build only so far; macOS/Windows smoke not run.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -318,7 +318,7 @@ Done when:
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: Phase 4 restoration tier not yet started
+Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Restoration tier not yet evaluated in this wake.
 
 ## [~] R-033 Enhancement, generative tier (research)
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,7 +338,7 @@ Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: Phase 4 fidelity guard not yet started
+Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Fidelity guard not yet evaluated in this wake.
 
 ## [~] R-035 Optional cloud backend
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
