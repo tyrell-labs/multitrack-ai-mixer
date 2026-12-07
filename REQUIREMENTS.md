@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 0088ae54ef30, commit 3f57293: assigned fix-r020g tilt sweep with correct polarity; awaiting >=100Hz verification
+Latest evidence: in_progress by fix-r020g (build), report d717f4922437, commit f424a2c: Solver replaced with a deterministic tilt sweep in mixer/targeting.py; test still fails (dict has no attribute 'after', plus the refinement misses the target bracket between s=-0.5 and s=0). Shift >=100 Hz not verified.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
