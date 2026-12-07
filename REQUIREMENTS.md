@@ -300,7 +300,7 @@ Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: M
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 2a18582af23e: r030-fix3 assigned: workflow check + local wheel/venv smoke + platforms doc; awaiting result
+Latest evidence: in_progress by r030-close (build), report e6290a501ef4: Close-out subtask done: stamper tested on /tmp copy (PASS, ruby unavailable noted), garbled-text check clean (no fixes needed), docs/phase-1-platforms.md committed as 67fc9e6. R-030 overall remains in_progress: native macOS/Windows CI, Homebrew tap, and user release approval still outstanding per doc.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

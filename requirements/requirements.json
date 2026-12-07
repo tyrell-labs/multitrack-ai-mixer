@@ -4429,28 +4429,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T18:15:02+01:00",
-          "report_id": "2581dd3c12ca",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "phase1-eval2 assigned to check cross-platform build/checksum/formula evidence",
-          "commit": "296cc13",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-06T18:17:30+01:00",
-          "report_id": "f90863aef5a4",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "phase1-verify assigned to audit workflow + local wheel build; eval evidence says formula/matrix/pinning still missing",
-          "commit": "2deeba5",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T18:18:20+01:00",
           "report_id": "ff303198bbe4",
           "agent": "phase1-verify",
@@ -4647,10 +4625,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:57:23+01:00",
+          "report_id": "2dfec047912e",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Packaging files exist (package.yml, formula/mixer.rb, stamper); stamper untested and docs/phase-1-platforms.md missing; assigned r030-close.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T05:59:31+01:00",
+          "report_id": "e6290a501ef4",
+          "agent": "r030-close",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Close-out subtask done: stamper tested on /tmp copy (PASS, ruby unavailable noted), garbled-text check clean (no fixes needed), docs/phase-1-platforms.md committed as 67fc9e6. R-030 overall remains in_progress: native macOS/Windows CI, Homebrew tap, and user release approval still outstanding per doc.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:51:24+01:00"
+      "updated_at": "2026-12-07T05:59:31+01:00"
     },
     {
       "id": "R-031",
@@ -6873,5 +6873,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T05:53:07+01:00"
+  "updated_at": "2026-12-07T05:59:31+01:00"
 }
