@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:34:09+01:00",
-          "report_id": "f9e0bff26f13",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned retest-transport2 to run transport_check.py after fix-audio/fix-wave merge",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:36:24+01:00",
           "report_id": "7c003c56087c",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:49:48+01:00",
+          "report_id": "248e7239db04",
+          "agent": "r042-eval-2",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Waveform clause FAIL: committed check4 shows DOM tracks=1 inkPixels 9120 track-1 only; tracks 2-3 waveforms never asserted; index.html/waveform.js only handle track 1. Other 4 clauses PASS on committed evidence. Missing evidence named in verdict lines 42-46.",
+          "commit": "631a1a4",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:43:51+01:00"
+      "updated_at": "2026-12-07T21:49:48+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T21:43:51+01:00"
+  "updated_at": "2026-12-07T21:49:48+01:00"
 }
