@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T22:59:36+01:00",
-          "report_id": "28fc5e6f6a74",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "menu.js stereo renderMix/encodeWav + master normalize already landed; final browser probe of every control assigned (r028-probe-fix) with evidence to docs/ui-evidence/r028-final.txt; will audit against mockup checklist and re-verify R-042/R-043 selectors after probe.",
-          "commit": "9a8f850",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T23:01:19+01:00",
           "report_id": "b4db48f4bac5",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:59:35+01:00",
+          "report_id": "7f077f9faa6b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Tester verification waits on rerun screenshots/checklists",
+          "commit": "ae23011",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:55:38+01:00"
+      "updated_at": "2026-12-07T23:59:35+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:39:43+01:00",
-          "report_id": "b0fa01caf928",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI patch (3 files +22/-10, py_compile + YAML parse PASS) pushed as 748c1a8; new runs 47892484434/47892484332 queued.",
-          "commit": "64cb6d4",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T19:42:38+01:00",
           "report_id": "e1426e31d33c",
@@ -4880,10 +4869,21 @@
           "commit": "4d81529",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:59:35+01:00",
+          "report_id": "7f077f9faa6b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CI queued per docs/ci-status.md; green evidence still older run",
+          "commit": "ae23011",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:59:15+01:00"
+      "updated_at": "2026-12-07T23:59:35+01:00"
     },
     {
       "id": "R-031",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:38:36+01:00",
-          "report_id": "b61d24e716de",
-          "agent": "r042-harness-micro",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Micro-task 2 of 2: transport_check.py fixes for check3 (solo track 1, 1 s settles, per-sample logging) and check4 (style.left percent, 1 s+ apart, 0-100 range check), buffers 8 s to 30 s. py_compile passes. Runtime not verified; integration run pending.",
-          "commit": "3a54f83",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:39:02+01:00",
           "report_id": "fc952198c20a",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:59:35+01:00",
+          "report_id": "7f077f9faa6b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Play/solo/A-B checks in rerun tasks",
+          "commit": "ae23011",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:55:38+01:00"
+      "updated_at": "2026-12-07T23:59:35+01:00"
     },
     {
       "id": "R-043",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:42:38+01:00",
-          "report_id": "e1426e31d33c",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "same CI runs as R-030 evidence",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:02:10+01:00",
           "report_id": "a015e8d945b3",
           "agent": "nexus",
@@ -7848,10 +7837,21 @@
           "commit": "4d81529",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:59:35+01:00",
+          "report_id": "7f077f9faa6b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "macos-app queued on 0cc52c5; no new macos zip yet",
+          "commit": "ae23011",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:59:15+01:00"
+      "updated_at": "2026-12-07T23:59:35+01:00"
     },
     {
       "id": "R-045",
@@ -8108,7 +8108,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T22:13:06+01:00",
-          "report_id": "d53bcfa97fcc",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not advanced this wake.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T22:28:12+01:00",
           "report_id": "8835cbcc6ead",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:59:35+01:00",
+          "report_id": "7f077f9faa6b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Split Playwright rerun into load+play and controls micro-tasks; evidence pending agent results",
+          "commit": "ae23011",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:55:38+01:00"
+      "updated_at": "2026-12-07T23:59:35+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:59:15+01:00"
+  "updated_at": "2026-12-07T23:59:35+01:00"
 }
