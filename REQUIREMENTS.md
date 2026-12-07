@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
+31 of 38 verified · 4 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [~] R-042 Playback and transport
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-042 Playback and transport
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 8a454ebf92e2: Play/meters/solo/A-B engine PASS in reruns; slider→session level path needs fix + retest
+Latest evidence: done by build-slider-fix (build), report 407bc5c4f739: A/B click handlers now call syncSessionAB after AudioEngine.setAB: uses existing Session.setAB(state, ab) and sets __session.master.ab (created if missing) in try/catch; engine behaviour untouched.
 
-## [~] R-043 Open, save, reopen, export
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-043 Open, save, reopen, export
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 8a454ebf92e2: Export download PASS (176,444 bytes); undo revert PASS via real id; save/reopen path unchanged
+Latest evidence: done by build-slider-fix (build), report 407bc5c4f739: menu.js runAction 'exportMix' writes 'Exported mix.wav' to #toast via guarded _toast() only on successful export; runAction added to module.exports so the handler is reachable. No browser run per brief test scale — needs next-agent browser re-test.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -470,8 +470,8 @@ Done when:
 
 Latest evidence: done by nexus (build), report 8b5b9d2257c4: Builder closed both gaps: UTF-8 manifest verify (3/3 sha256 recomputed, licence_text/URL/id/reviewer evidence present) and release/listening-pack/ with measured before/after wavs (docs/real-music/verification2.md). Independent verify next.
 
-## [~] R-046 Usability acceptance by a stranger
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-046 Usability acceptance by a stranger
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Before any release is called ready, a separate agent with no knowledge of the code tries the app from the README only, with a headless browser, like a first-time user, and records screenshots at each step: open stems, press play, solo a track, change a level, save, reopen, export. Anything confusing, missing or broken becomes a new requirement. Releases state truthfully what is not there yet.
 
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 8a454ebf92e2: Load+play rerun all PASS (dac2f82); controls rerun found slider id-0 bug + A/B session sync + export toast gaps (30ccf7a); build-slider-fix assigned
+Latest evidence: done by build-slider-fix (build), report 407bc5c4f739: Slider handlers in mixer/ui/audio.js now pass the real session track id (_track1Id) plus window.__session as store (old literal-0 call silently threw); engine calls unchanged. grep confirms no Session.setTrackLevel(0/setTrackPan(0 remains; node --check + Node logic test pass.
 
