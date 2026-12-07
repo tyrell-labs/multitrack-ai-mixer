@@ -5694,7 +5694,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -5703,17 +5703,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T01:54:45+01:00",
-          "report_id": "4975d0b5a72f",
-          "agent": "fix-r040g",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Per-stem-baseline detection not yet implemented; need calibrated constants and full test run",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T01:56:15+01:00",
           "report_id": "1b6181c348da",
@@ -5922,10 +5911,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T03:53:50+01:00",
+          "report_id": "413724fd3556",
+          "agent": "eval-r040",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "pytest tests/test_processed.py: 1 passed in 9.08s (13.42s first run), test asserts pooled TP>=80% and FP<=15% on 5s@22050Hz seeds 42,7,1,2,3 (30 dry+90 processed). Per-seed partial counts captured (see summary); exact pooled totals truncated/not available, not estimated. eval_r040.py search script completed exit 0 on retry (<110s, exact time not captured).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T03:48:03+01:00"
+      "updated_at": "2026-12-07T03:53:50+01:00"
     },
     {
       "id": "R-041",
@@ -6081,5 +6081,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T03:53:31+01:00"
+  "updated_at": "2026-12-07T03:53:50+01:00"
 }

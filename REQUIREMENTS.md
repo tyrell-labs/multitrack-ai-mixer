@@ -1,6 +1,6 @@
 # Requirements
 
-18 of 33 verified · 6 done, waiting for a test · 7 in progress · 2 open · 0 failed a test
+19 of 33 verified · 6 done, waiting for a test · 6 in progress · 2 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -390,15 +390,15 @@ Done when:
 
 Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c60a3fc: pytest: 2 passed in 0.17s (tests/test_roughmix.py + tests/test_consistency.py). Plain: python3 tests/test_roughmix.py PASS. Gain errors [0.0,0.0,0.0] dB vs tol 1.5 (gains -3/+2/0 recovered exactly); pan errors [0.0,0.0,0.0] vs tol 0.10 (pans -0.5/+0.3/0.0); RMS blend(w=1.0) vs rough 0.000000 vs unity-sum 0.191707; halfway blend max abs diff 0.0 (tol 1e-9).
 
-## [~] R-040 Detect pre-processed tracks
-*in_progress · should · phase 3 · version 1 · from mockup 2e2d00f78154*
+## [✓] R-040 Detect pre-processed tracks
+*verified · should · phase 3 · version 1 · from mockup 2e2d00f78154*
 
 [spec #32] Flag tracks that already carry delay, reverb or distortion and suggest a higher respect.
 
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 3bf186577cf8: FFT reverb fix landed; threshold check (TP>=80%, FP<=15%) not yet completed. Evaluation assigned as eval-r040.
+Latest evidence: verified by eval-r040 (evaluate), report 413724fd3556: pytest tests/test_processed.py: 1 passed in 9.08s (13.42s first run), test asserts pooled TP>=80% and FP<=15% on 5s@22050Hz seeds 42,7,1,2,3 (30 dry+90 processed). Per-seed partial counts captured (see summary); exact pooled totals truncated/not available, not estimated. eval_r040.py search script completed exit 0 on retry (<110s, exact time not captured).
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
