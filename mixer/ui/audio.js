@@ -1,0 +1,133 @@
+"use strict";
+/* mixer/ui/audio.js — Web Audio playback bound to index.html ids:
+   btn-play, btn-pause, btn-stop, ab-a, ab-b, track-1-level, track-1-pan,
+   track-1-mute, track-1-solo, track-1-meter, master-meter, time-display.
+   Page Track 1 is engine track 0. No deps, no imports. */
+const AudioEngine = {
+  ctx: null, master: null, analyser: null, tracks: {},
+  sources: [], isPlaying: false, _pos: 0, _startCtx: 0, _raf: 0, _ab: "A",
+  ensureCtx() {
+    if (this.ctx) return this.ctx;
+    const AC = typeof AudioContext !== "undefined" ? AudioContext
+      : typeof webkitAudioContext !== "undefined" ? webkitAudioContext : null;
+    if (!AC) return null;
+    this.ctx = new AC();
+    this.master = this.ctx.createGain();
+    this.analyser = this.ctx.createAnalyser(); this.analyser.fftSize = 512;
+    this.master.connect(this.analyser); this.analyser.connect(this.ctx.destination);
+    return this.ctx;
+  },
+  _track(i) {
+    return this.tracks[i] || (this.tracks[i] = { buffer: null, gain: null, pan: null,
+      analyser: null, levelDb: -6, panVal: 0, mute: false, solo: false, ab: "A", source: null });
+  },
+  _ensureChain(i) {
+    const t = this._track(i);
+    if (this.ctx && !t.gain) {
+      t.gain = this.ctx.createGain();
+      t.pan = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : this.ctx.createGain();
+      t.analyser = this.ctx.createAnalyser(); t.analyser.fftSize = 256;
+      t.gain.connect(t.pan); t.pan.connect(t.analyser); t.analyser.connect(this.master);
+    }
+    if (t.gain) t.gain.gain.value = this._gainValue(t);
+    if (t.pan && this.ctx.createStereoPanner) t.pan.pan.value = t.panVal;
+    return t;
+  },
+  _gainValue(t) {
+    if (t.ab === "B" || this.audible().indexOf(t) === -1) return 0; // B: stub, no B buffer yet
+    return Math.pow(10, Math.max(-60, Math.min(6, t.levelDb)) / 20);
+  },
+  _apply(i) { return this._ensureChain(i); },
+  setTrackBuffer(i, buffer) { this._track(i).buffer = buffer || null; if (this.ctx) this._apply(i); },
+  setLevel(t, db) { this._track(t).levelDb = Number(db) || 0; this._apply(t); },
+  setPan(t, v) { this._track(t).panVal = Math.max(-1, Math.min(1, Number(v) || 0)); this._apply(t); },
+  setMute(t, b) { this._track(t).mute = !!b; this._apply(t); },
+  setSolo(t, b) { this._track(t).solo = !!b; this._apply(t); },
+  setAB(which) {
+    this._ab = which === "B" ? "B" : "A";
+    Object.keys(this.tracks).forEach(k => { this.tracks[k].ab = this._ab; this._apply(Number(k)); });
+  },
+  audible() { // solo overrides mute: any solo -> only solo tracks heard
+    const list = Object.keys(this.tracks).map(Number).sort((a, b) => a - b).map(k => this.tracks[k]);
+    const anySolo = list.some(t => t.solo);
+    return list.filter(t => (anySolo ? t.solo : !t.mute));
+  },
+  position() {
+    return this.ctx && this.isPlaying ? this._pos + (this.ctx.currentTime - this._startCtx) : this._pos;
+  },
+  _startSources() {
+    Object.keys(this.tracks).forEach(k => {
+      const t = this.tracks[k]; if (!t.buffer) return;
+      this._ensureChain(Number(k));
+      let src; try { src = this.ctx.createBufferSource(); } catch (e) { return; }
+      src.buffer = t.buffer; src.connect(t.gain);
+      src.start(0, Math.max(0, Math.min(this._pos, t.buffer.duration - 0.001)));
+      t.source = src; this.sources.push(src);
+    });
+  },
+  _stopSources() {
+    this.sources.forEach(s => { try { s.stop(); } catch (e) {} });
+    this.sources = []; Object.values(this.tracks).forEach(t => { t.source = null; });
+  },
+  play() {
+    if (this.isPlaying || !this.ensureCtx()) return;
+    const done = () => {
+      if (this.isPlaying) return;
+      this._startCtx = this.ctx.currentTime; this._startSources();
+      this.isPlaying = true; this._loop();
+    };
+    const r = this.ctx.resume ? this.ctx.resume() : null;
+    if (r && r.then) r.then(done, done); else done();
+  },
+  pause() {
+    if (!this.isPlaying) return;
+    this._pos = this.position(); this._stopSources(); this.isPlaying = false;
+    if (this.ctx && this.ctx.suspend) this.ctx.suspend();
+    cancelAnimationFrame(this._raf); this._updateUI();
+  },
+  stop() {
+    this._stopSources(); this.isPlaying = false; this._pos = 0;
+    if (this.ctx && this.ctx.suspend) this.ctx.suspend();
+    cancelAnimationFrame(this._raf); this._updateUI();
+  },
+  _rms(a) {
+    if (!a || !a.getFloatTimeDomainData) return 0;
+    const buf = new Float32Array(a.fftSize || 512); a.getFloatTimeDomainData(buf);
+    let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+    return Math.sqrt(sum / (buf.length || 1));
+  },
+  _setMeter(id, rms) {
+    if (typeof document === "undefined") return;
+    const el = document.getElementById(id), fill = el && el.firstElementChild;
+    if (fill) fill.style.width = Math.round(Math.min(1, rms * 2) * 100) + "%";
+  },
+  _updateUI() {
+    if (typeof document === "undefined") return;
+    const td = document.getElementById("time-display");
+    if (td) {
+      const s = Math.floor(this.position());
+      td.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }
+    this._setMeter("track-1-meter", this._rms(this.tracks[0] && this.tracks[0].analyser));
+    this._setMeter("master-meter", this._rms(this.analyser));
+  },
+  _loop() {
+    if (!this.isPlaying) return;
+    this._updateUI(); this._raf = requestAnimationFrame(() => this._loop());
+  },
+};
+if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", () => {
+  const $ = id => document.getElementById(id);
+  const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+  on("btn-play", "click", () => AudioEngine.play());
+  on("btn-pause", "click", () => AudioEngine.pause());
+  on("btn-stop", "click", () => AudioEngine.stop());
+  on("ab-a", "click", () => AudioEngine.setAB("A"));
+  on("ab-b", "click", () => AudioEngine.setAB("B"));
+  on("track-1-level", "input", e => AudioEngine.setLevel(0, (Number(e.target.value) - 100) / 5));
+  on("track-1-pan", "input", e => AudioEngine.setPan(0, Number(e.target.value) / 100));
+  on("track-1-mute", "click", () => { const t = AudioEngine._track(0); AudioEngine.setMute(0, !t.mute); });
+  on("track-1-solo", "click", () => { const t = AudioEngine._track(0); AudioEngine.setSolo(0, !t.solo); });
+  AudioEngine._updateUI();
+});
+if (typeof module !== "undefined" && module.exports) module.exports = { AudioEngine };
