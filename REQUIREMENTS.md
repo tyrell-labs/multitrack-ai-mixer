@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 8ef8a5c03acc, commit 3bdfb4f: FAILED: prompt spectral_centroid does not move (3072.78→3072.78 Hz). Needs fix in mixer/targeting.py.
+Latest evidence: in_progress by nexus (build), report 7cb1cd93cf62, commit cb62cc3: Centroid stays 3072.78 Hz; fix-r020d assigned (targeting.py only). Not verified.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -390,7 +390,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 8ef8a5c03acc, commit 3bdfb4f: FAILED: detector saturates on dry stems (~0.89). Needs rewrite in mixer/processed.py.
+Latest evidence: in_progress by fix-r040d (build), report f1c85970955b, commit 3b6bec1: Step 1-3 done: crest factor separates compression and reverb from dry. Need to rewrite scoring functions in mixer/processed.py to use these features and retest.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
