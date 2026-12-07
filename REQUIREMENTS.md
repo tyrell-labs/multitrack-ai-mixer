@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: Browser UI not retried (ELDON instruction); documented limitation stands
+Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: Not retried — ELDON instruction against repeating the failed browser-UI approach stands.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by r030-r044-final (evaluate), report cda09363d4be, commit 27d2322: FAIL: per-OS Linux/Windows run evidence missing (aggregate Package run 47796727423 only); no run on HEAD; wheel hash mismatch between release asset and CI build; release not confirmed published; SHA256SUMS.txt created locally.
+Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: Per-OS/per-clause evidence gaps documented; needs user actions and new green runs, not assigned this wake.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: Browser UI not retried (ELDON instruction); documented limitation stands
+Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: Not retried — same browser-UI restriction.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: Menu/keyboard clauses need the UI; CLI/state paths already proven
+Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: Not retried — same browser-UI restriction.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,10 +455,10 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by r030-r044-final (evaluate), report cda09363d4be, commit 27d2322: FAIL: no window/launch run or log excerpt for the .app (headless --help only, run 47796727593). Zip contains the .app and install_check passes (exit 0).
+Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: Same as R-030 — headless-only macOS smoke, no window launch evidence.
 
-## [x] R-045 Real music from the internet
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-045 Real music from the internet
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: done by licence-second (build), report e7fcf8cdb54b, commit 7a3982b: licence-second.md written with per-item file, licence_url, verbatim text, date_checked 2026-12-07, sha256_recomputed/matches, licence_family, agent_signoff, saw-first statement. All 3 accepted (cc-by, cc-by, cc0). sha256 values are manifest values claimed to match cached files; sha256sum not executed (no shell available) — flagged above.
+Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: manifest-agent-signoff assigned: agent_signoff in manifest_gate.py, manifest updated from licence-first.md, SHA-256 recomputed from files (licence-second hashes unverified).
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: 3 CLI bugs to fix and re-run the walkthrough (assigned)
+Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: cli-set-finish assigned to implement the mixer set persistence + plan gain_db fix and re-run the usability walkthrough.
 

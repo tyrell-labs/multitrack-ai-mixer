@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:04:48+01:00",
-          "report_id": "f2657a8a4850",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Inspection only; no new transport/UI evidence produced.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T10:06:44+01:00",
           "report_id": "eca95975320f",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:40:24+01:00",
+          "report_id": "29d1354ec6f1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not retried — ELDON instruction against repeating the failed browser-UI approach stands.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:27:58+01:00"
+      "updated_at": "2026-12-07T11:40:24+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:23:37+01:00",
-          "report_id": "e5e5995a0e63",
-          "agent": "nexus",
-          "role": "build",
-          "status": "done",
-          "note": "previously done; CI green-run links in evidence still need independent confirmation on next wake",
-          "commit": "51a8ed4",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T10:34:49+01:00",
           "report_id": "1a625fb7860f",
@@ -4880,10 +4869,21 @@
           "commit": "27d2322",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:40:24+01:00",
+          "report_id": "29d1354ec6f1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Per-OS/per-clause evidence gaps documented; needs user actions and new green runs, not assigned this wake.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:35:12+01:00"
+      "updated_at": "2026-12-07T11:40:24+01:00"
     },
     {
       "id": "R-031",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:04:48+01:00",
-          "report_id": "f2657a8a4850",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Inspection only; no Web Audio transport or signal-based playback test added.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:06:44+01:00",
           "report_id": "eca95975320f",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:40:24+01:00",
+          "report_id": "29d1354ec6f1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not retried — same browser-UI restriction.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:27:58+01:00"
+      "updated_at": "2026-12-07T11:40:24+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T09:45:41+01:00",
-          "report_id": "6fcbdc53939d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "ui-builder assigned: open/save/reopen/export/undo-redo scripted flow",
-          "commit": "17f3899",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T09:51:18+01:00",
           "report_id": "aa3e8d14e251",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:40:24+01:00",
+          "report_id": "29d1354ec6f1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not retried — same browser-UI restriction.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:27:58+01:00"
+      "updated_at": "2026-12-07T11:40:24+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:23:37+01:00",
-          "report_id": "e5e5995a0e63",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "macapp-r044 assigned: make_app.py + macos workflow + evidence doc, local structure test only, CI not yet run",
-          "commit": "51a8ed4",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:27:00+01:00",
           "report_id": "a4d50a9468ba",
@@ -7848,10 +7837,21 @@
           "commit": "27d2322",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:40:24+01:00",
+          "report_id": "29d1354ec6f1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same as R-030 — headless-only macOS smoke, no window launch evidence.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:35:12+01:00"
+      "updated_at": "2026-12-07T11:40:24+01:00"
     },
     {
       "id": "R-045",
@@ -7865,7 +7865,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:41:19+01:00",
-          "report_id": "69ae6a5e1cb1",
-          "agent": "verify-r045",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "Not verified. (b) PASS on the Clavier song (-14.0 LUFS, -2.07 dBTP). (a) unconfirmed because the manifest read failed (UnicodeDecodeError), only one checksum was verified. (c) NOT MET: wavs are in docs/real-music/listening-pack/, none in release/. (d) met by real-music-report.md. Fix: make manifest readable as UTF-8 and check evidence fields, copy before/after wavs into release/, rerun the check on all 3 songs.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:44:36+01:00",
           "report_id": "d05393c31687",
@@ -8093,10 +8082,21 @@
           "commit": "7a3982b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:40:24+01:00",
+          "report_id": "29d1354ec6f1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "manifest-agent-signoff assigned: agent_signoff in manifest_gate.py, manifest updated from licence-first.md, SHA-256 recomputed from files (licence-second hashes unverified).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:39:34+01:00"
+      "updated_at": "2026-12-07T11:40:24+01:00"
     },
     {
       "id": "R-046",
@@ -8303,10 +8303,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:40:24+01:00",
+          "report_id": "29d1354ec6f1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "cli-set-finish assigned to implement the mixer set persistence + plan gain_db fix and re-run the usability walkthrough.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:27:58+01:00"
+      "updated_at": "2026-12-07T11:40:24+01:00"
     }
   ],
   "inputs": [
@@ -8372,5 +8383,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:39:34+01:00"
+  "updated_at": "2026-12-07T11:40:24+01:00"
 }
