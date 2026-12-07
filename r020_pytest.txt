@@ -1,0 +1,140 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+cachedir: .pytest_cache
+rootdir: /work
+configfile: pyproject.toml
+collecting ... collected 2 items
+
+tests/test_targeting.py::test_spectral_centroid_targeting_increases FAILED [ 50%]
+tests/test_targeting.py::test_adjustment_to_chain_updates_maps_to_high_shelf PASSED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_spectral_centroid_targeting_increases __________________
+
+    def test_spectral_centroid_targeting_increases():
+        """A higher reference centroid should raise the mix centroid after targeting."""
+        tmp = Path(__file__).parent / "fixtures" / "targeting_tmp"
+        tmp.mkdir(parents=True, exist_ok=True)
+    
+        manifest = generate_session(SEED, tmp, sr=SR, duration=DURATION,
+                                    instruments=["drums", "bass", "keys"])
+        stems = [load_stem(tmp / s["filename"]) for s in manifest["stems"]]
+        sample_rate = stems[0].sample_rate
+    
+        current_chains = _default_chain(stems, sample_rate)
+    
+        # Before mix: all chains = engine defaults
+        before_mix = _render_mix(stems, current_chains, sample_rate)
+        before_desc = reference_descriptors(_stem_from_audio(before_mix, sample_rate))
+    
+        # Reference: brighter mix (high shelf boost on drums) -> higher centroid
+        ref_chain = dict(current_chains[0])
+        ref_chain["high_shelf_gain_db"] = +6.0
+        ref_audio, _ = apply_chain(stems[0].audio, sample_rate, ref_chain)
+        ref_desc = reference_descriptors(_stem_from_audio(ref_audio, sample_rate))
+    
+        target = TargetDescriptor(
+            loudness_lufs=before_desc["loudness_lufs"],
+            spectral_centroid_hz=ref_desc["spectral_centroid_hz"],
+            dynamic_range_db=before_desc["dynamic_range_db"],
+            stereo_width=before_desc["stereo_width"],
+        )
+    
+>       result = target_to_reference(stems, ref_audio, sample_rate, current_chains, max_steps=5)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_targeting.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+stems = [StemData(audio=array([[0.        ],
+       [0.01797485],
+       [0.03588867],
+       ...,
+       [0.        ],
+      ...ample_rate': 22050, 'original_channels': 1, 'target_sample_rate': 22050, 'sample_width_bytes': 2, 'resampled': False})]
+reference_audio = array([[0.00000000e+00],
+       [2.04217591e-02],
+       [4.86181345e-02],
+       ...,
+       [9.55165826e-10],
+       [9.64795503e-10],
+       [9.74146861e-10]], shape=(110250, 1))
+sample_rate = 22050
+initial_chains = [{'hpf_freq_hz': 40.0, 'low_shelf_freq_hz': 120.0, 'low_shelf_gain_db': 0.0, 'peak_freq_hz': 1000.0, ...}, {'hpf_freq_...1000.0, ...}, {'hpf_freq_hz': 60.0, 'low_shelf_freq_hz': 120.0, 'low_shelf_gain_db': 0.0, 'peak_freq_hz': 1000.0, ...}]
+max_steps = 5, verbose = True
+
+    def target_to_reference(
+        stems: List[object],           # StemData objects (audio, sample_rate, channels)
+        reference_audio: np.ndarray,  # mono or stereo float64 (N, C), same sr/ch
+        sample_rate: int,
+        initial_chains: List[Dict[str, Any]],
+        max_steps: int = 5,
+        verbose: bool = True,
+    ) -> TargetingResult:
+        """Steer a mix toward *reference_audio* by adjusting per-track chains.
+    
+        The algorithm:
+          1. Render the initial mix + compute current descriptors.
+          2. Compare to reference descriptors.
+          3. For each descriptor with a non-zero delta, adjust one track's chain
+             (the track with the lowest index that hasn't been adjusted yet this
+             step).
+          4. Re-render and repeat up to *max_steps* times.
+          5. Return before/after descriptors, steps taken, convergence flag,
+             and a list of every adjustment made.
+    
+        Parameters
+        ----------
+        stems : list of StemData
+            Input stems, one chain slot per stem.  Length must equal ``len(initial_chains)``.
+        reference_audio : np.ndarray
+            Target reference audio, same sample rate, mono or stereo.
+        sample_rate : int
+            Audio sample rate (e.g. 16000).
+        initial_chains : list of dict
+            Initial per-track chain parameter dictionaries.
+        max_steps : int
+            Maximum targeting iterations.
+        verbose : bool
+            Print progress.
+    
+        Returns
+        -------
+        TargetingResult
+        """
+        if len(stems) != len(initial_chains):
+            raise ValueError(
+                f"stems count ({len(stems)}) must match initial_chains count ({len(initial_chains)})"
+            )
+    
+        processed = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, initial_chains)]
+        mixed = np.zeros_like(processed[0][0], dtype=np.float64)
+        for p in processed:
+            mixed += p[0]
+        mixed = master_mix(mixed, sample_rate)  # normalise / shape the same as reference_descriptors expects
+>       before_dict = reference_descriptors(_stem_from_audio(mixed, sample_rate))
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+mixer/targeting.py:328: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+audio = (array([[ 0.        ],
+       [ 0.11557665],
+       [ 0.23789415],
+       ...,
+       [-0.08089532],
+       [-0.081621...fs': -14.33234606221623, 'achieved_true_peak_dbtp': -1.2027509127457034, 'target_lufs': -14.0, 'max_tp_db': -1.0, ...})
+sample_rate = 22050
+
+    def _stem_from_audio(audio, sample_rate: int) -> StemData:
+        """Wrap an in-memory mix (or pass through a StemData) so reference_descriptors() gets one argument."""
+        if isinstance(audio, StemData):
+            return audio
+>       audio = np.asarray(audio, dtype=np.float64)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (2,) + inhomogeneous part.
+
+mixer/targeting.py:36: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_targeting.py::test_spectral_centroid_targeting_increases - ...
+========================= 1 failed, 1 passed in 4.27s ==========================
