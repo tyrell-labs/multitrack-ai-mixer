@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: v2 still open; static report + docs/ui-limitation.md remain the shipped fallback. ELDON bar (4x failed Web Audio attempts) not repeated; no new UI work assigned this wake-up.
+Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: v2 mockup-matched interactive UI: not built. 4 prior attempts failed; documented limitation in docs/ui-limitation.md with cheap re-attempt recipe. No dead-button/browser verification exists.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by verify-release-evidence (evaluate), report 51673664447c: Evidence check only, not verified. No Actions run URL for any OS in the repo. Checksum sidecar exists only for local 0.1.0 in dist/. Formula url/sha256 are TO_BE_STAMPED placeholders (formula/mixer.rb L41-42). Publisher log claims releases exist but conflicts with docs/phase-1-platforms.md Section 5; unverified on GitHub.
+Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: Workflows define macos/linux/windows matrix + SHA-256 sidecar but have never run; no run URLs, formula/mixer.rb placeholders TO_BE_STAMPED_URL/SHA256 remain (docs/release-evidence-check.md).
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: Still open. ELDON bar on repeating the failed standalone-player/browser approach respected; no report.py/mixer/ui/ work assigned.
+Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: Playback/transport: no Web Audio graph, waveform, playhead, or signal-measured solo. Same blocker as R-028; not attempted this wake per ELDON bar.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by fix-r043-test (build), report d337b33521c0, commit 70ec3fd: CLI/state layer only: pytest tests/test_state_r043.py gives 7 passed at 2 s / 22050 Hz / 2 mono stems. Not verified as a whole: no EditManager redo (surrogate only), no GUI menu or shortcut coverage, mixer set persists nothing, not run at full size.
+Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: CLI/state layer only: 7 tests pass (open/save plan byte-identical re-render, 3 changes round-trip, export validates, undo). GUI menu/keyboard shortcuts/real redo not implemented; docs/state-evidence.md states scope honestly.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by verify-release-evidence (evaluate), report 51673664447c: Evidence check only, not verified. docs/macapp-evidence.md L65-71 states the macos-app workflow has not been run and has no run URL. Local Linux structure test is claimed in the doc and was not re-run.
+Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: tools/make_app.py + macos-app.yml exist; Linux structure test PASS with log in docs/macapp-evidence.md. macOS Actions run never executed: no run URL, no log excerpt, no *-macos*.zip artifact. No token blocker for unsigned build.
 
 ## [x] R-045 Real music from the internet
 *done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: CLI-only walkthrough + verdict.md + captures completed by usability-r046b (honest CLI-scope, no browser UI). Problems listed (set-live-mix gap DELTA explained; new requirement suggestions). Full R-046 (interactive UI stranger test) still open.
+Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: CLI-only stranger walkthrough done (docs/usability/verdict.md + captures) but it covers no browser interaction, so full acceptance criteria (screenshot per UI step, fix-and-rerun) are not met.
 

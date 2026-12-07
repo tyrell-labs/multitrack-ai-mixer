@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T06:32:28+01:00",
-          "report_id": "054dc963ab38",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "slider->number sync bug confirmed in code; fix assigned, pending re-verification",
-          "commit": "c832754",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T06:33:07+01:00",
           "report_id": "7950886d11c7",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "cb30b34",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:37:55+01:00",
+          "report_id": "c9f069c0cf43",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "v2 mockup-matched interactive UI: not built. 4 prior attempts failed; documented limitation in docs/ui-limitation.md with cheap re-attempt recipe. No dead-button/browser verification exists.",
+          "commit": "8f7e68f",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:34:49+01:00"
+      "updated_at": "2026-12-07T10:37:55+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T06:17:28+01:00",
-          "report_id": "bc070604b439",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Independent verification of honest docs/gaps assigned",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T06:20:59+01:00",
           "report_id": "12dc6f43f020",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:37:55+01:00",
+          "report_id": "c9f069c0cf43",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Workflows define macos/linux/windows matrix + SHA-256 sidecar but have never run; no run URLs, formula/mixer.rb placeholders TO_BE_STAMPED_URL/SHA256 remain (docs/release-evidence-check.md).",
+          "commit": "8f7e68f",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:36:00+01:00"
+      "updated_at": "2026-12-07T10:37:55+01:00"
     },
     {
       "id": "R-031",
@@ -7293,10 +7293,21 @@
           "commit": "cb30b34",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:37:55+01:00",
+          "report_id": "c9f069c0cf43",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Playback/transport: no Web Audio graph, waveform, playhead, or signal-measured solo. Same blocker as R-028; not attempted this wake per ELDON bar.",
+          "commit": "8f7e68f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:34:49+01:00"
+      "updated_at": "2026-12-07T10:37:55+01:00"
     },
     {
       "id": "R-043",
@@ -7405,10 +7416,21 @@
           "commit": "70ec3fd",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:37:55+01:00",
+          "report_id": "c9f069c0cf43",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CLI/state layer only: 7 tests pass (open/save plan byte-identical re-render, 3 changes round-trip, export validates, undo). GUI menu/keyboard shortcuts/real redo not implemented; docs/state-evidence.md states scope honestly.",
+          "commit": "8f7e68f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:35:25+01:00"
+      "updated_at": "2026-12-07T10:37:55+01:00"
     },
     {
       "id": "R-044",
@@ -7518,10 +7540,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:37:55+01:00",
+          "report_id": "c9f069c0cf43",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "tools/make_app.py + macos-app.yml exist; Linux structure test PASS with log in docs/macapp-evidence.md. macOS Actions run never executed: no run URL, no log excerpt, no *-macos*.zip artifact. No token blocker for unsigned build.",
+          "commit": "8f7e68f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:36:00+01:00"
+      "updated_at": "2026-12-07T10:37:55+01:00"
     },
     {
       "id": "R-045",
@@ -7819,10 +7852,21 @@
           "commit": "cb30b34",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:37:55+01:00",
+          "report_id": "c9f069c0cf43",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CLI-only stranger walkthrough done (docs/usability/verdict.md + captures) but it covers no browser interaction, so full acceptance criteria (screenshot per UI step, fix-and-rerun) are not met.",
+          "commit": "8f7e68f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:34:49+01:00"
+      "updated_at": "2026-12-07T10:37:55+01:00"
     }
   ],
   "inputs": [
@@ -7888,5 +7932,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T10:36:00+01:00"
+  "updated_at": "2026-12-07T10:37:55+01:00"
 }
