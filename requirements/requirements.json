@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T05:45:29+01:00",
-          "report_id": "d1199589d0f0",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "r030-fix2 assigned to fix package workflow, add formula stamping, and run local wheel/venv smoke; prior agent r030-crossplatform timed out with no file changes.",
-          "commit": "e9b912e",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T05:51:24+01:00",
           "report_id": "2a18582af23e",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:16:05+01:00",
+          "report_id": "db047ea8e558",
+          "agent": "real-music",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Licence gate still failing exit 1; LICENSES.md/ATTRIBUTION.md not regenerated; no manifest change without verifiable fetched evidence",
+          "commit": "7b63c3d",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:11:05+01:00"
+      "updated_at": "2026-12-07T10:16:05+01:00"
     },
     {
       "id": "R-031",
@@ -7477,10 +7477,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:16:05+01:00",
+          "report_id": "db047ea8e558",
+          "agent": "real-music",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Master re-measured PASS (-14.0 LUFS/-2.07 dBTP); Clavier licence still unconfirmed (Pixabay 403 on retry), gate exit 1, no replacement made",
+          "commit": "7b63c3d",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:11:05+01:00"
+      "updated_at": "2026-12-07T10:16:05+01:00"
     },
     {
       "id": "R-046",
@@ -7602,5 +7613,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T10:11:05+01:00"
+  "updated_at": "2026-12-07T10:16:05+01:00"
 }

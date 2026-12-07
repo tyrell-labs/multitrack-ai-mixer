@@ -55,3 +55,18 @@
 - Reversal: a human admits a candidate via the checklist in
   `research/r013-candidates.md` (candidate 2, "Stay The Course" by Kevin
   MacLeod, CC-BY-4.0), then separation is re-run on the real song.
+
+## 2026-12-07 — Wake-up 181 — UI transport STOPPED per ELDON, documented limitation
+- ELDON instruction: R-028/R-042 already failed in 4 build attempts (wake 179/180
+  ui-transport burned 42 steps, wrote no files), new ui-transport task NOT started.
+  Do NOT repeat the monolithic approach (edit 14k mixer/report.py to add full Web Audio
+  graph + Playwright signal tests in one task).
+- Decision: record R-028 v2 / R-042 as a documented limitation (docs/ui-limitation.md),
+  keep the verified static report + CLI as the shipped surface, and move effort to
+  other open requirements in this wake (R-045: replace the unverifiable Pixabay
+  Clavier item with a fetchable Wikimedia Commons item; R-046: log the UI gap as a
+  found problem). Requirements R-028/R-042 stay in_progress — NOT claimed verified.
+- Reversal: a future wake re-attempts transport ONLY as a standalone new file
+  (e.g. mixer/ui/player.html, not report.py), one control at a time, with a
+  pre-written tiny Playwright script first. No agent in this wake touches
+  mixer/report.py.

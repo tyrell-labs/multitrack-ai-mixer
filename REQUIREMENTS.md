@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report ae52d2c06939: Licence part via real-music task; build/checksum part still open
+Latest evidence: in_progress by real-music (build), report db047ea8e558, commit 7b63c3d: Licence gate still failing exit 1; LICENSES.md/ATTRIBUTION.md not regenerated; no manifest change without verifiable fetched evidence
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report ae52d2c06939: real-music assigned: retry/replace Pixabay evidence, regenerate licences if confirmed, remeasure gated master (wake 180)
+Latest evidence: in_progress by real-music (build), report db047ea8e558, commit 7b63c3d: Master re-measured PASS (-14.0 LUFS/-2.07 dBTP); Clavier licence still unconfirmed (Pixabay 403 on retry), gate exit 1, no replacement made
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
