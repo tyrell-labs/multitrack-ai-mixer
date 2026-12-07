@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: done by ui-micro-wave (build), report 8c48cdad4534, commit 139fd32: drawWaveform/attachWaveform waveform+playhead implemented and Node-tested with fake 4s buffer
+Latest evidence: done by ui-micro-meter (build), report 0da95af6ec46, commit 73e037b: rmsFromAnalyser/peakHold/updateMeters set track/master/L/R fills; verified rms=0.5 and width formulas in Node + fake DOM.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: done by ui-micro-wave (build), report 8c48cdad4534, commit 139fd32: Standalone <=150-line file with Node guard, no DOM at load
+Latest evidence: done by ui-micro-meter (build), report 0da95af6ec46, commit 73e037b: startMeterLoop/stopMeterLoop guarded by document; Node export, no DOM at load in Node.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

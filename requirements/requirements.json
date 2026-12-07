@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T11:01:24+01:00",
-          "report_id": "4042a8c231e2",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Per ELDON: no repeat of 4 failed monolithic UI builds; docs/ui-limitation.md accepted as documented limitation; work moved elsewhere.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T11:18:07+01:00",
           "report_id": "c31e8266345a",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "139fd32",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:42:14+01:00",
+          "report_id": "0da95af6ec46",
+          "agent": "ui-micro-meter",
+          "role": "build",
+          "status": "done",
+          "note": "rmsFromAnalyser/peakHold/updateMeters set track/master/L/R fills; verified rms=0.5 and width formulas in Node + fake DOM.",
+          "commit": "73e037b",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:41:52+01:00"
+      "updated_at": "2026-12-07T19:42:14+01:00"
     },
     {
       "id": "R-029",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T11:01:24+01:00",
-          "report_id": "4042a8c231e2",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same as R-028: documented limitation accepted, no further UI build attempts this wake-up.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T11:18:07+01:00",
           "report_id": "c31e8266345a",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": "139fd32",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:42:14+01:00",
+          "report_id": "0da95af6ec46",
+          "agent": "ui-micro-meter",
+          "role": "build",
+          "status": "done",
+          "note": "startMeterLoop/stopMeterLoop guarded by document; Node export, no DOM at load in Node.",
+          "commit": "73e037b",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:41:52+01:00"
+      "updated_at": "2026-12-07T19:42:14+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T19:41:52+01:00"
+  "updated_at": "2026-12-07T19:42:14+01:00"
 }
