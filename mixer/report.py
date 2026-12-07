@@ -86,16 +86,19 @@ function panLabel(v){v=parseFloat(v);
 function sync(row,slider,num,out,text){
   if(slider)slider.value=num.value;
   out.textContent=text;}
+function setNum(num,v){num.value=v;}
 document.querySelectorAll('input.level').forEach(function(el){
   el.addEventListener('input',function(){
     var row=el.closest('tr[data-track]');
-    sync(row,el,row.querySelector('.level-num'),
-         row.querySelector('.level-val'),fmtDb(el.value));});});
+    var out=row.querySelector('.level-val');
+    setNum(row.querySelector('.level-num'), parseFloat(el.value).toFixed(1));
+    out.textContent=fmtDb(el.value);});});
 document.querySelectorAll('input.pan').forEach(function(el){
   el.addEventListener('input',function(){
     var row=el.closest('tr[data-track]');
-    sync(row,el,row.querySelector('.pan-num'),
-         row.querySelector('.pan-val'),panLabel(el.value));});});
+    var out=row.querySelector('.pan-val');
+    setNum(row.querySelector('.pan-num'), parseFloat(el.value).toFixed(2));
+    out.textContent=panLabel(el.value);});});
 document.querySelectorAll('input.level-num').forEach(function(el){
   el.addEventListener('input',function(){
     var row=el.closest('tr[data-track]');

@@ -151,3 +151,28 @@ def test_serve_serves_same_html(plan_and_file):
             proc.wait(timeout=5)
         except subprocess.TimeoutExpired:
             proc.kill()
+
+
+def test_slider_syncs_number_inputs(plan_and_file):
+    plan, plan_file, tmp_path = plan_and_file
+    out = tmp_path / "mix-report-sync.html"
+    r = subprocess.run(SYS + ["report", "--plan", plan_file, "--out", str(out)],
+                       capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0, r.stderr
+    html = out.read_text(encoding="utf-8")
+    # helper and exact setNum calls for slider -> number sync
+    assert "function setNum(num,v){num.value=v;}" in html
+    assert "setNum(row.querySelector('.level-num'), parseFloat(el.value).toFixed(1))" in html
+    assert "setNum(row.querySelector('.pan-num'), parseFloat(el.value).toFixed(2))" in html
+    assert "out.textContent=fmtDb(el.value)" in html
+    assert "out.textContent=panLabel(el.value)" in html
+    # slider listeners must not call sync() (which would overwrite slider from num)
+    lvl_start = html.index("document.querySelectorAll('input.level')")
+    pan_start = html.index("document.querySelectorAll('input.pan')")
+    lvl_num_start = html.index("document.querySelectorAll('input.level-num')")
+    pan_num_start = html.index("document.querySelectorAll('input.pan-num')")
+    assert "sync(" not in html[lvl_start:pan_start]
+    assert "sync(" not in html[pan_start:lvl_num_start]
+    # number -> slider direction still uses sync()
+    assert "sync(" in html[lvl_num_start:pan_num_start]
+    assert "sync(" in html[pan_num_start:]
