@@ -1,6 +1,6 @@
 # Requirements
 
-24 of 33 verified · 0 done, waiting for a test · 5 in progress · 2 open · 2 failed a test
+24 of 33 verified · 1 done, waiting for a test · 4 in progress · 2 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -194,15 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [~] R-020 Reference and prompt targeting
-*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-020 Reference and prompt targeting
+*done · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-r020h (build), report 3c8be78a2e60: Diagnosis complete: AttributeError 'dict' has no attribute 'after' from _to_result_dict returning dict instead of TargetingResult. Fix not yet applied/tested due to time cut; centroid shift not verified.
+Latest evidence: done by fix-r020i (build), report b4d4722be998, commit 7e8149c: target_to_reference/target_to_prompt now return TargetingResult with working .before/.after/.steps/.converged/.adjustments plus legacy dict-style access; tests/test_targeting.py 2 passed including >=100Hz centroid shift test. Full regression suite not run (time).
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -318,7 +318,7 @@ Done when:
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: in_progress by phase4-restore (build), report 9dd000e3f247, commit 627476a: enhance.py built; test fails on drums both-metric gate (5/6 stems)
+Latest evidence: in_progress by phase4-restore2 (build), report 13321789fcb0: Diagnosis only: both-metric passes 1/6 (bvox), 5/6 fail SNR; drums distance marginal. No fix landed, test still FAILS.
 
 ## [~] R-033 Enhancement, generative tier (research)
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -328,7 +328,7 @@ Latest evidence: in_progress by phase4-restore (build), report 9dd000e3f247, com
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by phase4-restore (build), report 9dd000e3f247, commit 627476a: docs/phase4.md not yet written
+Latest evidence: in_progress by phase4-restore2 (build), report 13321789fcb0: Research notes NOT written - docs/phase4.md missing, no verdict.
 
 ## [~] R-034 Fidelity guard
 *in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,7 +338,7 @@ Latest evidence: in_progress by phase4-restore (build), report 9dd000e3f247, com
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by phase4-restore (build), report 9dd000e3f247, commit 627476a: guard.py built; test failing
+Latest evidence: in_progress by phase4-restore2 (build), report 13321789fcb0: Diagnosis only: drums pitch -125c fails, others pass; new-note frames 2-27 on some stems need threshold check. No fix landed.
 
 ## [~] R-035 Optional cloud backend
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -348,7 +348,7 @@ Latest evidence: in_progress by phase4-restore (build), report 9dd000e3f247, com
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by phase4-restore (build), report 9dd000e3f247, commit 627476a: docs/phase4.md not yet written
+Latest evidence: in_progress by phase4-restore2 (build), report 13321789fcb0: Research notes NOT written - docs/phase4.md missing, no verdict.
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
