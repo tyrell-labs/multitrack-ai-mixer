@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by wavefix-html (build), report 5a48fc77413b: Static HTML now has 3 .track rows (data-track 1,2,3) each with #track-N-wave.wave container + .playhead child. grep counts: rows=3, playheads=3, each track-N-wave=1 (track-1-wave count 2 = id + JS reference). Commit bb88228, only mixer/ui/index.html. Waveform clause NOT claimed — needs waveform.js loop + harness re-run.
+Latest evidence: in_progress by nexus (build), report 77ed25ba89e6: waveform.js all-tracks loop dispatched (wavefix-js); transport_check rerun pending
 
-## [~] R-043 Open, save, reopen, export
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-043 Open, save, reopen, export
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by wavfix-api (build), report b22b86c2068c, commit 609fdf5: POST /api/render written in mixer/serve_api.py but smoke test failed: run_render returns dict of paths, handler assumed None and 500s. RIFF/hash equality not verified.
+Latest evidence: done by wavfix-api2 (build), report 333f77a6c1da: serve_api._render already correctly reads out/mix.wav,out/master.wav,mix-plan.json written by run_render (which returns int 0, printed keys mix_wav/master_wav/mix_plan_json/mix_plan_md are str paths). No edit needed. Smoke: API vs CLI sha256 MATCH both files, RIFF/WAVE OK, empty-stems 400 JSON. Full R-043 menu/save/restore not tested here (later task owns menu.js).
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

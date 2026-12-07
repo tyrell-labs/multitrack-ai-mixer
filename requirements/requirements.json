@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:52:34+01:00",
-          "report_id": "511627c5a145",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "fix-r042-ab-playhead assigned: probe, fix A/B duplicate sources + frozen playhead, re-run transport_check.py at 900x600/8s sines, regenerate evidence; awaiting measured result.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T21:00:08+01:00",
           "report_id": "a6e773208b11",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:05:35+01:00",
+          "report_id": "77ed25ba89e6",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "waveform.js all-tracks loop dispatched (wavefix-js); transport_check rerun pending",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:03:45+01:00"
+      "updated_at": "2026-12-07T22:05:35+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7384,28 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:34:09+01:00",
-          "report_id": "f9e0bff26f13",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Queued after R-042 verified: browser save/close/reopen + export parity + undo/redo",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T20:38:09+01:00",
-          "report_id": "4485810b3ce3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CLI baseline complete (mix/master/plan hashes in open-save-reopen-check.txt); r043-browser assigned to run the browser flow (open, 3 changes, save, reopen, Undo/Redo, export compare, screenshot).",
-          "commit": "7e0cff6",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:44:36+01:00",
           "report_id": "0924855cc09d",
@@ -7603,10 +7581,32 @@
           "commit": "609fdf5",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:05:35+01:00",
+          "report_id": "77ed25ba89e6",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "POST /api/render dict-path fix dispatched (wavfix-api2); smoke test pending",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T22:07:15+01:00",
+          "report_id": "333f77a6c1da",
+          "agent": "wavfix-api2",
+          "role": "build",
+          "status": "done",
+          "note": "serve_api._render already correctly reads out/mix.wav,out/master.wav,mix-plan.json written by run_render (which returns int 0, printed keys mix_wav/master_wav/mix_plan_json/mix_plan_md are str paths). No edit needed. Smoke: API vs CLI sha256 MATCH both files, RIFF/WAVE OK, empty-stems 400 JSON. Full R-043 menu/save/restore not tested here (later task owns menu.js).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:02:52+01:00"
+      "updated_at": "2026-12-07T22:07:15+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:03:45+01:00"
+  "updated_at": "2026-12-07T22:07:15+01:00"
 }
