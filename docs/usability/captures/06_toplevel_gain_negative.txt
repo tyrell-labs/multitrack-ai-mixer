@@ -6,9 +6,9 @@ for t in p['tracks']:
 json.dump(p,open('edited-toplevel.json','w'),indent=2)
 PY
 python3 -m mixer run --stems stems --out out4 --sr 22050 --plan edited-toplevel.json && sha256sum out/mix.wav out4/mix.wav
-mix.wav sha256 673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b
-master.wav sha256 e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8
+mix.wav sha256 c83bd0158168a4ccf11ee9e0ff108fff91bd5f39750f835788f370bd94dfe004
+master.wav sha256 310c81abb1da2fd1ebcb90e7ca96f4aa604eabf008875cff95b698bb4de8fb67
 {"master_wav": "out4/master.wav", "mix_plan_json": "out4/mix-plan.json", "mix_plan_md": "out4/mix-plan.md", "mix_wav": "out4/mix.wav"}
 673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b  out/mix.wav
-673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b  out4/mix.wav
+c83bd0158168a4ccf11ee9e0ff108fff91bd5f39750f835788f370bd94dfe004  out4/mix.wav
 [exit 0]

@@ -8118,17 +8118,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:17:00+01:00",
-          "report_id": "fabaa969c50b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "UI gap logged as a found problem in the limitation doc.",
-          "commit": "df699f9",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:18:57+01:00",
           "report_id": "6df9f9dec28e",
           "agent": "doc-limit",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:57:01+01:00",
+          "report_id": "5a55bbb70026",
+          "agent": "cli-set-impl3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "set persistence and top-level gain_db applied; test_a audio check still fails due to compute_balance in engine.py (outside owned files)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:52:33+01:00"
+      "updated_at": "2026-12-07T11:57:01+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:52:56+01:00"
+  "updated_at": "2026-12-07T11:57:01+01:00"
 }

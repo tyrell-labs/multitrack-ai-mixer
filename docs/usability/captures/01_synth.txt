@@ -23,4 +23,5 @@ $ python3 -m mixer synth --seed 1 --out session --sr 22050 --duration 2 | head -
       "sample_rate": 22050
     },
     {
-      "chann[exit 0]
+      "channerror: [Errno 32] Broken pipe
+[exit 0]

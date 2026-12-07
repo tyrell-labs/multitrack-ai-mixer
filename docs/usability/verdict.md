@@ -46,3 +46,11 @@ Plan artefacts are saved to `docs/usability/captures/`: `mix-plan.before.json`, 
 - `docs/usability/walkthrough.sh`: script reproducing the steps from a clean temp directory (it prints the work dir in `00_workdir.txt`).
 - `docs/usability/render_captures.py`: renders captures to PNG with Playwright (Chromium, headless). It only screenshots existing static files. No clicks, no keys, no Web Audio.
 - `docs/usability/captures/`: all `.txt` captures, `.png` renderings, and plan/report copies.
+
+## CLI set persistence (R-046 / R-021 / R-023), measured by CLI-SET-IMPL3
+- `mixer set --track T --gain-db X [--plan|--file FILE]` now loads the plan, shifts `tracks[].chain.gain_db` and writes it back; prints `applied` on success; exits non-zero naming the missing file/plan.
+- `run_render` applies top-level `tracks[].gain_db` after `apply_chain` (not double-counted with chain gain).
+- `tests/test_cli_set_fix.py`: 2 passed, 3 failed. Failing: test_a (audio move of -3 dB drum edit is only about -0.2 dB because `compute_balance` in mixer/engine.py re-levels tracks, outside owned files), test_c NL rejection (parser, not in owned files), test_c undo (TypeError in mixer/edits.py, not in owned files).
+- Full suite: 130 passed, 4 failed (the 3 above plus tests/test_loader.py::test_missing_flac_mp3_decoder, unrelated to this change; not verified as pre-existing).
+- `docs/usability/walkthrough.sh`: exit 0.
+- Scale: unit tests use 2-3 s synthetic stems at 22050 Hz; no full-size run was performed.

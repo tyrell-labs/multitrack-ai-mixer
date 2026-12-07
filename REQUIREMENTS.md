@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 74e1fca13555: mixer/__main__.py set persistence + run_render tracks[].gain_db fix still unimplemented after 3 timed-out attempts; reassigned as cli-set-impl3 with edit-first instruction
+Latest evidence: in_progress by cli-set-impl3 (build), report 5a55bbb70026: set persistence and top-level gain_db applied; test_a audio check still fails due to compute_balance in engine.py (outside owned files)
 
