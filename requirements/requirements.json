@@ -7865,7 +7865,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:02:10+01:00",
-          "report_id": "a015e8d945b3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "real music licence/manifest pending",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:09:52+01:00",
           "report_id": "96ee673fbfa0",
@@ -8093,10 +8082,21 @@
           "commit": "5df1e81",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:23:59+01:00",
+          "report_id": "8706bb23ba12",
+          "agent": "verify-r045-rerun",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Clauses a-c PASS with measured numbers; clause d FAILS: failures documented but no derived requirement exists. Report committed as docs/verification/r045-verify-fix.md (b08fd6d).",
+          "commit": "b08fd6d",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:21:55+01:00"
+      "updated_at": "2026-12-08T00:23:59+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:21:55+01:00"
+  "updated_at": "2026-12-08T00:23:59+01:00"
 }
