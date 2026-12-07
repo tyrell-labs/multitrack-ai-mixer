@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T11:25:06+01:00",
-          "report_id": "56dbb38868c5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "v2 UI not built; browser approach failed 4x per ELDON, not retried; documented limitation remains",
-          "commit": "33ba8f3",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T11:27:58+01:00",
           "report_id": "0994b5e7a5ed",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "6eecdec",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:48:25+01:00",
+          "report_id": "a921c9d4495d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "llm.js + serve_api.py assigned; integration and browser test next",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:47:48+01:00"
+      "updated_at": "2026-12-07T19:48:25+01:00"
     },
     {
       "id": "R-029",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T11:21:04+01:00",
-          "report_id": "4153f241cd5d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same as R-028: no playback/transport verified; limitation documentation assigned, no browser build attempted this wake.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T11:22:45+01:00",
           "report_id": "166359f7ccd6",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:48:25+01:00",
+          "report_id": "a921c9d4495d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "meter.js landed; serve_api assigned for transport test",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:42:38+01:00"
+      "updated_at": "2026-12-07T19:48:25+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:01:24+01:00",
-          "report_id": "4042a8c231e2",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Session save/reopen + in-app export remain GUI-only gaps under the documented UI limitation.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:18:07+01:00",
           "report_id": "c31e8266345a",
@@ -7603,10 +7592,21 @@
           "commit": "6eecdec",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:48:25+01:00",
+          "report_id": "a921c9d4495d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "session.js + menu.js landed; serve_api assigned for open/save/reopen test",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:47:48+01:00"
+      "updated_at": "2026-12-07T19:48:25+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T19:47:48+01:00"
+  "updated_at": "2026-12-07T19:48:25+01:00"
 }

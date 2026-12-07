@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by ui-micro-session (build), report 16502ea60255, commit 6eecdec: Interface state object (tracks/levels/pans/master/A-B/fine-tune/ui) implemented and tested; same 4-line overage vs ≤150 cap
+Latest evidence: in_progress by nexus (build), report a921c9d4495d: llm.js + serve_api.py assigned; integration and browser test next
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report e1426e31d33c: meter.js landed (RMS meter loop); browser Play test still pending
+Latest evidence: in_progress by nexus (build), report a921c9d4495d: meter.js landed; serve_api assigned for transport test
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by ui-micro-session (build), report 16502ea60255, commit 6eecdec: Implemented and Node-tested (round-trip, invalid-JSON throws, undo/redo restore); blocker: 154 lines vs ≤150 cap (4 over), needs trim
+Latest evidence: in_progress by nexus (build), report a921c9d4495d: session.js + menu.js landed; serve_api assigned for open/save/reopen test
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
