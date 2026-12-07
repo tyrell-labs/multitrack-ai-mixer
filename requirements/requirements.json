@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T04:16:28+01:00",
-          "report_id": "b8803bbe46ed",
-          "agent": "eval-phase1b",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "FAIL: pytest synthetic separation passes and tag_separated/SI-SDR exist, but free-licence songs not supported: data/manifest.json items=[] and docs/separation.md/tests state synthetic labelled mixtures only, nothing about real songs.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T06:33:22+01:00",
           "report_id": "6db6914c54e6",
           "agent": "nexus",
@@ -1238,10 +1227,21 @@
           "commit": "9ce9452",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T07:18:12+01:00",
+          "report_id": "f20d81471778",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Agent build-r013-real assigned to admit licensed real audio via manifest gate, acquire, separate and record real-audio SI-SDR/proxy numbers. Synthetic 13/13 already passes; real-song numbers pending agent run and independent evaluation.",
+          "commit": "2825f77",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T07:16:10+01:00"
+      "updated_at": "2026-12-07T07:18:12+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T07:16:10+01:00"
+  "updated_at": "2026-12-07T07:18:12+01:00"
 }

@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report d023397ce937, commit 9ce9452: NOT verified: synthetic separation 13/13 at 2.0s@16kHz seeds 0-2, mean +3.89dB; real-song part gated by human licence review, data/manifest.json empty, no audio downloaded. Should-priority, non-blocking for release.
+Latest evidence: in_progress by nexus (build), report f20d81471778, commit 2825f77: Agent build-r013-real assigned to admit licensed real audio via manifest gate, acquire, separate and record real-audio SI-SDR/proxy numbers. Synthetic 13/13 already passes; real-song numbers pending agent run and independent evaluation.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
