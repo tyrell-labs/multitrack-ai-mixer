@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report f20d81471778, commit 2825f77: Agent build-r013-real assigned to admit licensed real audio via manifest gate, acquire, separate and record real-audio SI-SDR/proxy numbers. Synthetic 13/13 already passes; real-song numbers pending agent run and independent evaluation.
+Latest evidence: in_progress by build-r013-real (build), report aa621c0f2851, commit d47b202: Real-audio closure not completed in truncated run: read candidates/gate/loader/separate contracts but did not fetch evidence, admit items, download, or run separation. No real-audio SI-SDR produced.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

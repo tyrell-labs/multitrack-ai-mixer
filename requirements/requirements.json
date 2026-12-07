@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T06:33:22+01:00",
-          "report_id": "6db6914c54e6",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Still failed per earlier evaluation; not re-attempted this wake (should-priority). Remains open.",
-          "commit": "3da65ae",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T06:37:47+01:00",
           "report_id": "5654d32a836d",
           "agent": "nexus",
@@ -1238,10 +1227,21 @@
           "commit": "2825f77",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T07:22:38+01:00",
+          "report_id": "aa621c0f2851",
+          "agent": "build-r013-real",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Real-audio closure not completed in truncated run: read candidates/gate/loader/separate contracts but did not fetch evidence, admit items, download, or run separation. No real-audio SI-SDR produced.",
+          "commit": "d47b202",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T07:18:12+01:00"
+      "updated_at": "2026-12-07T07:22:38+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T07:18:12+01:00"
+  "updated_at": "2026-12-07T07:22:38+01:00"
 }
