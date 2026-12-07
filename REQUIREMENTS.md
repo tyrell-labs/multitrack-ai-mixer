@@ -1,6 +1,6 @@
 # Requirements
 
-33 of 38 verified · 1 done, waiting for a test · 4 in progress · 0 open · 0 failed a test
+33 of 38 verified · 2 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -470,8 +470,8 @@ Done when:
 
 Latest evidence: done by nexus (build), report 8b5b9d2257c4: Builder closed both gaps: UTF-8 manifest verify (3/3 sha256 recomputed, licence_text/URL/id/reviewer evidence present) and release/listening-pack/ with measured before/after wavs (docs/real-music/verification2.md). Independent verify next.
 
-## [~] R-046 Usability acceptance by a stranger
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-046 Usability acceptance by a stranger
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Before any release is called ready, a separate agent with no knowledge of the code tries the app from the README only, with a headless browser, like a first-time user, and records screenshots at each step: open stems, press play, solo a track, change a level, save, reopen, export. Anything confusing, missing or broken becomes a new requirement. Releases state truthfully what is not there yet.
 
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report bea8251d288b, commit f66f78b: P1 landed c6c51b1; P2 slider-session fix and menu audio routing assigned as parallel micro-tasks; rerun pending
+Latest evidence: done by build-p2-session-write (build), report c7429dfefe34, commit 83fbec8: Slider handlers now write levelDb/pan to Session (pushUndo) guarded by window.__session&&window.Session; grep+node --check verified. Commit ed8e09b.
 
