@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
+35 of 38 verified · 0 done, waiting for a test · 2 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -457,8 +457,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 3fac3befd612: Same CI task as R-030; macos-app run still queued, no new *-macos*.zip yet
 
-## [~] R-045 Real music from the internet
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-045 Real music from the internet
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 3fac3befd612: Assigned independent tester verification (verify-r045) against its 4 done-when clauses; result pending
+Latest evidence: failed by verify-r045 (evaluate), report ab5009245d96, commit aa4cd66: Per-clause: (1) PASS agent-sign, 3 items sha256 MATCH, gate exit 0, human sign-off absent. (2) FAIL shipped -11.61 LUFS/-2.06 dBTP vs -14±1/-1; gated -14.0/-2.07 passes. (3) release/listening-pack WAVs exist, real-music-listening README-only. (4) FAIL documented, no new requirement. Evidence docs/verification/r045-verify.md
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

@@ -7865,7 +7865,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T18:54:47+01:00",
-          "report_id": "856b9ee2710b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "No work this wake; remaining items still pending (full-length run, verbatim licence, failures-to-requirements).",
-          "commit": "785ae52",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T19:17:30+01:00",
           "report_id": "cc5e8997ed04",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:13:47+01:00",
+          "report_id": "ab5009245d96",
+          "agent": "verify-r045",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Per-clause: (1) PASS agent-sign, 3 items sha256 MATCH, gate exit 0, human sign-off absent. (2) FAIL shipped -11.61 LUFS/-2.06 dBTP vs -14±1/-1; gated -14.0/-2.07 passes. (3) release/listening-pack WAVs exist, real-music-listening README-only. (4) FAIL documented, no new requirement. Evidence docs/verification/r045-verify.md",
+          "commit": "aa4cd66",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:11:32+01:00"
+      "updated_at": "2026-12-08T00:13:47+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:11:32+01:00"
+  "updated_at": "2026-12-08T00:13:47+01:00"
 }
