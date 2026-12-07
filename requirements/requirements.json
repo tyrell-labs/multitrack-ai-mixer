@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T22:53:40+01:00",
-          "report_id": "c72769dfe603",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "HTML fix landed (uifix-html-249). Dispatched uifix-menu-250 (menu.js/session.js: stereo renderMix/encodeWav, -14 LUFS/-1 dBTP master, menu toggle, session lines, guarded buttons) and uifix-tracks-250 (reconcile/verify audio/waveform/meter/llm.js vs new HTML ids) in parallel with disjoint file ownership. Awaiting reports before browser verification and fresh mockup audit.",
-          "commit": "34ff57d",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T22:58:21+01:00",
           "report_id": "f4ca7e9eab10",
           "agent": "uifix-tracks-250",
@@ -4533,10 +4522,21 @@
           "commit": "f66f78b",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:55:02+01:00",
+          "report_id": "1d4a1f3cbaa1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Rerun evidence will supply side-by-side/browser checks; tester verification after rerun",
+          "commit": "2dce5c8",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:52:05+01:00"
+      "updated_at": "2026-12-07T23:55:02+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:33:06+01:00",
-          "report_id": "51818da2c84b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "ci-patch-save assigned to save the identified macOS/package workflow fixes (wheel glob, zip name, python path, venv fallback) with py_compile and YAML-parse checks; Actions re-run still needs a push.",
-          "commit": "59dcf31",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T19:38:39+01:00",
           "report_id": "6cb5da6fe46c",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:55:02+01:00",
+          "report_id": "1d4a1f3cbaa1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CI status check assigned; awaiting run links evidence",
+          "commit": "2dce5c8",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:25:52+01:00"
+      "updated_at": "2026-12-07T23:55:02+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:38:39+01:00",
-          "report_id": "6cb5da6fe46c",
-          "agent": "ci-patch-save",
-          "role": "build",
-          "status": "done",
-          "note": "macos-app.yml python3->python (5 steps), wheel glob via ls|head -n1, zip name consistent with ZIP_NAME; tools/make_app.py glob expansion + ZIP_NAME zip naming; YAML parses, py_compile exit 0, --help exit 0, workflow not run",
-          "commit": "7b1af00",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T19:39:43+01:00",
           "report_id": "b0fa01caf928",
           "agent": "nexus",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:55:02+01:00",
+          "report_id": "1d4a1f3cbaa1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CI status check assigned for macos-app build/launch evidence",
+          "commit": "2dce5c8",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:25:52+01:00"
+      "updated_at": "2026-12-07T23:55:02+01:00"
     },
     {
       "id": "R-045",
@@ -8108,7 +8108,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:38:07+01:00",
-          "report_id": "a834231f35b4",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Stranger usability screenshots+verdict after R-042/R-028/R-044.",
-          "commit": "98e59ad",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:43:51+01:00",
           "report_id": "851056dd66be",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:55:02+01:00",
+          "report_id": "1d4a1f3cbaa1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "P1+P2 fixes landed; rerun evidence agent assigned to verify in browser and write rerun.md",
+          "commit": "2dce5c8",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:53:57+01:00"
+      "updated_at": "2026-12-07T23:55:02+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:53:57+01:00"
+  "updated_at": "2026-12-07T23:55:02+01:00"
 }

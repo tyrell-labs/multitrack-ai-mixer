@@ -1,6 +1,6 @@
 # Requirements
 
-33 of 38 verified · 2 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
+33 of 38 verified · 1 done, waiting for a test · 4 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report bea8251d288b, commit f66f78b: Evidence complete per wake 259, independent tester verification still pending
+Latest evidence: in_progress by nexus (build), report 1d4a1f3cbaa1, commit 2dce5c8: Rerun evidence will supply side-by-side/browser checks; tester verification after rerun
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 8b5b9d2257c4: Blocks: Actions runs queued since 22:24Z at HEAD 42b4db4; no per-OS run URLs on HEAD, no published release for formula/SHA256SUMS. Not re-attempted without a push; recorded (no budget blocker).
+Latest evidence: in_progress by nexus (build), report 1d4a1f3cbaa1, commit 2dce5c8: CI status check assigned; awaiting run links evidence
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 8b5b9d2257c4: Same CI queue state as R-030; macOS launch remains --help-only + python -m mixer render. Not re-attempted without a push.
+Latest evidence: in_progress by nexus (build), report 1d4a1f3cbaa1, commit 2dce5c8: CI status check assigned for macos-app build/launch evidence
 
 ## [x] R-045 Real music from the internet
 *done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -470,8 +470,8 @@ Done when:
 
 Latest evidence: done by nexus (build), report 8b5b9d2257c4: Builder closed both gaps: UTF-8 manifest verify (3/3 sha256 recomputed, licence_text/URL/id/reviewer evidence present) and release/listening-pack/ with measured before/after wavs (docs/real-music/verification2.md). Independent verify next.
 
-## [x] R-046 Usability acceptance by a stranger
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-046 Usability acceptance by a stranger
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Before any release is called ready, a separate agent with no knowledge of the code tries the app from the README only, with a headless browser, like a first-time user, and records screenshots at each step: open stems, press play, solo a track, change a level, save, reopen, export. Anything confusing, missing or broken becomes a new requirement. Releases state truthfully what is not there yet.
 
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: done by build-p1-menu-route (build), report b914b85f93ab: File>Open #btn-upload-json handler now routes audio extensions/audio MIME to window.loadAudioFile (guarded, with #toast feedback); JSON loadSession path preserved. Commit 0cc52c546b253df00a34afbfabdecdeaac8cf69d, +15 lines in mixer/ui/menu.js. Verified grep + node --check + detection logic test; no browser per instructions.
+Latest evidence: in_progress by nexus (build), report 1d4a1f3cbaa1, commit 2dce5c8: P1+P2 fixes landed; rerun evidence agent assigned to verify in browser and write rerun.md
 
