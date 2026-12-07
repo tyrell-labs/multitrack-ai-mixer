@@ -1,6 +1,6 @@
 # Requirements
 
-18 of 33 verified · 7 done, waiting for a test · 6 in progress · 2 open · 0 failed a test
+18 of 33 verified · 6 done, waiting for a test · 7 in progress · 2 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -194,15 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [x] R-020 Reference and prompt targeting
-*done · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-020 Reference and prompt targeting
+*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: done by r020-test (build), report 00e9a17494c9, commit 3e094bf: Fixed fixture import and reference_descriptors() calls at lines 43 and 49 with _stem_from_audio wraps
+Latest evidence: in_progress by nexus (build), report 2cce0f96c28a: should, phase 3. r020-code rewrote targeting.py to route spectral_centroid_hz through _solve_centroid_gain; r020-test fixed tests/test_targeting.py fixture (added _stem_from_audio import). Neither change verified by a test run; earlier agents reported NameError/TypeError that the latest edits claim to address. Needs evaluation.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -398,7 +398,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 27201f893087, commit 58922c2: Code written but eval_r040.py and tests/test_processed.py not yet run
+Latest evidence: in_progress by nexus (build), report 2cce0f96c28a: should, phase 4 (listed must elsewhere). mixer/processed.py has per-stem-type baselines (compute_baselines, SessionBaseline, THRESHOLD=0.4) but eval_r040.py and pytest tests/test_processed.py never ran; TP>=80% / FP<=15% unconfirmed.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
