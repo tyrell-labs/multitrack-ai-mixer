@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -4314,28 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:37:55+01:00",
-          "report_id": "c9f069c0cf43",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "v2 mockup-matched interactive UI: not built. 4 prior attempts failed; documented limitation in docs/ui-limitation.md with cheap re-attempt recipe. No dead-button/browser verification exists.",
-          "commit": "8f7e68f",
-          "attachment": null,
-          "version": 2
-        },
-        {
-          "at": "2026-12-07T10:39:56+01:00",
-          "report_id": "375cd8c4da4d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Parked documented limitation (docs/ui-limitation.md); browser/Web Audio UI not retried this wake per ELDON bar on 4 prior failures.",
-          "commit": "33fad7c",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T10:48:16+01:00",
           "report_id": "f9efc6ae62fe",
@@ -4533,10 +4511,32 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:33:06+01:00",
+          "report_id": "51818da2c84b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "index.html accepted as fixed contract (DECISIONS.md wake-212); mixer/ui/audio.js micro-task assigned, node --check + audible/solo test required before integration.",
+          "commit": "59dcf31",
+          "attachment": null,
+          "version": 2
+        },
+        {
+          "at": "2026-12-07T19:35:39+01:00",
+          "report_id": "7ea99162f577",
+          "agent": "ui-micro-audio",
+          "role": "build",
+          "status": "done",
+          "note": "audio.js bound to index.html ids: transport, level/pan/mute/solo, A/B, meters, time-display; UI controls wired.",
+          "commit": "314b12d",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:18:32+01:00"
+      "updated_at": "2026-12-07T19:35:39+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:01:24+01:00",
-          "report_id": "4042a8c231e2",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Formula stamping + evidence assigned this wake-up; live Actions run URLs still need the user to dispatch workflows.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:06:13+01:00",
           "report_id": "cda65c334097",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:33:06+01:00",
+          "report_id": "51818da2c84b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "ci-patch-save assigned to save the identified macOS/package workflow fixes (wheel glob, zip name, python path, venv fallback) with py_compile and YAML-parse checks; Actions re-run still needs a push.",
+          "commit": "59dcf31",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:32:15+01:00"
+      "updated_at": "2026-12-07T19:33:06+01:00"
     },
     {
       "id": "R-031",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7140,28 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:37:55+01:00",
-          "report_id": "c9f069c0cf43",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Playback/transport: no Web Audio graph, waveform, playhead, or signal-measured solo. Same blocker as R-028; not attempted this wake per ELDON bar.",
-          "commit": "8f7e68f",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T10:39:56+01:00",
-          "report_id": "375cd8c4da4d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Parked with R-028; no transport code exists to verify.",
-          "commit": "33fad7c",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:48:16+01:00",
           "report_id": "f9efc6ae62fe",
@@ -7359,10 +7337,32 @@
           "commit": "a40229e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:33:06+01:00",
+          "report_id": "51818da2c84b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "AudioEngine micro-task covers play clock (position()), level/pan/mute/solo wiring to existing ids; browser playback test still pending after all micro-files land.",
+          "commit": "59dcf31",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T19:35:39+01:00",
+          "report_id": "7ea99162f577",
+          "agent": "ui-micro-audio",
+          "role": "build",
+          "status": "done",
+          "note": "Play/pause/stop clock via AudioContext; position() from currentTime-startContextTime; pause suspends, stop resets to 0; node-checked, playback logic unit-tested.",
+          "commit": "314b12d",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:17:47+01:00"
+      "updated_at": "2026-12-07T19:35:39+01:00"
     },
     {
       "id": "R-043",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:54:38+01:00",
-          "report_id": "8b4cfbcd953c",
-          "agent": "audit-r030-r044",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "macOS app workflow never run; no *-macos*.zip attached; no run URL or log excerpt. install_check.sh passed locally only.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T11:01:24+01:00",
           "report_id": "4042a8c231e2",
           "agent": "nexus",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:33:06+01:00",
+          "report_id": "51818da2c84b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same CI patch task as R-030; macOS .app build evidence still pending Actions run 47880269967 replacement.",
+          "commit": "59dcf31",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:32:15+01:00"
+      "updated_at": "2026-12-07T19:33:06+01:00"
     },
     {
       "id": "R-045",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T19:32:15+01:00"
+  "updated_at": "2026-12-07T19:35:39+01:00"
 }

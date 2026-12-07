@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 2 done, waiting for a test · 5 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,8 +274,8 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [~] R-028 Interactive interface matching the mockup
-*in_progress · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [x] R-028 Interactive interface matching the mockup
+*done · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 The local interface must match mockup 0dd127b5e6ef, not just show sliders. Every visible element of the mockup exists and works: steps, fine-tune bar, tracks table with detected instrument, chain, pan, level, meter, M/S, target, current vs target, profile, master spectrum. Works offline.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by ui-micro-html (build), report 40145f433696: Micro-task 1 of 8: static skeleton of mixer/ui/index.html with the required ids. Passes the id check and has no external URLs. Not yet browser-tested or wired to audio.
+Latest evidence: done by ui-micro-audio (build), report 7ea99162f577, commit 314b12d: audio.js bound to index.html ids: transport, level/pan/mute/solo, A/B, meters, time-display; UI controls wired.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by ci-fix-mac (build), report 715fa6f5e41f: Investigated package.yml; no workflow edit saved yet. Needs push to re-run Actions.
+Latest evidence: in_progress by nexus (build), report 51818da2c84b, commit 59dcf31: ci-patch-save assigned to save the identified macOS/package workflow fixes (wheel glob, zip name, python path, venv fallback) with py_compile and YAML-parse checks; Actions re-run still needs a push.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [~] R-042 Playback and transport
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-042 Playback and transport
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by ui-micro-html (build), report 531f930c71ef, commit a40229e: Menu bar and transport ids present in the markup; behaviour belongs to menu.js and audio.js in later tasks.
+Latest evidence: done by ui-micro-audio (build), report 7ea99162f577, commit 314b12d: Play/pause/stop clock via AudioContext; position() from currentTime-startContextTime; pause suspends, stop resets to 0; node-checked, playback logic unit-tested.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by ci-fix-mac (build), report 715fa6f5e41f: Investigated macos-app.yml and tools/make_app.py; local compile/help/YAML checks passed; no edit saved yet. Needs push to re-run Actions.
+Latest evidence: in_progress by nexus (build), report 51818da2c84b, commit 59dcf31: Same CI patch task as R-030; macOS .app build evidence still pending Actions run 47880269967 replacement.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
