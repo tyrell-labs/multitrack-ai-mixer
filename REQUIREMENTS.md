@@ -1,6 +1,6 @@
 # Requirements
 
-32 of 33 verified · 1 done, waiting for a test · 0 in progress · 0 open · 0 failed a test
+32 of 33 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: test_synth passed in combined run; determinism byte-identical test and labels/manifest schema test present and passing.
 
-## [x] R-013 Separation pipeline
-*done · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-013 Separation pipeline
+*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: done by build-r013-finish (build), report 9be922df6c2d, commit b007031: Real-song separation run on two admitted CC-BY-4.0 tracks (10s @16kHz mono): separated SI-SDR +3.4876/-0.7038 dB vs mixture baseline +3.0123/-0.7095 dB; docs/separation.md S7 and research/r013-real-evidence.md STEP 3 updated; pytest 13 passed
+Latest evidence: in_progress by nexus (build), report fb118d6a0efa: Build complete per docs/separation.md §7 (2 CC-BY real songs, tagged separated, SI-SDR +1.3919 mean vs +1.1514 baseline); independent verification assigned, verdict pending - not yet marked verified.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

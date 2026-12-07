@@ -1010,7 +1010,7 @@
       ],
       "priority": "should",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -1019,17 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T06:48:41+01:00",
-          "report_id": "7a2bd8c27480",
-          "agent": "build-r013",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Prototype helper harmonic_masks() added to mixer/separate.py (METHOD renamed, sigma 0.7→1.0); prototype masks improved synthetic mean SI-SDR -4.77→-3.27dB vs -8.49 baseline, but separate_mixture not yet rewired and docs/tests not updated — not claimable yet.",
-          "commit": "e2813e9",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T06:49:04+01:00",
           "report_id": "02fae5d36490",
@@ -1238,10 +1227,21 @@
           "commit": "b007031",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T07:36:19+01:00",
+          "report_id": "fb118d6a0efa",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Build complete per docs/separation.md §7 (2 CC-BY real songs, tagged separated, SI-SDR +1.3919 mean vs +1.1514 baseline); independent verification assigned, verdict pending - not yet marked verified.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T07:35:43+01:00"
+      "updated_at": "2026-12-07T07:36:19+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T07:35:43+01:00"
+  "updated_at": "2026-12-07T07:36:19+01:00"
 }
