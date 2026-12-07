@@ -9,8 +9,12 @@ original and provides a level-matched A/B helper:
   autocorrelation, parabolic interpolation, 40 ms frames at 20 ms hop,
   60–800 Hz search). Frames are only counted when *both* signals are
   voiced (autocorrelation peak > 0.7) and loud (RMS > 0.03). Returns
-  ``0.0`` when there are no jointly-voiced frames (e.g. drums) and a
-  per-frame median otherwise. The estimator is deterministic and
+  ``0.0`` when the jointly-voiced frames are fewer than 10% of all
+  frames — the stem is treated as unvoiced (e.g. drums), whose rare
+  transient frames can otherwise pass the per-frame conftest and yield
+  spurious pitch drifts on an unpitched signal — and a per-frame median
+  otherwise. (Unvoiced-stem rule: >=10% of frames must be jointly
+  voiced, else 0.0.) The estimator is deterministic and
   signal-agnostic: it never consults the synth labels.
 
 * :func:`onset_drift_ms` — median onset timing drift in ms. Onsets are
@@ -61,6 +65,7 @@ _FRAME_S = 0.04
 _HOP_S = 0.02
 _VOICED_CONF = 0.70
 _VOICED_RMS = 0.03
+_MIN_JOINTLY_VOICED_FRAC = 0.10   # below this fraction, stem is unvoiced -> 0.0
 _ENERGY_HOP_S = 0.01
 _SILENT_RMS = 0.02   # clean frame counts as silent below this
 _NEW_RMS = 0.05      # restored frame counts as new energy above this
@@ -115,7 +120,9 @@ def pitch_drift_cents(clean, restored, sr) -> float:
     if n < win:
         return 0.0
     cents = []
+    n_frames = 0
     for start in range(0, n - win + 1, hop):
+        n_frames += 1
         f0c, confc = _frame_f0(c[start:start + win], sr)
         f0r, confr = _frame_f0(r[start:start + win], sr)
         rmsc = float(np.sqrt(np.mean(c[start:start + win] ** 2)))
@@ -123,6 +130,8 @@ def pitch_drift_cents(clean, restored, sr) -> float:
                 and confr > _VOICED_CONF and rmsc > _VOICED_RMS):
             cents.append(1200.0 * np.log2(f0r / f0c))
     if not cents:
+        return 0.0
+    if len(cents) < _MIN_JOINTLY_VOICED_FRAC * max(1, n_frames):
         return 0.0
     return float(np.median(np.asarray(cents)))
 
