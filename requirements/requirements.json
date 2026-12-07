@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T22:22:43+01:00",
-          "report_id": "b1e0f797d87d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Mockup-gap audit dispatched (audit-r028-245): authoritative mockup, present/missing checklist, same-viewport side-by-side screenshots, dead-control/external-URL/console counts. No code edits.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T22:23:14+01:00",
           "report_id": "40288eb43efc",
@@ -4533,10 +4522,21 @@
           "commit": "92f1892",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:24:08+01:00",
+          "report_id": "6e94289a1edc",
+          "agent": "r028-probe2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Chain-toggle clause PROVEN after Play (gain 6.0→0.0→6.0, getChain enabled false, setChainEnabled API). Full mockup-match NOT proven: 24/89 probe fails = wrong level/pan expectations (controls measured working), frame-count load check, missing PIL side-by-side, app-vs-mockup label gaps, r028-final2.txt not updated. Next: correct probe expectations + rerun, compose side-by-side, update final2.txt checklist.",
+          "commit": "c005d12",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:17:17+01:00"
+      "updated_at": "2026-12-07T23:24:08+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:17:17+01:00"
+  "updated_at": "2026-12-07T23:24:08+01:00"
 }
