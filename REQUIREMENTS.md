@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report f982ae5724b4: CI re-check assigned (ci-recheck); newest runs still queued on 0cc52c5 at wake start.
+Latest evidence: in_progress by ci-recheck (build), report c973a4905a4e, commit 5a79775: Re-check done: newest Package 47940762040 queued on 3c66497, no adf7f5a run, no new macOS zip/sidecar, formula stamped real but placeholder wording remains — not verified yet.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report f982ae5724b4: Same CI re-check; no adf7f5a run evidence yet.
+Latest evidence: in_progress by ci-recheck (build), report c973a4905a4e, commit 5a79775: Re-check done: newest macos-app 47940762147 queued (0 artifacts), no new *-macos*.zip confirmed, .tyrell/ci/ unavailable in checkout — not verified yet.
 
 ## [x] R-045 Real music from the internet
 *done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
