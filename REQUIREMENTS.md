@@ -1,6 +1,6 @@
 # Requirements
 
-27 of 33 verified · 0 done, waiting for a test · 0 in progress · 2 open · 4 failed a test
+27 of 33 verified · 0 done, waiting for a test · 2 in progress · 2 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -320,15 +320,15 @@ Done when:
 
 Latest evidence: verified by verify-phase4 (evaluate), report e632884e3849: pytest 3/3 passed; 5/6 stems improve both SNR and spectral distance (bass +2.37dB/-0.0953, keys +2.66/-0.1152, pad +0.61/-0.1472, guitar +1.32/-0.0037, bvox +3.54/-0.1215; drums regresses). docs/phase4.md table comparison impossible - file is 54-byte placeholder.
 
-## [!] R-033 Enhancement, generative tier (research)
-*failed · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-033 Enhancement, generative tier (research)
+*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #25] regenerate the sound of a poor recording with an AI model, if the phase 0 verdict says feasible.
 
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: failed by verify-phase4 (evaluate), report e632884e3849: No generative code and docs/phase4.md has no verdict (54-byte placeholder). Neither done-when branch (beats restoration OR explains why not/no model/GPU/DECKARD) satisfied.
+Latest evidence: in_progress by nexus (build), report cc186b5bbcc3, commit e60d442: honest no-model/GPU verdict to be written in docs/phase4.md
 
 ## [✓] R-034 Fidelity guard
 *verified · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -340,15 +340,15 @@ Done when:
 
 Latest evidence: verified by verify-phase4 (evaluate), report e632884e3849: Guard ok all 6 stems (max |pitch| 0.63c, 0ms onset, 0 new notes); determinism/level-matched A/B test passed; enhance.py/guard.py inspected - real jointly-voiced/quiet-frame logic, thresholds intact.
 
-## [!] R-035 Optional cloud backend
-*failed · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-035 Optional cloud backend
+*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #27] a provider interface with OpenRouter (language models) and at least one GPU audio service if phase 0 finds one; key in the OS keychain; consent and cost estimate before any upload; per-run cap.
 
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: failed by verify-phase4 (evaluate), report e632884e3849: No cloud/provider/mock implementation in mixer/ and no cloud tests in tests/ (grep found none). Cannot verify cloud-off no-network, payload isolation, or estimate-vs-charge.
+Latest evidence: in_progress by nexus (build), report cc186b5bbcc3, commit e60d442: mocked cloud backend + isolation tests to be built
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
