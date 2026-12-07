@@ -2693,7 +2693,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -2702,17 +2702,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T01:14:20+01:00",
-          "report_id": "e8fa3206b881",
-          "agent": "fix-r020e",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Spectral centroid targeting fix not yet applied or tested. Diagnostic not yet successfully run. Gate test not yet run.",
-          "commit": "073bb0a",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T01:16:08+01:00",
           "report_id": "978b69279535",
@@ -2921,10 +2910,21 @@
           "commit": "f7aa9ea",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T03:12:18+01:00",
+          "report_id": "aeb534bef536",
+          "agent": "verify-r020-r040",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "test_spectral_centroid_targeting_increases FAILED via python3 -m pytest; full test_targeting.py suite exit 1. ≥100Hz centroid shift not confirmed (measured value truncated/not captured).",
+          "commit": "9e26a54",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T03:11:12+01:00"
+      "updated_at": "2026-12-07T03:12:18+01:00"
     },
     {
       "id": "R-021",
@@ -5694,7 +5694,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -5703,17 +5703,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T00:59:02+01:00",
-          "report_id": "b07005df61ee",
-          "agent": "fix-r040b",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Rewrote mixer/processed.py as max-of-three-ramps, but gate failed: dry FP 100% (30/30) vs <=15% required; processed detection 100% per effect. Diagnostic distributions measured, thresholds not yet successfully tuned.",
-          "commit": "4bee072",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T01:01:51+01:00",
           "report_id": "8ef8a5c03acc",
@@ -5922,10 +5911,21 @@
           "commit": "f7aa9ea",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T03:12:18+01:00",
+          "report_id": "aeb534bef536",
+          "agent": "verify-r020-r040",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not run: eval_r040.py and test_processed.py were read but not executed before step/time limit; TP/FP rates unknown, ≥80%/≤15% not verified.",
+          "commit": "9e26a54",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T03:11:12+01:00"
+      "updated_at": "2026-12-07T03:12:18+01:00"
     },
     {
       "id": "R-041",
@@ -6081,5 +6081,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T03:11:12+01:00"
+  "updated_at": "2026-12-07T03:12:18+01:00"
 }
