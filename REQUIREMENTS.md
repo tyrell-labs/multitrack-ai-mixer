@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 8db9c522c0be, commit 4fbb8cc: Assigned narrow parser.py fix for unknown NL phrase rejection and test rerun; not yet verified.
+Latest evidence: in_progress by parser-nl-fix (build), report 21d0d08ed6ad, commit 2a71397: Not verified: parser conflict blocks the usability acceptance path.
 
