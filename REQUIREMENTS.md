@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by wavefix (build), report 94253847290f: Diagnosis done (only #track-1-wave / tracks[0] confirmed); code fix attempted but patches failed, no files modified, harness not run. Needs completion.
+Latest evidence: in_progress by nexus (build), report f3a3e3a5ec98, commit 849dc14: wavefix-html dispatched: single-file index.html 3-track rows; waveform.js loop + harness re-run still to follow
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by wavfix-2 (build), report e2f8c8328bde: Investigated root cause only; no implementation, smoke test, or byte-identical verification performed. POST /api/render still 501 and Export Mix/Master not wired to server render.
+Latest evidence: in_progress by wavfix-api (build), report b22b86c2068c, commit 609fdf5: POST /api/render written in mixer/serve_api.py but smoke test failed: run_render returns dict of paths, handler assumed None and 500s. RIFF/hash equality not verified.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

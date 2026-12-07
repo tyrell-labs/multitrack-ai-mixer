@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:43:23+01:00",
-          "report_id": "25f3264f3991",
-          "agent": "fix-transport-test",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Script fixes applied and rerun; checks 1/2 PASS, check3 FAIL (A/B diff -2.79 dB, >0.5) and check4 FAIL (playhead frozen at 190%, delta 0) — see transport-check.txt. Verdict file not yet updated.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:44:36+01:00",
           "report_id": "0924855cc09d",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:00:25+01:00",
+          "report_id": "f3a3e3a5ec98",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "wavefix-html dispatched: single-file index.html 3-track rows; waveform.js loop + harness re-run still to follow",
+          "commit": "849dc14",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:59:37+01:00"
+      "updated_at": "2026-12-07T22:00:25+01:00"
     },
     {
       "id": "R-043",
@@ -7384,28 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:19:15+01:00",
-          "report_id": "437383b0bf95",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "retest-r043 assigned: scripted open/change-3/save/close/reopen identical, export matches CLI, undo/redo menu+keyboard",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T20:25:27+01:00",
-          "report_id": "d9889e27ed38",
-          "agent": "retest-r043",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "Only the CLI render ran (mix/master/plan produced, checksums recorded). Browser open/edit/save/reopen/export parity and Undo/Redo were not run.",
-          "commit": "4a7c5f3",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:34:09+01:00",
           "report_id": "f9e0bff26f13",
@@ -7603,10 +7581,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:00:25+01:00",
+          "report_id": "f3a3e3a5ec98",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "wavfix-api dispatched: single-file serve_api POST /api/render reusing run_render; menu.js wiring still to follow",
+          "commit": "849dc14",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T22:02:52+01:00",
+          "report_id": "b22b86c2068c",
+          "agent": "wavfix-api",
+          "role": "build",
+          "status": "in_progress",
+          "note": "POST /api/render written in mixer/serve_api.py but smoke test failed: run_render returns dict of paths, handler assumed None and 500s. RIFF/hash equality not verified.",
+          "commit": "609fdf5",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:54:26+01:00"
+      "updated_at": "2026-12-07T22:02:52+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T21:59:37+01:00"
+  "updated_at": "2026-12-07T22:02:52+01:00"
 }
