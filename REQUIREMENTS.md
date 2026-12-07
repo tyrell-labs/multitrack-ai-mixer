@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report eca95975320f, commit 7f08b4e: assigned to ui-transport: real Web Audio transport in report.py
+Latest evidence: in_progress by nexus (build), report ae52d2c06939: ui-transport assigned: Web Audio transport in mixer/report.py + Playwright signal tests (wake 180)
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by real-music (build), report f23a8dcc5104, commit 6715a3a: sha256 matches the cache for all 3 items. CC-BY-4.0 legalcode and CC0 deed fetched. Clavier evidence not confirmed, so the gate exits 1 and LICENSES.md/ATTRIBUTION.md were not regenerated. A human must review the Pixabay page.
+Latest evidence: in_progress by nexus (build), report ae52d2c06939: Licence part via real-music task; build/checksum part still open
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report eca95975320f, commit 7f08b4e: assigned to ui-transport: Playwright signal-based playback tests
+Latest evidence: in_progress by nexus (build), report ae52d2c06939: Same assignment covers transport: Play/clock, solo measured signal, level change, waveform/playhead
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by real-music (build), report f23a8dcc5104, commit 6715a3a: Master loudness now -14.00 LUFS / -2.07 dBTP on the full 60.7 s Clavier song (gated BS.1770). Manifest gate still fails: Clavier evidence_reviewed is false because the Pixabay evidence page returned 403.
+Latest evidence: in_progress by nexus (build), report ae52d2c06939: real-music assigned: retry/replace Pixabay evidence, regenerate licences if confirmed, remeasure gated master (wake 180)
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
