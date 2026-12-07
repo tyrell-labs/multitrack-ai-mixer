@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T18:38:01+01:00",
-          "report_id": "099ce47ec83a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "1 test failing pre-fix (SI-SDR zero-estimate ordering); 2-line fix assigned to sep-fix3, not yet run/verified in this wake-up. Synthetic-only; real free-licence songs unproven.",
-          "commit": "ba2e5be",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T18:38:43+01:00",
           "report_id": "453f4f703b2f",
           "agent": "sep-fix3",
@@ -1238,10 +1227,21 @@
           "commit": "f148a8c",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:42:10+01:00",
+          "report_id": "c64011c8c751",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Still in_progress at forced stop: mixer/separate.py implements deterministic log-freq filterbank on synthetic mixtures (docs/separation.md reports +2.55dB mean SI-SDR, 4/6 wins, drums regression), but data/manifest.json has 0 admitted items, so no licensed real free-licence song has been separated. Needs licensed source + evidence review then measured run.",
+          "commit": "19b890f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:40:17+01:00"
+      "updated_at": "2026-12-07T06:42:10+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T06:40:17+01:00"
+  "updated_at": "2026-12-07T06:42:10+01:00"
 }

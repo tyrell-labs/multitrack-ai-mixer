@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report e5f84ee7f0e7, commit f148a8c: should-priority separation pipeline remains in_progress/not verified; disclosed in REVIEW.md, not a must-have blocker
+Latest evidence: in_progress by nexus (build), report c64011c8c751, commit 19b890f: Still in_progress at forced stop: mixer/separate.py implements deterministic log-freq filterbank on synthetic mixtures (docs/separation.md reports +2.55dB mean SI-SDR, 4/6 wins, drums regression), but data/manifest.json has 0 admitted items, so no licensed real free-licence song has been separated. Needs licensed source + evidence review then measured run.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
