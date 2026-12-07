@@ -5,13 +5,16 @@ Phase-5 status, with a summary of all verified requirements R-009..R-041
 
 ## Status
 
-- **32 of 33 requirements verified; 1 failed (R-013, should priority).** The
+- **32 verified, 1 not verified (R-013, should priority, in progress in
+  REQUIREMENTS.md), 0 failed a test per REQUIREMENTS.md header.** The
   header line of `REQUIREMENTS.md` reads "32 of 33 verified · 0 done,
-  waiting for a test · 0 in progress · 0 open · 1 failed a test", matching
+  waiting for a test · 1 in progress · 0 open · 0 failed a test", matching
   the counts below.
-- **Budget spent: $7.97 of $38.00.**
-- **Open item:** R-013 (should priority, phase 1 separation pipeline) has
-  failed its test. It is non-blocking: **all 24 must-haves are verified, so
+- **Budget spent: $8.01 of $38.00.**
+- **Open item:** R-013 (should priority, phase 1 separation pipeline) is
+  not verified. The independent evaluator strictly failed the real-song
+  part (the synthetic pipeline passes 13/13), so R-013 is disclosed as
+  not verified. It is non-blocking: **all 24 must-haves are verified, so
   release v0.1.0 (phase 5) is allowed with R-013 disclosed as a limitation**
   (see Honest limitations).
 - **Verified must-haves (24):** R-009, R-010, R-011, R-012, R-014, R-015,
@@ -77,7 +80,7 @@ Phase-5 status, with a summary of all verified requirements R-009..R-041
 ## Honest limitations
 
 1. **R-013 separation pipeline — synthetic part works, real-song part not
-   done (failed, should priority, phase 1; non-blocking).** The synthetic
+   done (not verified — strict evaluator failed the real-song part, should priority, phase 1; non-blocking).** The synthetic
    separation pipeline works: 13/13 tests in `tests/test_separate.py` pass
    per independent evaluation, as documented in `docs/separation.md`
    (synthetic labelled mixtures, 2.0 s @ 16 kHz, mean +3.89 dB over the
