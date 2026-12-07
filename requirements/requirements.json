@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:48:16+01:00",
-          "report_id": "f9efc6ae62fe",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Deferred: browser/Web Audio work requires new standalone player approach; no assignment this wake-up.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T10:55:57+01:00",
           "report_id": "609ed1cc2637",
@@ -4533,10 +4522,21 @@
           "commit": "314b12d",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:39:43+01:00",
+          "report_id": "b0fa01caf928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "index.html + audio.js in; waveform.js and meter.js micro-tasks assigned this wake-up (parallel, ≤150 lines each, node --check + fake-data Node tests).",
+          "commit": "64cb6d4",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:35:39+01:00"
+      "updated_at": "2026-12-07T19:39:43+01:00"
     },
     {
       "id": "R-029",
@@ -4648,7 +4648,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:06:39+01:00",
-          "report_id": "eb60c7b2b69a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Merge of fix-r030-formula conflict branch assigned; needs merge + evidence before any verification claim.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:11:14+01:00",
           "report_id": "07b918b2b17b",
@@ -4880,10 +4869,21 @@
           "commit": "7b1af00",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:39:43+01:00",
+          "report_id": "b0fa01caf928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CI patch (3 files +22/-10, py_compile + YAML parse PASS) pushed as 748c1a8; new runs 47892484434/47892484332 queued.",
+          "commit": "64cb6d4",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:38:39+01:00"
+      "updated_at": "2026-12-07T19:39:43+01:00"
     },
     {
       "id": "R-031",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:48:16+01:00",
-          "report_id": "f9efc6ae62fe",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Deferred with R-028.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:55:57+01:00",
           "report_id": "609ed1cc2637",
@@ -7359,10 +7348,21 @@
           "commit": "314b12d",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:39:43+01:00",
+          "report_id": "b0fa01caf928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "audio.js (133 lines, audible/solo test PASS) in; waveform.js and meter.js assigned.",
+          "commit": "64cb6d4",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:35:39+01:00"
+      "updated_at": "2026-12-07T19:39:43+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:44:36+01:00",
-          "report_id": "d05393c31687",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Redo-only slice assigned; set--plan persistence deferred to later slice",
-          "commit": "ad56ac1",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:47:49+01:00",
           "report_id": "079e8e0efc6d",
@@ -7603,10 +7592,21 @@
           "commit": "a40229e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:39:43+01:00",
+          "report_id": "b0fa01caf928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Pending session.js (state+undo/redo+save/load) micro-task after waveform/meter land.",
+          "commit": "64cb6d4",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:17:47+01:00"
+      "updated_at": "2026-12-07T19:39:43+01:00"
     },
     {
       "id": "R-044",
@@ -7620,7 +7620,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:06:13+01:00",
-          "report_id": "cda65c334097",
-          "agent": "fix-r030-formula",
-          "role": "build",
-          "status": "in_progress",
-          "note": "macos-app.yml parses OK. Still needs user dispatch + live run URL + *-macos*.zip artifact + macOS launch proof. DECISIONS/REVIEW wake-192 entries written.",
-          "commit": "784b162",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:06:39+01:00",
           "report_id": "eb60c7b2b69a",
@@ -7848,10 +7837,21 @@
           "commit": "7b1af00",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:39:43+01:00",
+          "report_id": "b0fa01caf928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same CI patch as R-030; replacement macos-app run 47892484332 queued.",
+          "commit": "64cb6d4",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:38:39+01:00"
+      "updated_at": "2026-12-07T19:39:43+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:19:09+01:00",
-          "report_id": "9b219ee52630",
-          "agent": "r043-r045-recheck",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Machine clauses pass: pack cleanup, README hashes, WITHDRAWN note, gate exit 0. Human sign-off missing: human_signoff None on all 3 manifest items.",
-          "commit": "f5bfb15",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:22:45+01:00",
           "report_id": "166359f7ccd6",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:39:43+01:00",
+          "report_id": "b0fa01caf928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No change this wake-up; two-agent licence sign-off policy in DECISIONS.md.",
+          "commit": "64cb6d4",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:17:30+01:00"
+      "updated_at": "2026-12-07T19:39:43+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:21:04+01:00",
-          "report_id": "4153f241cd5d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CLI-only walkthrough exists; stale WITNESSES P2 wording correction assigned to r028-r042-limitation agent.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:22:45+01:00",
           "report_id": "166359f7ccd6",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:39:43+01:00",
+          "report_id": "b0fa01caf928",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No change this wake-up; pending UI.",
+          "commit": "64cb6d4",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:17:30+01:00"
+      "updated_at": "2026-12-07T19:39:43+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T19:38:39+01:00"
+  "updated_at": "2026-12-07T19:39:43+01:00"
 }
