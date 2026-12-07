@@ -318,7 +318,7 @@ Done when:
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: in_progress by phase4-finalize (build), report aea260fea03c, commit ff44569: Tested but failed: 4/6 stems improved both metrics, below the 80% requirement; no validated repair was made.
+Latest evidence: in_progress by phase4-fix32 (build), report 08d1d4f47750, commit 68ef2fa: beta 2.0->1.0 reaches 5/6 both-metrics (pad flipped) per sweep+pytest test_restore_improves_snr_and_distance PASSES; drums sole marginal failure. Needs >=5/6 retained after guard fix.
 
 ## [~] R-033 Enhancement, generative tier (research)
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -328,7 +328,7 @@ Latest evidence: in_progress by phase4-finalize (build), report aea260fea03c, co
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by phase4-finalize (build), report aea260fea03c, commit ff44569: Not implemented: no generative model/GPU backend was built or measured, so held-out generative improvement is unproven.
+Latest evidence: in_progress by phase4-fix32 (build), report 08d1d4f47750, commit 68ef2fa: Not addressed - no docs/phase4.md written this run.
 
 ## [~] R-034 Fidelity guard
 *in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,7 +338,7 @@ Latest evidence: in_progress by phase4-finalize (build), report aea260fea03c, co
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by phase4-finalize (build), report aea260fea03c, commit ff44569: Existing guard tests were run as part of the suite, but the overall finalize task failed and real guard tables/docs were not completed.
+Latest evidence: in_progress by phase4-fix32 (build), report 08d1d4f47750, commit 68ef2fa: FAILED at beta=1.0: pad new_note_frames=2 (pitch/onset OK) in test_fidelity_guard_limits; other stems ok. Fix not yet found.
 
 ## [~] R-035 Optional cloud backend
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -348,7 +348,7 @@ Latest evidence: in_progress by phase4-finalize (build), report aea260fea03c, co
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by phase4-finalize (build), report aea260fea03c, commit ff44569: Optional cloud backend not built; no network code exists, but the mocked provider / 20% estimate check was not implemented.
+Latest evidence: in_progress by phase4-fix32 (build), report 08d1d4f47750, commit 68ef2fa: Not addressed - no docs/phase4.md written this run.
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*

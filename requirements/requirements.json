@@ -4833,10 +4833,21 @@
           "commit": "ff44569",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:02:31+01:00",
+          "report_id": "08d1d4f47750",
+          "agent": "phase4-fix32",
+          "role": "build",
+          "status": "in_progress",
+          "note": "beta 2.0->1.0 reaches 5/6 both-metrics (pad flipped) per sweep+pytest test_restore_improves_snr_and_distance PASSES; drums sole marginal failure. Needs >=5/6 retained after guard fix.",
+          "commit": "68ef2fa",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:56:50+01:00"
+      "updated_at": "2026-12-07T05:02:31+01:00"
     },
     {
       "id": "R-033",
@@ -4976,10 +4987,21 @@
           "commit": "ff44569",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:02:31+01:00",
+          "report_id": "08d1d4f47750",
+          "agent": "phase4-fix32",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not addressed - no docs/phase4.md written this run.",
+          "commit": "68ef2fa",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:56:50+01:00"
+      "updated_at": "2026-12-07T05:02:31+01:00"
     },
     {
       "id": "R-034",
@@ -5141,10 +5163,21 @@
           "commit": "ff44569",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:02:31+01:00",
+          "report_id": "08d1d4f47750",
+          "agent": "phase4-fix32",
+          "role": "build",
+          "status": "in_progress",
+          "note": "FAILED at beta=1.0: pad new_note_frames=2 (pitch/onset OK) in test_fidelity_guard_limits; other stems ok. Fix not yet found.",
+          "commit": "68ef2fa",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:56:50+01:00"
+      "updated_at": "2026-12-07T05:02:31+01:00"
     },
     {
       "id": "R-035",
@@ -5284,10 +5317,21 @@
           "commit": "ff44569",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:02:31+01:00",
+          "report_id": "08d1d4f47750",
+          "agent": "phase4-fix32",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not addressed - no docs/phase4.md written this run.",
+          "commit": "68ef2fa",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:56:50+01:00"
+      "updated_at": "2026-12-07T05:02:31+01:00"
     },
     {
       "id": "R-036",
@@ -6521,5 +6565,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T04:56:50+01:00"
+  "updated_at": "2026-12-07T05:02:31+01:00"
 }
