@@ -4648,7 +4648,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "failed",
       "version": 2,
       "sources": [
         {
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T23:11:06+01:00",
-          "report_id": "c1e21b5061ba",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Inspection verdict NOT MET (docs/ci-evidence-253.txt): no per-OS run URLs on HEAD, no published release for formula/SHA256SUMS, wheel hash conflict 45559ffe vs 0737cdd0. Actions-dependent; per wake-210 decision do not spend wake-ups on Actions until billing clears.",
-          "commit": "a8f794c",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T23:25:52+01:00",
           "report_id": "8b5b9d2257c4",
@@ -4880,10 +4869,21 @@
           "commit": "65cff19",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T00:51:29+01:00",
+          "report_id": "b00f87b0b14d",
+          "agent": "verify-r047-r030",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Clause 3 not fully re-verified by me before step budget: formula/mixer.rb:13-14 and 40-41 consistently cite wheel sha256 51f81001... and match r030-recheck.md citation, but I did not recompute the wheel hash or run sha256sum -c in release/assets. Needs a fresh run before any verified claim.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T00:50:49+01:00"
+      "updated_at": "2026-12-08T00:51:29+01:00"
     },
     {
       "id": "R-031",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:50:49+01:00"
+  "updated_at": "2026-12-08T00:51:29+01:00"
 }

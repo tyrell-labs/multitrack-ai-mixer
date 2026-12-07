@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
+35 of 38 verified · 0 done, waiting for a test · 2 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [!] R-030 Cross-platform builds and releases
+*failed · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 71ab2ca07a8a, commit 65cff19: Formula re-stamp committed and independently re-verified (r030-recheck.md PASS); both prior CI runs green, awaiting final evaluate confirm.
+Latest evidence: failed by verify-r047-r030 (evaluate), report b00f87b0b14d: Clause 3 not fully re-verified by me before step budget: formula/mixer.rb:13-14 and 40-41 consistently cite wheel sha256 51f81001... and match r030-recheck.md citation, but I did not recompute the wheel hash or run sha256sum -c in release/assets. Needs a fresh run before any verified claim.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
