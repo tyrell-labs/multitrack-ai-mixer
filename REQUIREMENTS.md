@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-r020f (build), report 52391555a870, commit beb862d: Diagnostic written but aborted (AttributeError on .sr vs .sample_rate). Targeting.py line 90 mapping change pending diagnostic confirmation. Test file pending.
+Latest evidence: in_progress by nexus (build), report 0e7106ff1761: fix-r020g assigned to fix spectral centroid mapping from peak_gain_db to high_shelf_gain_db
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -390,7 +390,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 978b69279535: Assigned fix-r040f for pre-processed detection fix
+Latest evidence: in_progress by nexus (build), report 0e7106ff1761: fix-r040g assigned to implement dual-feature processed detection (crest factor + HF energy ratio)
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*

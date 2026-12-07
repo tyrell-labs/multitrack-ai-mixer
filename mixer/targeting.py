@@ -77,7 +77,8 @@ class Adjustment:
         """Return updates keyed by chain-parameter names.
 
         The engine chain keys are ``hpf_freq_hz``, ``low_shelf_gain_db``,
-        ``peak_gain_db``, ``comp_threshold_db``, ``comp_ratio``, ``gain_db``.
+        ``high_shelf_gain_db``, ``peak_gain_db``, ``comp_threshold_db``,
+        ``comp_ratio``, ``gain_db``.
         Maps descriptor changes to the most relevant chain parameter.
 
         Returns
@@ -87,7 +88,7 @@ class Adjustment:
         """
         mapping = {
             "loudness_lufs": "gain_db",
-            "spectral_centroid_hz": "peak_gain_db",
+            "spectral_centroid_hz": "high_shelf_gain_db",
             "dynamic_range_db": "comp_threshold_db",
             "stereo_width": None,  # not a gain parameter; handled separately
         }
