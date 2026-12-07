@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T04:13:37+01:00",
-          "report_id": "0088ae54ef30",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "assigned eval-phase1b read-only verification",
-          "commit": "3f57293",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T04:16:28+01:00",
           "report_id": "b8803bbe46ed",
           "agent": "eval-phase1b",
@@ -1238,10 +1227,21 @@
           "commit": "c961e3b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T07:16:10+01:00",
+          "report_id": "d023397ce937",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "NOT verified: synthetic separation 13/13 at 2.0s@16kHz seeds 0-2, mean +3.89dB; real-song part gated by human licence review, data/manifest.json empty, no audio downloaded. Should-priority, non-blocking for release.",
+          "commit": "9ce9452",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T07:15:53+01:00"
+      "updated_at": "2026-12-07T07:16:10+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T07:15:53+01:00"
+  "updated_at": "2026-12-07T07:16:10+01:00"
 }
