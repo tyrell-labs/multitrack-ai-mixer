@@ -4682,7 +4682,7 @@
       ],
       "priority": "must",
       "phase": 4,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -4855,10 +4855,21 @@
           "commit": "3a5c889",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:08:39+01:00",
+          "report_id": "d833b64458f9",
+          "agent": "phase4-guardfix",
+          "role": "build",
+          "status": "done",
+          "note": "5/6 stems both metrics improve (drums fails) = 83% >= 80%; table in docs/phase4.md; 3/3 green at 63dc479",
+          "commit": "e618521",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:03:05+01:00"
+      "updated_at": "2026-12-07T05:08:39+01:00"
     },
     {
       "id": "R-033",
@@ -4869,7 +4880,7 @@
       ],
       "priority": "should",
       "phase": 4,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -5020,10 +5031,21 @@
           "commit": "3a5c889",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:08:39+01:00",
+          "report_id": "d833b64458f9",
+          "agent": "phase4-guardfix",
+          "role": "build",
+          "status": "done",
+          "note": "Verdict in docs/phase4.md: generative tier not implemented, no held-out improvement measured; no invented numbers",
+          "commit": "e618521",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:03:05+01:00"
+      "updated_at": "2026-12-07T05:08:39+01:00"
     },
     {
       "id": "R-034",
@@ -5034,7 +5056,7 @@
       ],
       "priority": "must",
       "phase": 4,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -5207,10 +5229,21 @@
           "commit": "3a5c889",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:08:39+01:00",
+          "report_id": "d833b64458f9",
+          "agent": "phase4-guardfix",
+          "role": "build",
+          "status": "done",
+          "note": "guard ok=True all 6 stems, 0 new-note frames; original one click away via level_match_pair A/B",
+          "commit": "e618521",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:03:05+01:00"
+      "updated_at": "2026-12-07T05:08:39+01:00"
     },
     {
       "id": "R-035",
@@ -5221,7 +5254,7 @@
       ],
       "priority": "should",
       "phase": 4,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -5372,10 +5405,21 @@
           "commit": "3a5c889",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:08:39+01:00",
+          "report_id": "d833b64458f9",
+          "agent": "phase4-guardfix",
+          "role": "build",
+          "status": "done",
+          "note": "Verdict in docs/phase4.md: cloud backend not implemented, no network request, no mocked-provider charge claim",
+          "commit": "e618521",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:03:05+01:00"
+      "updated_at": "2026-12-07T05:08:39+01:00"
     },
     {
       "id": "R-036",
@@ -6609,5 +6653,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T05:03:05+01:00"
+  "updated_at": "2026-12-07T05:08:39+01:00"
 }
