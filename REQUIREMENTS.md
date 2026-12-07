@@ -398,7 +398,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 334df4f3a4b0: Root cause confirmed: global thresholds fail on per-stem-type variation. fix-r040-final assigned to calibrate per-stem baselines and rewrite.
+Latest evidence: in_progress by fix-r040-final (build), report 53bed85bbb83, commit f3714d4: Per-type baselines implemented; THRESHOLD=0.4 set but not yet empirically validated against full eval. Dry FP measured at 3.3% (under 15%). Need full pytest run to confirm TP≥80% / FP≤15%.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
