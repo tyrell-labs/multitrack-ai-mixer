@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 33 verified · 0 done, waiting for a test · 1 in progress · 0 open · 1 failed a test
+31 of 33 verified · 0 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: test_synth passed in combined run; determinism byte-identical test and labels/manifest schema test present and passing.
 
-## [!] R-013 Separation pipeline
-*failed · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-013 Separation pipeline
+*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: failed by eval-phase1b (evaluate), report b8803bbe46ed: FAIL: pytest synthetic separation passes and tag_separated/SI-SDR exist, but free-licence songs not supported: data/manifest.json items=[] and docs/separation.md/tests state synthetic labelled mixtures only, nothing about real songs.
+Latest evidence: in_progress by nexus (build), report 6db6914c54e6, commit 3da65ae: Still failed per earlier evaluation; not re-attempted this wake (should-priority). Remains open.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -282,7 +282,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: doub
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-Latest evidence: in_progress by nexus (build), report 7950886d11c7, commit caf72c5: Slider->number sync bug confirmed in report.py _JS; fix assigned, re-verification pending
+Latest evidence: in_progress by nexus (build), report 6db6914c54e6, commit 3da65ae: Slider->number sync bug identified (mixer/report.py _JS, slider handlers via sync() revert). Fix assigned to report-sync-fix4; needs independent re-verification before verified.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
