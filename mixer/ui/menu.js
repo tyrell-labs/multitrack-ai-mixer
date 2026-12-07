@@ -336,6 +336,21 @@ function attachMenu(engine, session) {
     inp.addEventListener("change", function () {
       var f = inp.files && inp.files[0];
       if (!f) return;
+      /* R-046: route audio files to window.loadAudioFile, keep JSON path untouched */
+      try {
+        var _name = (f && f.name) || "";
+        var _type = (f && f.type) || "";
+        var _isAudio = /\.(wav|mp3|flac|ogg|m4a|aif|aiff)$/i.test(_name) ||
+          (typeof _type === "string" && _type.toLowerCase().indexOf("audio/") === 0);
+        if (_isAudio && typeof window !== "undefined" && typeof window.loadAudioFile === "function") {
+          try {
+            var _t = document.getElementById("toast");
+            if (_t) _t.textContent = "Loading audio: " + _name;
+          } catch (_e) { /* ignore */ }
+          window.loadAudioFile(f);
+          return;
+        }
+      } catch (_err) { /* fall through to JSON path */ }
       var rd = new FileReader();
       rd.onload = function () {
         try {
