@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: done by fix-wave (build), report 200da0f1da07: Playhead div added and updated per animation frame from AudioEngine.position()/buffer.duration; syntax-checked, not browser-tested.
+Latest evidence: done by fix-audio (build), report 3dd693b8274e, commit 0f8419e: A/B: B stub removed, bufferB added with setTrackBufferB, live restart on setAB; syntax checked only, not run in a browser
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: done by fix-wave (build), report 200da0f1da07: Waveform for track 1 attached via window.attachWaveform in index.html; syntax-checked, not browser-tested.
+Latest evidence: done by fix-audio (build), report 3dd693b8274e, commit 0f8419e: solo now applies to all tracks via _applyAll; syntax checked only, not run in a browser
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

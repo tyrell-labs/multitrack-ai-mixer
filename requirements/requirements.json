@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:47:48+01:00",
-          "report_id": "16502ea60255",
-          "agent": "ui-micro-session",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Interface state object (tracks/levels/pans/master/A-B/fine-tune/ui) implemented and tested; same 4-line overage vs ≤150 cap",
-          "commit": "6eecdec",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T19:48:25+01:00",
           "report_id": "a921c9d4495d",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:33:22+01:00",
+          "report_id": "3dd693b8274e",
+          "agent": "fix-audio",
+          "role": "build",
+          "status": "done",
+          "note": "A/B: B stub removed, bufferB added with setTrackBufferB, live restart on setAB; syntax checked only, not run in a browser",
+          "commit": "0f8419e",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:33:16+01:00"
+      "updated_at": "2026-12-07T20:33:22+01:00"
     },
     {
       "id": "R-029",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:42:14+01:00",
-          "report_id": "0da95af6ec46",
-          "agent": "ui-micro-meter",
-          "role": "build",
-          "status": "done",
-          "note": "startMeterLoop/stopMeterLoop guarded by document; Node export, no DOM at load in Node.",
-          "commit": "73e037b",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T19:42:38+01:00",
           "report_id": "e1426e31d33c",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:33:22+01:00",
+          "report_id": "3dd693b8274e",
+          "agent": "fix-audio",
+          "role": "build",
+          "status": "done",
+          "note": "solo now applies to all tracks via _applyAll; syntax checked only, not run in a browser",
+          "commit": "0f8419e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:33:16+01:00"
+      "updated_at": "2026-12-07T20:33:22+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:33:16+01:00"
+  "updated_at": "2026-12-07T20:33:22+01:00"
 }
