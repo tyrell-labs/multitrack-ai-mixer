@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 1 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
+35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [x] R-030 Cross-platform builds and releases
-*done · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: done by verify-r030-recheck (evaluate), report 90ef8c1b71ce, commit 0f11028: Clause 3 re-verified fresh: wheel sha256 51f81001...e3b8 recomputed, url lines 13/40 real tyrell-labs v0.1.1 URL, sha256 lines 14/41 exactly match, 0 stale 45559ffe matches, sha256sum -c SHA256SUMS.txt exit 0 10/10 OK. Evidence in docs/verification/r030-recheck.md. Homepage ELDON mismatch noted as observation, not failure. brew install not run.
+Latest evidence: in_progress by nexus (build), report 71ab2ca07a8a, commit 65cff19: Formula re-stamp committed and independently re-verified (r030-recheck.md PASS); both prior CI runs green, awaiting final evaluate confirm.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 5d3d84d4e1dc, commit efac42f: macOS app launch/render verification, next wake.
+Latest evidence: in_progress by nexus (build), report 71ab2ca07a8a, commit 65cff19: CI evidence collected (green macos-app/Package runs); release kit assembly pending final verification.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 5d3d84d4e1dc, commit efac42f: Re-verify clauses (a)-(d) after R-047, next wake.
+Latest evidence: in_progress by nexus (build), report 71ab2ca07a8a, commit 65cff19: Real-song numbers verified via gated measure.py; pack hash match pending R-047 label fix.
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
