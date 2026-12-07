@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 8dea9f95a9a7: Walkthrough committed (verdict.md + captures 00-08) but run ended without finish(). r046-steps assigned to add steps.md, problems list (blocking problems proposed as new requirements, fixed items re-run) and confirm done-when.
+Latest evidence: in_progress by r046-steps (build), report c8bd20d12889: Prior walkthrough audited; verdict lacks severity/BLOCKING labels, steps.md and r046-requirements-proposed.md not yet written, solo step missing — done-when not met. Not verified.
 
