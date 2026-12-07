@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T01:48:12+01:00",
-          "report_id": "4ce7277d7438",
-          "agent": "fix-r020g",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Mapping fixed and confirmed; test fails due to _step_size ±2 dB clamp; need to retune gain scaling and re-run.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T01:56:15+01:00",
           "report_id": "1b6181c348da",
           "agent": "nexus",
@@ -2921,10 +2910,21 @@
           "commit": "186ff47",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T03:32:31+01:00",
+          "report_id": "1eb70eb5f9e4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Root causes confirmed by inspection: master_mix() (audio,info) tuple passed where audio expected, and positional StemData(mix, sr, 'mix', {}) invalid vs StemData(audio, sample_rate, channels, source_path, provenance). Narrow fix assigned to fix-r020c; needs pytest tests/test_targeting.py pass and measured centroid shift >=100 Hz.",
+          "commit": "5494a05",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T03:31:02+01:00"
+      "updated_at": "2026-12-07T03:32:31+01:00"
     },
     {
       "id": "R-021",
@@ -5704,17 +5704,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T01:24:22+01:00",
-          "report_id": "0e7106ff1761",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "fix-r040g assigned to implement dual-feature processed detection (crest factor + HF energy ratio)",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T01:44:25+01:00",
           "report_id": "bbbcccca588f",
           "agent": "fix-r040g",
@@ -5922,10 +5911,21 @@
           "commit": "186ff47",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T03:32:31+01:00",
+          "report_id": "1eb70eb5f9e4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "np.convolve reverb fixture too slow (120 s timeouts), TP/FP never measured. FFT-convolution speed fix and timed eval assigned to fix-r040c; needs eval_r040.py + pytest tests/test_processed.py with exact TP>=80% / FP<=15% rates. Thresholds must not be weakened.",
+          "commit": "5494a05",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T03:31:02+01:00"
+      "updated_at": "2026-12-07T03:32:31+01:00"
     },
     {
       "id": "R-041",
@@ -6081,5 +6081,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T03:31:02+01:00"
+  "updated_at": "2026-12-07T03:32:31+01:00"
 }

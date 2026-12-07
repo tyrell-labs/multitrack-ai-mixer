@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 297772775ec2, commit 186ff47: Unverified: last pytest FAILED, tuple/centroid solver bug diagnosed, no passing run or ≥100Hz shift measured this wake
+Latest evidence: in_progress by nexus (build), report 1eb70eb5f9e4, commit 5494a05: Root causes confirmed by inspection: master_mix() (audio,info) tuple passed where audio expected, and positional StemData(mix, sr, 'mix', {}) invalid vs StemData(audio, sample_rate, channels, source_path, provenance). Narrow fix assigned to fix-r020c; needs pytest tests/test_targeting.py pass and measured centroid shift >=100 Hz.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -398,7 +398,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 297772775ec2, commit 186ff47: Unverified: eval/test timed out at 120s, TP/FP never confirmed vs ≥80%/≤15% thresholds
+Latest evidence: in_progress by nexus (build), report 1eb70eb5f9e4, commit 5494a05: np.convolve reverb fixture too slow (120 s timeouts), TP/FP never measured. FFT-convolution speed fix and timed eval assigned to fix-r040c; needs eval_r040.py + pytest tests/test_processed.py with exact TP>=80% / FP<=15% rates. Thresholds must not be weakened.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
