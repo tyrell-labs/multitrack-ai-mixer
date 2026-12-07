@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report e0f955358366: Package/macos-app runs still queued on 3c66497 per .tyrell/CI.md; awaits green runs for *-macos*.zip/checksums
+Latest evidence: in_progress by nexus (build), report 7c3ad7408220: CI snapshot 00:24Z: Package 47940762040 queued on 3c66497, no new checksums/bundles; pending green run + tester verification.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report e0f955358366: macos-app run 47940762147 still queued; no new *-macos*.zip artifact yet
+Latest evidence: in_progress by nexus (build), report 7c3ad7408220: macos-app 47940762147 queued on 3c66497; green 47942587513 on 92ddeb3 exists but zip is older artifact; no verified launch/render evidence yet.
 
 ## [!] R-045 Real music from the internet
 *failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
