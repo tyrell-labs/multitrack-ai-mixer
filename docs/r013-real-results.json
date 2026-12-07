@@ -1,0 +1,75 @@
+{
+  "script": "tools/r013_real_separation.py",
+  "command": "python3 tools/r013_real_separation.py",
+  "method": "logfreq-harmonic-refined",
+  "sample_rate": 16000,
+  "slice": {
+    "start_sample": 320000,
+    "end_sample": 480000,
+    "start_s": 20.0,
+    "end_s": 30.0,
+    "n_samples": 160000
+  },
+  "n_stems": 2,
+  "normalisation": "none (no peak/RMS normalisation)",
+  "mono": "channel 0 only",
+  "si_sdr_definition": "mixer.separate.si_sdr (same as tests/test_separate.py): alpha=<e,r>/<r,r>; 10*log10(||alpha r||^2/||e-alpha r||^2)",
+  "loader_provenance": {
+    "stay_the_course": {
+      "source_file": "data/cache/kevin-macleod-stay-the-course-Kevin_MacLeod_-_Stay_The_Course_(cc-by)_(filmmusic).mp3",
+      "sha256": "0cef3a3a6bcf09151e770a4fdae670140546405f87419e34fd43cc7c58aa24fe",
+      "via": "mixer.loader.load_stem(path, target_sr=16000) directly (MP3)",
+      "provenance": {
+        "format": "mp3",
+        "decoder": "soundfile",
+        "original_sample_rate": 44100,
+        "original_channels": 2,
+        "target_sample_rate": 16000,
+        "sample_width_bytes": 0,
+        "resampled": true
+      }
+    },
+    "pathfinder": {
+      "source_file": "data/cache/scott-buckley-pathfinder-Scott_Buckley_-_Pathfinder.oga",
+      "sha256": "1b86169d2e67ed8a2d23bc8b57c0259d9efe57ce06007edb1e99db5e7c5fd822",
+      "via": "mixer.loader has no .oga support: decoded once with soundfile to a temporary WAV at native rate (PCM_16), then mixer.loader.load_stem(tmp_wav, target_sr=16000)",
+      "provenance": {
+        "format": "wav",
+        "decoder": "wave",
+        "original_sample_rate": 44100,
+        "original_channels": 2,
+        "target_sample_rate": 16000,
+        "sample_width_bytes": 2,
+        "resampled": true,
+        "oga_conversion": "decoded once with soundfile to a temporary WAV at native rate 44100 Hz (PCM_16), then load_stem(target_sr=16000); mixer.loader has no .oga support"
+      }
+    }
+  },
+  "separated_si_sdr_db": {
+    "stay_the_course": 4.9836,
+    "pathfinder": -5.2362,
+    "mean": -0.1263
+  },
+  "best_assignment": "identity",
+  "swapped_assignment_si_sdr_db": {
+    "stay_the_course": -1.2126,
+    "pathfinder": -5.9643,
+    "mean": -3.5884
+  },
+  "mixture_baseline_si_sdr_db": {
+    "stay_the_course": 4.8296,
+    "pathfinder": -5.3058,
+    "mean": -0.2381
+  },
+  "delta_separated_minus_baseline_db": {
+    "stay_the_course": 0.1541,
+    "pathfinder": 0.0696,
+    "mean": 0.1118
+  },
+  "reconstruction_max_abs": 3.3527612686157227e-08,
+  "tagged_si_sdr_db_from_separate_mixture": [
+    4.9836,
+    -5.2362
+  ],
+  "notes": "Means are computed from unrounded values, then rounded to 4 dp. Small-first scale: 10 s excerpts, 16 kHz mono, 2 tracks, n_stems=2."
+}
