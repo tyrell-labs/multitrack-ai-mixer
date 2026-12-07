@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T21:07:19+01:00",
-          "report_id": "7b33f94a6260",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "blocked on R-042/R-043 UI transport + export; no new evidence this wake",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T21:38:07+01:00",
           "report_id": "a834231f35b4",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "6e169fe",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:11:06+01:00",
+          "report_id": "c1e21b5061ba",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "One genuine gap left: window.setChainEnabled/getChain not exposed (last builder stalled 42 steps, no files). Assigned r028-globals to expose globals, re-probe at 1x3s/16kHz 1280x800, and write r028-final2.txt + app/mockup/side-by-side screenshots.",
+          "commit": "a8f794c",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:04:14+01:00"
+      "updated_at": "2026-12-07T23:11:06+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:17:30+01:00",
-          "report_id": "cc5e8997ed04",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI fix for failed Package/macos-app runs assigned",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T19:32:15+01:00",
           "report_id": "715fa6f5e41f",
@@ -4880,10 +4869,21 @@
           "commit": "5a2f564",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:11:06+01:00",
+          "report_id": "c1e21b5061ba",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Inspection verdict NOT MET (docs/ci-evidence-253.txt): no per-OS run URLs on HEAD, no published release for formula/SHA256SUMS, wheel hash conflict 45559ffe vs 0737cdd0. Actions-dependent; per wake-210 decision do not spend wake-ups on Actions until billing clears.",
+          "commit": "a8f794c",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:08:51+01:00"
+      "updated_at": "2026-12-07T23:11:06+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:32:15+01:00",
-          "report_id": "715fa6f5e41f",
-          "agent": "ci-fix-mac",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Investigated macos-app.yml and tools/make_app.py; local compile/help/YAML checks passed; no edit saved yet. Needs push to re-run Actions.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T19:33:06+01:00",
           "report_id": "51818da2c84b",
           "agent": "nexus",
@@ -7848,10 +7837,21 @@
           "commit": "5a2f564",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:11:06+01:00",
+          "report_id": "c1e21b5061ba",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Inspection verdict NOT MET (docs/ci-evidence-253.txt): macOS launch evidence is --help only; fixture render ran via python -m mixer, not the .app. Actions/billing dependent.",
+          "commit": "a8f794c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:08:51+01:00"
+      "updated_at": "2026-12-07T23:11:06+01:00"
     },
     {
       "id": "R-045",
@@ -7865,7 +7865,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7874,28 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:57:29+01:00",
-          "report_id": "e7b1bd758cee",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Verification close-out assigned (r045-negative-verify): negative case exit code via temp copy, manifest/gate/test re-run, per-bullet PASS/FAIL evidence in docs/real-music/r045-verification.md.",
-          "commit": "0d3877f",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T11:59:19+01:00",
-          "report_id": "676d1ed1c684",
-          "agent": "r045-negative-verify",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Not verified. (a) partial: 3 items with matching sha256 and sign-off; verbatim licence text not checked. (b) PASS for a 60.7 s clip only (-14.0 LUFS, -2.07 dBTP); no full-length run. (c) PASS: before/after WAVs in docs/real-music/listening-pack/. (d) FAIL: failures documented but no requirement derived from them.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:09:47+01:00",
           "report_id": "de29aa6005a3",
@@ -8093,10 +8071,32 @@
           "commit": "9a8f850",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:11:06+01:00",
+          "report_id": "c1e21b5061ba",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Clause (b) already passed measured; gaps are release listening pack (docs only) and unverified manifest clause (UTF-8 read failed earlier, not a data failure). Assigned r045-release-pack to re-verify manifest per-item with recomputed sha256 and copy before/after pair into release/listening-pack/.",
+          "commit": "a8f794c",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T23:12:22+01:00",
+          "report_id": "01c37487d98b",
+          "agent": "r045-release-pack",
+          "role": "build",
+          "status": "done",
+          "note": "Manifest clause (a) verified field-by-field with 3/3 checksum matches (agent-signoff caveat noted); release pack clause (c) closed by copying hash-verified before/after pair into release/listening-pack/. Clauses (b)/(d) untouched per task. Overall verification left to evaluator.",
+          "commit": "8c466e9",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:59:36+01:00"
+      "updated_at": "2026-12-07T23:12:22+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:16:17+01:00",
-          "report_id": "53dfcbdab983",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "4 failing tests remain per .pytest_cache lastfailed; cli-set-finalize made no changes; edits-undo-fix blocked after 4 attempts.",
-          "commit": "0363e90",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:16:41+01:00",
           "report_id": "8db9c522c0be",
@@ -8336,10 +8325,21 @@
           "commit": "9a8f850",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:11:06+01:00",
+          "report_id": "c1e21b5061ba",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Verdict exists but is CLI-only by agent's own honest scope; only counts as stranger acceptance once R-028 browser UI passes. Blocked behind r028-globals + evaluator.",
+          "commit": "a8f794c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:59:36+01:00"
+      "updated_at": "2026-12-07T23:11:06+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:08:51+01:00"
+  "updated_at": "2026-12-07T23:12:22+01:00"
 }

@@ -1,6 +1,6 @@
 # Requirements
 
-33 of 38 verified · 0 done, waiting for a test · 5 in progress · 0 open · 0 failed a test
+33 of 38 verified · 1 done, waiting for a test · 4 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 46288ac4240f, commit 6e169fe: r028-finish-fix: expose setChainEnabled/getChain globals, re-probe chain toggle, screenshots + mockup checklist
+Latest evidence: in_progress by nexus (build), report c1e21b5061ba, commit a8f794c: One genuine gap left: window.setChainEnabled/getChain not exposed (last builder stalled 42 steps, no files). Assigned r028-globals to expose globals, re-probe at 1x3s/16kHz 1280x800, and write r028-final2.txt + app/mockup/side-by-side screenshots.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by ci-evidence-253 (build), report b3763fd4bd9c, commit 5a2f564: Inspection only; evidence file records formula real URL+sha256 but no published release, no per-OS runs, wheel hash conflict
+Latest evidence: in_progress by nexus (build), report c1e21b5061ba, commit a8f794c: Inspection verdict NOT MET (docs/ci-evidence-253.txt): no per-OS run URLs on HEAD, no published release for formula/SHA256SUMS, wheel hash conflict 45559ffe vs 0737cdd0. Actions-dependent; per wake-210 decision do not spend wake-ups on Actions until billing clears.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,10 +455,10 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by ci-evidence-253 (build), report b3763fd4bd9c, commit 5a2f564: Inspection only; evidence file records green macos-app run 47796727593 and *-macos*.zip with .app and recorded install_check pass, but headless-only launch and no log excerpt
+Latest evidence: in_progress by nexus (build), report c1e21b5061ba, commit a8f794c: Inspection verdict NOT MET (docs/ci-evidence-253.txt): macOS launch evidence is --help only; fixture render ran via python -m mixer, not the .app. Actions/billing dependent.
 
-## [~] R-045 Real music from the internet
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-045 Real music from the internet
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 28fc5e6f6a74, commit 9a8f850: Real-song manifest/listening pack still pending; runs after UI freeze.
+Latest evidence: done by r045-release-pack (build), report 01c37487d98b, commit 8c466e9: Manifest clause (a) verified field-by-field with 3/3 checksum matches (agent-signoff caveat noted); release pack clause (c) closed by copying hash-verified before/after pair into release/listening-pack/. Clauses (b)/(d) untouched per task. Overall verification left to evaluator.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 28fc5e6f6a74, commit 9a8f850: Usability acceptance still pending final UI freeze.
+Latest evidence: in_progress by nexus (build), report c1e21b5061ba, commit a8f794c: Verdict exists but is CLI-only by agent's own honest scope; only counts as stranger acceptance once R-028 browser UI passes. Blocked behind r028-globals + evaluator.
 
