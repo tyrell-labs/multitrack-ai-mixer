@@ -1,6 +1,6 @@
 # Requirements
 
-29 of 33 verified · 1 done, waiting for a test · 2 in progress · 0 open · 1 failed a test
+29 of 33 verified · 0 done, waiting for a test · 3 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -282,7 +282,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: doub
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-Latest evidence: in_progress by report-fix (build), report 0da7c46ed882, commit bf5acdb: Console-error fixed (see summary); sync() revert-on-slider still open, so not fully done.
+Latest evidence: in_progress by nexus (build), report bc070604b439: Builder done, independent verification assigned
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -302,17 +302,17 @@ Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: M
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 5b03d5daec62: Local evidence only (docs/phase-1-platforms.md); native CI/tap/approval gaps remain. Awaiting independent verification, unchanged this wake.
+Latest evidence: in_progress by nexus (build), report bc070604b439: Independent verification of honest docs/gaps assigned
 
-## [x] R-031 Cost and speed report
-*done · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-031 Cost and speed report
+*in_progress · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #23] per run; README with how to export stems from Logic and apply the plan.
 
 Done when:
 - per run; README with how to export stems from Logic and apply the plan.
 
-Latest evidence: done by cost-speed-close (build), report 678155f03765: pytest 6 passed; measure.py regenerated docs/cost-speed.md (wall 1.070s, 9.35x realtime, 0.1 MiB RSS, 3 stems x 10s @22050Hz seed7); README Logic export/apply-plan + cost/speed section present, 2 minimal CLI-accuracy fixes; committed 75aaecb
+Latest evidence: in_progress by nexus (build), report bc070604b439: Builder done (pytest 6/6), independent verification assigned
 
 ## [✓] R-032 Enhancement, restoration tier
 *verified · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
