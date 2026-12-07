@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -457,8 +457,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 4042a8c231e2: Local evidence added (make_app.py, macos-app.yml); live macOS run URL and *-macos*.zip artifact still need the user.
 
-## [~] R-045 Real music from the internet
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-045 Real music from the internet
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 4042a8c231e2: Licence-text defect fixed and checksums confirmed by build agent (docs/real-music/verification-d.md); independent re-verification assigned this wake-up; human_signoff still missing on all 3 items — that remains the blocker for full verification.
+Latest evidence: failed by verify-r045-final2 (evaluate), report 37498f777fa6: Not verified. Blocker: human_signoff MISSING on all 3 manifest items. Machine clauses pass: loudness -14.0 LUFS / -2.07 dBTP, checksums match, licence texts byte-match sections 1-3, gate exit 0. Defects: release README hashes wrong or malformed, noclip file absent from source pack, before-master-ungated.wav identical to after-master.wav.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

@@ -7733,7 +7733,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -7742,17 +7742,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T09:58:40+01:00",
-          "report_id": "9aa646f80b03",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Re-assigned narrow real-music build: manifest admission + gate + full-song LUFS/dBTP measurement + listening pack. Not verified.",
-          "commit": "9c89bad",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:04:48+01:00",
           "report_id": "f2657a8a4850",
@@ -7961,10 +7950,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:02:35+01:00",
+          "report_id": "37498f777fa6",
+          "agent": "verify-r045-final2",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not verified. Blocker: human_signoff MISSING on all 3 manifest items. Machine clauses pass: loudness -14.0 LUFS / -2.07 dBTP, checksums match, licence texts byte-match sections 1-3, gate exit 0. Defects: release README hashes wrong or malformed, noclip file absent from source pack, before-master-ungated.wav identical to after-master.wav.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:01:24+01:00"
+      "updated_at": "2026-12-07T11:02:35+01:00"
     },
     {
       "id": "R-046",
@@ -8196,5 +8196,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:01:24+01:00"
+  "updated_at": "2026-12-07T11:02:35+01:00"
 }
