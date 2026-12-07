@@ -8,6 +8,16 @@ Inspection remains manual: this gate checks fields, licence consistency
 and policy only; a human must open evidence_url and confirm the licence
 actually applies to that item before setting evidence_reviewed=true.
 
+User decision 2026-12-07 ("agents sign"): a named agent's sign-off may be
+accepted instead of human sign-off, but ONLY for CC0-1.0 / CC-BY-4.0
+licences. Such a sign-off lives at reviewer.agent_signoff and must be an
+object with: a non-empty ``agent`` string, a ``date`` in YYYY-MM-DD form,
+a non-empty ``decision``, a non-empty ``what_checked`` and a non-empty
+``evidence`` list. It counts as the inspection sign-off only when the item
+licence is in that subset of the allowlist; for any other licence, or when
+neither evidence_reviewed nor a valid agent sign-off is present, the item
+is rejected.
+
 Per-item contract (all required):
   id               stable unique ID, [A-Za-z0-9._-]
   item_url         exact https URL of the item
@@ -33,6 +43,7 @@ import hashlib
 import json
 import re
 import sys
+from datetime import date as _date
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -44,12 +55,20 @@ ALLOWLIST = {
     "CC-BY-3.0": "https://creativecommons.org/licenses/by/3.0/",
 }
 DISTRIBUTIONS = {"include", "reference-only"}
+# Licences for which a named-agent sign-off (reviewer.agent_signoff) may
+# stand in for human sign-off, per user decision 2026-12-07 "agents sign".
+AGENT_SIGNOFF_LICENCES = {"CC0-1.0", "CC-BY-4.0"}
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 MANUAL_NOTE = (
     "Evidence inspection remains manual: this gate checks fields and "
-    "licence consistency only. A human must review evidence_url and "
-    "confirm the licence applies before evidence_reviewed=true."
+    "licence consistency only. Acceptance requires human sign-off "
+    "(evidence_reviewed=true) OR, per user decision 2026-12-07 "
+    "('agents sign'), a valid named-agent sign-off at "
+    "reviewer.agent_signoff (agent, YYYY-MM-DD date, decision, "
+    "what_checked, non-empty evidence list) and only for "
+    "CC0-1.0 / CC-BY-4.0 licences. Any other licence, or neither "
+    "sign-off present, is rejected."
 )
 
 
@@ -65,6 +84,40 @@ def _is_https_url(v):
 
 def _nonempty(v):
     return isinstance(v, str) and bool(v.strip())
+
+
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _valid_agent_signoff(reviewer):
+    """True iff reviewer['agent_signoff'] is a valid named-agent sign-off.
+
+    Valid means: an object with a non-empty agent string, a date in
+    YYYY-MM-DD form (real calendar date), a non-empty decision, a
+    non-empty what_checked and a non-empty evidence list.
+    """
+    if not isinstance(reviewer, dict):
+        return False
+    so = reviewer.get("agent_signoff")
+    if not isinstance(so, dict):
+        return False
+    if not _nonempty(so.get("agent")):
+        return False
+    date = so.get("date")
+    if not (isinstance(date, str) and _DATE_RE.match(date)):
+        return False
+    try:
+        year, month, day = (int(part) for part in date.split("-"))
+        _date(year, month, day)
+    except (ValueError, TypeError):
+        return False
+    if not _nonempty(so.get("decision")) or not _nonempty(so.get("what_checked")):
+        return False
+    ev = so.get("evidence")
+    if not (isinstance(ev, list) and ev
+            and all(_nonempty(e) for e in ev)):
+        return False
+    return True
 
 
 def validate(items):
@@ -106,9 +159,17 @@ def validate(items):
         sha = it.get("sha256")
         if not (isinstance(sha, str) and SHA_RE.match(sha)):
             errors.append(f"{where}: sha256 absent/malformed (64 lowercase hex required)")
-        # Explicit evidence reviewed
-        if it.get("evidence_reviewed") is not True:
+        # Inspection sign-off: human sign-off (evidence_reviewed=True)
+        # OR a valid named-agent sign-off, but the agent route is only
+        # accepted for CC0-1.0 / CC-BY-4.0 (user decision 2026-12-07).
+        # Any other licence, or neither sign-off present, is rejected.
+        _human = it.get("evidence_reviewed") is True
+        _agent = (lic in AGENT_SIGNOFF_LICENCES
+                  and _valid_agent_signoff(it.get("reviewer")))
+        if not (_human or _agent):
             errors.append(f"{where}: evidence_reviewed must be explicitly true "
+                          f"or a valid reviewer.agent_signoff for a "
+                          f"CC0-1.0/CC-BY-4.0 item must be present "
                           f"({MANUAL_NOTE})")
         # Distribution outside policy
         if it.get("distribution") not in DISTRIBUTIONS:
