@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report f3d3cf938a4f, commit 696df3b: Root cause confirmed; fix identified but not yet applied/tested; fix-r020 agent assigned
+Latest evidence: in_progress by fix-r020 (build), report 0176de4eaa8a, commit cf71395: Root cause confirmed by reading the code: target_to_reference() has no spectral_centroid_hz branch, so line 391/652 `step_dbs = _step_size(delta_dict[target_kind], kind=target_kind)` clamps to +/-2 dB. _solve_centroid_gain() exists at lines 152-263 and returns per-track high_shelf_gain_db deltas. Test fixture bug also confirmed: reference_descriptors() (mixer/descriptors.py:51) accepts only str/Path/StemData, but tests/test_targeting.py lines 43 and 49 pass numpy arrays. NO EDITS WERE MADE - ran out of steps while reading the files.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
