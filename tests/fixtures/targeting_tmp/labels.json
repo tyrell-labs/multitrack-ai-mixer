@@ -1,0 +1,24 @@
+{
+  "duration": 5.0,
+  "key": "C",
+  "labels": [
+    {
+      "filename": "drums.wav",
+      "instrument": "drums",
+      "path": "drums.wav"
+    },
+    {
+      "filename": "bass.wav",
+      "instrument": "bass",
+      "path": "bass.wav"
+    },
+    {
+      "filename": "keys.wav",
+      "instrument": "keys",
+      "path": "keys.wav"
+    }
+  ],
+  "sample_rate": 22050,
+  "seed": 42,
+  "tempo_bpm": 90.0
+}
