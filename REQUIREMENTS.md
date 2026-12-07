@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
+32 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by r042-harness-micro (build), report b61d24e716de, commit 3a54f83: Micro-task 2 of 2: transport_check.py fixes for check3 (solo track 1, 1 s settles, per-sample logging) and check4 (style.left percent, 1 s+ apart, 0-100 range check), buffers 8 s to 30 s. py_compile passes. Runtime not verified; integration run pending.
+Latest evidence: in_progress by nexus (build), report fc952198c20a: Micro-fixes landed (audio.js clamp+A/B restart, transport_check.py solo+percent+30s). Integration run dispatched; 4/4 PASS not yet confirmed.
 
-## [x] R-043 Open, save, reopen, export
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [✓] R-043 Open, save, reopen, export
+*verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: done by nexus (build), report a834231f35b4, commit 98e59ad: menu.js undo/redo+export fix landed prior wake (undo_steps_back=True, downloads mix-plan.json/master.wav/mix.wav, hash PASS). Needs re-verify by evaluate agent after R-042.
+Latest evidence: verified by r043-verify (evaluate), report 911df7617852: Fresh run this session: open/load PASS; save/reopen hash identical PASS; undo/redo via menu true/true; via keyboard true/true; downloads mix-plan.json, master.wav, mix.wav; console_error_count 0; overall PASS. Small synthetic scale only.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
