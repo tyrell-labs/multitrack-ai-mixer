@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T09:58:40+01:00",
-          "report_id": "9aa646f80b03",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Re-assigned narrow ui-transport build (Web Audio transport + mockup-match evidence) after two step-limit failures with zero code written. Not verified.",
-          "commit": "9c89bad",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T10:04:48+01:00",
           "report_id": "f2657a8a4850",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "33ba8f3",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:27:58+01:00",
+          "report_id": "0994b5e7a5ed",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Browser UI not retried (ELDON instruction); documented limitation stands",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:25:06+01:00"
+      "updated_at": "2026-12-07T11:27:58+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:17:00+01:00",
-          "report_id": "fabaa969c50b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Licence-gate part via commons-fix; Actions builds not in this wake.",
-          "commit": "df699f9",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T10:19:28+01:00",
           "report_id": "58924d735652",
@@ -4880,10 +4869,21 @@
           "commit": "8698b1f",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:27:58+01:00",
+          "report_id": "0994b5e7a5ed",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Final per-clause evidence sweep assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:25:49+01:00"
+      "updated_at": "2026-12-07T11:27:58+01:00"
     },
     {
       "id": "R-031",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T09:58:40+01:00",
-          "report_id": "9aa646f80b03",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same ui-transport task: real Play/Pause/Stop, mute/solo signal path, level→gain, A/B, waveforms, meters, Playwright-measured. Not verified.",
-          "commit": "9c89bad",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:04:48+01:00",
           "report_id": "f2657a8a4850",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": "33ba8f3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:27:58+01:00",
+          "report_id": "0994b5e7a5ed",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Browser UI not retried (ELDON instruction); documented limitation stands",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:25:06+01:00"
+      "updated_at": "2026-12-07T11:27:58+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T09:44:01+01:00",
-          "report_id": "ba4a54ba9350",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not started; no open/save/reopen/export scripted flow.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T09:45:41+01:00",
           "report_id": "6fcbdc53939d",
@@ -7603,10 +7592,21 @@
           "commit": "33ba8f3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:27:58+01:00",
+          "report_id": "0994b5e7a5ed",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Menu/keyboard clauses need the UI; CLI/state paths already proven",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:25:06+01:00"
+      "updated_at": "2026-12-07T11:27:58+01:00"
     },
     {
       "id": "R-044",
@@ -7620,7 +7620,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T09:50:15+01:00",
-          "report_id": "f1c691e8e036",
-          "agent": "mac-real-build",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not completed: no packaging/macos, macOS Actions job, .app bundle, *-macos*.zip, or real-Mac launch evidence was produced.",
-          "commit": "e9290d9",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T09:51:18+01:00",
           "report_id": "aa3e8d14e251",
@@ -7848,10 +7837,21 @@
           "commit": "fa6d6e9",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:27:58+01:00",
+          "report_id": "0994b5e7a5ed",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Final per-clause evidence sweep assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:26:51+01:00"
+      "updated_at": "2026-12-07T11:27:58+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:19:28+01:00",
-          "report_id": "58924d735652",
-          "agent": "commons-fix",
-          "role": "build",
-          "status": "done",
-          "note": "Real-music master re-measured on docs/real-music/run/master.wav: integrated -14.0 LUFS, true peak -2.07 dBTP, 48 kHz stereo, 60.696 s (lufs_ok/dbtp_ok true).",
-          "commit": "b9afb6d",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:23:37+01:00",
           "report_id": "e5e5995a0e63",
@@ -8093,10 +8082,21 @@
           "commit": "33ba8f3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:27:58+01:00",
+          "report_id": "0994b5e7a5ed",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "human_signoff still None on all 3 items; user-gated",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:25:06+01:00"
+      "updated_at": "2026-12-07T11:27:58+01:00"
     },
     {
       "id": "R-046",
@@ -8292,10 +8292,21 @@
           "commit": "33ba8f3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:27:58+01:00",
+          "report_id": "0994b5e7a5ed",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "3 CLI bugs to fix and re-run the walkthrough (assigned)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:25:06+01:00"
+      "updated_at": "2026-12-07T11:27:58+01:00"
     }
   ],
   "inputs": [
@@ -8361,5 +8372,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:26:51+01:00"
+  "updated_at": "2026-12-07T11:27:58+01:00"
 }

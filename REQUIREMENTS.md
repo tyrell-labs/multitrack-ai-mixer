@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: v2 UI not built; browser approach failed 4x per ELDON, not retried; documented limitation remains
+Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: Browser UI not retried (ELDON instruction); documented limitation stands
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by install-check-verify (evaluate), report a67f1a0f0c95, commit 8698b1f: Wheel install check passed (exit 0) and 5 s CLI smoke test passed. Other platforms, checksums, Homebrew and CI builds were not tested, so not verified.
+Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: Final per-clause evidence sweep assigned
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: transport not built; browser approach forbidden this wake-up; documented limitation remains
+Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: Browser UI not retried (ELDON instruction); documented limitation stands
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,10 +442,10 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: CLI/state/undo engine covered per r043-recheck; menu/keyboard missing with no GUI; not retried
+Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: Menu/keyboard clauses need the UI; CLI/state paths already proven
 
-## [x] R-044 Real Mac app, built and tested on a Mac
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-044 Real Mac app, built and tested on a Mac
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A double-clickable macOS app (Apple silicon and Intel if possible) that starts the interface in its own window, with no Terminal and no Python install. Built by a GitHub Actions macOS runner (the server is Linux and cannot build it), then launched and smoke-tested on that runner. Ship it as a zip containing the .app as a release asset. It may be unsigned: the one-line install command that ELDON generates removes the quarantine flag. Do not claim it works unless the Actions run really did it; record the run URL and log as evidence. A Linux build and a Windows build follow the same pattern.
 
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: done by mac-zip-stage (build), report e8aa4732ee29, commit fa6d6e9: Staged release/assets/mixer-0.1.1-macos.zip (91455 bytes, sha256 624d24f7e94f27d1a85d7c62fb795515e4cdfeecad94ca52503f9c55ec3c9fae) copied from .tyrell/ci/MultitrackAIMixer-macos.zip of green run 47796727593; zip listing verified 29 entries with top-level MultitrackAIMixer.app/ bundle; staging note at docs/macos-zip-staging.md.
+Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: Final per-clause evidence sweep assigned
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: only human_signoff missing; awaiting human licence sign-off
+Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: human_signoff still None on all 3 items; user-gated
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: stranger usability test still pending
+Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: 3 CLI bugs to fix and re-run the walkthrough (assigned)
 
