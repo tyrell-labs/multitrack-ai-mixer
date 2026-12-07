@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 1 done, waiting for a test · 5 in progress · 0 open · 1 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Parked documented limitation (docs/ui-limitation.md); browser/Web Audio UI not retried this wake per ELDON bar on 4 prior failures.
+Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Deferred: browser/Web Audio work requires new standalone player approach; no assignment this wake-up.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Deferred: CI never ran, formula placeholders remain; triggering macOS/Linux/Windows runs needs network/push rights not confirmed for agents.
+Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Deferred: requires triggering CI workflows (macos/linux/windows) and stamping real URLs/checksums; no assignment this wake-up.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Parked with R-028; no transport code exists to verify.
+Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Deferred with R-028.
 
-## [x] R-043 Open, save, reopen, export
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-043 Open, save, reopen, export
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: done by fix-r043-redo-only (build), report 079e8e0efc6d, commit 41a3100: Redo slice only: EditManager.redo() with redo stack cleared on new edit, undo pushes undone state, undo_all clears redo. 3 new tests pass; test_edits.py 2 pass. Plan persistence/gain_db not in this slice.
+Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Real EditManager.redo() implemented and unit-tested (tests/test_redo_r043.py); independent verification assigned. Remaining known limits: no GUI/keyboard-shortcut coverage, `mixer set` persistence not implemented.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,10 +455,10 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Deferred with R-030; macOS bundle builder + workflow exist but no Actions run URL recorded.
+Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Deferred: requires macOS Actions build/run evidence; no assignment this wake-up.
 
-## [!] R-045 Real music from the internet
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-045 Real music from the internet
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: failed by verify-r045-clause-a (evaluate), report f2d80d3e784d: Clause (a) FAIL: 3 items with licence_url, sha256 (matches local cache) and evidence_reviewed/evidence_url, but no verbatim licence text and no structured reviewer field on any item. Fix: add licence_text (verbatim) and reviewer (name/agent id, date, evidence URL) to each manifest item, then re-run clause (a). Clauses (b)-(d) not re-checked here.
+Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Clause (b) passed (full 60.7s Clavier run: -14.0 LUFS, -2.07 dBTP), clause (d) documented; clause (a) fails on missing verbatim licence text / structured reviewer fields and clause (c) listening pack not in release — fix assigned; released listening-pack copy pending.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: CLI-only verdict exists listing 5 problems; problems 1-3 are addressed via R-043 task, real-UI problems 4-5 remain open (browser/Web Audio approach parked after 4 failures).
+Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Deferred pending R-028/R-042 UI progress.
 

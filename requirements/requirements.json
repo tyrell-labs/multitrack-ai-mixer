@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T06:33:22+01:00",
-          "report_id": "6db6914c54e6",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Slider->number sync bug identified (mixer/report.py _JS, slider handlers via sync() revert). Fix assigned to report-sync-fix4; needs independent re-verification before verified.",
-          "commit": "3da65ae",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T06:34:38+01:00",
           "report_id": "e6f4ff6e62f3",
           "agent": "report-sync-fix4",
@@ -4533,10 +4522,21 @@
           "commit": "33fad7c",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:48:16+01:00",
+          "report_id": "f9efc6ae62fe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Deferred: browser/Web Audio work requires new standalone player approach; no assignment this wake-up.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:39:56+01:00"
+      "updated_at": "2026-12-07T10:48:16+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T06:21:24+01:00",
-          "report_id": "bd05e5e330f7",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "doc audit completion assigned; prior partial says local-only honest, gaps unverified in full",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T06:23:35+01:00",
           "report_id": "e91e1aac72eb",
@@ -4880,10 +4869,21 @@
           "commit": "33fad7c",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:48:16+01:00",
+          "report_id": "f9efc6ae62fe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Deferred: requires triggering CI workflows (macos/linux/windows) and stamping real URLs/checksums; no assignment this wake-up.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:39:56+01:00"
+      "updated_at": "2026-12-07T10:48:16+01:00"
     },
     {
       "id": "R-031",
@@ -7315,10 +7315,21 @@
           "commit": "33fad7c",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:48:16+01:00",
+          "report_id": "f9efc6ae62fe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Deferred with R-028.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:39:56+01:00"
+      "updated_at": "2026-12-07T10:48:16+01:00"
     },
     {
       "id": "R-043",
@@ -7331,7 +7342,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7471,10 +7482,21 @@
           "commit": "41a3100",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:48:16+01:00",
+          "report_id": "f9efc6ae62fe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Real EditManager.redo() implemented and unit-tested (tests/test_redo_r043.py); independent verification assigned. Remaining known limits: no GUI/keyboard-shortcut coverage, `mixer set` persistence not implemented.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:47:49+01:00"
+      "updated_at": "2026-12-07T10:48:16+01:00"
     },
     {
       "id": "R-044",
@@ -7606,10 +7628,21 @@
           "commit": "33fad7c",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:48:16+01:00",
+          "report_id": "f9efc6ae62fe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Deferred: requires macOS Actions build/run evidence; no assignment this wake-up.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:39:56+01:00"
+      "updated_at": "2026-12-07T10:48:16+01:00"
     },
     {
       "id": "R-045",
@@ -7623,7 +7656,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7829,10 +7862,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:48:16+01:00",
+          "report_id": "f9efc6ae62fe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Clause (b) passed (full 60.7s Clavier run: -14.0 LUFS, -2.07 dBTP), clause (d) documented; clause (a) fails on missing verbatim licence text / structured reviewer fields and clause (c) listening pack not in release — fix assigned; released listening-pack copy pending.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:45:30+01:00"
+      "updated_at": "2026-12-07T10:48:16+01:00"
     },
     {
       "id": "R-046",
@@ -7973,10 +8017,21 @@
           "commit": "33fad7c",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:48:16+01:00",
+          "report_id": "f9efc6ae62fe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Deferred pending R-028/R-042 UI progress.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:39:56+01:00"
+      "updated_at": "2026-12-07T10:48:16+01:00"
     }
   ],
   "inputs": [
@@ -8042,5 +8097,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T10:47:49+01:00"
+  "updated_at": "2026-12-07T10:48:16+01:00"
 }
