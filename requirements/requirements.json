@@ -4329,10 +4329,21 @@
           "commit": "b4f89ef",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:12:22+01:00",
+          "report_id": "5b03d5daec62",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Built (mixer/report.py, mixer report/serve, tests pass) but JS slider-sync console error remains: closest('[data-track]') self-matches range input. report-fix assigned to fix + browser_test verify.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:11:10+01:00"
+      "updated_at": "2026-12-07T06:12:22+01:00"
     },
     {
       "id": "R-029",
@@ -4451,17 +4462,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:28:11+01:00",
-          "report_id": "433f36613c10",
-          "agent": "pack-fix1",
-          "role": "build",
-          "status": "done",
-          "note": "formula/mixer.rb added (placeholder url/sha256, license stanza deliberately omitted — no code licence declared), package.yml header updated, README Installing/SHA256-sidecar section added, wheel+sidecar+venv smoke verified locally. ruby -c not checkable (no ruby on host); plain venv failed on missing ensurepip as in prior eval, fallback venv smoke passed. macOS/Windows/Homebrew native install NOT tested.",
-          "commit": "a0d01b7",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:28:40+01:00",
           "report_id": "2218590786ba",
@@ -4670,10 +4670,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:12:22+01:00",
+          "report_id": "5b03d5daec62",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Local evidence only (docs/phase-1-platforms.md); native CI/tap/approval gaps remain. Awaiting independent verification, unchanged this wake.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:03:45+01:00"
+      "updated_at": "2026-12-07T06:12:22+01:00"
     },
     {
       "id": "R-031",
@@ -4684,7 +4695,7 @@
       ],
       "priority": "should",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -4703,10 +4714,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:12:22+01:00",
+          "report_id": "5b03d5daec62",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Files committed (bf57e0c) incl. docs/cost-speed.md measured table; agent failed to finish so pytest/measure regeneration/README section unverified. cost-speed-close assigned to audit, run pytest + measure.py, finish README.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T06:15:34+01:00",
+          "report_id": "678155f03765",
+          "agent": "cost-speed-close",
+          "role": "build",
+          "status": "done",
+          "note": "pytest 6 passed; measure.py regenerated docs/cost-speed.md (wall 1.070s, 9.35x realtime, 0.1 MiB RSS, 3 stems x 10s @22050Hz seed7); README Logic export/apply-plan + cost/speed section present, 2 minimal CLI-accuracy fixes; committed 75aaecb",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:03:45+01:00"
+      "updated_at": "2026-12-07T06:15:34+01:00"
     },
     {
       "id": "R-032",
@@ -6908,5 +6941,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T06:11:10+01:00"
+  "updated_at": "2026-12-07T06:15:34+01:00"
 }
