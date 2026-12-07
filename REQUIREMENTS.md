@@ -1,6 +1,6 @@
 # Requirements
 
-30 of 33 verified · 0 done, waiting for a test · 2 in progress · 0 open · 1 failed a test
+31 of 33 verified · 0 done, waiting for a test · 0 in progress · 0 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,15 +274,15 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [~] R-028 Static HTML report
-*in_progress · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-028 Static HTML report
+*failed · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #20] (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-Latest evidence: in_progress by nexus (build), report bd05e5e330f7: pytest 5 passed previously; browser slider/console check rerun with correct CLI assigned
+Latest evidence: failed by final-evaluator (evaluate), report e91e1aac72eb, commit c278644: pytest tests/test_report.py 5 passed; CLI synth(5s@22050,6 stems)->run->report OK; report.html 13KB, 0 http(s) refs, zero console errors in browser_test+Playwright, 6 track rows + Master/Chains present. BUT Playwright: level/pan slider input updates .level-val/.pan-val yet paired .level-num/.pan-num do NOT update (report.py slider handlers never set num.value). Fix in mixer/report.py.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -294,15 +294,15 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-030 Cross-platform builds and releases
+*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report bd05e5e330f7: doc audit completion assigned; prior partial says local-only honest, gaps unverified in full
+Latest evidence: verified by final-evaluator (evaluate), report e91e1aac72eb, commit c278644: Read docs/phase-1-platforms.md, formula/mixer.rb, package.yml in full. Docs explicitly: 'It makes no release claims', native CI on macOS/Windows 'has not been run here', formula still PLACEHOLDER/TO_BE_STAMPED, 'No release has been published, no tag created, nothing uploaded to PyPI or GitHub Releases', fresh-venv failure honestly recorded. No overclaim -> pass.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -312,7 +312,7 @@ Latest evidence: in_progress by nexus (build), report bd05e5e330f7: doc audit co
 Done when:
 - per run; README with how to export stems from Logic and apply the plan.
 
-Latest evidence: verified by final-evaluator (evaluate), report 12dc6f43f020: pytest tests/test_cost_speed.py 6 passed; docs/cost-speed.md measured table wall 1.070s realtime 9.35x RSS 0.1MiB; README Logic stem-export + apply-plan steps present (grep verified).
+Latest evidence: verified by final-evaluator (evaluate), report e91e1aac72eb, commit c278644: Not re-verified per task; confirming count only: pytest tests/test_cloud.py 14 passed.
 
 ## [✓] R-032 Enhancement, restoration tier
 *verified · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*

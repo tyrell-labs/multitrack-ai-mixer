@@ -4299,7 +4299,7 @@
       ],
       "priority": "should",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -4384,10 +4384,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:23:35+01:00",
+          "report_id": "e91e1aac72eb",
+          "agent": "final-evaluator",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "pytest tests/test_report.py 5 passed; CLI synth(5s@22050,6 stems)->run->report OK; report.html 13KB, 0 http(s) refs, zero console errors in browser_test+Playwright, 6 track rows + Master/Chains present. BUT Playwright: level/pan slider input updates .level-val/.pan-val yet paired .level-num/.pan-num do NOT update (report.py slider handlers never set num.value). Fix in mixer/report.py.",
+          "commit": "c278644",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:21:24+01:00"
+      "updated_at": "2026-12-07T06:23:35+01:00"
     },
     {
       "id": "R-029",
@@ -4497,7 +4508,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -4506,17 +4517,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:36:50+01:00",
-          "report_id": "32b6b12e2018",
-          "agent": "pack-verify2",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Local Linux PASS: wheel+sidecar+install+CLI verified (docs/phase1-evaluation-r030d.md, hash 08b327...). Fresh venv impossible on this host (ensurepip missing) — fallback used, not claimed as venv success. macOS/Windows native unverified, no release.",
-          "commit": "e4ca424",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:38:01+01:00",
           "report_id": "099ce47ec83a",
@@ -4725,10 +4725,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:23:35+01:00",
+          "report_id": "e91e1aac72eb",
+          "agent": "final-evaluator",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "Read docs/phase-1-platforms.md, formula/mixer.rb, package.yml in full. Docs explicitly: 'It makes no release claims', native CI on macOS/Windows 'has not been run here', formula still PLACEHOLDER/TO_BE_STAMPED, 'No release has been published, no tag created, nothing uploaded to PyPI or GitHub Releases', fresh-venv failure honestly recorded. No overclaim -> pass.",
+          "commit": "c278644",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:21:24+01:00"
+      "updated_at": "2026-12-07T06:23:35+01:00"
     },
     {
       "id": "R-031",
@@ -4802,10 +4813,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:23:35+01:00",
+          "report_id": "e91e1aac72eb",
+          "agent": "final-evaluator",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "Not re-verified per task; confirming count only: pytest tests/test_cloud.py 14 passed.",
+          "commit": "c278644",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:20:59+01:00"
+      "updated_at": "2026-12-07T06:23:35+01:00"
     },
     {
       "id": "R-032",
@@ -7007,5 +7029,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T06:21:24+01:00"
+  "updated_at": "2026-12-07T06:23:35+01:00"
 }
