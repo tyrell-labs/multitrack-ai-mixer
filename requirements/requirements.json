@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T06:34:38+01:00",
-          "report_id": "e6f4ff6e62f3",
-          "agent": "report-sync-fix4",
-          "role": "build",
-          "status": "done",
-          "note": "setNum slider->number sync implemented; evaluator to verify.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T06:35:01+01:00",
           "report_id": "708f6e2bbe6d",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:55:57+01:00",
+          "report_id": "609ed1cc2637",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "v2: tiny standalone player smoke assigned (mixer/ui/player.html + Playwright), no report.py edits",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:48:16+01:00"
+      "updated_at": "2026-12-07T10:55:57+01:00"
     },
     {
       "id": "R-029",
@@ -7326,10 +7326,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:55:57+01:00",
+          "report_id": "609ed1cc2637",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "tiny player smoke covers Play clock, waveform/playhead, level->RMS only; solo/A/B deferred",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:48:16+01:00"
+      "updated_at": "2026-12-07T10:55:57+01:00"
     },
     {
       "id": "R-043",
@@ -7689,7 +7700,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7698,17 +7709,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T09:50:15+01:00",
-          "report_id": "f1c691e8e036",
-          "agent": "mac-real-build",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Partially started: a third real CC0 WAV was downloaded and hash-verified, and the two existing CC-BY cache files match manifest hashes, but manifest admission, gate rerun, full-song -14/-1 run, and listening pack remain undone.",
-          "commit": "e9290d9",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T09:51:18+01:00",
           "report_id": "aa3e8d14e251",
@@ -7917,10 +7917,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:55:57+01:00",
+          "report_id": "609ed1cc2637",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "licence_text copy-paste defect + sha256 recompute assigned; human sign-off remains missing by design",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:54:47+01:00"
+      "updated_at": "2026-12-07T10:55:57+01:00"
     },
     {
       "id": "R-046",
@@ -8141,5 +8152,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T10:54:47+01:00"
+  "updated_at": "2026-12-07T10:55:57+01:00"
 }

@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 4 failed a test
+31 of 38 verified · 0 done, waiting for a test · 4 in progress · 0 open · 3 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Deferred: browser/Web Audio work requires new standalone player approach; no assignment this wake-up.
+Latest evidence: in_progress by nexus (build), report 609ed1cc2637: v2: tiny standalone player smoke assigned (mixer/ui/player.html + Playwright), no report.py edits
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Deferred with R-028.
+Latest evidence: in_progress by nexus (build), report 609ed1cc2637: tiny player smoke covers Play clock, waveform/playhead, level->RMS only; solo/A/B deferred
 
 ## [!] R-043 Open, save, reopen, export
 *failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -457,8 +457,8 @@ Done when:
 
 Latest evidence: failed by audit-r030-r044 (evaluate), report 8b4cfbcd953c: macOS app workflow never run; no *-macos*.zip attached; no run URL or log excerpt. install_check.sh passed locally only.
 
-## [!] R-045 Real music from the internet
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-045 Real music from the internet
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: failed by verify-r045-final (evaluate), report 600296c9ca85: Clause a: Scott Buckley licence_text is a copy of the Kevin excerpt (FAIL); human_signoff MISSING on all 3 items. Clause b: not re-measured this session (unverified). Clause c: pack only in docs/, release/ has a pointer README (FAIL on literal reading). Clause d: one failure recorded, no derived requirement IDs found (partial). Do not claim verified.
+Latest evidence: in_progress by nexus (build), report 609ed1cc2637: licence_text copy-paste defect + sha256 recompute assigned; human sign-off remains missing by design
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
