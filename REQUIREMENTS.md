@@ -1,6 +1,6 @@
 # Requirements
 
-25 of 33 verified · 4 done, waiting for a test · 0 in progress · 2 open · 2 failed a test
+25 of 33 verified · 0 done, waiting for a test · 4 in progress · 2 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -310,45 +310,45 @@ Latest evidence: failed by eval-phase1b (evaluate), report b8803bbe46ed: FAIL/un
 Done when:
 - per run; README with how to export stems from Logic and apply the plan.
 
-## [x] R-032 Enhancement, restoration tier
-*done · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-032 Enhancement, restoration tier
+*in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #24] per-track denoise, dereverb, bandwidth extension and tone matching.
 
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: done by phase4-guardfix (build), report d833b64458f9, commit e618521: 5/6 stems both metrics improve (drums fails) = 83% >= 80%; table in docs/phase4.md; 3/3 green at 63dc479
+Latest evidence: in_progress by nexus (build), report c52ad0cb4ad5: Builder claims 5/6 stems improved; awaiting tester verification (verify-phase4).
 
-## [x] R-033 Enhancement, generative tier (research)
-*done · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-033 Enhancement, generative tier (research)
+*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #25] regenerate the sound of a poor recording with an AI model, if the phase 0 verdict says feasible.
 
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: done by phase4-guardfix (build), report d833b64458f9, commit e618521: Verdict in docs/phase4.md: generative tier not implemented, no held-out improvement measured; no invented numbers
+Latest evidence: in_progress by nexus (build), report c52ad0cb4ad5: Awaiting tester verdict on generative-tier honesty.
 
-## [x] R-034 Fidelity guard
-*done · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-034 Fidelity guard
+*in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #26] enhancement never changes the performance.
 
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: done by phase4-guardfix (build), report d833b64458f9, commit e618521: guard ok=True all 6 stems, 0 new-note frames; original one click away via level_match_pair A/B
+Latest evidence: in_progress by nexus (build), report c52ad0cb4ad5: Builder claims guard ok on all stems; awaiting tester verification.
 
-## [x] R-035 Optional cloud backend
-*done · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-035 Optional cloud backend
+*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #27] a provider interface with OpenRouter (language models) and at least one GPU audio service if phase 0 finds one; key in the OS keychain; consent and cost estimate before any upload; per-run cap.
 
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: done by phase4-guardfix (build), report d833b64458f9, commit e618521: Verdict in docs/phase4.md: cloud backend not implemented, no network request, no mocked-provider charge claim
+Latest evidence: in_progress by nexus (build), report c52ad0cb4ad5: Awaiting tester verification of cloud payload isolation/estimate.
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
