@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by fix-transport (build), report 55bf13d0c0ba: Preserved by not touching files, but not re-verified this run
+Latest evidence: in_progress by retest-r043 (evaluate), report d9889e27ed38, commit 4a7c5f3: Menu wiring was read in menu.js but not exercised in a browser.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 437383b0bf95: retest-r043 assigned: scripted open/change-3/save/close/reopen identical, export matches CLI, undo/redo menu+keyboard
+Latest evidence: in_progress by retest-r043 (evaluate), report d9889e27ed38, commit 4a7c5f3: Only the CLI render ran (mix/master/plan produced, checksums recorded). Browser open/edit/save/reopen/export parity and Undo/Redo were not run.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
