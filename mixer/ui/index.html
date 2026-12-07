@@ -36,14 +36,14 @@
 <header>
   <h1>Multitrack AI Mixer</h1>
   <nav class="menu">
-    <button id="menu-file" type="button">File</button>
-    <button id="menu-edit" type="button">Edit</button>
-    <button id="menu-view" type="button">View</button>
-    <button id="menu-help" type="button">Help</button>
+    <button id="menu-file" type="button" aria-haspopup="true" aria-expanded="false">File</button>
+    <button id="menu-edit" type="button" aria-haspopup="true" aria-expanded="false">Edit</button>
+    <button id="menu-view" type="button" aria-haspopup="true" aria-expanded="false">View</button>
+    <button id="menu-help" type="button" aria-haspopup="true" aria-expanded="false">Help</button>
   </nav>
   <span class="sp"></span>
-  <span id="session-name" class="mute">session: none</span>
-  <span id="time-display" class="mute">0:00</span>
+  <span id="session-name" class="mute">session: none</span><span id="session-meta" class="mute"></span><span id="profile-line" class="mute"></span><span id="analysis-status" class="mute"></span>
+  <span id="time-display" class="mute">0:00 / 0:00</span>
 </header>
 
 <main>
@@ -52,6 +52,7 @@
       <button id="btn-play" type="button">Play</button>
       <button id="btn-pause" type="button">Pause</button>
       <button id="btn-stop" type="button">Stop</button>
+      <button id="btn-undo" type="button">Undo</button><button id="btn-redo" type="button">Redo</button>
       <button id="ab-a" type="button">A</button>
       <button id="ab-b" type="button">B</button>
     </div>
@@ -60,6 +61,8 @@
         <div>
           <div>Track 1</div>
           <div class="mute">stem.wav</div>
+          <div class="det" id="track-1-det">detection: —</div>
+          <div id="track-1-chain" class="chain"></div>
         </div>
         <div id="track-1-wave" class="wave"><div class="playhead"></div></div>
         <div class="ctrl">
@@ -74,6 +77,8 @@
         <div>
           <div>Track 2</div>
           <div class="mute">stem.wav</div>
+          <div class="det" id="track-2-det">detection: —</div>
+          <div id="track-2-chain" class="chain"></div>
         </div>
         <div id="track-2-wave" class="wave"><div class="playhead"></div></div>
         <div class="ctrl">
@@ -88,6 +93,8 @@
         <div>
           <div>Track 3</div>
           <div class="mute">stem.wav</div>
+          <div class="det" id="track-3-det">detection: —</div>
+          <div id="track-3-chain" class="chain"></div>
         </div>
         <div id="track-3-wave" class="wave"><div class="playhead"></div></div>
         <div class="ctrl">
@@ -106,7 +113,7 @@
 <section class="panel" id="decisions"><h2>Decisions</h2><ul class="tight" id="decision-list"><li>No decisions yet</li></ul><button id="btn-apply-all" type="button">Apply all decisions</button></section>
 <aside class="side">
     <h2>Master</h2>
-    <div id="master-meter" class="meter"><div></div></div><canvas id="master-spectrum" width="260" height="64" aria-label="master spectrum"></canvas><div class="detail"><span id="master-lufs">LUFS -inf</span> <span id="master-tp">TP -inf dBTP</span></div><label>Master level <input id="master-level" type="range" min="-24" max="12" step="0.1" value="0"></label>
+    <div id="master-meter" class="meter"><div></div></div><canvas id="master-spectrum" width="260" height="64" aria-label="master spectrum"></canvas><div class="detail"><span id="master-lufs">LUFS -inf</span> <span id="master-tp">TP -inf dBTP</span></div><div id="master-target">target: -14 LUFS, -1 dBTP</div><label>Master level <input id="master-level" type="range" min="-24" max="12" step="0.1" value="0"></label>
     <div style="display:flex; gap:6px; margin-top:6px;">
       <div id="master-meter-l" class="meter" style="flex:1"><div></div></div>
       <div id="master-meter-r" class="meter" style="flex:1"><div></div></div>
@@ -116,6 +123,7 @@
     <div class="nl">
       <input id="nl-input" type="text" placeholder="e.g. make the vocal louder" aria-label="natural language request">
       <button id="nl-apply" type="button">Apply</button>
+      <button id="btn-load-ref" type="button">Load reference</button>
     </div>
   </aside>
 </main>
@@ -289,5 +297,9 @@ document.addEventListener("DOMContentLoaded", function () {
   requestAnimationFrame(upd);
 });
 </script>
+<footer>
+  <button id="btn-export-plan" type="button">Export plan</button><button id="btn-export-mix" type="button">Export mix</button><button id="btn-export-master" type="button">Export master</button>
+  <div id="export-note"></div>
+</footer>
 </body>
 </html>
