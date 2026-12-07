@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 6290537c9ce0: verify-r013 FAILED only on reproducibility of claimed real-audio numbers (lost /tmp script, non-loader resampling+normalisation gave +1.39 dB claimed vs ~-2.68 dB independent re-run). Assigned build-r013-fix (fix round 1): commit tools/r013_real_separation.py using canonical mixer.loader, no normalisation, write docs/r013-real-results.json, rewrite §7 with actual loader-based numbers, append STEP 4 supersession note. Independent re-verification next wake.
+Latest evidence: in_progress by build-r013-fix (build), report 3a72d72b4543, commit 27dbdd0: Committed script tools/r013_real_separation.py + docs/r013-real-results.json built and deterministic (mean -0.1263 dB, baseline -0.2381 dB); docs/separation.md §7 update and evidence STEP 4 note remain — step limit hit.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
