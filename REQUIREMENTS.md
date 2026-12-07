@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by build-r013 (build), report 7a2bd8c27480, commit e2813e9: Prototype helper harmonic_masks() added to mixer/separate.py (METHOD renamed, sigma 0.7→1.0); prototype masks improved synthetic mean SI-SDR -4.77→-3.27dB vs -8.49 baseline, but separate_mixture not yet rewired and docs/tests not updated — not claimable yet.
+Latest evidence: in_progress by nexus (build), report 02fae5d36490: Assigned build-r013 to wire separate_mixture() to harmonic_masks(), run pytest, and rewrite docs/separation.md from actual 2.0s@16kHz synthetic run. Licence gate still blocks real-song separation: no manifest item admitted, human evidence review pending.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

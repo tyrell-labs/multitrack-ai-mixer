@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T18:41:54+01:00",
-          "report_id": "13ae2afab927",
-          "agent": "probe-p2",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Probe run 2s@16kHz seeds 0-2, numbers captured in summary, but docs/phase1-close-probes.md NOT written due to step limit",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T18:42:12+01:00",
           "report_id": "279110c92f91",
           "agent": "nexus",
@@ -1238,10 +1227,21 @@
           "commit": "e2813e9",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:49:04+01:00",
+          "report_id": "02fae5d36490",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned build-r013 to wire separate_mixture() to harmonic_masks(), run pytest, and rewrite docs/separation.md from actual 2.0s@16kHz synthetic run. Licence gate still blocks real-song separation: no manifest item admitted, human evidence review pending.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:48:41+01:00"
+      "updated_at": "2026-12-07T06:49:04+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T06:48:41+01:00"
+  "updated_at": "2026-12-07T06:49:04+01:00"
 }

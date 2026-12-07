@@ -403,9 +403,11 @@ def separate_mixture(mixture: np.ndarray, sr: int, n_stems: int = 6, *,
                      labelled: bool = True) -> Dict[str, Any]:
     """Split a mono mixture into ``n_stems`` soft-masked estimates.
 
-    Deterministic and training-free: STFT, multiply by the partition-of-unity
-    filterbank masks, inverse STFT each masked spectrum with the raw
-    overlap-add inverse.
+    Deterministic and training-free: STFT, multiply by the harmonic-refined
+    masks from :func:`harmonic_masks` (log-frequency Gaussian prior blended
+    with per-bin harmonic evidence; still a partition of unity, so the
+    estimates sum back to the mixture), inverse STFT each masked spectrum
+    with the raw overlap-add inverse.
 
     Parameters
     ----------
@@ -450,13 +452,13 @@ def separate_mixture(mixture: np.ndarray, sr: int, n_stems: int = 6, *,
             f"mixture too short for n_fft={n_fft}: got {sig.size} samples "
             f"({sig.size / sr:.3f} s)")
     n_stems = _coerce_n_stems(n_stems)
-    filterbank = log_frequency_filterbank(
-        n_stems, sr, n_fft=n_fft, sigma_octaves=sigma_octaves,
-        f_min_ratio=f_min_ratio, f_max_ratio=f_max_ratio)
     spec = stft(sig, n_fft=n_fft, hop=hop)
+    masks = harmonic_masks(
+        spec, sr, n_stems, n_fft=n_fft, sigma_octaves=sigma_octaves,
+        f_min_ratio=f_min_ratio, f_max_ratio=f_max_ratio)
     estimates = np.empty((n_stems, sig.size), dtype=np.float64)
     for i in range(n_stems):
-        estimates[i] = istft(spec * filterbank[i][:, None], n_fft=n_fft,
+        estimates[i] = istft(spec * masks[i][:, None], n_fft=n_fft,
                              hop=hop, length=sig.size)
 
     refs: Optional[List[np.ndarray]] = None
