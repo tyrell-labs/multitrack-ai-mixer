@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:17:30+01:00",
-          "report_id": "cc5e8997ed04",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Pending UI micro-tasks",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T19:17:47+01:00",
           "report_id": "531f930c71ef",
@@ -7359,10 +7348,21 @@
           "commit": "45bae7b",
           "attachment": "multitrack-ai-mixer/b4e141b61c64-transport-check.png",
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:19:15+01:00",
+          "report_id": "437383b0bf95",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "fix-transport assigned: solo all-track re-apply, B audible cross-fade, waveform+playhead wiring; transport_check.py had check1/check3/check4 FAIL, check2 PASS",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:18:00+01:00"
+      "updated_at": "2026-12-07T20:19:15+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:16:41+01:00",
-          "report_id": "8db9c522c0be",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned Open/Save/Reopen/Export and Undo/Redo wiring in the same UI build; not yet verified.",
-          "commit": "4fbb8cc",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:19:43+01:00",
           "report_id": "d8303e26b113",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:19:15+01:00",
+          "report_id": "437383b0bf95",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "retest-r043 assigned: scripted open/change-3/save/close/reopen identical, export matches CLI, undo/redo menu+keyboard",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:16:14+01:00"
+      "updated_at": "2026-12-07T20:19:15+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:18:00+01:00"
+  "updated_at": "2026-12-07T20:19:15+01:00"
 }
