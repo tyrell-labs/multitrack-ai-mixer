@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:38:09+01:00",
-          "report_id": "4485810b3ce3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Pending same-viewport mockup comparison and per-element checklist after R-042/R-043 land.",
-          "commit": "7e0cff6",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T21:01:52+01:00",
           "report_id": "cbc64cdbcbc8",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "edec1b9",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:03:44+01:00",
+          "report_id": "7ad85a7bbc16",
+          "agent": "r028-final-fix",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Favicon fix verified (0 console errors); chain filter implemented in AudioEngine but chip toggle FAIL (no window.getChain) — see r028-final.txt. Not claimed verified.",
+          "commit": "99e6c19",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:02:02+01:00"
+      "updated_at": "2026-12-07T23:03:44+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:02:02+01:00"
+  "updated_at": "2026-12-07T23:03:44+01:00"
 }

@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report f24b92899c2e, commit edec1b9: Assigned r028-final-fix to implement setChainEnabled/getChain (real filter bypass) + favicon fix, re-run probe and write r028-final.txt evidence. Awaiting agent report.
+Latest evidence: in_progress by r028-final-fix (build), report 7ad85a7bbc16, commit 99e6c19: Favicon fix verified (0 console errors); chain filter implemented in AudioEngine but chip toggle FAIL (no window.getChain) — see r028-final.txt. Not claimed verified.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
