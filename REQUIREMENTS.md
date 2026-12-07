@@ -318,7 +318,7 @@ Done when:
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: in_progress by phase4-fix32 (build), report 08d1d4f47750, commit 68ef2fa: beta 2.0->1.0 reaches 5/6 both-metrics (pad flipped) per sweep+pytest test_restore_improves_snr_and_distance PASSES; drums sole marginal failure. Needs >=5/6 retained after guard fix.
+Latest evidence: in_progress by nexus (build), report 516d61f23520, commit 3a5c889: enhance.py at beta=1.0/floor=0.005 reaches 5/6 stems (R-032 test passing); assigned phase4-guardfix to also fix R-034 pad new-note=2, write docs/phase4.md, clean scratch, commit — result pending.
 
 ## [~] R-033 Enhancement, generative tier (research)
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -328,7 +328,7 @@ Latest evidence: in_progress by phase4-fix32 (build), report 08d1d4f47750, commi
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by phase4-fix32 (build), report 08d1d4f47750, commit 68ef2fa: Not addressed - no docs/phase4.md written this run.
+Latest evidence: in_progress by nexus (build), report 516d61f23520, commit 3a5c889: No generative tier built; docs/phase4.md must state plainly no held-out improvement was measured (no invented numbers).
 
 ## [~] R-034 Fidelity guard
 *in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,7 +338,7 @@ Latest evidence: in_progress by phase4-fix32 (build), report 08d1d4f47750, commi
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by phase4-fix32 (build), report 08d1d4f47750, commit 68ef2fa: FAILED at beta=1.0: pad new_note_frames=2 (pitch/onset OK) in test_fidelity_guard_limits; other stems ok. Fix not yet found.
+Latest evidence: in_progress by nexus (build), report 516d61f23520, commit 3a5c889: Pitch (+0.60c) and onset (0.00ms) OK on pad but new_note_frames=2 fails guard (residual noise in quiet gaps). Fix assigned: quiet-gap gating / floor / beta variants in enhance.py only, tests not weakened.
 
 ## [~] R-035 Optional cloud backend
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -348,7 +348,7 @@ Latest evidence: in_progress by phase4-fix32 (build), report 08d1d4f47750, commi
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by phase4-fix32 (build), report 08d1d4f47750, commit 68ef2fa: Not addressed - no docs/phase4.md written this run.
+Latest evidence: in_progress by nexus (build), report 516d61f23520, commit 3a5c889: No cloud backend implemented; docs/phase4.md must state plainly no network path exists (no mocked charge numbers invented).
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*

@@ -4844,10 +4844,21 @@
           "commit": "68ef2fa",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:03:05+01:00",
+          "report_id": "516d61f23520",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "enhance.py at beta=1.0/floor=0.005 reaches 5/6 stems (R-032 test passing); assigned phase4-guardfix to also fix R-034 pad new-note=2, write docs/phase4.md, clean scratch, commit — result pending.",
+          "commit": "3a5c889",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:02:31+01:00"
+      "updated_at": "2026-12-07T05:03:05+01:00"
     },
     {
       "id": "R-033",
@@ -4998,10 +5009,21 @@
           "commit": "68ef2fa",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:03:05+01:00",
+          "report_id": "516d61f23520",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No generative tier built; docs/phase4.md must state plainly no held-out improvement was measured (no invented numbers).",
+          "commit": "3a5c889",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:02:31+01:00"
+      "updated_at": "2026-12-07T05:03:05+01:00"
     },
     {
       "id": "R-034",
@@ -5174,10 +5196,21 @@
           "commit": "68ef2fa",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:03:05+01:00",
+          "report_id": "516d61f23520",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Pitch (+0.60c) and onset (0.00ms) OK on pad but new_note_frames=2 fails guard (residual noise in quiet gaps). Fix assigned: quiet-gap gating / floor / beta variants in enhance.py only, tests not weakened.",
+          "commit": "3a5c889",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:02:31+01:00"
+      "updated_at": "2026-12-07T05:03:05+01:00"
     },
     {
       "id": "R-035",
@@ -5328,10 +5361,21 @@
           "commit": "68ef2fa",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:03:05+01:00",
+          "report_id": "516d61f23520",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No cloud backend implemented; docs/phase4.md must state plainly no network path exists (no mocked charge numbers invented).",
+          "commit": "3a5c889",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:02:31+01:00"
+      "updated_at": "2026-12-07T05:03:05+01:00"
     },
     {
       "id": "R-036",
@@ -6565,5 +6609,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T05:02:31+01:00"
+  "updated_at": "2026-12-07T05:03:05+01:00"
 }
