@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by ui-micro-html (build), report 531f930c71ef, commit a40229e: Static HTML skeleton written; layout only partly matches the mockup because its body was truncated during reading. Not browser-tested.
+Latest evidence: in_progress by ui-micro-html (build), report 40145f433696: Micro-task 1 of 8: static skeleton of mixer/ui/index.html with the required ids. Passes the id check and has no external URLs. Not yet browser-tested or wired to audio.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report cc5e8997ed04: CI fix for failed Package/macos-app runs assigned
+Latest evidence: in_progress by ci-fix-mac (build), report 715fa6f5e41f: Investigated package.yml; no workflow edit saved yet. Needs push to re-run Actions.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report cc5e8997ed04: Awaiting new green macOS run; CI-fix assigned
+Latest evidence: in_progress by ci-fix-mac (build), report 715fa6f5e41f: Investigated macos-app.yml and tools/make_app.py; local compile/help/YAML checks passed; no edit saved yet. Needs push to re-run Actions.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

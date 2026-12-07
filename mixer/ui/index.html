@@ -4,89 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multitrack AI Mixer</title>
-<link rel="stylesheet" href="style.css">
+<style>
+  :root { --bg:#14161a; --panel:#1b1e24; --panel2:#22262e; --line:#2d323c; --ink:#e7e9ee; --mute:#8b93a3; --acc:#4fb3ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:13px/1.4 system-ui, sans-serif; }
+  header { display:flex; align-items:center; gap:12px; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); }
+  header h1 { font-size:15px; margin:0; }
+  .menu { display:flex; gap:4px; }
+  button, input { font:inherit; color:var(--ink); background:var(--panel2); border:1px solid var(--line); border-radius:4px; padding:4px 9px; }
+  button:hover { border-color:var(--acc); cursor:pointer; }
+  .transport { display:flex; gap:4px; align-items:center; margin-bottom:8px; }
+  .sp { flex:1; }
+  main { display:grid; grid-template-columns: 1fr 240px; gap:12px; padding:12px; }
+  .track { display:grid; grid-template-columns: 160px 1fr 240px; gap:8px; align-items:center;
+           background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px 8px; margin-bottom:6px; }
+  .wave { height:48px; background:var(--panel2); border-radius:4px; position:relative; overflow:hidden; }
+  .ctrl { display:flex; gap:4px; align-items:center; }
+  .ctrl input[type=range] { width:70px; }
+  .meter { height:8px; background:var(--panel2); border-radius:3px; overflow:hidden; }
+  .meter > div { height:100%; width:0%; background:var(--acc); }
+  .side { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px; }
+  .side h2 { font-size:13px; margin:0 0 8px; color:var(--mute); }
+  .nl { display:flex; gap:6px; margin-top:12px; }
+  .nl input { flex:1; }
+  .mute { color:var(--mute); }
+</style>
 </head>
 <body>
-<header class="menubar">
+
+<header>
   <h1>Multitrack AI Mixer</h1>
-  <span class="sess" id="session-name">no session</span>
-  <span class="sp"></span>
   <nav class="menu">
-    <details class="menu-group" id="menu-file-group">
-      <summary id="menu-file">File</summary>
-      <ul>
-        <li><button type="button" id="menu-open">Open</button></li>
-        <li><button type="button" id="menu-save">Save</button></li>
-        <li><button type="button" id="menu-save-as">Save As</button></li>
-        <li><button type="button" id="menu-export">Export</button></li>
-      </ul>
-    </details>
-    <details class="menu-group" id="menu-edit-group">
-      <summary>Edit</summary>
-      <ul>
-        <li><button type="button" id="menu-undo">Undo</button></li>
-        <li><button type="button" id="menu-redo">Redo</button></li>
-      </ul>
-    </details>
+    <button id="menu-file" type="button">File</button>
+    <button id="menu-edit" type="button">Edit</button>
+    <button id="menu-view" type="button">View</button>
+    <button id="menu-help" type="button">Help</button>
   </nav>
+  <span class="sp"></span>
+  <span id="session-name" class="mute">session: none</span>
+  <span id="time-display" class="mute">0:00</span>
 </header>
 
-<section class="transport" aria-label="Transport">
-  <button type="button" class="btn" id="btn-play">Play</button>
-  <button type="button" class="btn" id="btn-pause">Pause</button>
-  <button type="button" class="btn" id="btn-stop">Stop</button>
-  <span class="chip" id="time-display">00:00.000</span>
-</section>
-
-<main class="layout">
-  <section class="card tracks-card">
-    <h2>Tracks <span class="chip" id="track-count">0 tracks</span></h2>
-    <div class="body">
-      <table class="tracks">
-        <thead>
-          <tr>
-            <th>Track</th><th>Wave</th><th>Level</th><th>Pan</th>
-            <th>M / S</th><th>Meter</th>
-          </tr>
-        </thead>
-        <tbody id="track-list">
-          <!-- Example row; session.js replaces this with one row per track. -->
-          <tr class="track" data-track="example">
-            <td><span class="tn">Example</span><br><span class="tf">stem.wav</span></td>
-            <td><canvas class="waveform" width="200" height="40" aria-label="Waveform"></canvas></td>
-            <td><input type="range" class="level" min="-60" max="6" step="0.1" value="0" aria-label="Level"></td>
-            <td><input type="range" class="pan" min="-1" max="1" step="0.01" value="0" aria-label="Pan"></td>
-            <td>
-              <button type="button" class="mute">M</button>
-              <button type="button" class="solo">S</button>
-            </td>
-            <td><span class="meter" aria-label="Track meter"></span></td>
-          </tr>
-        </tbody>
-      </table>
+<main>
+  <section>
+    <div class="transport">
+      <button id="btn-play" type="button">Play</button>
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-stop" type="button">Stop</button>
+      <button id="ab-a" type="button">A</button>
+      <button id="ab-b" type="button">B</button>
+    </div>
+    <div id="track-list">
+      <div class="track" data-track="1">
+        <div>
+          <div>Track 1</div>
+          <div class="mute">stem.wav</div>
+        </div>
+        <div id="track-1-wave" class="wave"></div>
+        <div class="ctrl">
+          <input id="track-1-level" type="range" min="0" max="100" value="80" aria-label="level">
+          <input id="track-1-pan" type="range" min="-100" max="100" value="0" aria-label="pan">
+          <button id="track-1-mute" type="button">M</button>
+          <button id="track-1-solo" type="button">S</button>
+          <div id="track-1-meter" class="meter"><div></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <aside class="side">
-    <section class="card">
-      <h2>Master</h2>
-      <div class="body">
-        <div class="master-meter" id="master-meter" aria-label="Master meter"></div>
-      </div>
-    </section>
-    <section class="card">
-      <h2>Command</h2>
-      <div class="body">
-        <input type="text" id="nl-input" class="nl" placeholder="e.g. make the vocal louder" aria-label="Natural language command">
-      </div>
-    </section>
+    <h2>Master</h2>
+    <div id="master-meter" class="meter"><div></div></div>
+    <div style="display:flex; gap:6px; margin-top:6px;">
+      <div id="master-meter-l" class="meter" style="flex:1"><div></div></div>
+      <div id="master-meter-r" class="meter" style="flex:1"><div></div></div>
+    </div>
+    <h2 style="margin-top:14px">Tracks</h2>
+    <div id="track-count" class="mute">1 track</div>
+    <div class="nl">
+      <input id="nl-input" type="text" placeholder="e.g. make the vocal louder" aria-label="natural language request">
+      <button id="nl-apply" type="button">Apply</button>
+    </div>
   </aside>
 </main>
 
-<script src="audio.js"></script>
-<script src="session.js"></script>
-<script src="waveform.js"></script>
-<script src="meter.js"></script>
-<script src="menu.js"></script>
 </body>
 </html>
