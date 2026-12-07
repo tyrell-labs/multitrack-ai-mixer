@@ -1,4 +1,4 @@
-"""Track-level edits with an undo stack (R-023).
+"""Track-level edits with undo/redo stacks (R-023/R-043).
 
 Each track holds an ordered list of edits.  Every edit is an immutable dict
 that validates against ``schemas/mix-edit.schema.json``.  An undo stack lets
@@ -315,6 +315,7 @@ class TrackState:
     current_audio: np.ndarray
     edits: List[Dict[str, Any]] = field(default_factory=list)
     _undo_stack: List[List[Dict[str, Any]]] = field(default_factory=list)
+    _redo_stack: List[List[Dict[str, Any]]] = field(default_factory=list)
 
     def apply(self, edit: Dict[str, Any]) -> None:
         """Apply an edit to current_audio and push to undo stack."""
@@ -323,19 +324,35 @@ class TrackState:
         if op not in EDIT_APPLY:
             raise EditError(f"Unknown edit op '{op}'")
         self._undo_stack.append(self.edits.copy())
+        self._redo_stack.clear()
         self.edits.append(edit)
         self.current_audio = EDIT_APPLY[op](self.current_audio, self.sample_rate, params)
 
-    def undo(self) -> bool:
-        """Revert the most recent edit on this track."""
-        if not self.edits:
-            return False
-        self.edits.pop()
+    def _recompute(self) -> None:
+        """Rebuild current_audio by replaying edits from baseline."""
         self.current_audio = self.baseline_audio.copy()
         for e in self.edits:
             op = e["op"]
             params = e.get("params", {})
             self.current_audio = EDIT_APPLY[op](self.current_audio, self.sample_rate, params)
+
+    def undo(self) -> bool:
+        """Revert the most recent edit on this track."""
+        if not self.edits:
+            return False
+        self._redo_stack.append(self.edits.copy())
+        self.edits.pop()
+        self._recompute()
+        return True
+
+    def redo(self) -> bool:
+        """Re-apply the most recently undone edit on this track."""
+        if not self._redo_stack:
+            return False
+        prior = self._redo_stack.pop()
+        self._undo_stack.append(self.edits.copy())
+        self.edits = prior.copy()
+        self._recompute()
         return True
 
     def undo_all(self) -> List[Dict[str, Any]]:
@@ -343,6 +360,7 @@ class TrackState:
         removed = self.edits.copy()
         self.edits = []
         self.current_audio = self.baseline_audio.copy()
+        self._redo_stack.clear()
         return removed
 
 
@@ -352,7 +370,7 @@ class TrackState:
 
 
 class EditManager:
-    """Manages edits for multiple tracks with per-track undo stacks."""
+    """Manages edits for multiple tracks with per-track undo/redo stacks."""
 
     def __init__(self, sample_rate: int = 44100,
                  add_track=None, *, tracks=None) -> None:
@@ -418,6 +436,22 @@ class EditManager:
         if track_id not in self.tracks:
             raise EditError(f"Track '{track_id}' not registered")
         return self.tracks[track_id].undo()
+
+    def redo(self, track_id: Optional[str] = None) -> bool:
+        """Redo the most recently undone edit on a track.
+
+        With no *track_id*, redo one edit on every track that has a redo
+        entry.  Returns False when there is nothing to redo.
+        """
+        if track_id is None:
+            changed = False
+            for tid in list(self.tracks):
+                if self.tracks[tid]._redo_stack:
+                    changed = self.tracks[tid].redo() or changed
+            return changed
+        if track_id not in self.tracks:
+            raise EditError(f"Track '{track_id}' not registered")
+        return self.tracks[track_id].redo()
 
     def undo_all(self, track_id: Optional[str] = None) -> Dict[str, List[Dict[str, Any]]]:
         """Remove all edits on a track, or all tracks if track_id is None."""
