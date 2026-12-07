@@ -1,2 +1,10 @@
-624d24f7e94f27d1a85d7c62fb795515e4cdfeecad94ca52503f9c55ec3c9fae  mixer-0.1.1-macos.zip
-45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055  mixer-0.1.1-py3-none-any.whl
+93fd5b53b2fe31c1e0b8625a6222f0c81baabc6e5a3e8a5896ecfd2a4677188a  mixer-0.1.1-macos.zip
+51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8  mixer-0.1.1-py3-none-any.whl
+1b41a706f6eb6c9da42d91337367c3e32b62cdcf40da58296d5ca481deb87585  mixer-linux-py3.11.18-bundle.zip
+c3101dea46e89a869b8003cdb67f670d116ee9d36c77a8f6d46f899d2dac3526  mixer-macos-py3.11.9-bundle.zip
+d9427c6ced8398716f182e5cd6cc6ad68af1aadb350af7530536a86bcdae33db  mixer-windows-py3.11.9-bundle.zip
+b5535be40db23ffd0907be6817c8323fb36cd0dc12075d5e83758b96be5bc9b4  mixer-0.1.1-macos.zip.sha256
+c704c0240520d5379ede503c7faab321f4627e355b130375148111c421f193cb  mixer-0.1.1-py3-none-any.whl.sha256
+6749721a31e8e2ce4c914aa3d4f556aa33f6720684ddd434fc5bb6620507b3a6  mixer-linux-py3.11.18-bundle.zip.sha256
+de8504b4e83c5c4f0e7b4d3771fe0f297c18d3be81836ac422164e8d73ac9434  mixer-macos-py3.11.9-bundle.zip.sha256
+63e611c4327d7d7d6b51cef0f1f6f29dfd5be1a2b82e76a88dd07815aa7b0ce8  mixer-windows-py3.11.9-bundle.zip.sha256
