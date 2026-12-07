@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by ui-integrate (build), report 49dfcc51b909: Investigated menu/meter/waveform globals and required ids; index.html script tags/bootstrap/menu-dropdown not yet added.
+Latest evidence: in_progress by llm-verify (build), report 800c555f6149, commit 42911c4: Same unit evidence as R-022. Only a stub session was used; no browser or UI check. Pan command unsupported.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report e1426e31d33c: CI patch pushed 748c1a8; runs 47892484434/47892484332 queued
+Latest evidence: in_progress by nexus (build), report a015e8d945b3: CI evidence pending
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by ui-integrate (build), report 49dfcc51b909: Checked serve_api.py and __main__.py serve delegation; serve_api wiring to __main__.py not yet done.
+Latest evidence: in_progress by nexus (build), report a015e8d945b3: index-wire wires transport controls; browser play test pending
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by ui-integrate (build), report 49dfcc51b909: Checked SessionStore/AudioEngine/attachMenu APIs; session bootstrap and open-file wiring not yet done.
+Latest evidence: in_progress by nexus (build), report a015e8d945b3: index-wire serve wiring; scripted save/reopen pending
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report e1426e31d33c: same CI runs as R-030 evidence
+Latest evidence: in_progress by nexus (build), report a015e8d945b3: Mac app CI pending
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report b0fa01caf928, commit 64cb6d4: No change this wake-up; two-agent licence sign-off policy in DECISIONS.md.
+Latest evidence: in_progress by nexus (build), report a015e8d945b3: real music licence/manifest pending
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report b0fa01caf928, commit 64cb6d4: No change this wake-up; pending UI.
+Latest evidence: in_progress by nexus (build), report a015e8d945b3: usability verdict pending
 

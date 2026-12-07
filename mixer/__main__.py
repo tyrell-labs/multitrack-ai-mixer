@@ -176,7 +176,7 @@ def main(argv=None) -> int:
     st=sub.add_parser("set",help="applied gain check"); st.add_argument("--track",required=True); st.add_argument("--gain-db",type=float,required=True); st.add_argument("--plan","--file",dest="plan",default=None,help="mix-plan.json to edit (default ./mix-plan.json)")
     cp=sub.add_parser("cloud-preview",help="opt-in cloud cost preview (offline; estimate-only never uploads; without --estimate-only the mock provider is used in-process only)"); cp.add_argument("--track",required=True); cp.add_argument("--provider",default="mock",choices=["mock"]); cp.add_argument("--estimate-only",action="store_true",default=True); cp.add_argument("--send",action="store_true",help="opt-in: send to the injected mock transport (no real network)"); cp.add_argument("--consent",action="store_true",help="explicit consent, required when sending")
     rp=sub.add_parser("report",help="write a single offline interactive HTML report from a mix-plan JSON (no external URLs; open with file://)"); rp.add_argument("--plan",required=True,help="path to mix-plan.json"); rp.add_argument("--out",required=True,help="path to write the HTML report"); rp.add_argument("--title",default=None,help="optional title override")
-    sv=sub.add_parser("serve",help="serve the report via stdlib http.server on localhost (127.0.0.1 only, no external deps)"); sv.add_argument("--plan",required=True,help="path to mix-plan.json"); sv.add_argument("--port",type=int,default=8000,help="TCP port to bind on 127.0.0.1"); sv.add_argument("--title",default=None,help="optional title override")
+    sv=sub.add_parser("serve",help="serve the report via stdlib http.server on localhost (127.0.0.1 only, no external deps)"); sv.add_argument("--plan",required=True,help="path to mix-plan.json"); sv.add_argument("--port",type=int,default=8000,help="TCP port to bind on 127.0.0.1"); sv.add_argument("--title",default=None,help="optional title override"); sv.add_argument("--api",action="store_true",help="serve the JSON API (serve_api) on 127.0.0.1 instead of the report")
     args=p.parse_args(argv)
     try:
         if args.cmd=="synth":
@@ -215,6 +215,9 @@ def main(argv=None) -> int:
             write_report(args.plan,args.out,title=args.title)
             print(f"report written: {args.out}"); return 0
         if args.cmd=="serve":
+            if args.api:
+                from .serve_api import serve_in_background
+                srv=serve_in_background(port=args.port); print("serving API on http://127.0.0.1:%d"%srv.server_address[1], flush=True); srv.serve_forever(); return 0
             from .report import serve as serve_report
             return serve_report(args.plan,port=args.port,title=args.title)
     except (LoaderError,MixerError,ValueError,OSError) as e:

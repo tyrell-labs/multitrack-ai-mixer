@@ -88,5 +88,49 @@
   </aside>
 </main>
 
+<div id="menu-dropdown" hidden></div>
+<input type="file" id="btn-upload-json" hidden>
+<script src="waveform.js"></script>
+<script src="meter.js"></script>
+<script src="session.js"></script>
+<script src="audio.js"></script>
+<script src="menu.js"></script>
+<script src="llm.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  if (typeof window.drawWaveform !== "function") window.drawWaveform = function () {};
+  var engine = null, session = null;
+  try {
+    if (typeof AudioEngine === "function") engine = new AudioEngine();
+  } catch (e) { engine = null; }
+  try {
+    if (window.Session) session = new window.Session();
+  } catch (e) { session = null; }
+  if (typeof attachMenu === "function") {
+    try { attachMenu(engine, session); } catch (e) { console.warn("attachMenu failed", e); }
+  }
+  var applyBtn = document.getElementById("nl-apply");
+  var input = document.getElementById("nl-input");
+  if (applyBtn) {
+    applyBtn.addEventListener("click", function () {
+      var text = input ? input.value.trim() : "";
+      if (!text) return;
+      var llm = window.MixerLLM;
+      if (!llm || typeof llm.parseCommand !== "function") {
+        console.info("NL unavailable");
+        if (input) input.placeholder = "NL unavailable";
+        return;
+      }
+      try {
+        var result = llm.parseCommand(text);
+        console.info("NL parsed", result);
+      } catch (e) {
+        console.warn("NL parse failed", e);
+      }
+    });
+  }
+});
+</script>
 </body>
 </html>
