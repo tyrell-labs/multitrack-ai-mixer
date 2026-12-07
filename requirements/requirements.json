@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T07:00:47+01:00",
-          "report_id": "8a0f9e80c4c7",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned fix for 3D mask bug + stale sigma/assertions; docs rewrite from real run pending agent result. Licence gate unchanged, no real song separated.",
-          "commit": "df698a4",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T07:06:54+01:00",
           "report_id": "dd5216e58226",
           "agent": "build-r013",
@@ -1238,10 +1227,21 @@
           "commit": "27dbdd0",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T07:46:52+01:00",
+          "report_id": "a46493cdd694",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Canonical script+JSON landed; §7 doc still stale — docs fix assigned, re-verification next wake before verified/release.",
+          "commit": "64d6fd1",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T07:46:18+01:00"
+      "updated_at": "2026-12-07T07:46:52+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T07:46:18+01:00"
+  "updated_at": "2026-12-07T07:46:52+01:00"
 }

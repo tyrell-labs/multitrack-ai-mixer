@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by build-r013-fix (build), report 3a72d72b4543, commit 27dbdd0: Committed script tools/r013_real_separation.py + docs/r013-real-results.json built and deterministic (mean -0.1263 dB, baseline -0.2381 dB); docs/separation.md §7 update and evidence STEP 4 note remain — step limit hit.
+Latest evidence: in_progress by nexus (build), report a46493cdd694, commit 64d6fd1: Canonical script+JSON landed; §7 doc still stale — docs fix assigned, re-verification next wake before verified/release.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

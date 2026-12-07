@@ -125,58 +125,65 @@ when references are given — `si_sdr_db`, `mean_si_sdr_db`,
   "better than the mixture baseline on synthetic stems, +3.89 dB on average"
   is supported.
 
-## 7. Real-audio results (two admitted CC-BY-4.0 tracks, 10 s @ 16 kHz mono)
+## 7. Real-audio results (two admitted CC-BY-4.0 tracks, 10 s @ 16 kHz, mono channel 0)
 
 This section supersedes the previous "no real song separated / manifest empty"
-claim: two real CC-BY-4.0 tracks are now admitted in `data/manifest.json`
-(`evidence_reviewed=true`, sha256 recorded) and were separated once.
+claim: two real CC-BY-4.0 tracks are admitted in `data/manifest.json`
+(`evidence_reviewed=true`, sha256 recorded). The numbers below come from one
+real run of the committed reproduction script on this tree (command and exit
+code at the end of this section); every number is copied verbatim from
+`docs/r013-real-results.json`, which that script writes.
+
+**Superseded:** the earlier §7 numbers (mean separated +1.3919 dB, baseline
++1.1514 dB, delta +0.2405 dB, reconstruction 2.22e-16) came from a lost
+`/tmp` script that used FFT resampling plus peak normalisation instead of
+`mixer.loader`. They were not reproducible from this tree and are therefore
+superseded by the loader-based numbers below. Do not cite the old numbers.
 
 **Tracks and licences (from `data/manifest.json`):** Kevin MacLeod, "Stay The
-Course" MP3 (CC-BY-4.0, sha256 `0cef3a3a…`
-full `0cef3a3a6bcf09151e770a4fdae670140546405f87419e34fd43cc7c58aa24fe`,
-10.9 MB) and Scott Buckley, "Pathfinder" OGA (CC-BY-4.0, sha256
-`1b86169d2e67ed8a2d23bc8b57c0259d9efe57ce06007edb1e99db5e7c5fd822`, 4.6 MB),
-both via Wikimedia Commons (see `research/r013-real-evidence.md` STEP 2).
+Course" MP3 (CC-BY-4.0, `kevin-macleod-stay-the-course.mp3`, sha256
+`0cef3a3a...fe`, 10,884,791 bytes) and Scott Buckley, "Pathfinder" Ogg Vorbis
+(CC-BY-4.0, `scott-buckley-pathfinder.oga`, sha256 `1b86169d...822`,
+4,719,298 bytes), originally 44.1 kHz stereo, attributed in
+`ATTRIBUTION.md`. Full source URLs are in the manifest.
 
-**Exact commands (repo root, no re-download needed — cache hashes matched):**
+**Method (exact reproduction path):** each track is loaded via the project's
+canonical loader, `mixer.loader.load_stem(..., target_sr=16000)`, taking
+channel 0 only (no stereo mixdown), with no peak/RMS normalisation. A 10 s
+slice is taken at 20–30 s (samples 320000–480000 of the loaded 16 kHz mono
+signal). The slice is summed into a 2-way mixture, then run through
+`mixer.separate.separate_mixture(mixture, 16000, n_stems=2, references=[stay, pathfinder])`.
+Outputs are tagged `separated` with method `logfreq-harmonic-refined`
+(`kind="separation-estimate"`). Both assignments (as-given and swapped) are
+scored permutation-invariantly; the reported scores are the best assignment,
+which is the identity. Metrics: per-stem SI-SDR against the slice,
+mixture-baseline SI-SDR, and the reconstruction check
+(`sum(estimates) - mixture`).
 
-```
-sha256sum data/cache/*   # both matched manifest sha256
-python3 /tmp/r013/step3.py   # convert->excerpt->mix->separate->SI-SDR (script below, /tmp only)
-python3 -m pytest tests/test_separate.py -q   # 13 passed
-```
-
-The `/tmp/r013/step3.py` script (small-first, 10 s excerpts only) does:
-`soundfile` decode of both `data/cache` files → mono mean mixdown → FFT
-resample to 16 kHz (44.1 kHz sources) → 10 s excerpts
-(20–30 s) → sum to one mixture →
-`separate_mixture(mixture, 16000, n_stems=2, references=[stay, pathfinder])` →
-permutation-invariant SI-SDR (both assignments tried; best identity),
-mixture-baseline SI-SDR, and reconstruction check
-(`sum(estimates) − mixture`).
-
-**Results (actual output, `/tmp/r013/results.json`, copied verbatim):**
+**Results (actual output, copied verbatim from `docs/r013-real-results.json`):**
 
 | metric | Stay The Course | Pathfinder | mean |
 |---|---|---|---|
-| separated SI-SDR (best/identity) | +3.4876 dB | −0.7038 dB | +1.3919 dB |
-| swapped assignment | −4.0486 dB | −1.3648 dB | −2.7067 dB |
-| mixture baseline SI-SDR | +3.0123 dB | −0.7095 dB | +1.1514 dB |
-| delta (separated − baseline) | +0.4753 dB | +0.0057 dB | +0.2405 dB |
+| separated SI-SDR (best = identity) | +4.9836 dB | -5.2362 dB | -0.1263 dB |
+| swapped assignment | -1.2126 dB | -5.9643 dB | -3.5884 dB |
+| mixture baseline SI-SDR | +4.8296 dB | -5.3058 dB | -0.2381 dB |
+| delta (separated - baseline) | +0.1541 dB | +0.0696 dB | +0.1118 dB |
 
-Reconstruction: `max|sum(estimates) − mixture| = 2.22e−16` (machine
-precision). Outputs were tagged `separated` with method
-`logfreq-harmonic-refined` (`kind="separation-estimate"`, `n_stems=2`);
-`separate_mixture`'s own reported `si_sdr_db = 1.3919 dB`
-(matches the best-assignment mean above).
+Reconstruction: `max|sum(estimates) - mixture| = 3.353e-08`
+(float32-level, no exact cancellation as with the old FFT+peak-norm path).
+Best assignment is the identity, and the separated estimates beat the mixture
+baseline by only +0.1118 dB on average.
 
-**Honest caveats:** absolute SI-SDR is low (one stem negative) — this is
-*not* usable separation, only slightly better than copying the mixture on
-these 10 s excerpts. Only 2 real songs, one 10 s excerpt each
-(20–30 s); sources are *mixed songs, not ground-truth stems* — the
+**Honest caveats:** absolute SI-SDR is low — one stem is -5.24 dB and the mean
+is negative - the separation is *not* usable, only marginally better than
+copying the mixture on this 10 s excerpt. Only 2 real songs, one 10 s excerpt
+each (20-30 s); sources are *mixed songs, not ground-truth stems* - the
 "references" are the same excerpts that were summed, so the SI-SDR measures
 recovery of those inputs under an artificial 2-way sum mixture, not real
-stem separation. A single run; no 30 s or multi-excerpt sweep was done.
+stem separation. A single run; no 30 s or multi-excerpt sweep was done.
+
+**Command (this tree):** `python3 tools/r013_real_separation.py` -> wrote
+`docs/r013-real-results.json`, exit 0.
 
 ## 8. Commands run for this documentation (this tree)
 
@@ -185,3 +192,4 @@ stem separation. A single run; no 30 s or multi-excerpt sweep was done.
 - `python3 -m pytest tests/test_separate.py -q -s` — after the test fixes:
   **13 passed**, printing the per-seed/per-stem table in §3.
 - `python3 -m pytest -q` — full suite (see `finish` summary for exit code).
+- `python3 tools/r013_real_separation.py` — exit 0, wrote `docs/r013-real-results.json` (diff-identical on re-run; §7 real-audio numbers)

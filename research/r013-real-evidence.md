@@ -124,3 +124,5 @@ reconstruction `max|sum(estimates) - mixture| = 2.22e-16`.
 songs used as references (not ground-truth stems); one 10 s excerpt per song;
 no longer run attempted. `python3 -m pytest tests/test_separate.py -q` ->
 13 passed, exit code 0. Tests and code not edited.
+
+## STEP 4 NOTE (docs only, this pass): §7 superseded — the honest loader-based re-run is now canonical in docs/separation.md §7 & docs/r013-real-results.json via `python3 tools/r013_real_separation.py` (separated mean -0.1263 dB, delta +0.1118 dB, recon 3.353e-08, best=identity); the STEP 3 /tmp-script numbers above (+1.3919/+1.1514/+0.2405 dB, 2.22e-16) used FFT resample+peak norm via a lost /tmp script, not mixer.loader, and must no longer be cited.
