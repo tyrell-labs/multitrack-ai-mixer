@@ -1,6 +1,6 @@
 # Requirements
 
-19 of 33 verified · 0 done, waiting for a test · 12 in progress · 2 open · 0 failed a test
+22 of 33 verified · 0 done, waiting for a test · 9 in progress · 2 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -104,25 +104,25 @@ Done when:
 
 Latest evidence: verified by gatecheck (evaluate), report ab7a89d97ddc, commit cb7ffce: All done-when passed via tools/manifest_gate.py CLI: licence allowlist + canonical licence_url + intended_use/distribution/sha256 (--check-files) validated, unknown licence and other invalid rows fail closed with exit 1 and no docs written, single-item LICENSES/ATTRIBUTION match the admitted item, regeneration deterministic, and real empty manifest regenerates committed docs exactly.
 
-## [~] R-011 Data acquisition
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-011 Data acquisition
+*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #3] scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
 Done when:
 - scripts fetch allowed items into `data/cache/`, resumable, polite, size-capped.
 
-Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Evaluation of resumable/polite/size-capped acquisition pending (evaluate-phase1).
+Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: pytest acquire+synth+loader+descriptors 34 passed 1 skipped; code shows resumable Range/.part, User-Agent/rate delay, size caps, data/cache sidecars; manifest empty=no-op offline.
 
-## [~] R-012 Synthetic session generator
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-012 Synthetic session generator
+*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #4] deterministic, labelled stems, small default scale.
 
 Done when:
 - deterministic, labelled stems, small default scale.
 
-Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Determinism and labelling check pending (evaluate-phase1).
+Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: test_synth passed in combined run; determinism byte-identical test and labels/manifest schema test present and passing.
 
 ## [~] R-013 Separation pipeline
 *in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -132,7 +132,7 @@ Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Needs free-licence song and quality numbers; evaluation pending.
+Latest evidence: in_progress by evaluate-phase1 (evaluate), report 6ecd4409673a: test_separate passed on synthetic fixtures only; no free-licence song available offline (data/manifest.json items=[]), so real-song quality numbers not verified.
 
 ## [~] R-014 Stem loader
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -142,7 +142,7 @@ Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Loader error-naming check pending (evaluate-phase1).
+Latest evidence: in_progress by evaluate-phase1 (evaluate), report 6ecd4409673a: test_loader passed (WAV/AIFF roundtrip, bad file raises LoaderError, resample); no own check that error message names bad file in this session.
 
 ## [~] R-015 Instrument detection
 *in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -152,17 +152,17 @@ Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Accuracy measurement >=85% pending (evaluate-phase1).
+Latest evidence: in_progress by evaluate-phase1 (evaluate), report 6ecd4409673a: test_detect passed in combined run (14 with separate) but no independent >=85% accuracy number measured this session.
 
-## [~] R-016 Reference descriptors
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-016 Reference descriptors
+*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #8] (loudness, tone, dynamics, width) as numbers only, reproducible.
 
 Done when:
 - (loudness, tone, dynamics, width) as numbers only, reproducible.
 
-Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Reproducibility check pending (evaluate-phase1).
+Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: test_descriptors passed in combined run; descriptors are deterministic numeric dicts per docs/tests.
 
 ## [✓] R-017 Per-track chains
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -300,7 +300,7 @@ Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: M
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Linux build only so far; macOS/Windows smoke not run.
+Latest evidence: in_progress by evaluate-phase1 (evaluate), report 6ecd4409673a: Workflow matrix for Linux/macOS/Windows, checksums and formula/mixer.rb exist (placeholder url/sha); only Linux-equivalent configured, no macOS/Windows smoke run.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
