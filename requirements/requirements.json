@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T06:40:17+01:00",
-          "report_id": "e5f84ee7f0e7",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "should-priority separation pipeline remains in_progress/not verified; disclosed in REVIEW.md, not a must-have blocker",
-          "commit": "f148a8c",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T06:42:10+01:00",
           "report_id": "c64011c8c751",
           "agent": "nexus",
@@ -1238,10 +1227,21 @@
           "commit": "dee5484",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T07:26:52+01:00",
+          "report_id": "548170865ea0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Step-2 agent assigned: re-fetch evidence gaps, review+admit CC-BY-4.0 tracks via manifest gate, separate real mix, report SI-SDR; independent verification to follow next wake.",
+          "commit": "4ecce20",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T07:26:17+01:00"
+      "updated_at": "2026-12-07T07:26:52+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T07:26:17+01:00"
+  "updated_at": "2026-12-07T07:26:52+01:00"
 }

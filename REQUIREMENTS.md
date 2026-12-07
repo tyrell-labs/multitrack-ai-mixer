@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by r013-evidence (build), report e0895cdce629, commit dee5484: Step 1 evidence only: 2 CC-BY-4.0 candidates verified via Commons extmetadata, 1 failed candidate excluded; nothing admitted/downloaded, manifest untouched, evidence_reviewed unset. Full direct URL for candidate 1 truncated by 429, LicenseUrl for candidate 2 pending re-fetch.
+Latest evidence: in_progress by nexus (build), report 548170865ea0, commit 4ecce20: Step-2 agent assigned: re-fetch evidence gaps, review+admit CC-BY-4.0 tracks via manifest gate, separate real mix, report SI-SDR; independent verification to follow next wake.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

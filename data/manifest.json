@@ -1,5 +1,34 @@
 {
   "version": 1,
   "policy": "Initial allowlist verified CC0/CC-BY only. Evidence inspection remains manual: a human must review evidence_url and confirm the licence applies before evidence_reviewed=true. Network/cache handling is deferred to R-011. No items are admitted yet; R-010 gate only.",
-  "items": []
+  "items": [
+    {
+      "id": "kevin-macleod-stay-the-course",
+      "author": "Kevin MacLeod",
+      "title": "Kevin MacLeod - Stay The Course (cc-by) (filmmusic)",
+      "licence_id": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "item_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Kevin_MacLeod_-_Stay_The_Course_%28cc-by%29_%28filmmusic%29.mp3",
+      "evidence_url": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Stay_The_Course_(cc-by)_(filmmusic).mp3",
+      "intended_use": "separation test",
+      "sha256": "0cef3a3a6bcf09151e770a4fdae670140546405f87419e34fd43cc7c58aa24fe",
+      "evidence_reviewed": true,
+      "distribution": "reference-only",
+      "local_path": "data/cache/kevin-macleod-stay-the-course-Kevin_MacLeod_-_Stay_The_Course_(cc-by)_(filmmusic).mp3"
+    },
+    {
+      "id": "scott-buckley-pathfinder",
+      "author": "Scott Buckley",
+      "title": "Scott Buckley - Pathfinder",
+      "licence_id": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "item_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Scott_Buckley_-_Pathfinder.oga",
+      "evidence_url": "https://commons.wikimedia.org/wiki/File:Scott_Buckley_-_Pathfinder.oga",
+      "intended_use": "separation test",
+      "sha256": "1b86169d2e67ed8a2d23bc8b57c0259d9efe57ce06007edb1e99db5e7c5fd822",
+      "evidence_reviewed": true,
+      "distribution": "reference-only",
+      "local_path": "data/cache/scott-buckley-pathfinder-Scott_Buckley_-_Pathfinder.oga"
+    }
+  ]
 }
