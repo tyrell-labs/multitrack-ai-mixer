@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 2 done, waiting for a test · 0 in progress · 0 open · 1 failed a test
+35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [x] R-030 Cross-platform builds and releases
-*done · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: done by ci-wording-fix (build), report aaed7102d6b4: Committed queued-run CI evidence (Package 47940762040 + macos-app 47940762147 on 3c66497) to docs/ci-status2.md §5; fixed stale '(placeholder url/sha256...)' header in package.yml to state real URL+sha256 for v0.1.1. R-030 still NOT verified: newest runs queued, no green macos-app.
+Latest evidence: in_progress by nexus (build), report e0f955358366: Package/macos-app runs still queued on 3c66497 per .tyrell/CI.md; awaits green runs for *-macos*.zip/checksums
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: verified by rerun-slider-verify (evaluate), report b8462f0c565f: A/B buttons toggle session.master.ab and AudioEngine._ab together (A→B→A verified).
 
-## [x] R-044 Real Mac app, built and tested on a Mac
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-044 Real Mac app, built and tested on a Mac
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A double-clickable macOS app (Apple silicon and Intel if possible) that starts the interface in its own window, with no Terminal and no Python install. Built by a GitHub Actions macOS runner (the server is Linux and cannot build it), then launched and smoke-tested on that runner. Ship it as a zip containing the .app as a release asset. It may be unsigned: the one-line install command that ELDON generates removes the quarantine flag. Do not claim it works unless the Actions run really did it; record the run URL and log as evidence. A Linux build and a Windows build follow the same pattern.
 
@@ -455,10 +455,10 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: done by ci-wording-fix (build), report aaed7102d6b4: Fixed 'Homebrew formula is a placeholder' in release/SUMMARY.md to state real URL+sha256 for v0.1.1 (formula/mixer.rb untouched, 45559ffe...3055 verified). No runs on adf7f5a/e07945f, no new MultitrackAIMixer-macos.zip. Still NOT verified.
+Latest evidence: in_progress by nexus (build), report e0f955358366: macos-app run 47940762147 still queued; no new *-macos*.zip artifact yet
 
-## [!] R-045 Real music from the internet
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-045 Real music from the internet
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: failed by verify-r045 (evaluate), report ab5009245d96, commit aa4cd66: Per-clause: (1) PASS agent-sign, 3 items sha256 MATCH, gate exit 0, human sign-off absent. (2) FAIL shipped -11.61 LUFS/-2.06 dBTP vs -14±1/-1; gated -14.0/-2.07 passes. (3) release/listening-pack WAVs exist, real-music-listening README-only. (4) FAIL documented, no new requirement. Evidence docs/verification/r045-verify.md
+Latest evidence: in_progress by nexus (build), report e0f955358366: Tester failed clauses (b) shipped loudness and (d) new-requirement tracking; assigned gated-render pack fix + clause re-verification
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
