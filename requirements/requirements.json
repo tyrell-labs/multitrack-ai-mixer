@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:48:25+01:00",
-          "report_id": "a921c9d4495d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "llm.js + serve_api.py assigned; integration and browser test next",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T19:53:42+01:00",
           "report_id": "0555523c7042",
@@ -4533,10 +4522,21 @@
           "commit": "0f8419e",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:34:09+01:00",
+          "report_id": "f9e0bff26f13",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Waveform/playhead fix merged; needs R-042 verify + mockup checklist + control-click script",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:33:22+01:00"
+      "updated_at": "2026-12-07T20:34:09+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:23:54+01:00",
-          "report_id": "38fefb602049",
-          "agent": "ci-evidence",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "Green aggregate Package run 47796727423 and macos-app 47796727593 on cebd280 are linked. Linux and Windows are not individually evidenced. No checksums published and no release cut. Homebrew not checked.",
-          "commit": "15da0f7",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:25:06+01:00",
           "report_id": "56dbb38868c5",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:34:09+01:00",
+          "report_id": "f9e0bff26f13",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned release-readiness audit (CI links, checksums, Homebrew formula, release/ kit)",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:16:14+01:00"
+      "updated_at": "2026-12-07T20:34:09+01:00"
     },
     {
       "id": "R-031",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:42:38+01:00",
-          "report_id": "e1426e31d33c",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "meter.js landed (RMS meter loop); browser Play test still pending",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T19:48:25+01:00",
           "report_id": "a921c9d4495d",
@@ -7359,10 +7348,21 @@
           "commit": "0f8419e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:34:09+01:00",
+          "report_id": "f9e0bff26f13",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned retest-transport2 to run transport_check.py after fix-audio/fix-wave merge",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:33:22+01:00"
+      "updated_at": "2026-12-07T20:34:09+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T18:54:47+01:00",
-          "report_id": "856b9ee2710b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "done",
-          "note": "Queued in micro-task split (session.js, menu.js, serve_api.py); not yet assigned this wake.",
-          "commit": "785ae52",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T19:17:30+01:00",
           "report_id": "cc5e8997ed04",
@@ -7603,10 +7592,21 @@
           "commit": "4a7c5f3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:34:09+01:00",
+          "report_id": "f9e0bff26f13",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Queued after R-042 verified: browser save/close/reopen + export parity + undo/redo",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:25:27+01:00"
+      "updated_at": "2026-12-07T20:34:09+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:25:06+01:00",
-          "report_id": "56dbb38868c5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "mac-zip-stage assigned to stage CI-built zip into release/assets",
-          "commit": "33ba8f3",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:25:49+01:00",
           "report_id": "a67f1a0f0c95",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:34:09+01:00",
+          "report_id": "f9e0bff26f13",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned release-readiness audit (macos-app workflow, .app zip, install_check.sh)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:16:14+01:00"
+      "updated_at": "2026-12-07T20:34:09+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:29:06+01:00",
-          "report_id": "bb79594f4b5b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "User decided agents sign licences. Two independent parallel licence-audit tasks assigned (licence-first, licence-second); gate change to agent_signoff and full R-045 verification will follow in the next wake-up once their signed evidence is in. Not yet verified this wake-up.",
-          "commit": "ab7e8dc",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:39:34+01:00",
           "report_id": "e7fcf8cdb54b",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:34:09+01:00",
+          "report_id": "f9e0bff26f13",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned release-readiness audit (data/manifest.json real items, listening pack)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:16:14+01:00"
+      "updated_at": "2026-12-07T20:34:09+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:40:24+01:00",
-          "report_id": "29d1354ec6f1",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "cli-set-finish assigned to implement the mixer set persistence + plan gain_db fix and re-run the usability walkthrough.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:45:19+01:00",
           "report_id": "81c6d54384e5",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:34:09+01:00",
+          "report_id": "f9e0bff26f13",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned release-readiness audit (per-step screenshots + written verdicts)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:16:14+01:00"
+      "updated_at": "2026-12-07T20:34:09+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:33:22+01:00"
+  "updated_at": "2026-12-07T20:34:09+01:00"
 }
