@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T22:58:21+01:00",
-          "report_id": "f4ca7e9eab10",
-          "agent": "uifix-tracks-250",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Inspection only: HTML ids present, but chain/master wiring gaps in audio.js remain (no setChainEnabled/getChain/__masterGain); no fixes applied, evidence file not written.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T22:59:36+01:00",
           "report_id": "28fc5e6f6a74",
@@ -4533,10 +4522,21 @@
           "commit": "2dce5c8",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:55:38+01:00",
+          "report_id": "19b279c22c0d",
+          "agent": "rerun-evidence",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Not re-tested in this run; code inspection only.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:55:02+01:00"
+      "updated_at": "2026-12-07T23:55:38+01:00"
     },
     {
       "id": "R-029",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "verified",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:38:24+01:00",
-          "report_id": "e220af1b88ba",
-          "agent": "r042-audio-micro",
-          "role": "build",
-          "status": "done",
-          "note": "Micro-task 1 of 2: position() clamped to [0,duration], _restartSources() restarts at 0 when past end, loop stops at end. node --check exit 0. Runtime verification is in the next task.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:38:36+01:00",
           "report_id": "b61d24e716de",
@@ -7359,10 +7348,21 @@
           "commit": "a7a35d3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:55:38+01:00",
+          "report_id": "19b279c22c0d",
+          "agent": "rerun-evidence",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Play/transport not re-tested in this run.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:26:07+01:00"
+      "updated_at": "2026-12-07T23:55:38+01:00"
     },
     {
       "id": "R-043",
@@ -8108,7 +8108,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:43:51+01:00",
-          "report_id": "851056dd66be",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Pending R-042/R-043 fixes",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T22:13:06+01:00",
           "report_id": "d53bcfa97fcc",
@@ -8336,10 +8325,21 @@
           "commit": "2dce5c8",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:55:38+01:00",
+          "report_id": "19b279c22c0d",
+          "agent": "rerun-evidence",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Rerun not executed: no browser_test/Playwright walkthrough, no screenshots, no rerun.md/rerun.txt. Prior verdict remains unverified for P1+P2 fixes.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:55:02+01:00"
+      "updated_at": "2026-12-07T23:55:38+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:55:02+01:00"
+  "updated_at": "2026-12-07T23:55:38+01:00"
 }

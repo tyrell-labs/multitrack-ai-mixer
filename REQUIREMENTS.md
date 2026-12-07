@@ -1,6 +1,6 @@
 # Requirements
 
-33 of 38 verified · 1 done, waiting for a test · 4 in progress · 0 open · 0 failed a test
+32 of 38 verified · 1 done, waiting for a test · 2 in progress · 0 open · 3 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,8 +274,8 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [~] R-028 Interactive interface matching the mockup
-*in_progress · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [!] R-028 Interactive interface matching the mockup
+*failed · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 The local interface must match mockup 0dd127b5e6ef, not just show sliders. Every visible element of the mockup exists and works: steps, fine-tune bar, tracks table with detected instrument, chain, pan, level, meter, M/S, target, current vs target, profile, master spectrum. Works offline.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 1d4a1f3cbaa1, commit 2dce5c8: Rerun evidence will supply side-by-side/browser checks; tester verification after rerun
+Latest evidence: failed by rerun-evidence (evaluate), report 19b279c22c0d: Not re-tested in this run; code inspection only.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [✓] R-042 Playback and transport
-*verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-042 Playback and transport
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: verified by eval-r042-r043-246 (evaluate), report 83ef095a995c, commit a7a35d3: inkPixels 4560x3, playhead 36.94->43.57%, solo -18.01 vs -200dB, level err 0.049/0.027dB, A/B 0.02LU - all quoted in reverify-246.txt/verdict
+Latest evidence: failed by rerun-evidence (evaluate), report 19b279c22c0d: Play/transport not re-tested in this run.
 
 ## [✓] R-043 Open, save, reopen, export
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -470,8 +470,8 @@ Done when:
 
 Latest evidence: done by nexus (build), report 8b5b9d2257c4: Builder closed both gaps: UTF-8 manifest verify (3/3 sha256 recomputed, licence_text/URL/id/reviewer evidence present) and release/listening-pack/ with measured before/after wavs (docs/real-music/verification2.md). Independent verify next.
 
-## [~] R-046 Usability acceptance by a stranger
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-046 Usability acceptance by a stranger
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Before any release is called ready, a separate agent with no knowledge of the code tries the app from the README only, with a headless browser, like a first-time user, and records screenshots at each step: open stems, press play, solo a track, change a level, save, reopen, export. Anything confusing, missing or broken becomes a new requirement. Releases state truthfully what is not there yet.
 
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 1d4a1f3cbaa1, commit 2dce5c8: P1+P2 fixes landed; rerun evidence agent assigned to verify in browser and write rerun.md
+Latest evidence: failed by rerun-evidence (evaluate), report 19b279c22c0d: Rerun not executed: no browser_test/Playwright walkthrough, no screenshots, no rerun.md/rerun.txt. Prior verdict remains unverified for P1+P2 fixes.
 
