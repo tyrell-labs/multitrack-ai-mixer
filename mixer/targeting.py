@@ -128,11 +128,11 @@ def _descriptor_delta(target: TargetDescriptor, current: TargetDescriptor) -> Di
 
 
 def _step_size(delta: float, kind: str = "linear") -> float:
-    """Convert a descriptor delta into a dB adjustment.
+    """Convert a descriptor delta into a dB adjustment (fallback for non-centroid).
 
     Kind 'linear' maps roughly:
       - loudness: 1 LU  ~  1 dB gain change
-      - centroid:  200 Hz  ~  1 dB peak-gain change
+      - centroid:  200 Hz  ~  1 dB peak-gain change (fallback)
       - dynamic range: 1 dB  ~  1 dB threshold change
       - width:     0.05  ~  0.01 width adjustment
     """
@@ -140,12 +140,132 @@ def _step_size(delta: float, kind: str = "linear") -> float:
     if kind in ("loudness", "loudness_lufs"):
         return max(-1.0, min(1.0, delta))  # capped ±1 LU per step
     if kind in ("centroid", "spectral_centroid_hz"):
-        return max(-2.0, min(2.0, delta * 0.8))  # scaled
+        # Fallback: ~200 Hz per dB, capped at ±2 dB
+        return max(-2.0, min(2.0, delta * 0.005))
     if kind in ("dynamic_range", "dynamic_range_db"):
         return max(-1.0, min(1.0, delta))
     if kind in ("width", "stereo_width"):
         return max(-0.05, min(0.05, delta))
     return 0.0
+
+
+def _solve_centroid_gain(
+    stems: List[object],
+    sample_rate: int,
+    initial_chains: List[Dict[str, Any]],
+    target_centroid_hz: float,
+    current_centroid_hz: float,
+    verbose: bool = False,
+) -> List[Dict[str, float]]:
+    """Closed-loop solver for spectral centroid targeting via high_shelf_gain_db.
+
+    Iteratively applies high_shelf_gain_db to all tracks, measuring the resulting
+    mix centroid, until |centroid - target| < 20 Hz or safe-range max / iteration cap.
+
+    Returns list of per-track gain adjustments (dB) to add to initial_chains.
+    """
+    from mixer.engine import CHAIN_RANGES
+    from mixer.descriptors import reference_descriptors
+    from mixer.engine import apply_chain, StemData
+
+    max_gain = CHAIN_RANGES["high_shelf_gain_db"][1]  # 12.0 dB
+    min_gain = CHAIN_RANGES["high_shelf_gain_db"][0]  # -12.0 dB
+
+    # Starting gains (current high_shelf_gain_db from initial_chains)
+    gains = [float(c.get("high_shelf_gain_db", 0.0)) for c in initial_chains]
+
+    def render_and_measure(chain_gains: List[float]) -> float:
+        chains = [dict(c) for c in initial_chains]
+        for i, g in enumerate(chain_gains):
+            chains[i]["high_shelf_gain_db"] = float(g)
+        proc = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, chains)]
+        mix = sum(p[0] for p in proc) / len(stems)
+        mix_stem = StemData(mix, sample_rate, "mix", {})
+        return float(reference_descriptors(mix_stem)["spectral_centroid_hz"])
+
+    # Initial centroid with current gains
+    centroid = render_and_measure(gains)
+    if verbose:
+        print(f"  [centroid solver] start: centroid={centroid:.1f} Hz, target={target_centroid_hz:.1f} Hz, gains={gains}")
+
+    # Determine direction: we need to move centroid toward target
+    # Negative high_shelf_gain_db INCREASES centroid for this fixture
+    # (positive gain decreases it). We'll search empirically.
+    best_gains = gains[:]
+    best_err = abs(centroid - target_centroid_hz)
+    step_db = 0.5  # small step for fine search
+    max_iters = 30
+    tol_hz = 20.0
+
+    # First, find which direction helps by testing a small step
+    test_gains_pos = [g + step_db for g in gains]
+    test_gains_neg = [g - step_db for g in gains]
+    centroid_pos = render_and_measure(test_gains_pos)
+    centroid_neg = render_and_measure(test_gains_neg)
+
+    # Choose direction that reduces error
+    err_pos = abs(centroid_pos - target_centroid_hz)
+    err_neg = abs(centroid_neg - target_centroid_hz)
+
+    if err_pos < err_neg:
+        direction = +1  # positive gain moves toward target
+    else:
+        direction = -1  # negative gain moves toward target
+
+    if verbose:
+        print(f"  [centroid solver] direction={direction}, err_pos={err_pos:.1f}, err_neg={err_neg:.1f}")
+
+    # Iterative search in chosen direction
+    for it in range(max_iters):
+        centroid = render_and_measure(gains)
+        err = abs(centroid - target_centroid_hz)
+        if verbose:
+            print(f"  [centroid solver] iter {it}: centroid={centroid:.1f} Hz, err={err:.1f} Hz, gains={gains}")
+
+        if err < tol_hz:
+            if verbose:
+                print(f"  [centroid solver] converged in {it} iters")
+            break
+
+        if err < best_err:
+            best_err = err
+            best_gains = gains[:]
+
+        # Take a step in the working direction
+        # Use adaptive step size: larger when far, smaller when close
+        if err > 200:
+            step = 2.0
+        elif err > 50:
+            step = 1.0
+        else:
+            step = 0.5
+
+        # Apply step
+        new_gains = [g + direction * step for g in gains]
+
+        # Clamp to safe range
+        new_gains = [max(min_gain, min(max_gain, g)) for g in new_gains]
+
+        # Check if we're stuck (all gains at limits or no change)
+        if all(abs(n - g) < 1e-6 for n, g in zip(new_gains, gains)):
+            if verbose:
+                print(f"  [centroid solver] stuck at limits, stopping")
+            break
+
+        gains = new_gains
+
+    # Use best found gains
+    if best_err < err:
+        gains = best_gains
+        if verbose:
+            print(f"  [centroid solver] using best gains with err={best_err:.1f} Hz")
+
+    # Compute deltas from initial
+    deltas = [g - initial_chains[i].get("high_shelf_gain_db", 0.0) for i, g in enumerate(gains)]
+    if verbose:
+        print(f"  [centroid solver] final gains={gains}, deltas={deltas}")
+
+    return deltas
 
 
 # ---------------------------------------------------------------------------

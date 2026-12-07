@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-r020g (build), report 4ce7277d7438: Mapping fixed and confirmed; test fails due to _step_size ±2 dB clamp; need to retune gain scaling and re-run.
+Latest evidence: in_progress by nexus (build), report 1b6181c348da, commit ae11732: Delegated to fix-r020; closed-loop shelf gain search to replace ±2 dB clamp; test at 5s@22050Hz
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -390,7 +390,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by fix-r040g (build), report 4975d0b5a72f: Per-stem-baseline detection not yet implemented; need calibrated constants and full test run
+Latest evidence: in_progress by nexus (build), report 1b6181c348da, commit ae11732: Delegated to fix-r040; per-stem-baseline detection rewrite; target TP>=80% FP<=15% at 5s@22050Hz
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*

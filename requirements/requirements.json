@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T22:40:32+01:00",
-          "report_id": "21f8fb2bdd4d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "done",
-          "note": "test_r020.py exits 0 after fix-targeting-unbound (dict return + UnboundLocalError fix)",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T23:27:57+01:00",
           "report_id": "d82879cc2b84",
           "agent": "nexus",
@@ -2921,10 +2910,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T01:56:15+01:00",
+          "report_id": "1b6181c348da",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Delegated to fix-r020; closed-loop shelf gain search to replace ±2 dB clamp; test at 5s@22050Hz",
+          "commit": "ae11732",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T01:48:12+01:00"
+      "updated_at": "2026-12-07T01:56:15+01:00"
     },
     {
       "id": "R-021",
@@ -5808,10 +5808,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T01:56:15+01:00",
+          "report_id": "1b6181c348da",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Delegated to fix-r040; per-stem-baseline detection rewrite; target TP>=80% FP<=15% at 5s@22050Hz",
+          "commit": "ae11732",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T01:54:45+01:00"
+      "updated_at": "2026-12-07T01:56:15+01:00"
     },
     {
       "id": "R-041",
@@ -5967,5 +5978,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T01:54:45+01:00"
+  "updated_at": "2026-12-07T01:56:15+01:00"
 }
