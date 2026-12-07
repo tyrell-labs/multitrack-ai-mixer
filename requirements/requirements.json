@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:02:59+01:00",
-          "report_id": "956f019f4a37",
-          "agent": "index-wire",
-          "role": "build",
-          "status": "in_progress",
-          "note": "index.html wired: script tags, menu-dropdown, btn-upload-json, bootstrap with guards. Not yet exercised in a browser.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T20:04:19+01:00",
           "report_id": "60b62e9d214a",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:13:06+01:00",
+          "report_id": "d53bcfa97fcc",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not completed this wake; side-by-side mockup checklist outstanding.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T21:43:51+01:00"
+      "updated_at": "2026-12-07T22:13:06+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:47:08+01:00",
-          "report_id": "a47c71d79974",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Still open; per-OS CI evidence + formula URL verification pending (see docs/r030-r044-evidence-final.md).",
-          "commit": "001a265",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T12:09:47+01:00",
           "report_id": "de29aa6005a3",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:13:06+01:00",
+          "report_id": "d53bcfa97fcc",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CI.md reviewed; no new green run evidence obtained this wake.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T21:43:51+01:00"
+      "updated_at": "2026-12-07T22:13:06+01:00"
     },
     {
       "id": "R-031",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:44:36+01:00",
-          "report_id": "0924855cc09d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "run-r043 dispatched to actually run the never-run open-save-browser.py; export via UI suspected JSON-only (menu ids missing in index.html), must be measured",
-          "commit": "ef6590f",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:51:08+01:00",
           "report_id": "928f64bc282f",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:13:06+01:00",
+          "report_id": "d53bcfa97fcc",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "POST /api/render in mixer/serve_api.py reported correct by wavfix-api2 with no code change (run_render writes mix.wav/master.wav), but no fresh sha256/CLI-identity re-evaluation run this wake; prior done (menu.js) not re-verified.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:07:15+01:00"
+      "updated_at": "2026-12-07T22:13:06+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:09:47+01:00",
-          "report_id": "de29aa6005a3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "App workflow exists; UI-dependent .app verification unbuilt (mixer/ui/ empty).",
-          "commit": "4a10789",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:16:17+01:00",
           "report_id": "53dfcbdab983",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:13:06+01:00",
+          "report_id": "d53bcfa97fcc",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not advanced this wake.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:43:51+01:00"
+      "updated_at": "2026-12-07T22:13:06+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:52:06+01:00",
-          "report_id": "39e679fc4066",
-          "agent": "manifest-gate-impl2",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Manifest and gate updated and SHAs confirmed, but licence-gate-update.md remains unwritten and R-045 was not marked verified.",
-          "commit": "8eccc4d",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:52:33+01:00",
           "report_id": "74e1fca13555",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:13:06+01:00",
+          "report_id": "d53bcfa97fcc",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not advanced this wake.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:43:51+01:00"
+      "updated_at": "2026-12-07T22:13:06+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:57:29+01:00",
-          "report_id": "e7b1bd758cee",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "cli-set-order-fix assigned: apply tracks[].gain_db after compute_balance in run_render (mixer/__main__.py only), re-run test_cli_set_fix, full suite, walkthrough, update docs/usability/verdict.md.",
-          "commit": "0d3877f",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:09:47+01:00",
           "report_id": "de29aa6005a3",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:13:06+01:00",
+          "report_id": "d53bcfa97fcc",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not advanced this wake.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:43:51+01:00"
+      "updated_at": "2026-12-07T22:13:06+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:10:54+01:00"
+  "updated_at": "2026-12-07T22:13:06+01:00"
 }

@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 851056dd66be: Blocked behind R-042/R-043 waveform+export fixes
+Latest evidence: in_progress by nexus (build), report d53bcfa97fcc: Not completed this wake; side-by-side mockup checklist outstanding.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 851056dd66be: Awaiting return of dispatched tasks
+Latest evidence: in_progress by nexus (build), report d53bcfa97fcc: CI.md reviewed; no new green run evidence obtained this wake.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -432,8 +432,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 77ed25ba89e6: waveform.js all-tracks loop dispatched (wavefix-js); transport_check rerun pending
 
-## [x] R-043 Open, save, reopen, export
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-043 Open, save, reopen, export
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: done by wavfix-api2 (build), report 333f77a6c1da: serve_api._render already correctly reads out/mix.wav,out/master.wav,mix-plan.json written by run_render (which returns int 0, printed keys mix_wav/master_wav/mix_plan_json/mix_plan_md are str paths). No edit needed. Smoke: API vs CLI sha256 MATCH both files, RIFF/WAVE OK, empty-stems 400 JSON. Full R-043 menu/save/restore not tested here (later task owns menu.js).
+Latest evidence: in_progress by nexus (build), report d53bcfa97fcc: POST /api/render in mixer/serve_api.py reported correct by wavfix-api2 with no code change (run_render writes mix.wav/master.wav), but no fresh sha256/CLI-identity re-evaluation run this wake; prior done (menu.js) not re-verified.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 851056dd66be: Pending R-042/R-043 fixes
+Latest evidence: in_progress by nexus (build), report d53bcfa97fcc: Not advanced this wake.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 851056dd66be: Awaiting return of dispatched tasks
+Latest evidence: in_progress by nexus (build), report d53bcfa97fcc: Not advanced this wake.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 851056dd66be: Pending R-042/R-043 fixes
+Latest evidence: in_progress by nexus (build), report d53bcfa97fcc: Not advanced this wake.
 
