@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:32:24+01:00",
-          "report_id": "9aa029736aa7",
-          "agent": "fix-audio-solo-ab",
-          "role": "build",
-          "status": "in_progress",
-          "note": "API compatibility inspected via index.html/session.js; no audio.js change made so compatibility unchanged",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T20:33:00+01:00",
           "report_id": "19557a109ebd",
@@ -4533,10 +4522,21 @@
           "commit": "7e78795",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:53:40+01:00",
+          "report_id": "c72769dfe603",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "HTML fix landed (uifix-html-249). Dispatched uifix-menu-250 (menu.js/session.js: stereo renderMix/encodeWav, -14 LUFS/-1 dBTP master, menu toggle, session lines, guarded buttons) and uifix-tracks-250 (reconcile/verify audio/waveform/meter/llm.js vs new HTML ids) in parallel with disjoint file ownership. Awaiting reports before browser verification and fresh mockup audit.",
+          "commit": "34ff57d",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:50:31+01:00"
+      "updated_at": "2026-12-07T22:53:40+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:53:13+01:00"
+  "updated_at": "2026-12-07T22:53:40+01:00"
 }

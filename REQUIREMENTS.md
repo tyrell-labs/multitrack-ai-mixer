@@ -1,6 +1,6 @@
 # Requirements
 
-33 of 38 verified · 1 done, waiting for a test · 4 in progress · 0 open · 0 failed a test
+33 of 38 verified · 0 done, waiting for a test · 5 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,8 +274,8 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [x] R-028 Interactive interface matching the mockup
-*done · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-028 Interactive interface matching the mockup
+*in_progress · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 The local interface must match mockup 0dd127b5e6ef, not just show sliders. Every visible element of the mockup exists and works: steps, fine-tune bar, tracks table with detected instrument, chain, pan, level, meter, M/S, target, current vs target, profile, master spectrum. Works offline.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: done by uifix-html-249 (build), report 787b0389cc81, commit 7e78795: Structural HTML ids added to mixer/ui/index.html; grep counts all PASS (>=1) and protected selectors preserved; evidence in docs/ui-evidence/uifix-html-249.txt; no JS touched
+Latest evidence: in_progress by nexus (build), report c72769dfe603, commit 34ff57d: HTML fix landed (uifix-html-249). Dispatched uifix-menu-250 (menu.js/session.js: stereo renderMix/encodeWav, -14 LUFS/-1 dBTP master, menu toggle, session lines, guarded buttons) and uifix-tracks-250 (reconcile/verify audio/waveform/meter/llm.js vs new HTML ids) in parallel with disjoint file ownership. Awaiting reports before browser verification and fresh mockup audit.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
