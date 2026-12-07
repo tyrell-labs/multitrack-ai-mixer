@@ -2703,28 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T21:29:55+01:00",
-          "report_id": "745bc88e2c94",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "targeting.py return type mismatch with test expectations",
-          "commit": "4bafc41",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-06T21:30:36+01:00",
-          "report_id": "d8b4af952473",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Targeting return type fix in progress",
-          "commit": "1bc12ee",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T21:43:41+01:00",
           "report_id": "41bc369d10c2",
           "agent": "nexus",
@@ -2921,10 +2899,32 @@
           "commit": "073bb0a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T01:16:08+01:00",
+          "report_id": "978b69279535",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned fix-r020f for spectral centroid targeting fix",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T01:18:56+01:00",
+          "report_id": "52391555a870",
+          "agent": "fix-r020f",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Diagnostic written but aborted (AttributeError on .sr vs .sample_rate). Targeting.py line 90 mapping change pending diagnostic confirmation. Test file pending.",
+          "commit": "beb862d",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T01:14:20+01:00"
+      "updated_at": "2026-12-07T01:18:56+01:00"
     },
     {
       "id": "R-021",
@@ -5753,10 +5753,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T01:16:08+01:00",
+          "report_id": "978b69279535",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned fix-r040f for pre-processed detection fix",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T01:11:32+01:00"
+      "updated_at": "2026-12-07T01:16:08+01:00"
     },
     {
       "id": "R-041",
@@ -5912,5 +5923,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T01:14:20+01:00"
+  "updated_at": "2026-12-07T01:18:56+01:00"
 }
