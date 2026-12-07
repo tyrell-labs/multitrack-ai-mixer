@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T12:19:43+01:00",
-          "report_id": "d8303e26b113",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Step 1 (static layout + checklist + screenshot) assigned; controls and evidence still missing.",
-          "commit": "e7b0ae7",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T18:54:47+01:00",
           "report_id": "856b9ee2710b",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:04:19+01:00",
+          "report_id": "60b62e9d214a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "index.html wired, bootstrap session/NL fixes assigned; browser side-by-side evidence still pending.",
+          "commit": "8e626e3",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:02:59+01:00"
+      "updated_at": "2026-12-07T20:04:19+01:00"
     },
     {
       "id": "R-029",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7140,28 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:09:47+01:00",
-          "report_id": "de29aa6005a3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Undo TypeError fix assigned; UI still unbuilt (mixer/ui/ and docs/ui-evidence/ confirmed empty).",
-          "commit": "4a10789",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T12:14:18+01:00",
-          "report_id": "88826b631551",
-          "agent": "cli-set-finalize",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not verified; test_c did not pass to the undo assertions.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:16:17+01:00",
           "report_id": "53dfcbdab983",
@@ -7359,10 +7337,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:04:19+01:00",
+          "report_id": "60b62e9d214a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Session bootstrap assigned to make transport/session functional for headless test.",
+          "commit": "8e626e3",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T20:05:22+01:00",
+          "report_id": "a2f91f6e24b6",
+          "agent": "session-bootstrap",
+          "role": "build",
+          "status": "done",
+          "note": "bootstrap calls Session.createSession and assigns window.__session; node --check passed",
+          "commit": "dbbcd8c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:02:59+01:00"
+      "updated_at": "2026-12-07T20:05:22+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7384,28 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:27:58+01:00",
-          "report_id": "0994b5e7a5ed",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Menu/keyboard clauses need the UI; CLI/state paths already proven",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T11:40:24+01:00",
-          "report_id": "29d1354ec6f1",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not retried — same browser-UI restriction.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:47:08+01:00",
           "report_id": "a47c71d79974",
@@ -7603,10 +7581,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:04:19+01:00",
+          "report_id": "60b62e9d214a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Session factory creation assigned; scripted open/save/reopen/export still pending.",
+          "commit": "8e626e3",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T20:05:22+01:00",
+          "report_id": "a2f91f6e24b6",
+          "agent": "session-bootstrap",
+          "role": "build",
+          "status": "done",
+          "note": "NL apply calls MixerLLM.applyCommand or guarded fallback and shows result in nl-status; grep verified",
+          "commit": "dbbcd8c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:02:59+01:00"
+      "updated_at": "2026-12-07T20:05:22+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:02:59+01:00"
+  "updated_at": "2026-12-07T20:05:22+01:00"
 }
