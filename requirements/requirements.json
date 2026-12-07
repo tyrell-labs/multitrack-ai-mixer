@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:59:40+01:00",
-          "report_id": "49dfcc51b909",
-          "agent": "ui-integrate",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Checked serve_api.py and __main__.py serve delegation; serve_api wiring to __main__.py not yet done.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:02:10+01:00",
           "report_id": "a015e8d945b3",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:44:36+01:00",
+          "report_id": "0924855cc09d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "fix-transport2 dispatched to fix measured check3 (-2.79dB A/B) and check4 (frozen playhead); re-run pending",
+          "commit": "ef6590f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:43:23+01:00"
+      "updated_at": "2026-12-07T20:44:36+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:17:47+01:00",
-          "report_id": "531f930c71ef",
-          "agent": "ui-micro-html",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Track-row and master-meter structure and nl-input present; populated by session.js and meter.js later.",
-          "commit": "a40229e",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T19:39:43+01:00",
           "report_id": "b0fa01caf928",
@@ -7603,10 +7592,21 @@
           "commit": "7e0cff6",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:44:36+01:00",
+          "report_id": "0924855cc09d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "run-r043 dispatched to actually run the never-run open-save-browser.py; export via UI suspected JSON-only (menu ids missing in index.html), must be measured",
+          "commit": "ef6590f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:38:09+01:00"
+      "updated_at": "2026-12-07T20:44:36+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:43:23+01:00"
+  "updated_at": "2026-12-07T20:44:36+01:00"
 }

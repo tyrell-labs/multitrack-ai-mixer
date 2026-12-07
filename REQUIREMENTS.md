@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by fix-transport-test (build), report 25f3264f3991: Script fixes applied and rerun; checks 1/2 PASS, check3 FAIL (A/B diff -2.79 dB, >0.5) and check4 FAIL (playhead frozen at 190%, delta 0) — see transport-check.txt. Verdict file not yet updated.
+Latest evidence: in_progress by nexus (build), report 0924855cc09d, commit ef6590f: fix-transport2 dispatched to fix measured check3 (-2.79dB A/B) and check4 (frozen playhead); re-run pending
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: CLI baseline complete (mix/master/plan hashes in open-save-reopen-check.txt); r043-browser assigned to run the browser flow (open, 3 changes, save, reopen, Undo/Redo, export compare, screenshot).
+Latest evidence: in_progress by nexus (build), report 0924855cc09d, commit ef6590f: run-r043 dispatched to actually run the never-run open-save-browser.py; export via UI suspected JSON-only (menu ids missing in index.html), must be measured
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
