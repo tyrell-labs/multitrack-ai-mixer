@@ -4340,10 +4340,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:17:10+01:00",
+          "report_id": "0da7c46ed882",
+          "agent": "report-fix",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Console-error fixed (see summary); sync() revert-on-slider still open, so not fully done.",
+          "commit": "bf5acdb",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:12:22+01:00"
+      "updated_at": "2026-12-07T06:17:10+01:00"
     },
     {
       "id": "R-029",
@@ -6941,5 +6952,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T06:15:34+01:00"
+  "updated_at": "2026-12-07T06:17:10+01:00"
 }

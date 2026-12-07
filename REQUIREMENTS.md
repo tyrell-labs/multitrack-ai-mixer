@@ -282,7 +282,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: doub
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-Latest evidence: in_progress by nexus (build), report 5b03d5daec62: Built (mixer/report.py, mixer report/serve, tests pass) but JS slider-sync console error remains: closest('[data-track]') self-matches range input. report-fix assigned to fix + browser_test verify.
+Latest evidence: in_progress by report-fix (build), report 0da7c46ed882, commit bf5acdb: Console-error fixed (see summary); sync() revert-on-slider still open, so not fully done.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
