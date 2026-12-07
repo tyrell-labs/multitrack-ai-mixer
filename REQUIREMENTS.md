@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: v2 mockup-matched interactive UI: not built. 4 prior attempts failed; documented limitation in docs/ui-limitation.md with cheap re-attempt recipe. No dead-button/browser verification exists.
+Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Parked documented limitation (docs/ui-limitation.md); browser/Web Audio UI not retried this wake per ELDON bar on 4 prior failures.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: Workflows define macos/linux/windows matrix + SHA-256 sidecar but have never run; no run URLs, formula/mixer.rb placeholders TO_BE_STAMPED_URL/SHA256 remain (docs/release-evidence-check.md).
+Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Deferred: CI never ran, formula placeholders remain; triggering macOS/Linux/Windows runs needs network/push rights not confirmed for agents.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: Playback/transport: no Web Audio graph, waveform, playhead, or signal-measured solo. Same blocker as R-028; not attempted this wake per ELDON bar.
+Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Parked with R-028; no transport code exists to verify.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: CLI/state layer only: 7 tests pass (open/save plan byte-identical re-render, 3 changes round-trip, export validates, undo). GUI menu/keyboard shortcuts/real redo not implemented; docs/state-evidence.md states scope honestly.
+Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Real EditManager.redo() + mixer set persistence assigned to build agent fix-r043-redo; test_state_r043.py currently 7 passed at 2s/22050Hz CLI/state layer only (no GUI/shortcuts), no redo existed before this task.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,10 +455,10 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: tools/make_app.py + macos-app.yml exist; Linux structure test PASS with log in docs/macapp-evidence.md. macOS Actions run never executed: no run URL, no log excerpt, no *-macos*.zip artifact. No token blocker for unsigned build.
+Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Deferred with R-030; macOS bundle builder + workflow exist but no Actions run URL recorded.
 
-## [x] R-045 Real music from the internet
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-045 Real music from the internet
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: done by nexus (build), report e5e5995a0e63, commit 51a8ed4: 3 real items in manifest with verbatim licence text/URL/checksum/reviewer evidence, gate green, master meets -14 LUFS/-1 dBTP; listening pack exists; independent re-verify still recommended
+Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Independent measured verification assigned to evaluate agent verify-r045 (checksums, one full-length real-song LUFS/dBTP run, listening-pack presence, recorded failures); currently done awaiting a test.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report c9f069c0cf43, commit 8f7e68f: CLI-only stranger walkthrough done (docs/usability/verdict.md + captures) but it covers no browser interaction, so full acceptance criteria (screenshot per UI step, fix-and-rerun) are not met.
+Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: CLI-only verdict exists listing 5 problems; problems 1-3 are addressed via R-043 task, real-UI problems 4-5 remain open (browser/Web Audio approach parked after 4 failures).
 

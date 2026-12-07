@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T06:33:07+01:00",
-          "report_id": "7950886d11c7",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Slider->number sync bug confirmed in report.py _JS; fix assigned, re-verification pending",
-          "commit": "caf72c5",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T06:33:22+01:00",
           "report_id": "6db6914c54e6",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "8f7e68f",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:39:56+01:00",
+          "report_id": "375cd8c4da4d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Parked documented limitation (docs/ui-limitation.md); browser/Web Audio UI not retried this wake per ELDON bar on 4 prior failures.",
+          "commit": "33fad7c",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:37:55+01:00"
+      "updated_at": "2026-12-07T10:39:56+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T06:20:59+01:00",
-          "report_id": "12dc6f43f020",
-          "agent": "final-evaluator",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Partial inspection of docs/phase-1-platforms.md + .github/workflows/package.yml only; ruby CI/Homebrew tap/approval overclaim audit incomplete; no mac/Win builds attempted per task.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T06:21:24+01:00",
           "report_id": "bd05e5e330f7",
@@ -4880,10 +4869,21 @@
           "commit": "8f7e68f",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:39:56+01:00",
+          "report_id": "375cd8c4da4d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Deferred: CI never ran, formula placeholders remain; triggering macOS/Linux/Windows runs needs network/push rights not confirmed for agents.",
+          "commit": "33fad7c",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:37:55+01:00"
+      "updated_at": "2026-12-07T10:39:56+01:00"
     },
     {
       "id": "R-031",
@@ -7304,10 +7304,21 @@
           "commit": "8f7e68f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:39:56+01:00",
+          "report_id": "375cd8c4da4d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Parked with R-028; no transport code exists to verify.",
+          "commit": "33fad7c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:37:55+01:00"
+      "updated_at": "2026-12-07T10:39:56+01:00"
     },
     {
       "id": "R-043",
@@ -7427,10 +7438,21 @@
           "commit": "8f7e68f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:39:56+01:00",
+          "report_id": "375cd8c4da4d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Real EditManager.redo() + mixer set persistence assigned to build agent fix-r043-redo; test_state_r043.py currently 7 passed at 2s/22050Hz CLI/state layer only (no GUI/shortcuts), no redo existed before this task.",
+          "commit": "33fad7c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:37:55+01:00"
+      "updated_at": "2026-12-07T10:39:56+01:00"
     },
     {
       "id": "R-044",
@@ -7551,10 +7573,21 @@
           "commit": "8f7e68f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:39:56+01:00",
+          "report_id": "375cd8c4da4d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Deferred with R-030; macOS bundle builder + workflow exist but no Actions run URL recorded.",
+          "commit": "33fad7c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:37:55+01:00"
+      "updated_at": "2026-12-07T10:39:56+01:00"
     },
     {
       "id": "R-045",
@@ -7568,7 +7601,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7730,10 +7763,21 @@
           "commit": "51a8ed4",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:39:56+01:00",
+          "report_id": "375cd8c4da4d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Independent measured verification assigned to evaluate agent verify-r045 (checksums, one full-length real-song LUFS/dBTP run, listening-pack presence, recorded failures); currently done awaiting a test.",
+          "commit": "33fad7c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:23:37+01:00"
+      "updated_at": "2026-12-07T10:39:56+01:00"
     },
     {
       "id": "R-046",
@@ -7863,10 +7907,21 @@
           "commit": "8f7e68f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:39:56+01:00",
+          "report_id": "375cd8c4da4d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CLI-only verdict exists listing 5 problems; problems 1-3 are addressed via R-043 task, real-UI problems 4-5 remain open (browser/Web Audio approach parked after 4 failures).",
+          "commit": "33fad7c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:37:55+01:00"
+      "updated_at": "2026-12-07T10:39:56+01:00"
     }
   ],
   "inputs": [
@@ -7932,5 +7987,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T10:37:55+01:00"
+  "updated_at": "2026-12-07T10:39:56+01:00"
 }
