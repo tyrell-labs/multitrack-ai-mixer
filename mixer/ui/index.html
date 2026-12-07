@@ -29,7 +29,7 @@
   .nl input { flex:1; }
   .mute { color:var(--mute); }
   .playhead { position:absolute; top:0; bottom:0; width:2px; background:#fff; pointer-events:none; left:0; }
-</style>
+.chip{font-size:11px;padding:2px 7px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);cursor:pointer}.chip.off{opacity:.45;text-decoration:line-through}.det{font-size:12px;color:var(--mute)}canvas#master-spectrum{width:100%;height:64px;background:#101216;border:1px solid var(--line);border-radius:4px}section.panel{margin-top:10px}ul.tight{margin:4px 0 4px 16px;padding:0;font-size:12px}label.ck{display:block;font-size:12px;margin:2px 0}</style>
 </head>
 <body>
 
@@ -101,9 +101,12 @@
     </div>
   </section>
 
-  <aside class="side">
+  <section class="panel" id="descriptors"><h2>Descriptors</h2><div id="desc-body"><dl><dt>Situation</dt><dd id="desc-situation">live band, studio mix</dd><dt>Technique</dt><dd id="desc-technique">stems + reference balance</dd><dt>Score</dt><dd id="desc-score">0</dd><dt>Reasons</dt><dd id="desc-reasons">computed from loaded stems</dd><dt>Targets</dt><dd id="desc-targets">-14 LUFS, -1 dBTP</dd></dl></div></section>
+<section class="panel" id="profile-card"><h2>Profile carry-over</h2><div id="profile-body"><label class="ck"><input type="checkbox" id="carry-comp" checked> compressor settings</label><label class="ck"><input type="checkbox" id="carry-eq" checked> EQ settings</label><label class="ck"><input type="checkbox" id="carry-level" checked> track levels</label><ul class="tight" id="profile-offsets"><li>no learned offsets yet</li></ul><div id="profile-consistency">consistency: loudness spread 0.0 LU, tonal distance 0.00</div></div></section>
+<section class="panel" id="decisions"><h2>Decisions</h2><ul class="tight" id="decision-list"><li>No decisions yet</li></ul><button id="btn-apply-all" type="button">Apply all decisions</button></section>
+<aside class="side">
     <h2>Master</h2>
-    <div id="master-meter" class="meter"><div></div></div>
+    <div id="master-meter" class="meter"><div></div></div><canvas id="master-spectrum" width="260" height="64" aria-label="master spectrum"></canvas><div class="detail"><span id="master-lufs">LUFS -inf</span> <span id="master-tp">TP -inf dBTP</span></div><label>Master level <input id="master-level" type="range" min="-24" max="12" step="0.1" value="0"></label>
     <div style="display:flex; gap:6px; margin-top:6px;">
       <div id="master-meter-l" class="meter" style="flex:1"><div></div></div>
       <div id="master-meter-r" class="meter" style="flex:1"><div></div></div>
