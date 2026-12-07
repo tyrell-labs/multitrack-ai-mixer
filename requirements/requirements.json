@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T22:25:02+01:00",
-          "report_id": "ef5dc51aff67",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Mockup-gap audit re-dispatched (audit-r028-246) with write-first instruction after prior audit expired with no files",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T22:27:26+01:00",
           "report_id": "ebe308a6c7f1",
           "agent": "audit-r028-246",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:30:39+01:00",
+          "report_id": "69188495c7c6",
+          "agent": "r028-evidence",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Evidence finalisation incomplete: probe/checklist/index.html read and PNG dimensions verified, but side-by-side PNG and rewritten final2 verdict not produced; console count and per-FAIL classification not fully verified.",
+          "commit": "fb45eb7",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:25:52+01:00"
+      "updated_at": "2026-12-07T23:30:39+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:25:52+01:00"
+  "updated_at": "2026-12-07T23:30:39+01:00"
 }

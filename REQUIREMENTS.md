@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 8b5b9d2257c4: Fixed clause proven measured (6.0->0.0->6.0 after Play). Remaining: r028-evidence agent finishing side-by-side PNG + full checklist verdict; then independent verify (evaluate template).
+Latest evidence: in_progress by r028-evidence (build), report 69188495c7c6, commit fb45eb7: Evidence finalisation incomplete: probe/checklist/index.html read and PNG dimensions verified, but side-by-side PNG and rewritten final2 verdict not produced; console count and per-FAIL classification not fully verified.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
