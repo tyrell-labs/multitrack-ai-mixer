@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Test defect identified (check3 same-signal A/B, stale notes); fix-transport-test assigned to load distinct B buffer, measure playhead motion, rerun. Prior: solo/live-level/waveform pass, 0 console errors, supplementary recheck A/B PASS (diff -0.01 dB).
+Latest evidence: in_progress by fix-transport-test (build), report 25f3264f3991: Script fixes applied and rerun; checks 1/2 PASS, check3 FAIL (A/B diff -2.79 dB, >0.5) and check4 FAIL (playhead frozen at 190%, delta 0) — see transport-check.txt. Verdict file not yet updated.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

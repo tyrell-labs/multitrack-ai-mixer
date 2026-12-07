@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:54:17+01:00",
-          "report_id": "11b90ef37557",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Transport wiring in integration task",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T19:59:40+01:00",
           "report_id": "49dfcc51b909",
           "agent": "ui-integrate",
@@ -7359,10 +7348,21 @@
           "commit": "7e0cff6",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:43:23+01:00",
+          "report_id": "25f3264f3991",
+          "agent": "fix-transport-test",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Script fixes applied and rerun; checks 1/2 PASS, check3 FAIL (A/B diff -2.79 dB, >0.5) and check4 FAIL (playhead frozen at 190%, delta 0) — see transport-check.txt. Verdict file not yet updated.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:38:09+01:00"
+      "updated_at": "2026-12-07T20:43:23+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:42:47+01:00"
+  "updated_at": "2026-12-07T20:43:23+01:00"
 }
