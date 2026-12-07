@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 2cce0f96c28a: should, phase 3. r020-code rewrote targeting.py to route spectral_centroid_hz through _solve_centroid_gain; r020-test fixed tests/test_targeting.py fixture (added _stem_from_audio import). Neither change verified by a test run; earlier agents reported NameError/TypeError that the latest edits claim to address. Needs evaluation.
+Latest evidence: in_progress by nexus (build), report a43d5ed9c7a2, commit f7aa9ea: Code wired by r020-code; test fixture fixed by r020-test; awaiting verification run of test_spectral_centroid_targeting_increases with >=100 Hz shift.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -398,7 +398,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 2cce0f96c28a: should, phase 4 (listed must elsewhere). mixer/processed.py has per-stem-type baselines (compute_baselines, SessionBaseline, THRESHOLD=0.4) but eval_r040.py and pytest tests/test_processed.py never ran; TP>=80% / FP<=15% unconfirmed.
+Latest evidence: in_progress by nexus (build), report a43d5ed9c7a2, commit f7aa9ea: processed.py rewritten with per-stem-type baselines, THRESHOLD=0.4; eval_r040.py and pytest tests/test_processed.py not yet run — TP>=80% / FP<=15% unconfirmed.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
