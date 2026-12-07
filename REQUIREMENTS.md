@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: Not retried — ELDON instruction against repeating the failed browser-UI approach stands.
+Latest evidence: in_progress by nexus (build), report a47c71d79974, commit 001a265: Still open; browser/mockup evidence not retried this wake.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: Per-OS/per-clause evidence gaps documented; needs user actions and new green runs, not assigned this wake.
+Latest evidence: in_progress by nexus (build), report a47c71d79974, commit 001a265: Still open; per-OS CI evidence + formula URL verification pending (see docs/r030-r044-evidence-final.md).
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: Not retried — same browser-UI restriction.
+Latest evidence: in_progress by nexus (build), report a47c71d79974, commit 001a265: Still open; headless transport test pending.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: Not retried — same browser-UI restriction.
+Latest evidence: in_progress by nexus (build), report a47c71d79974, commit 001a265: Still open; scripted open/save/reopen/export flow pending.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 29d1354ec6f1: Same as R-030 — headless-only macOS smoke, no window launch evidence.
+Latest evidence: in_progress by nexus (build), report a47c71d79974, commit 001a265: Still open; real macOS .app launch evidence pending.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 96217ad779f1, commit 9b11789: manifest-gate-impl adding CC0/CC-BY agent_signoff acceptance to tools/manifest_gate.py, populating data/manifest.json, adding tests. Not yet verified this wake.
+Latest evidence: in_progress by manifest-gate-impl2 (build), report 39e679fc4066, commit 8eccc4d: Manifest and gate updated and SHAs confirmed, but licence-gate-update.md remains unwritten and R-045 was not marked verified.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 96217ad779f1, commit 9b11789: cli-set-impl implementing mixer set persistence + run --plan gain_db application per diagnosed spec; tests/walkthrough after. Not yet verified this wake.
+Latest evidence: in_progress by cli-set-impl2 (build), report 414b398b0802: Not implemented: no edits made before step limit; locations identified in mixer/__main__.py (run_render unused gain, run_set/set parser lacking --plan/--file).
 

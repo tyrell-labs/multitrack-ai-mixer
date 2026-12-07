@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:06:44+01:00",
-          "report_id": "eca95975320f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "assigned to ui-transport: real Web Audio transport in report.py",
-          "commit": "7f08b4e",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T10:11:05+01:00",
           "report_id": "ae52d2c06939",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:47:08+01:00",
+          "report_id": "a47c71d79974",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Still open; browser/mockup evidence not retried this wake.",
+          "commit": "001a265",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:40:24+01:00"
+      "updated_at": "2026-12-07T11:47:08+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:34:49+01:00",
-          "report_id": "1a625fb7860f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Previously marked done but never independently verified; independent evidence check assigned (verify-release-evidence, docs/release-evidence-check.md) covering Actions runs, checksums, Homebrew formula reality.",
-          "commit": "cb30b34",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T10:36:00+01:00",
           "report_id": "51673664447c",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:47:08+01:00",
+          "report_id": "a47c71d79974",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Still open; per-OS CI evidence + formula URL verification pending (see docs/r030-r044-evidence-final.md).",
+          "commit": "001a265",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:40:24+01:00"
+      "updated_at": "2026-12-07T11:47:08+01:00"
     },
     {
       "id": "R-031",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:06:44+01:00",
-          "report_id": "eca95975320f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "assigned to ui-transport: Playwright signal-based playback tests",
-          "commit": "7f08b4e",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:11:05+01:00",
           "report_id": "ae52d2c06939",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:47:08+01:00",
+          "report_id": "a47c71d79974",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Still open; headless transport test pending.",
+          "commit": "001a265",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:40:24+01:00"
+      "updated_at": "2026-12-07T11:47:08+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T09:51:18+01:00",
-          "report_id": "aa3e8d14e251",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Deferred to step 2 after transport works; noted as pending in ui-transport task",
-          "commit": "512ffa1",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:23:37+01:00",
           "report_id": "e5e5995a0e63",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:47:08+01:00",
+          "report_id": "a47c71d79974",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Still open; scripted open/save/reopen/export flow pending.",
+          "commit": "001a265",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:40:24+01:00"
+      "updated_at": "2026-12-07T11:47:08+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:27:00+01:00",
-          "report_id": "a4d50a9468ba",
-          "agent": "macapp-r044",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Builder share done: tools/make_app.py + .github/workflows/macos-app.yml + docs/macapp-evidence.md written; local Linux structure test PASS (plist/zip/modes/launcher --help). CI job not yet run (no run URL), macOS never opened/ran — not verified per instructions.",
-          "commit": "1d8844e",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:34:49+01:00",
           "report_id": "1a625fb7860f",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:47:08+01:00",
+          "report_id": "a47c71d79974",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Still open; real macOS .app launch evidence pending.",
+          "commit": "001a265",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:40:24+01:00"
+      "updated_at": "2026-12-07T11:47:08+01:00"
     },
     {
       "id": "R-045",
@@ -7874,28 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:48:16+01:00",
-          "report_id": "f9efc6ae62fe",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Clause (b) passed (full 60.7s Clavier run: -14.0 LUFS, -2.07 dBTP), clause (d) documented; clause (a) fails on missing verbatim licence text / structured reviewer fields and clause (c) listening pack not in release — fix assigned; released listening-pack copy pending.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T10:53:04+01:00",
-          "report_id": "f08de1655fa0",
-          "agent": "fix-r045-manifest",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Clauses (a) and (c) gaps closed within owned paths: verbatim licence_text + structured reviewer field added to all 3 manifest items (sha256 unchanged, gate exit 0) and release/real-music-listening/README.md points at the 5 real-song WAVs with hashes (not copied, >10 MB rule). Remaining: human sign-off still missing (agent review only); clauses (b)/(d) not touched/re-run — see docs/real-music/verification-b.md",
-          "commit": "6e6da8d",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:53:37+01:00",
           "report_id": "2630c26a4884",
@@ -8093,10 +8071,32 @@
           "commit": "9b11789",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:47:08+01:00",
+          "report_id": "a47c71d79974",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "manifest-gate-impl2 assigned: agent_signoff acceptance in tools/manifest_gate.py, manifest population with hashlib-verified SHAs, negative test, new gate tests.",
+          "commit": "001a265",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T11:52:06+01:00",
+          "report_id": "39e679fc4066",
+          "agent": "manifest-gate-impl2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Manifest and gate updated and SHAs confirmed, but licence-gate-update.md remains unwritten and R-045 was not marked verified.",
+          "commit": "8eccc4d",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:45:56+01:00"
+      "updated_at": "2026-12-07T11:52:06+01:00"
     },
     {
       "id": "R-046",
@@ -8117,28 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T09:44:01+01:00",
-          "report_id": "ba4a54ba9350",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not started; no stranger-usability screenshots or verdict.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T09:45:41+01:00",
-          "report_id": "6fcbdc53939d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Stranger-usability pass deferred until R-028/R-042/R-043 are built and evaluated",
-          "commit": "17f3899",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T09:51:18+01:00",
           "report_id": "aa3e8d14e251",
@@ -8336,10 +8314,32 @@
           "commit": "9b11789",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:47:08+01:00",
+          "report_id": "a47c71d79974",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "cli-set-impl2 assigned: mixer/__main__.py set persistence + run_render tracks[].gain_db, then new tests + full pytest + walkthrough, verdict update.",
+          "commit": "001a265",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T11:51:34+01:00",
+          "report_id": "414b398b0802",
+          "agent": "cli-set-impl2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not implemented: no edits made before step limit; locations identified in mixer/__main__.py (run_render unused gain, run_set/set parser lacking --plan/--file).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:45:56+01:00"
+      "updated_at": "2026-12-07T11:51:34+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:45:56+01:00"
+  "updated_at": "2026-12-07T11:52:06+01:00"
 }
