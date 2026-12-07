@@ -1,0 +1,5 @@
+loaded buffers: {"state": "running", "sr": 44100}
+PLAY clock: ctx.currentTime 0.450 -> 1.460 (delta 1.010 s over ~1 s) PASS
+PLAYHEAD left px: 198.828125 -> 230.8125 PASS
+A/B: A_rms_db=-18.04 B_rms_db=-18.02 diff=-0.01 dB (LU proxy, RMS) PASS
+console_errors: 0 []

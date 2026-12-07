@@ -1,0 +1,21 @@
+R-042 Playback and transport — RETEST-TRANSPORT2 verdict
+Scale: headless Chromium 900x600, synthetic sine buffers (8 s for transport_check.py, 6 s for transport_recheck.py), 44.1 kHz AudioContext. Project brief asked for 2 tiny 16 kHz stems; the existing scripts generate their own in-page sine buffers instead, so no stem files were used.
+Server: python3 -m http.server 8781 --bind 127.0.0.1 from /work.
+
+Evidence files: transport-check.txt / transport-check.png (transport_check.py, run 2x, same result), transport-recheck.txt (transport_recheck.py).
+
+transport_check.py (existing):
+  check1 solo isolation: PASS. Other tracks solo_rms -200 dBFS (<= -60 required); solo track -18.04 dBFS.
+  check2 live level change: PASS. Steps -2.0 dB req -> -1.972 (err 0.028); +3.0 dB req -> 2.995 (err -0.005). Limit 0.1 dB.
+  check3 A/B within 0.5 LU: FAIL as written. A -12.13 dBFS, B -12.87 dBFS, diff 0.74. Cause is in the test, not the product: the script loads only one buffer, so B is measured with the same signal, and its printed note ("B gain hard-coded 0 in audio.js") is stale and describes the removed stub.
+  check4 waveform + playhead: PASS on its own criteria (canvas on #track-1-wave with 9120 ink pixels; .playhead element present). Its note ("attachWaveform never called") is also stale. The check does not test playhead motion; transport_recheck.py does.
+  console errors: 0.
+
+transport_recheck.py (supplementary, written by me):
+  loads distinct A (440 Hz) and B (660 Hz) buffers via setTrackBuffer and setTrackBufferB before Play.
+  Play clock: ctx.currentTime 0.450 -> 1.460 over ~1 s wall time: PASS.
+  Playhead motion: left 198.8 px -> 230.8 px: PASS.
+  A/B: A -18.04 dBFS, B -18.02 dBFS, diff -0.01 dB: PASS (<= 0.5 LU). Caveat: both tones have equal peak, so this shows B is audible and level-matched; it does not prove B is routed to the right buffer. A spectral check would be needed for that.
+  console errors: 0.
+
+Overall: R-042 NOT verified. Checks 1, 2, 4 pass and the Play clock and playhead motion pass in the recheck. Check 3 fails in transport_check.py because the test loads one buffer and its note is stale; the supplementary recheck passes it with two buffers. Fix transport_check.py to load a distinct B buffer and update the stale notes, then rerun.
