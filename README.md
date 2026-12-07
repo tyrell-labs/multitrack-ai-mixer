@@ -78,3 +78,7 @@ shasum -a 256 -c dist/mixer-0.1.1-py3-none-any.whl.sha256  # macOS
 ## Cost and speed
 
 See [docs/cost-speed.md](docs/cost-speed.md) for measured timings (test scale stated there) and the offline cloud cost note. Cloud is off by default, so the offline cost is $0; the opt-in estimate formula from `mixer/cloud.py` is shown there. Regenerate the table with `python scripts/measure.py` (stdlib-only, no network).
+
+## Interactive UI limitation (R-028/R-042)
+
+See [docs/ui-limitation.md](docs/ui-limitation.md) for the full usability record. The current static report shows the mix plan and rendered outputs but has no Web Audio transport, live waveform/playhead, signal-measured solo, or side-by-side mockup evidence yet. Files and change outputs remain deterministic via `mixer run`.
