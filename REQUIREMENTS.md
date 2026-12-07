@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report eb60c7b2b69a: Merge of fix-r030-formula conflict branch assigned; needs merge + evidence before any verification claim.
+Latest evidence: in_progress by merge-r030-formula (build), report 07b918b2b17b, commit 9517181: Conflict in formula/mixer.rb resolved locally in favour of stamped v0.1.1 URL/sha256; local grep/YAML/install checks passed. Merge evidence file and merge commit were not completed before cutoff, so not claimed done/verified.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report eb60c7b2b69a: Context only this wake-up; still needs macOS Actions run evidence. No claim made.
+Latest evidence: in_progress by merge-r030-formula (build), report 07b918b2b17b, commit 9517181: Context only: main's wake-192 DECISIONS.md/REVIEW.md entries were preserved during the merge attempt; no separate R-044 verification claimed.
 
 ## [!] R-045 Real music from the internet
 *failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*

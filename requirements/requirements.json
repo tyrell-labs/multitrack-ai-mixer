@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T09:56:29+01:00",
-          "report_id": "9a18733f0766",
-          "agent": "real-music",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Only mixer --help verified. No real-song render to mix.wav/master.wav, no LUFS/dBTP numbers, no listening pack.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T09:58:40+01:00",
           "report_id": "9aa646f80b03",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:11:14+01:00",
+          "report_id": "07b918b2b17b",
+          "agent": "merge-r030-formula",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Conflict in formula/mixer.rb resolved locally in favour of stamped v0.1.1 URL/sha256; local grep/YAML/install checks passed. Merge evidence file and merge commit were not completed before cutoff, so not claimed done/verified.",
+          "commit": "9517181",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:06:39+01:00"
+      "updated_at": "2026-12-07T11:11:14+01:00"
     },
     {
       "id": "R-031",
@@ -7738,10 +7738,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:11:14+01:00",
+          "report_id": "07b918b2b17b",
+          "agent": "merge-r030-formula",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Context only: main's wake-192 DECISIONS.md/REVIEW.md entries were preserved during the merge attempt; no separate R-044 verification claimed.",
+          "commit": "9517181",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:06:39+01:00"
+      "updated_at": "2026-12-07T11:11:14+01:00"
     },
     {
       "id": "R-045",
@@ -8218,5 +8229,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:06:39+01:00"
+  "updated_at": "2026-12-07T11:11:14+01:00"
 }
