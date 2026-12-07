@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:16:14+01:00",
-          "report_id": "880b42e4e00f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Smoke passed, mockup checklist + dead-button script missing",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T20:24:44+01:00",
           "report_id": "55bf13d0c0ba",
           "agent": "fix-transport",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:32:55+01:00",
+          "report_id": "815f15ccc1e3",
+          "agent": "uifix-r028-247",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not implemented: only investigation reads done; no mixer/ui/* edits, no node --check/browser/click-probe verification.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:28:12+01:00"
+      "updated_at": "2026-12-07T22:32:55+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:28:12+01:00"
+  "updated_at": "2026-12-07T22:38:34+01:00"
 }
