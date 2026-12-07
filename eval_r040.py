@@ -42,6 +42,15 @@ def apply_eq(audio):
     return np.float32(out)
 
 
+try:
+    from scipy.signal import fftconvolve as _fftconvolve
+except Exception:  # scipy not available: numpy FFT convolution (mathematically equivalent)
+    def _fftconvolve(a, b):
+        n = len(a) + len(b) - 1
+        nfft = 1 << (n - 1).bit_length()
+        return np.fft.irfft(np.fft.rfft(a, nfft) * np.fft.rfft(b, nfft), nfft)[:n]
+
+
 def apply_reverb(audio, seed=123):
     x = np.asarray(audio, dtype=np.float64)
     if x.ndim == 1:
@@ -54,7 +63,7 @@ def apply_reverb(audio, seed=123):
     ir = ir / np.sqrt(np.sum(ir**2) + 1e-10)
     out = np.zeros_like(x)
     for c in range(x.shape[1]):
-        out[:, c] = 0.7 * x[:, c] + 0.3 * np.convolve(x[:, c], ir)[:n]
+        out[:, c] = 0.7 * x[:, c] + 0.3 * _fftconvolve(x[:, c], ir)[:n]
     return np.float32(out)
 
 

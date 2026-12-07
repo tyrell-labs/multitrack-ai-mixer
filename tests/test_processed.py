@@ -49,6 +49,15 @@ def apply_eq(audio):
     return x
 
 
+try:
+    from scipy.signal import fftconvolve as _fftconvolve
+except Exception:  # scipy not available: numpy FFT convolution (mathematically equivalent)
+    def _fftconvolve(a, b):
+        n = len(a) + len(b) - 1
+        nfft = 1 << (n - 1).bit_length()
+        return np.fft.irfft(np.fft.rfft(a, nfft) * np.fft.rfft(b, nfft), nfft)[:n]
+
+
 def apply_reverb(audio, seed=0):
     """Reverb: convolution with decaying-noise IR, 1.2 s, tau 0.35 s,
     independent IR per channel, wet peak matched to dry peak."""
@@ -58,7 +67,7 @@ def apply_reverb(audio, seed=0):
     x = np.array(audio, dtype=np.float64, copy=True)
     for c in range(x.shape[1]):
         ir = rng.standard_normal(ir_len) * np.exp(-t / 0.35)
-        wet = np.convolve(x[:, c], ir)[: len(x)]
+        wet = _fftconvolve(x[:, c], ir)[: len(x)]
         m_dry = np.max(np.abs(x[:, c]))
         m_wet = np.max(np.abs(wet))
         if m_wet > 0:
