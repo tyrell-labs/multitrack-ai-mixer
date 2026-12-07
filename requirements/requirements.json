@@ -4888,10 +4888,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:32:35+01:00",
+          "report_id": "b0cc1438967c",
+          "agent": "verify-phase4b",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "5/6 stems improve BOTH SNR and spectral distance (83.3% >=80%) at 5s/22050Hz seed42/seed99; drums fails both (SNR 1.114->0.704, dist 0.9232->1.0586); docs table matches test output",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:11:21+01:00"
+      "updated_at": "2026-12-07T05:32:35+01:00"
     },
     {
       "id": "R-033",
@@ -4902,7 +4913,7 @@
       ],
       "priority": "should",
       "phase": 4,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -4911,17 +4922,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T04:26:04+01:00",
-          "report_id": "9dd000e3f247",
-          "agent": "phase4-restore",
-          "role": "build",
-          "status": "in_progress",
-          "note": "docs/phase4.md not yet written",
-          "commit": "627476a",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T04:30:18+01:00",
           "report_id": "ad7f0d6eb979",
@@ -5130,10 +5130,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:32:35+01:00",
+          "report_id": "b0cc1438967c",
+          "agent": "verify-phase4b",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "docs/phase4.md honest verdict: NOT implemented, no model/GPU/DECKARD/licence, no generative claim, future bar stated",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:29:53+01:00"
+      "updated_at": "2026-12-07T05:32:35+01:00"
     },
     {
       "id": "R-034",
@@ -5144,7 +5155,7 @@
       ],
       "priority": "must",
       "phase": 4,
-      "status": "verified",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -5350,10 +5361,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:32:35+01:00",
+          "report_id": "b0cc1438967c",
+          "agent": "verify-phase4b",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "Pitch <=5.866c and onset 0ms pass all 6, A/B within 0.5dB passes, but new-note frames 183 on drums violates no-new-notes done-when; docs admit this",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:11:21+01:00"
+      "updated_at": "2026-12-07T05:32:35+01:00"
     },
     {
       "id": "R-035",
@@ -5364,7 +5386,7 @@
       ],
       "priority": "should",
       "phase": 4,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -5373,17 +5395,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T04:26:04+01:00",
-          "report_id": "9dd000e3f247",
-          "agent": "phase4-restore",
-          "role": "build",
-          "status": "in_progress",
-          "note": "docs/phase4.md not yet written",
-          "commit": "627476a",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T04:30:18+01:00",
           "report_id": "ad7f0d6eb979",
@@ -5592,10 +5603,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:32:35+01:00",
+          "report_id": "b0cc1438967c",
+          "agent": "verify-phase4b",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "No socket/urllib/http import in cloud.py, off-by-default env gate, payload isolation verified, estimate vs mock 0% gap within 20%, consent/cap gates, CLI cloud-preview present",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:29:53+01:00"
+      "updated_at": "2026-12-07T05:32:35+01:00"
     },
     {
       "id": "R-036",
@@ -6829,5 +6851,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T05:29:53+01:00"
+  "updated_at": "2026-12-07T05:32:35+01:00"
 }

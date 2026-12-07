@@ -1,6 +1,6 @@
 # Requirements
 
-27 of 33 verified · 0 done, waiting for a test · 2 in progress · 2 open · 2 failed a test
+28 of 33 verified · 0 done, waiting for a test · 0 in progress · 2 open · 3 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -318,37 +318,37 @@ Done when:
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: verified by verify-phase4 (evaluate), report e632884e3849: pytest 3/3 passed; 5/6 stems improve both SNR and spectral distance (bass +2.37dB/-0.0953, keys +2.66/-0.1152, pad +0.61/-0.1472, guitar +1.32/-0.0037, bvox +3.54/-0.1215; drums regresses). docs/phase4.md table comparison impossible - file is 54-byte placeholder.
+Latest evidence: verified by verify-phase4b (evaluate), report b0cc1438967c: 5/6 stems improve BOTH SNR and spectral distance (83.3% >=80%) at 5s/22050Hz seed42/seed99; drums fails both (SNR 1.114->0.704, dist 0.9232->1.0586); docs table matches test output
 
-## [~] R-033 Enhancement, generative tier (research)
-*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-033 Enhancement, generative tier (research)
+*verified · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #25] regenerate the sound of a poor recording with an AI model, if the phase 0 verdict says feasible.
 
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by nexus (build), report c98cff818661: docs/phase4.md generative verdict present; awaiting verify-phase4b check
+Latest evidence: verified by verify-phase4b (evaluate), report b0cc1438967c: docs/phase4.md honest verdict: NOT implemented, no model/GPU/DECKARD/licence, no generative claim, future bar stated
 
-## [✓] R-034 Fidelity guard
-*verified · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-034 Fidelity guard
+*failed · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #26] enhancement never changes the performance.
 
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: verified by verify-phase4 (evaluate), report e632884e3849: Guard ok all 6 stems (max |pitch| 0.63c, 0ms onset, 0 new notes); determinism/level-matched A/B test passed; enhance.py/guard.py inspected - real jointly-voiced/quiet-frame logic, thresholds intact.
+Latest evidence: failed by verify-phase4b (evaluate), report b0cc1438967c: Pitch <=5.866c and onset 0ms pass all 6, A/B within 0.5dB passes, but new-note frames 183 on drums violates no-new-notes done-when; docs admit this
 
-## [~] R-035 Optional cloud backend
-*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-035 Optional cloud backend
+*verified · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #27] a provider interface with OpenRouter (language models) and at least one GPU audio service if phase 0 finds one; key in the OS keychain; consent and cost estimate before any upload; per-run cap.
 
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by nexus (build), report c98cff818661: mocked cloud.py + tests present; awaiting verify-phase4b isolation/no-network checks
+Latest evidence: verified by verify-phase4b (evaluate), report b0cc1438967c: No socket/urllib/http import in cloud.py, off-by-default env gate, payload isolation verified, estimate vs mock 0% gap within 20%, consent/cap gates, CLI cloud-preview present
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
