@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:02:59+01:00",
-          "report_id": "956f019f4a37",
-          "agent": "index-wire",
-          "role": "build",
-          "status": "in_progress",
-          "note": "nl-apply click routes to MixerLLM.parseCommand or shows 'NL unavailable'. Not tested in a browser.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:04:19+01:00",
           "report_id": "60b62e9d214a",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:00:08+01:00",
+          "report_id": "a6e773208b11",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Diagnosed A/B doubling and frozen playhead; fix assigned but not completed/verified this wake.",
+          "commit": "62d2bc8",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:52:34+01:00"
+      "updated_at": "2026-12-07T21:00:08+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:47:48+01:00",
-          "report_id": "16502ea60255",
-          "agent": "ui-micro-session",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Implemented and Node-tested (round-trip, invalid-JSON throws, undo/redo restore); blocker: 154 lines vs ≤150 cap (4 over), needs trim",
-          "commit": "6eecdec",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T19:48:25+01:00",
           "report_id": "a921c9d4495d",
@@ -7603,10 +7592,21 @@
           "commit": "5a4a3ae",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:00:08+01:00",
+          "report_id": "a6e773208b11",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "menu.js stale-session fix present; evidence rerun assigned but not completed this wake; WAV export gap remains.",
+          "commit": "62d2bc8",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:57:16+01:00"
+      "updated_at": "2026-12-07T21:00:08+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:57:31+01:00"
+  "updated_at": "2026-12-07T21:00:08+01:00"
 }

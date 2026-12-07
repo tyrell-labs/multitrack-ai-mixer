@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 511627c5a145: fix-r042-ab-playhead assigned: probe, fix A/B duplicate sources + frozen playhead, re-run transport_check.py at 900x600/8s sines, regenerate evidence; awaiting measured result.
+Latest evidence: in_progress by nexus (build), report a6e773208b11, commit 62d2bc8: Diagnosed A/B doubling and frozen playhead; fix assigned but not completed/verified this wake.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by fix-r043-undo-export (build), report f8b3f56d9c75, commit 5a4a3ae: Stale-closure fix applied in menu.js (dynamic window.__session); harness assertion fix, export DOM, CLI parity and re-run NOT done (timeout). Previous measured state stands: open/save/reopen PASS, undo FAIL, export FAIL. Not verified.
+Latest evidence: in_progress by nexus (build), report a6e773208b11, commit 62d2bc8: menu.js stale-session fix present; evidence rerun assigned but not completed this wake; WAV export gap remains.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
