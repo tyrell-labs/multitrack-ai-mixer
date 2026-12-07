@@ -40,13 +40,13 @@ def test_spectral_centroid_targeting_increases():
 
     # Before mix: all chains = engine defaults
     before_mix = _render_mix(stems, current_chains, sample_rate)
-    before_desc = reference_descriptors(before_mix)
+    before_desc = reference_descriptors(mixer.targeting._stem_from_audio(before_mix, sample_rate))
 
     # Reference: brighter mix (high shelf boost on drums) -> higher centroid
     ref_chain = dict(current_chains[0])
     ref_chain["high_shelf_gain_db"] = +6.0
     ref_audio, _ = apply_chain(stems[0].audio, sample_rate, ref_chain)
-    ref_desc = reference_descriptors(ref_audio)
+    ref_desc = reference_descriptors(mixer.targeting._stem_from_audio(ref_audio, sample_rate))
 
     target = TargetDescriptor(
         loudness_lufs=before_desc["loudness_lufs"],
