@@ -93,7 +93,7 @@ def run_render(stems, out, sr=22050, plan_path=None, master_lufs=-14.0):
     files=_stem_files(stems)
     if not files: raise MixerError("no stems found")
     stems_data=[load_stem(f, target_sr=sr) for f in files]
-    tracks=[]; processed=[]; names=[]
+    tracks=[]; processed=[]; names=[]; user_gains=[]
     for sd in stems_data:
         name=Path(sd.source_path).stem
         try: label,_conf=detect_instrument(sd.source_path)
@@ -104,19 +104,29 @@ def run_render(stems, out, sr=22050, plan_path=None, master_lufs=-14.0):
             chain=validate_chain(tr["chain"]); gain=float(tr["gain_db"])
         else:
             chain=default_chain_for(label); gain=float(chain.get("gain_db",0.0))
-        y,_info=apply_chain(sd.audio, sr, chain)
-        if plan: y=y*(10**(gain/20.0))  # top-level tracks[].gain_db (chain gain already applied in apply_chain)
-        processed.append(y); names.append(name)
+        # Plan path: user gains (chain.gain_db from `mixer set` + top-level tracks[].gain_db) are
+        # applied AFTER compute_balance, so balance ducking cannot re-level the edited track.
+        # The chain is run with gain_db=0 here so the chain gain is not counted twice.
+        if plan:
+            user_gain=float(chain.get("gain_db",0.0))+gain
+            y,_info=apply_chain(sd.audio, sr, dict(chain, gain_db=0.0))
+        else:
+            user_gain=0.0
+            y,_info=apply_chain(sd.audio, sr, chain)
+        processed.append(y); names.append(name); user_gains.append(user_gain)
         tracks.append({"name":name,"source":Path(sd.source_path).name,"detected_label":label,"chain":validate_chain(chain),"gain_db":gain})
     bal=compute_balance(processed)
     gains_db=bal.get("gains_db",[0.0]*len(processed))
-    mix=np.zeros_like(processed[0])
-    for y,g in zip(processed,gains_db): mix=mix+y*(10**(float(g)/20.0))
-    # apply track gain_db difference? default gain already in chain; keep balance only (documented)
     bus_ceiling=bal.get("bus_ceiling_dbfs",-1.0)
-    mx=float(np.max(np.abs(mix))) if mix.size else 0.0
-    if mx>10**(float(bus_ceiling)/20.0) and mx>0:
-        mix=mix*(10**(float(bus_ceiling)/20.0)/mx)
+    # Bus ceiling scale is derived from the balance-only sum (user gains excluded), so the
+    # ceiling does not cancel a user dB edit. User gain (chain + top-level) is applied on top.
+    bal_mix=np.zeros_like(processed[0])
+    for y,g in zip(processed,gains_db): bal_mix=bal_mix+y*(10**(float(g)/20.0))
+    mx=float(np.max(np.abs(bal_mix))) if bal_mix.size else 0.0
+    bus_scale=min(1.0, 10**(float(bus_ceiling)/20.0)/mx) if mx>0 else 1.0
+    mix=np.zeros_like(processed[0])
+    for y,g,u in zip(processed,gains_db,user_gains): mix=mix+y*(10**((float(g)+float(u))/20.0))
+    mix=mix*bus_scale
     master_audio, minfo = master_mix(mix, sr, target_lufs=float(master_lufs), max_tp_db=float(plan["master"]["max_true_peak_db"]) if plan else -1.0)
     h1=write_wav(outp/"mix.wav", mix, sr); h2=write_wav(outp/"master.wav", master_audio, sr)
     final={"version":"1.0","sample_rate":sr,

@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -457,8 +457,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report a47c71d79974, commit 001a265: Still open; real macOS .app launch evidence pending.
 
-## [~] R-045 Real music from the internet
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-045 Real music from the internet
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by licence-note-final (build), report 4734b0befece, commit 15a396e: Positive gate exit 0 and 5 tests passed in this run, both before and after writing the note. Negative case exit 1 is from the prior agent and was not re-run, so not verified.
+Latest evidence: failed by r045-negative-verify (evaluate), report 676d1ed1c684: Not verified. (a) partial: 3 items with matching sha256 and sign-off; verbatim licence text not checked. (b) PASS for a 60.7 s clip only (-14.0 LUFS, -2.07 dBTP); no full-length run. (c) PASS: before/after WAVs in docs/real-music/listening-pack/. (d) FAIL: failures documented but no requirement derived from them.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by cli-set-impl3 (build), report 5a55bbb70026: set persistence and top-level gain_db applied; test_a audio check still fails due to compute_balance in engine.py (outside owned files)
+Latest evidence: in_progress by nexus (build), report e7b1bd758cee, commit 0d3877f: cli-set-order-fix assigned: apply tracks[].gain_db after compute_balance in run_render (mixer/__main__.py only), re-run test_cli_set_fix, full suite, walkthrough, update docs/usability/verdict.md.
 
