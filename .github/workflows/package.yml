@@ -12,8 +12,8 @@
 # What it deliberately does NOT do (follow-ups, do not add here yet):
 #   - no publish / no release / no tag / no PyPI or GitHub Release upload
 #   - no permanent download URL
-#   - Homebrew formula: present at formula/mixer.rb (placeholder
-#     url/sha256 until a tagged release wheel exists)
+#   - Homebrew formula: present at formula/mixer.rb with a real
+#     URL+sha256 for v0.1.1 (tagged release wheel)
 #   - no claim of a standalone/native binary: the mixer wheel is a
 #     `py3-none-any` (universal) wheel because the package is pure Python
 #     + numpy; "platform-tagged" here means the *bundle* filename carries

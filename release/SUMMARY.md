@@ -6,4 +6,4 @@
 
 **Verified:** 33 requirements pass at small scale (5 to 10 s clips of generated stems). One loader test still fails (mp3 and flac without a decoder).
 
-**Limits:** not tried on full-length real recordings. Splitting real songs into stems barely beats the plain mixture (+0.11 dB), so it is not a usable separator. No native macOS or Windows builds yet; the Homebrew formula is a placeholder. Generative enhancement is not implemented.
+**Limits:** not tried on full-length real recordings. Splitting real songs into stems barely beats the plain mixture (+0.11 dB), so it is not a usable separator. No native macOS or Windows builds yet; the Homebrew formula has a real URL+sha256 for v0.1.1. Generative enhancement is not implemented.
