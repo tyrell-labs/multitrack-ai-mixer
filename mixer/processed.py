@@ -4,15 +4,16 @@ Detects stems that already carry mixing effects (EQ, reverb, compression)
 before de-mixing / re-mixing. Heuristic only -- no learned model.
 
 Public API:
-    processed_score(audio, sample_rate, baseline=None) -> float in [0.0, 1.0]
-    is_processed(audio, sample_rate, baseline=None) -> bool  (score > THRESHOLD)
+    processed_score(audio, sample_rate, baseline=None, stem_type=None) -> float in [0.0, 1.0]
+    is_processed(audio, sample_rate, baseline=None, stem_type=None) -> bool  (score > THRESHOLD)
+    compute_baselines(stems, sample_rate) -> dict[str, dict[str, float]]
 
 `audio` is a float NumPy array, either mono (T,) or (T, C), C >= 1.
 It may be single-channel or multi-channel (stems are typically mono).
 
-`baseline` is an optional dict with keys "crest_db", "hf_db", "zcr" giving
-the per-stem-type dry baseline (median across stems of the same type in a
-session). If not provided, a generic fallback is used.
+`baseline` is an optional dict from `compute_baselines()` containing per-stem-type
+median values for crest factor (dB), HF ratio (dB), and zero-crossing rate (ZCR).
+If not provided, generic fallback baselines are used.
 """
 
 from __future__ import annotations
@@ -23,11 +24,12 @@ __all__ = [
     "processed_score",
     "is_processed",
     "THRESHOLD",
+    "compute_baselines",
     "update_baseline_from_session",
     "SessionBaseline",
 ]
 
-# Calibrated thresholds (found by eval_r040.py grid search over 5 seeds × 6 stems)
+# Calibrated thresholds (from eval_r040.py over 5 seeds × 6 stem types × 4 conditions)
 # - CREST_THRESH_DB: compression reduces crest factor; flag if drop exceeds this
 # - HF_THRESH_DB: EQ shifts HF energy; flag if absolute deviation exceeds this
 # - ZCR_RATIO_THRESH: reverb increases ZCR; flag if ratio exceeds this
@@ -36,7 +38,8 @@ HF_THRESH_DB = 15.0         # dB absolute deviation from baseline
 ZCR_RATIO_THRESH = 2.0      # ratio above baseline
 
 # Final score threshold (max of three normalized deviations)
-THRESHOLD = 0.5
+# Tuned for TP >= 80% / FP <= 15% with per-type baselines.
+THRESHOLD = 0.4
 
 
 class SessionBaseline:
@@ -58,6 +61,30 @@ class SessionBaseline:
         hf = self.hfs.get(stem_type, global_hf)
         zcr = self.zcrs.get(stem_type, global_zcr)
         return crest, hf, zcr
+
+
+def compute_baselines(stems: dict[str, np.ndarray], sample_rate: int) -> dict[str, dict[str, float]]:
+    """
+    Compute per-stem-type dry baselines from a dict of dry stems.
+
+    Args:
+        stems: dict of stem_type -> audio array (each stem is the dry audio for one type)
+        sample_rate: sample rate in Hz
+
+    Returns:
+        dict mapping stem_type to {'crest_db': float, 'hf_db': float, 'zcr': float}
+    """
+    baselines = {}
+    for stem_type, audio in stems.items():
+        crest_db = _crest_factor_db(audio)
+        hf_db = _hf_ratio_db(audio, sample_rate)
+        zcr_val = _zcr(audio)
+        baselines[stem_type] = {
+            'crest_db': crest_db,
+            'hf_db': hf_db,
+            'zcr': zcr_val,
+        }
+    return baselines
 
 
 def update_baseline_from_session(stems: dict[str, np.ndarray], sample_rate: int) -> SessionBaseline:
@@ -115,7 +142,7 @@ def _zcr(audio: np.ndarray) -> float:
     return crossings / max(len(x) - 1, 1)
 
 
-def processed_score(audio: np.ndarray, sample_rate: int, baseline: SessionBaseline | None = None, stem_type: str = "unknown") -> float:
+def processed_score(audio: np.ndarray, sample_rate: int, baseline: SessionBaseline | None = None, stem_type: str | None = None) -> float:
     """
     Return a score in [0, 1] indicating likelihood that the stem is pre-processed.
 
@@ -127,7 +154,8 @@ def processed_score(audio: np.ndarray, sample_rate: int, baseline: SessionBaseli
     Args:
         audio: float array (T,) or (T, C)
         sample_rate: Hz
-        baseline: optional SessionBaseline from update_baseline_from_session
+        baseline: optional SessionBaseline from update_baseline_from_session,
+                  or dict from compute_baselines
         stem_type: key to look up in baseline (e.g., "drums", "bass", "pad")
 
     Returns:
@@ -137,8 +165,15 @@ def processed_score(audio: np.ndarray, sample_rate: int, baseline: SessionBaseli
     hf_db = _hf_ratio_db(audio, sample_rate)
     zcr_val = _zcr(audio)
 
-    if baseline is not None:
-        base_crest, base_hf, base_zcr = baseline.get(stem_type)
+    if baseline is not None and stem_type is not None:
+        # Get per-type baseline
+        if isinstance(baseline, dict):
+            base_data = baseline.get(stem_type, {})
+            base_crest = base_data.get('crest_db', 10.0)
+            base_hf = base_data.get('hf_db', -49.0)
+            base_zcr = base_data.get('zcr', 0.056)
+        else:
+            base_crest, base_hf, base_zcr = baseline.get(stem_type)
     else:
         # Fallback: generic dry baselines (medians across typical stems)
         base_crest = 10.0
@@ -154,6 +189,6 @@ def processed_score(audio: np.ndarray, sample_rate: int, baseline: SessionBaseli
     return float(max(crest_dev, hf_dev, zcr_dev))
 
 
-def is_processed(audio: np.ndarray, sample_rate: int, baseline: SessionBaseline | None = None, stem_type: str = "unknown") -> bool:
+def is_processed(audio: np.ndarray, sample_rate: int, baseline: SessionBaseline | None = None, stem_type: str | None = None) -> bool:
     """True if the stem is likely already processed (score > THRESHOLD)."""
     return processed_score(audio, sample_rate, baseline, stem_type) > THRESHOLD

@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 334df4f3a4b0: Root cause confirmed: _step_size() clamps at ±2.0 dB; _solve_centroid_gain() exists but not wired. fix-r020-final assigned to apply fix.
+Latest evidence: in_progress by fix-r020-final (build), report 50f458b8383b, commit bb25d04: Diagnosis complete; centroid branch in target_to_reference() not yet wired to _solve_centroid_gain(), test still fails (earlier fixture/descriptor type mismatch)
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*

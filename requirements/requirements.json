@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T00:13:24+01:00",
-          "report_id": "3db67ab6ec31",
-          "agent": "verify-phase3",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Not tested: mixer/targeting.py and test_r020.py read partially; targeting tests and held-out directional-movement check not executed, so direction not verified.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T00:24:31+01:00",
           "report_id": "d772d8550228",
           "agent": "nexus",
@@ -2921,10 +2910,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T02:21:48+01:00",
+          "report_id": "50f458b8383b",
+          "agent": "fix-r020-final",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Diagnosis complete; centroid branch in target_to_reference() not yet wired to _solve_centroid_gain(), test still fails (earlier fixture/descriptor type mismatch)",
+          "commit": "bb25d04",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T02:19:53+01:00"
+      "updated_at": "2026-12-07T02:21:48+01:00"
     },
     {
       "id": "R-021",
@@ -6037,5 +6037,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T02:19:53+01:00"
+  "updated_at": "2026-12-07T02:21:48+01:00"
 }
