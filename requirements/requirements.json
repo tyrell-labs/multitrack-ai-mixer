@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -4314,28 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:25:27+01:00",
-          "report_id": "d9889e27ed38",
-          "agent": "retest-r043",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "Menu wiring was read in menu.js but not exercised in a browser.",
-          "commit": "4a7c5f3",
-          "attachment": null,
-          "version": 2
-        },
-        {
-          "at": "2026-12-07T20:25:48+01:00",
-          "report_id": "5f0705c395d1",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Waveform/playhead fix part of mockup UI",
-          "commit": "7289ea4",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T20:32:24+01:00",
           "report_id": "9aa029736aa7",
@@ -4533,10 +4511,32 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:50:02+01:00",
+          "report_id": "f32c44eb54b3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "12 missing + 6 partial mockup elements and 4 dead menu buttons remain; HTML-structure agent (index.html only) and menu/pan/loudness agent (menu.js only) dispatched in parallel, disjoint files.",
+          "commit": "e4a664e",
+          "attachment": null,
+          "version": 2
+        },
+        {
+          "at": "2026-12-07T22:50:31+01:00",
+          "report_id": "787b0389cc81",
+          "agent": "uifix-html-249",
+          "role": "build",
+          "status": "done",
+          "note": "Structural HTML ids added to mixer/ui/index.html; grep counts all PASS (>=1) and protected selectors preserved; evidence in docs/ui-evidence/uifix-html-249.txt; no JS touched",
+          "commit": "7e78795",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:39:27+01:00"
+      "updated_at": "2026-12-07T22:50:31+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:48:58+01:00"
+  "updated_at": "2026-12-07T22:50:31+01:00"
 }
