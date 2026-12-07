@@ -10,7 +10,7 @@ Test scale: 10s @ 22050Hz, 3 stems
 
 | run | stems | duration (s) | wall (s) | realtime factor (x) | peak RSS |
 |---|---|---|---|---|---|
-| `mixer run` (offline) | 3 | 10.0 | 1.126 | 8.88 | 0.1 MiB |
+| `mixer run` (offline) | 3 | 10.0 | 1.070 | 9.35 | 0.1 MiB |
 
 Realtime factor = audio seconds / wall seconds (>=1 means faster than
 realtime; lower is slower). Outputs written for this run: master.wav, mix-plan.json, mix-plan.md, mix.wav
