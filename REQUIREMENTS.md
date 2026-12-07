@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report a47c71d79974, commit 001a265: Still open; browser/mockup evidence not retried this wake.
+Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Confirmed unbuilt: mixer/ui/ and docs/ui-evidence/ empty; next work package after current fixes land.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report a47c71d79974, commit 001a265: Still open; per-OS CI evidence + formula URL verification pending (see docs/r030-r044-evidence-final.md).
+Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Not re-attempted this wake; stays for next wake.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report a47c71d79974, commit 001a265: Still open; headless transport test pending.
+Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Undo TypeError fix assigned; UI still unbuilt (mixer/ui/ and docs/ui-evidence/ confirmed empty).
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report a47c71d79974, commit 001a265: Still open; scripted open/save/reopen/export flow pending.
+Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Confirmed engine-level redo/state tests exist and pass; UI-dependent parts remain unbuilt.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,10 +455,10 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report a47c71d79974, commit 001a265: Still open; real macOS .app launch evidence pending.
+Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: App workflow exists; UI-dependent .app verification unbuilt (mixer/ui/ empty).
 
-## [!] R-045 Real music from the internet
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-045 Real music from the internet
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: failed by r045-negative-verify (evaluate), report 676d1ed1c684: Not verified. (a) partial: 3 items with matching sha256 and sign-off; verbatim licence text not checked. (b) PASS for a 60.7 s clip only (-14.0 LUFS, -2.07 dBTP); no full-length run. (c) PASS: before/after WAVs in docs/real-music/listening-pack/. (d) FAIL: failures documented but no requirement derived from them.
+Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Remaining: full-length real song run, verbatim licence text, failures-to-requirements bullet (d).
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report e7b1bd758cee, commit 0d3877f: cli-set-order-fix assigned: apply tracks[].gain_db after compute_balance in run_render (mixer/__main__.py only), re-run test_cli_set_fix, full suite, walkthrough, update docs/usability/verdict.md.
+Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Two fixes assigned: edits.py (NL rejection) and __main__.py (CLI set audio delta + NL rejection).
 

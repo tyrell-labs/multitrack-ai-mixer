@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:11:05+01:00",
-          "report_id": "ae52d2c06939",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "ui-transport assigned: Web Audio transport in mixer/report.py + Playwright signal tests (wake 180)",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T10:17:00+01:00",
           "report_id": "fabaa969c50b",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "001a265",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T12:09:47+01:00",
+          "report_id": "de29aa6005a3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Confirmed unbuilt: mixer/ui/ and docs/ui-evidence/ empty; next work package after current fixes land.",
+          "commit": "4a10789",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:47:08+01:00"
+      "updated_at": "2026-12-07T12:09:47+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:36:00+01:00",
-          "report_id": "51673664447c",
-          "agent": "verify-release-evidence",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "Evidence check only, not verified. No Actions run URL for any OS in the repo. Checksum sidecar exists only for local 0.1.0 in dist/. Formula url/sha256 are TO_BE_STAMPED placeholders (formula/mixer.rb L41-42). Publisher log claims releases exist but conflicts with docs/phase-1-platforms.md Section 5; unverified on GitHub.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T10:37:55+01:00",
           "report_id": "c9f069c0cf43",
@@ -4880,10 +4869,21 @@
           "commit": "001a265",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T12:09:47+01:00",
+          "report_id": "de29aa6005a3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not re-attempted this wake; stays for next wake.",
+          "commit": "4a10789",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:47:08+01:00"
+      "updated_at": "2026-12-07T12:09:47+01:00"
     },
     {
       "id": "R-031",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:11:05+01:00",
-          "report_id": "ae52d2c06939",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same assignment covers transport: Play/clock, solo measured signal, level change, waveform/playhead",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:17:00+01:00",
           "report_id": "fabaa969c50b",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": "001a265",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:09:47+01:00",
+          "report_id": "de29aa6005a3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Undo TypeError fix assigned; UI still unbuilt (mixer/ui/ and docs/ui-evidence/ confirmed empty).",
+          "commit": "4a10789",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:47:08+01:00"
+      "updated_at": "2026-12-07T12:09:47+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:23:37+01:00",
-          "report_id": "e5e5995a0e63",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "open/save/reopen/export + undo/redo not yet scripted; no work this wake",
-          "commit": "51a8ed4",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:28:49+01:00",
           "report_id": "33a2e80264ad",
@@ -7603,10 +7592,21 @@
           "commit": "001a265",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:09:47+01:00",
+          "report_id": "de29aa6005a3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Confirmed engine-level redo/state tests exist and pass; UI-dependent parts remain unbuilt.",
+          "commit": "4a10789",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:47:08+01:00"
+      "updated_at": "2026-12-07T12:09:47+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:34:49+01:00",
-          "report_id": "1a625fb7860f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "tools/make_app.py + workflow + docs/macapp-evidence.md delivered; local Linux structure test PASS, macOS CI job NOT yet run (no run URL). No token blocker for unsigned build. Assigned verify-release-evidence to independently check R-030/R-044 evidence.",
-          "commit": "cb30b34",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:36:00+01:00",
           "report_id": "51673664447c",
@@ -7848,10 +7837,21 @@
           "commit": "001a265",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:09:47+01:00",
+          "report_id": "de29aa6005a3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "App workflow exists; UI-dependent .app verification unbuilt (mixer/ui/ empty).",
+          "commit": "4a10789",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:47:08+01:00"
+      "updated_at": "2026-12-07T12:09:47+01:00"
     },
     {
       "id": "R-045",
@@ -7865,7 +7865,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:01:24+01:00",
-          "report_id": "4042a8c231e2",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Licence-text defect fixed and checksums confirmed by build agent (docs/real-music/verification-d.md); independent re-verification assigned this wake-up; human_signoff still missing on all 3 items — that remains the blocker for full verification.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:02:35+01:00",
           "report_id": "37498f777fa6",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:09:47+01:00",
+          "report_id": "de29aa6005a3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Remaining: full-length real song run, verbatim licence text, failures-to-requirements bullet (d).",
+          "commit": "4a10789",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:59:19+01:00"
+      "updated_at": "2026-12-07T12:09:47+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:23:37+01:00",
-          "report_id": "e5e5995a0e63",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "usability-r046 assigned: walkthrough screenshots + verdict in docs/usability/ only",
-          "commit": "51a8ed4",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:28:49+01:00",
           "report_id": "33a2e80264ad",
@@ -8336,10 +8325,21 @@
           "commit": "0d3877f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:09:47+01:00",
+          "report_id": "de29aa6005a3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Two fixes assigned: edits.py (NL rejection) and __main__.py (CLI set audio delta + NL rejection).",
+          "commit": "4a10789",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:57:29+01:00"
+      "updated_at": "2026-12-07T12:09:47+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T12:08:13+01:00"
+  "updated_at": "2026-12-07T12:09:47+01:00"
 }
