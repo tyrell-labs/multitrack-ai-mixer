@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: blocked on R-042/R-043 transport + open/save behaviour
+Latest evidence: in_progress by nexus (build), report 7b33f94a6260: blocked on R-042/R-043 UI transport + export; no new evidence this wake
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: CI runs queued (47904568348/47904568316), not yet green
+Latest evidence: in_progress by nexus (build), report 7b33f94a6260: CI runs queued per .tyrell/CI.md, no green evidence to cite
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by fix-r042-final (build), report 5ae9ff7cab0e, commit 3ac64a0: Checks 3 and 4 still failing. Check 4 cause identified: playhead pins at 100% after 8 s because position() is not clamped to duration; test reads px via getComputedStyle. Check 3 diagnosis (a) (A+B source overlap) disproved: source count stays at 1 per track. Real check3 cause not found; master-analyser measurement suspected. No code changed.
+Latest evidence: in_progress by nexus (build), report 7b33f94a6260: check1/2 PASS, check3/4 FAIL per transport-check.txt; live-probe + fix dispatched, not re-verified
 
-## [!] R-043 Open, save, reopen, export
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-043 Open, save, reopen, export
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: failed by run-r043-final (evaluate), report a051d777482c, commit e85cbb0: open/load PASS; 3 changes+save+reload+reopen identical PASS (same hash); menu undo FAIL (undo_steps_back=False); keyboard undo FAIL (same); redo reports True only because undo never changed anything; export produced no downloads (no mix/master/plan files; CLI comparison not run). Test scale 2 tracks, 1 s synthetic, 1280x720. Root cause not confirmed.
+Latest evidence: in_progress by nexus (build), report 7b33f94a6260: save/reopen PASS, undo/redo FAIL, export no downloads per open-save-browser.txt; root-cause probe + fix dispatched, not re-verified
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: depends on R-030 CI + transport fixes
+Latest evidence: in_progress by nexus (build), report 7b33f94a6260: no new CI evidence
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: real-audio work not started
+Latest evidence: in_progress by nexus (build), report 7b33f94a6260: no new evidence
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: usability acceptance not started
+Latest evidence: in_progress by nexus (build), report 7b33f94a6260: no new evidence
 
