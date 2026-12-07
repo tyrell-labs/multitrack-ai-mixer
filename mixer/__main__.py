@@ -1,4 +1,4 @@
-"""CLI: python -m mixer synth|info|detect|run|set|cloud-preview. Spec: contract §7, §8, phase2 §6-7, phase4 §R-035. cloud-preview is opt-in, offline estimate-only by default (estimate-only never sends).
+"""CLI: python -m mixer synth|info|detect|run|set|cloud-preview|report|serve. Spec: contract §7, §8, phase2 §6-7, phase4 §R-035. cloud-preview is opt-in, offline estimate-only by default (estimate-only never sends).
 Plan helpers: validate_mix_plan (tiny stdlib schema check), render_plan_markdown.
 """
 from __future__ import annotations
@@ -161,6 +161,8 @@ def main(argv=None) -> int:
     r=sub.add_parser("run",help="render mix+master+plan"); r.add_argument("--stems",required=True); r.add_argument("--out",required=True); r.add_argument("--sr",type=int,default=22050); r.add_argument("--plan",default=None); r.add_argument("--master-lufs",type=float,default=-14.0)
     st=sub.add_parser("set",help="applied gain check"); st.add_argument("--track",required=True); st.add_argument("--gain-db",type=float,required=True)
     cp=sub.add_parser("cloud-preview",help="opt-in cloud cost preview (offline; estimate-only never uploads; without --estimate-only the mock provider is used in-process only)"); cp.add_argument("--track",required=True); cp.add_argument("--provider",default="mock",choices=["mock"]); cp.add_argument("--estimate-only",action="store_true",default=True); cp.add_argument("--send",action="store_true",help="opt-in: send to the injected mock transport (no real network)"); cp.add_argument("--consent",action="store_true",help="explicit consent, required when sending")
+    rp=sub.add_parser("report",help="write a single offline interactive HTML report from a mix-plan JSON (no external URLs; open with file://)"); rp.add_argument("--plan",required=True,help="path to mix-plan.json"); rp.add_argument("--out",required=True,help="path to write the HTML report"); rp.add_argument("--title",default=None,help="optional title override")
+    sv=sub.add_parser("serve",help="serve the report via stdlib http.server on localhost (127.0.0.1 only, no external deps)"); sv.add_argument("--plan",required=True,help="path to mix-plan.json"); sv.add_argument("--port",type=int,default=8000,help="TCP port to bind on 127.0.0.1"); sv.add_argument("--title",default=None,help="optional title override")
     args=p.parse_args(argv)
     try:
         if args.cmd=="synth":
@@ -194,6 +196,13 @@ def main(argv=None) -> int:
                     estimate_only=True)
                 print(json.dumps({"track":Path(args.track).name,"provider":result["provider"],"provider_requested":args.provider,"cloud_enabled":False,"estimate_only":True,"sent":False,"estimate":result["estimate"],"charge":None,"within_cap":result["within_cap"],"payload_bytes":result["payload_bytes"],"sha256":result["sha256"]},sort_keys=True,indent=2))
             return 0
+        if args.cmd=="report":
+            from .report import write_report
+            write_report(args.plan,args.out,title=args.title)
+            print(f"report written: {args.out}"); return 0
+        if args.cmd=="serve":
+            from .report import serve as serve_report
+            return serve_report(args.plan,port=args.port,title=args.title)
     except (LoaderError,MixerError,ValueError,OSError) as e:
         print(f"error: {e}",file=sys.stderr); return 1
     return 1
