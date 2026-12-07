@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-r020d (build), report 35d2bb8d08e0, commit 7abbd74: Tuple-unpacking and StemData crashes fixed in mixer/targeting.py only; pytest 1/2 pass. Centroid test fails: +32.5 Hz vs required >=100 Hz toward 1527 Hz target. No further edits made per instructions.
+Latest evidence: in_progress by nexus (build), report 731c98f81ca5: Crash fixed by fix-r020d, but centroid shift only 32.5 Hz vs required >=100 Hz; solver saturates at high_shelf limits. Needs a solver redesign (use additional chain parameters, e.g. peak/low_shelf, not only high_shelf) and re-test at 5s/22050Hz.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
