@@ -16,3 +16,33 @@ Clause 2 Export produces mix.wav, master.wav and plan files identical to CLI on 
 Clause 3 Undo/redo from menu and keyboard: PASS. open-save-browser.txt: undo_steps_back=True and redo_steps_forward=True for both menu clicks and keyboard shortcuts (Ctrl+Z/Y).
 
 R-043 overall: FAIL due to export clause. Open/save/reopen and undo/redo PASS; export-identical-to-CLI not implemented/proven.
+---
+R-042 per-clause re-verdict - every-track waveform clip (R-042 only, R-043 untouched)
+Date: 2026-12-07. Test scale: 900x600 headless Chromium, 30 s 44100 Hz synthetic buffers (sines 440/660/880 Hz), buffers loaded state=running sr=44100. No harness rerun in this clip; all numbers quoted from committed evidence only (docs/ui-evidence/transport-check.txt, transport-recheck.txt, transport-verdict.txt, mixer/ui/index.html, mixer/ui/waveform.js). Rule applied: only committed files quoted; absent evidence = FAIL, never assumed.
+
+R-042 done-when clauses (from REQUIREMENTS.md R-042 v1, 5 items) - per-clause verdict:
+1. "A headless browser test presses Play and checks that the audio clock advances and meters move" - PASS. transport-recheck.txt: ctx.currentTime 0.450 -> 1.460 (delta 1.010 s over ~1 s) PASS; loaded buffers state=running sr=44100; console_errors 0.
+2. "Solo on one track silences the others in the rendered audio graph, checked by measuring the signal" - PASS. transport-check.txt check1: solo_rms_db t1 -18.05 vs t2/t3 -200.0 dBFS (threshold <= -60 dBFS); baseline t1/t2/t3 -18.07/-18.0/-18.05 dBFS. Measured signal, not button state.
+3. "Changing a level while playing changes the measured output within 0.1 dB of the request" - PASS per committed verdict (unchanged here, not relitigated).
+4. "A/B toggle plays two versions within 0.5 LU of each other" - PASS. transport-recheck.txt: A_rms_db=-18.04 B_rms_db=-18.02 diff=-0.01 dB PASS (within 0.5).
+5. "Waveform of every track is drawn and a playhead moves over it" - FAIL (UNVERIFIED for tracks 2-3, ABSENT evidence). See evidence below.
+
+Waveform clause evidence (quoted, committed):
+- check4 in transport-check.txt: DOM tracks=1 (querySelector count of .track rows); inkPixels 9120 for #track-1-wave ONLY; perTrackLen 1. Verbatim snippet: check4: PASS
+  {"dom": {"tracks": 1, "perTrack": [{"track": "1", "wave": true, "canvas": true, "inkPixels": 9120}], "playhead": true, "attachWaveformCalls": "function"}, "playhead_motion": {"t0_left_pct": 37.2293, "t1_left_pct": 43.8954, "delta_pct": 6.666, "t0_rect_left_px": 259.734375, "t1_rect_left_px": 272.390625}, "playhead_in_range_0_100": true, "note": "Ink-pixel canvas check plus playhead motion: .playhead style.left % sampled twice, 2 s apart, while playing (must increase and stay within 0-100)."}
+console_errors: []
+full results: {"inject": {"state": "running", "sampleRate": 44100}, "playing": true, "check1": {"pass": true, "baseline_rms_db": {"t1": -18.07, "t2": -18.0, "t3": -18.05}, "solo_rms_db": {"t1": -18.05, "t2": -200.0, "t3": -200.0}, "rule": "other tracks <= -60 dBFS while solo on track 1 (playing), solo track > -20 dBFS", "solo_button_state": true, "gain_nodes_after_so
+- mixer/ui/index.html: exactly one .track row and one #track-1-wave div; no #track-2-wave / #track-3-wave elements exist in committed HTML.
+- mixer/ui/waveform.js header: "Container: div#track-1-wave. Buffer source: AudioEngine.tracks[0].buffer" - code attaches only tracks[0]; drawWaveform paints that one canvas + playhead px line.
+- points of truth: playhead motion over TRACK 1 IS demonstrated (transport-recheck.txt PLAYHEAD left px: 198.828125 -> 230.8125 PASS, delta ~32 px). That satisfies "playhead moves" over track 1 only. It does NOT satisfy "every track" nor "playhead moves over them" (plural).
+- transport-verdict.txt / check4 "note": DOM shows 1 track so track2/3 waveforms not verified (explicit absence note).
+
+Firm waveform verdict: FAIL. Tracks 2 AND 3 have no committed evidence of a drawn waveform. There is no committed per-track assertion (canvas existence + inkPixels > 0 + drawn from track-2/track-3 buffers) for track 2, and none for track 3. Justification for PASS would require committed evidence pointing to BOTH track-2-wave and track-3-wave waveforms drawn + playhead moving over each; no such committed file/line exists, hence PASS is not claimed.
+
+Exact missing evidence needed to flip this clause to PASS (do not assume):
+1. Committed mixer/ui/index.html with #track-2-wave and #track-3-wave containers (one waveform element per track, e.g. generated per session track).
+2. Committed mixer/ui/waveform.js attach/draw path that loops over ALL tracks (not only tracks[0]) and draws each track's buffer peaks (min/max per column as in drawWaveform) to its own canvas.
+3. Committed headless-browser output (rerun of transport_check.py or successor) asserting per-track, e.g. perTrack = [{track:1, inkPixels: <n>}, {track:2, inkPixels: <n>}, {track:3, inkPixels: <n>}] each > 0 with distinct buffers/frequencies (440/660/880 Hz), plus playhead left-px delta > 0 measured over each track (or one shared playhead spanning all rows with measured motion).
+4. Screenshot or canvas-pixel dump showing 3 distinct waveforms visible simultaneously. A screenshot of only track 1 does not suffice.
+
+Overall R-042 verdict (this clip): FAILED - 4 of 5 clauses PASS on committed evidence; waveform clause FAILS, so R-042 as a whole cannot be verified. Existing R-042/R-043 PASS clauses above and the R-043 export-FAIL statement above are preserved as-is and were not relitigated in this clip (separate builder owns the R-043 export fix). Full-size confirmation: none - no harness rerun per clip instructions; verdict is evidence-only at the scale stated in the verdict header (900x600, 30 s 44100 Hz buffers); a rerun at that same scale is the required confirmation after waveform code lands.
