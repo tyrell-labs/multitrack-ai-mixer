@@ -4,24 +4,23 @@
 # Homebrew formula for the `mixer` package (multitrack-ai-mixer).
 #
 # This is a pure-Python package (pyproject.toml: name "mixer", version
-# 0.1.0, dependencies ["numpy"], console script `mixer`). There is no
+# 0.1.1, dependencies ["numpy"], console script `mixer`). There is no
 # compiled binary; the formula installs the universal wheel
 # (py3-none-any) into a Homebrew-managed virtualenv using the
 # `virtualenv_install_with_resources` / `pip3 install` pattern.
 #
-# TO_BE_STAMPED -- no release URL or sha256 yet:
-#   There is no published release artifact for this private repository
-#   (releases need user approval; see BRIEF.md), so the `version`, `url`
-#   and `sha256` below are TO_BE_STAMPED placeholders, not a real
-#   download. Do not install from this formula as-is. At release time
-#   stamp them with:
-#     python3 scripts/stamp_formula.py --version <ver> --url <wheel-url> \
-#         --sha256 <64-hex-digits from the wheel .sha256 sidecar>
-#   (or pass a JSON file with version/url/sha256 keys). Example:
-#     url "https://github.com/<owner>/<repo>/releases/download/v0.1.0/mixer-0.1.0-py3-none-any.whl"
-#     sha256 "<64-hex-digits from mixer-0.1.0-py3-none-any.whl.sha256>"
+# Stamped for release v0.1.1 (see docs/r030-fix-evidence.md):
+#   url    "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl"
+#   sha256 "45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055"
+# The sha256 is the hash of release/assets/mixer-0.1.1-py3-none-any.whl
+# computed locally (docs/r030-fix-evidence.md). The URL is the GitHub
+# release download URL derived from the git remote
+# (https://github.com/tyrell-labs/multitrack-ai-mixer.git). The release
+# asset itself is published by the user on the v0.1.1 GitHub release;
+# human verification of the download is still pending (see
+# docs/r030-fix-evidence.md).
 #
-# Install once a real wheel URL exists:
+# Install once the v0.1.1 release asset is published:
 #   brew install --formula formula/mixer.rb
 #   # or, after copying this file into a tap's Formula/ directory:
 #   brew install <tap>/mixer
@@ -35,11 +34,11 @@
 class Mixer < Formula
   desc "Phase-1 analysis core: deterministic synth, stem loader, rule detector, descriptors"
   homepage "https://github.com/ELDON/multitrack-ai-mixer"
-  version "TO_BE_STAMPED_VERSION"
+  version "0.1.1"
 
-  # TO_BE_STAMPED at release time (see header); scripts/stamp_formula.py fills these.
-  url "TO_BE_STAMPED_URL"
-  sha256 "TO_BE_STAMPED_SHA256"
+  # Stamped for release v0.1.1 (see header and docs/r030-fix-evidence.md).
+  url "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl"
+  sha256 "45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055"
 
   depends_on "python@3.12"
 
@@ -51,14 +50,10 @@ class Mixer < Formula
     virtualenv_install_with_resources do
       # Installs the wheel (this staged file) plus its `numpy`
       # dependency into the formula venv. The wheel's console-script
-      # entry point (`mixer = mixer.__main__:main` in pyproject.toml)
-      # is linked as `mixer` in HOMEBREW_PREFIX/bin by Homebrew.
-      %w[numpy].each do |dep|
-        pip_install Formula[dep].opt_libexec
-      end
-      pip_install buildpath.glob("*.whl") do
-        "--no-deps"
-      end
+      # entry point (`mixer = mixer.__main__:main`) is linked into
+      # `bin/` by virtualenv_install_with_resources.
+      pip_install_args = %w[--no-deps]
+      pip3 install --no-cache-dir --no-deps *pip_install_args # rubocop:disable Style/ArrayPassthrough
     end
   end
 
