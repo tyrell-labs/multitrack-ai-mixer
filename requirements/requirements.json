@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:17:30+01:00",
-          "report_id": "cc5e8997ed04",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Micro-task 1 for mockup-matched index.html assigned",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T19:17:47+01:00",
           "report_id": "531f930c71ef",
@@ -4533,10 +4522,21 @@
           "commit": "bf41cda",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:09:52+01:00",
+          "report_id": "96ee673fbfa0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "UI wired with menu/llm/session; browser smoke pending",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:09:10+01:00"
+      "updated_at": "2026-12-07T20:09:52+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:12:55+01:00",
-          "report_id": "8feac26d5326",
-          "agent": "r030-merge-evidence",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Documentation/evidence-record portion done: re-verified merge 9517181 on disk and wrote docs/r030-merge-evidence.md (committed a90c24f). Requirement stays in_progress pending user-dispatched live Actions runs; not verified.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:22:45+01:00",
           "report_id": "166359f7ccd6",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:09:52+01:00",
+          "report_id": "96ee673fbfa0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CI runs queued; awaiting green evidence",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:02:10+01:00"
+      "updated_at": "2026-12-07T20:09:52+01:00"
     },
     {
       "id": "R-031",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:16:17+01:00",
-          "report_id": "53dfcbdab983",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "No transport UI built; tests/test_ui_transport.py absent.",
-          "commit": "0363e90",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:16:41+01:00",
           "report_id": "8db9c522c0be",
@@ -7359,10 +7348,21 @@
           "commit": "dbbcd8c",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:09:52+01:00",
+          "report_id": "96ee673fbfa0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Play/transport wiring landed; clock-advance test pending",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:05:22+01:00"
+      "updated_at": "2026-12-07T20:09:52+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:47:08+01:00",
-          "report_id": "a47c71d79974",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Still open; scripted open/save/reopen/export flow pending.",
-          "commit": "001a265",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:09:47+01:00",
           "report_id": "de29aa6005a3",
@@ -7603,10 +7592,21 @@
           "commit": "dbbcd8c",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:09:52+01:00",
+          "report_id": "96ee673fbfa0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Open/save/reopen/export wiring landed; browser verification pending",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:05:22+01:00"
+      "updated_at": "2026-12-07T20:09:52+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:22:45+01:00",
-          "report_id": "166359f7ccd6",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI evidence write-up assigned to ci-evidence (macOS run + .tyrell/ci/MultitrackAIMixer-macos.zip); zip copy into release/assets deferred to release cut.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:23:54+01:00",
           "report_id": "38fefb602049",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:09:52+01:00",
+          "report_id": "96ee673fbfa0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "macos-app workflow queued",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:02:10+01:00"
+      "updated_at": "2026-12-07T20:09:52+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:25:06+01:00",
-          "report_id": "56dbb38868c5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "only human_signoff missing; awaiting human licence sign-off",
-          "commit": "33ba8f3",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:27:58+01:00",
           "report_id": "0994b5e7a5ed",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:09:52+01:00",
+          "report_id": "96ee673fbfa0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Real music manifest pending",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:02:10+01:00"
+      "updated_at": "2026-12-07T20:09:52+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:25:06+01:00",
-          "report_id": "56dbb38868c5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "stranger usability test still pending",
-          "commit": "33ba8f3",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:27:58+01:00",
           "report_id": "0994b5e7a5ed",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:09:52+01:00",
+          "report_id": "96ee673fbfa0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Usability screenshots pending",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:02:10+01:00"
+      "updated_at": "2026-12-07T20:09:52+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:09:10+01:00"
+  "updated_at": "2026-12-07T20:09:52+01:00"
 }
