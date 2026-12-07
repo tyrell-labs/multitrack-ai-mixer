@@ -282,7 +282,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: doub
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-Latest evidence: in_progress by nexus (build), report 95f43e6bad04: report-ui assigned: offline static HTML report + interactive interface matching mockup, `mixer report`/`mixer serve` commands
+Latest evidence: in_progress by report-ui (build), report 3fc3304d93c5, commit b4f89ef: report.py + CLI report/serve + tests/test_report.py built; pytest 5/5 passed (2.49s); browser rendered but 1 JS console error in slider sync not yet fixed; needs JS debug + re-test + cleanup of _report_preview.html before verified
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
