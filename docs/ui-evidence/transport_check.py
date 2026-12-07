@@ -1,7 +1,7 @@
 """R-042 transport check (TRANSPORT-TEST). Python Playwright, headless Chromium.
 Serve /work with: python3 -m http.server 8782 --bind 127.0.0.1 (run from /work).
 Measures from the Web Audio graph (AnalyserNode RMS, dBFS), not from button state.
-Signals: synthetic 8 s sine buffers injected via AudioEngine.setTrackBuffer /
+Signals: synthetic 30 s sine buffers injected via AudioEngine.setTrackBuffer /
 AudioEngine.setTrackBufferB (no page code loads audio). Engine track 0 = page
 Track 1 (DOM controls); engine tracks 1 and 2 have no DOM row, so they are
 injected for the solo test only. Check 3 loads a distinct B buffer
@@ -20,7 +20,7 @@ INJECT = """
 async () => {
   const ctx = AudioEngine.ensureCtx();
   if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) {} }
-  const sr = ctx.sampleRate, secs = 8, freqs = [440, 660, 880];
+  const sr = ctx.sampleRate, secs = 30, freqs = [440, 660, 880];
   freqs.forEach((f, i) => {
     const b = ctx.createBuffer(1, sr * secs, sr), d = b.getChannelData(0);
     for (let n = 0; n < d.length; n++) d[n] = 0.5 * Math.sin(2 * Math.PI * f * n / sr);
@@ -36,7 +36,7 @@ async () => {
   if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) {} }
   // Distinct B buffer: different frequency (880 Hz vs A's 440 Hz), SAME peak
   // amplitude (0.5) and hence same RMS, so <=0.5 LU tests the switch.
-  const sr = ctx.sampleRate, dur = 8;
+  const sr = ctx.sampleRate, dur = 30;
   const buf = ctx.createBuffer(1, Math.floor(sr * dur), sr);
   const ch = buf.getChannelData(0);
   for (let i = 0; i < ch.length; i++) ch[i] = 0.5 * Math.sin(2 * Math.PI * 880 * (i / sr));
@@ -124,15 +124,28 @@ def main():
         #     same peak/RMS as A) so the comparison is meaningful.
         b_info = page.evaluate(INJECT_B)
         set_slider(page, "#track-1-level", 80); page.wait_for_timeout(200)
-        page.click("#ab-a"); page.wait_for_timeout(200)
-        a_rms = sample(page, "master", n=4)
-        page.click("#ab-b"); page.wait_for_timeout(200)
-        b_rms = sample(page, "master", n=4)
+        page.click("#track-1-solo")  # solo track 1 so master sums only the active source
+        page.wait_for_timeout(1000)  # settle after solo
+        def ab_samples(label):
+            vals = []
+            for _ in range(4):
+                page.wait_for_timeout(120)
+                v = page.evaluate(RMS_JS, "master") or 0.0
+                vals.append(v)
+                print(f"check3 {label} master rms={v:.5f} ({db(v):.2f} dBFS)")
+            return sum(vals) / len(vals), [round(db(v), 2) for v in vals]
+        page.click("#ab-a"); page.wait_for_timeout(1000)  # settle after A/B switch
+        a_rms, a_log = ab_samples("A")
+        page.click("#ab-b"); page.wait_for_timeout(1000)  # settle after A/B switch
+        b_rms, b_log = ab_samples("B")
+        page.click("#track-1-solo")  # unsolo
+        page.wait_for_timeout(200)
         diff = db(a_rms) - db(b_rms)
         RESULTS["check3"] = {"pass": abs(diff) <= 0.5 and b_rms > 0,
                              "A_rms_db": round(db(a_rms),2), "B_rms_db": round(db(b_rms),2),
                              "diff_db_approx_LU": round(diff,2),
                              "b_buffer": b_info,
+                             "ab_rms_samples_dbfs": {"A": a_log, "B": b_log},
                              "note": "RMS proxy for loudness (no K-weighting/gating). B loaded via AudioEngine.setTrackBufferB with the same peak/RMS as A (different frequency)."}
         page.click("#ab-a"); page.wait_for_timeout(100)
 
@@ -156,27 +169,31 @@ def main():
             return page.evaluate("""() => {
               const e = document.querySelector('.playhead');
               if (!e) return null;
-              return { pct: parseFloat(getComputedStyle(e).left), rectLeft: e.getBoundingClientRect().left };
+              const s = e.style.left;  // percent string, e.g. "12.5%"
+              return { pct: s.endsWith('%') ? parseFloat(s) : null, rectLeft: e.getBoundingClientRect().left };
             }""")
         ph0 = ph_left()
-        page.wait_for_timeout(2000)
+        page.wait_for_timeout(2000)  # >=1 s apart while playing
         ph1 = ph_left()
-        delta = (ph1["pct"] - ph0["pct"]) if (ph0 and ph1) else None
+        have = bool(ph0 and ph1 and ph0["pct"] is not None and ph1["pct"] is not None)
+        delta = (ph1["pct"] - ph0["pct"]) if have else None
+        in_range = have and 0 <= ph0["pct"] <= 100 and 0 <= ph1["pct"] <= 100
         ok_canvas = wave["tracks"] > 0 and all(x["canvas"] and x["inkPixels"] > 0 for x in wave["perTrack"])
-        ok_ph = bool(wave["playhead"] and ph0 and ph1 and delta is not None and delta > 0.5)
+        ok_ph = bool(wave["playhead"] and in_range and delta is not None and delta > 0.5)
         RESULTS["check4"] = {"pass": bool(ok_canvas and ok_ph), "dom": wave,
                              "playhead_motion": {"t0_left_pct": ph0["pct"] if ph0 else None,
                                                  "t1_left_pct": ph1["pct"] if ph1 else None,
                                                  "delta_pct": round(delta, 3) if delta is not None else None,
                                                  "t0_rect_left_px": ph0["rectLeft"] if ph0 else None,
                                                  "t1_rect_left_px": ph1["rectLeft"] if ph1 else None},
-                             "note": "Ink-pixel canvas check plus playhead motion: .playhead left % sampled twice while playing (must increase)."}
+                             "playhead_in_range_0_100": bool(in_range),
+                             "note": "Ink-pixel canvas check plus playhead motion: .playhead style.left % sampled twice, 2 s apart, while playing (must increase and stay within 0-100)."}
 
         page.screenshot(path=OUT_PNG)
         RESULTS["console_errors"] = errors
         br.close()
 
-    lines = ["R-042 transport check (headless Chromium, 900x600, synthetic 8 s sine tones 440/660/880 Hz)", ""]
+    lines = ["R-042 transport check (headless Chromium, 900x600, synthetic 30 s sine tones 440/660/880 Hz)", ""]
     for k in ("check1", "check2", "check3", "check4"):
         c = RESULTS[k]
         lines.append(f"{k}: {'PASS' if c['pass'] else 'FAIL'}")
