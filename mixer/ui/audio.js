@@ -18,7 +18,7 @@ const AudioEngine = {
     return this.ctx;
   },
   _track(i) {
-    return this.tracks[i] || (this.tracks[i] = { buffer: null, gain: null, pan: null,
+    return this.tracks[i] || (this.tracks[i] = { buffer: null, bufferB: null, gain: null, pan: null,
       analyser: null, levelDb: -6, panVal: 0, mute: false, solo: false, ab: "A", source: null });
   },
   _ensureChain(i) {
@@ -34,18 +34,24 @@ const AudioEngine = {
     return t;
   },
   _gainValue(t) {
-    if (t.ab === "B" || this.audible().indexOf(t) === -1) return 0; // B: stub, no B buffer yet
+    if (this.audible().indexOf(t) === -1) return 0;
     return Math.pow(10, Math.max(-60, Math.min(6, t.levelDb)) / 20);
   },
   _apply(i) { return this._ensureChain(i); },
+  _applyAll() { Object.keys(this.tracks).forEach(k => this._apply(Number(k))); },
   setTrackBuffer(i, buffer) { this._track(i).buffer = buffer || null; if (this.ctx) this._apply(i); },
-  setLevel(t, db) { this._track(t).levelDb = Number(db) || 0; this._apply(t); },
-  setPan(t, v) { this._track(t).panVal = Math.max(-1, Math.min(1, Number(v) || 0)); this._apply(t); },
-  setMute(t, b) { this._track(t).mute = !!b; this._apply(t); },
-  setSolo(t, b) { this._track(t).solo = !!b; this._apply(t); },
+  setTrackBufferB(i, b) {
+    this._track(i).bufferB = b || null;
+    if (this.ctx && this.isPlaying) this._restartSources();
+  },
+  setLevel(t, db) { this._track(t).levelDb = Number(db) || 0; this._applyAll(); },
+  setPan(t, v) { this._track(t).panVal = Math.max(-1, Math.min(1, Number(v) || 0)); this._applyAll(); },
+  setMute(t, b) { this._track(t).mute = !!b; this._applyAll(); },
+  setSolo(t, b) { this._track(t).solo = !!b; this._applyAll(); },
   setAB(which) {
     this._ab = which === "B" ? "B" : "A";
     Object.keys(this.tracks).forEach(k => { this.tracks[k].ab = this._ab; this._apply(Number(k)); });
+    if (this.ctx && this.isPlaying) this._restartSources();
   },
   audible() { // solo overrides mute: any solo -> only solo tracks heard
     const list = Object.keys(this.tracks).map(Number).sort((a, b) => a - b).map(k => this.tracks[k]);
@@ -57,17 +63,23 @@ const AudioEngine = {
   },
   _startSources() {
     Object.keys(this.tracks).forEach(k => {
-      const t = this.tracks[k]; if (!t.buffer) return;
+      const t = this.tracks[k]; if (!t.buffer && !t.bufferB) return;
+      const buffer = (t.ab === "B" && t.bufferB) ? t.bufferB : t.buffer;
+      if (!buffer) return;
       this._ensureChain(Number(k));
       let src; try { src = this.ctx.createBufferSource(); } catch (e) { return; }
-      src.buffer = t.buffer; src.connect(t.gain);
-      src.start(0, Math.max(0, Math.min(this._pos, t.buffer.duration - 0.001)));
+      src.buffer = buffer; src.connect(t.gain);
+      src.start(0, Math.max(0, Math.min(this._pos, buffer.duration - 0.001)));
       t.source = src; this.sources.push(src);
     });
   },
   _stopSources() {
     this.sources.forEach(s => { try { s.stop(); } catch (e) {} });
     this.sources = []; Object.values(this.tracks).forEach(t => { t.source = null; });
+  },
+  _restartSources() { // re-create sources from the current playhead (live A/B switch, buffer swap)
+    this._pos = this.position(); this._startCtx = this.ctx.currentTime;
+    this._stopSources(); this._startSources();
   },
   play() {
     if (this.isPlaying || !this.ensureCtx()) return;
