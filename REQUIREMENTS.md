@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -432,8 +432,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 0924855cc09d, commit ef6590f: fix-transport2 dispatched to fix measured check3 (-2.79dB A/B) and check4 (frozen playhead); re-run pending
 
-## [~] R-043 Open, save, reopen, export
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-043 Open, save, reopen, export
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 0924855cc09d, commit ef6590f: run-r043 dispatched to actually run the never-run open-save-browser.py; export via UI suspected JSON-only (menu ids missing in index.html), must be measured
+Latest evidence: failed by run-r043 (evaluate), report 928f64bc282f, commit 90e40d9: Measured: open PASS, 3 changes + save/reload/reopen identical PASS (hash 7721553f...), undo via menu FAIL (undo_steps_back=False), undo via keyboard FAIL, redo PASS (may be vacuous), export FAIL (no download; #menu-export-* and #btn-export-*/#btn-save-plan ids absent from index.html), console_error_count 0. Undo failure may be a harness mismatch (menu.js holds the pre-reload session object). Full-size CLI comparison not run.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
