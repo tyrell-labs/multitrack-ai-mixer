@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report ba4a54ba9350: Not started; mockup re-read but no UI rebuild or browser checklist produced.
+Latest evidence: in_progress by nexus (build), report 6fcbdc53939d, commit 17f3899: Phase 5b planned; ui-builder assigned to implement mockup-matched offline UI with evidence (screenshots+checklist)
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report ba4a54ba9350: Not started; packaging workflow exists but new checksums/Homebrew URLs not addressed.
+Latest evidence: in_progress by mac-real-build (build), report f1c691e8e036, commit e9290d9: Not completed: no SHA256SUMS, release URL, stamped Homebrew formula, or three-platform green Actions evidence was produced.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report ba4a54ba9350: Not started; no playback/transport implementation or headless test.
+Latest evidence: in_progress by nexus (build), report 6fcbdc53939d, commit 17f3899: ui-builder assigned: Web Audio transport, solo/level/A-B/waveform tests with measured signal
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report ba4a54ba9350: Not started; no open/save/reopen/export scripted flow.
+Latest evidence: in_progress by nexus (build), report 6fcbdc53939d, commit 17f3899: ui-builder assigned: open/save/reopen/export/undo-redo scripted flow
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report ba4a54ba9350: Not started; no .app build or macOS Actions run evidence.
+Latest evidence: in_progress by mac-real-build (build), report f1c691e8e036, commit e9290d9: Not completed: no packaging/macos, macOS Actions job, .app bundle, *-macos*.zip, or real-Mac launch evidence was produced.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report ba4a54ba9350: Not started; manifest still has 2 real items, no 3-item licence-verified set or full-song run.
+Latest evidence: in_progress by mac-real-build (build), report f1c691e8e036, commit e9290d9: Partially started: a third real CC0 WAV was downloaded and hash-verified, and the two existing CC-BY cache files match manifest hashes, but manifest admission, gate rerun, full-song -14/-1 run, and listening pack remain undone.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report ba4a54ba9350: Not started; no stranger-usability screenshots or verdict.
+Latest evidence: in_progress by nexus (build), report 6fcbdc53939d, commit 17f3899: Stranger-usability pass deferred until R-028/R-042/R-043 are built and evaluated
 
