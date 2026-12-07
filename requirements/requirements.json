@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T03:00:06+01:00",
-          "report_id": "27201f893087",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned fix agents; test not yet run",
-          "commit": "58922c2",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T03:05:26+01:00",
           "report_id": "7ac8b43550ae",
           "agent": "r020-code",
@@ -2921,10 +2910,21 @@
           "commit": "f424a2c",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:20:18+01:00",
+          "report_id": "7dbd6134eabe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "fix-r020g left tilt sweep in place but test fails before centroid check; fix-r020h diagnosing root cause in mixer/targeting.py only",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:18:23+01:00"
+      "updated_at": "2026-12-07T04:20:18+01:00"
     },
     {
       "id": "R-021",
@@ -4723,10 +4723,32 @@
           "commit": "e3072e1",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:20:18+01:00",
+          "report_id": "7dbd6134eabe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "phase4-restore prototype: mixer/enhance.py + tests at 5s/22050Hz, >=80% stems improve",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T04:26:04+01:00",
+          "report_id": "9dd000e3f247",
+          "agent": "phase4-restore",
+          "role": "build",
+          "status": "in_progress",
+          "note": "enhance.py built; test fails on drums both-metric gate (5/6 stems)",
+          "commit": "627476a",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:07:04+01:00"
+      "updated_at": "2026-12-07T04:26:04+01:00"
     },
     {
       "id": "R-033",
@@ -4767,10 +4789,32 @@
           "commit": "1fc75ea",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:20:18+01:00",
+          "report_id": "7dbd6134eabe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "generative-tier verdict to be written in docs/phase4.md by phase4-restore (default: not beaten, no GPU/DECKARD)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T04:26:04+01:00",
+          "report_id": "9dd000e3f247",
+          "agent": "phase4-restore",
+          "role": "build",
+          "status": "in_progress",
+          "note": "docs/phase4.md not yet written",
+          "commit": "627476a",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T02:55:43+01:00"
+      "updated_at": "2026-12-07T04:26:04+01:00"
     },
     {
       "id": "R-034",
@@ -4822,10 +4866,32 @@
           "commit": "e3072e1",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:20:18+01:00",
+          "report_id": "7dbd6134eabe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "phase4-restore: mixer/guard.py fidelity guard (10 cents / 10 ms / no new notes)",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T04:26:04+01:00",
+          "report_id": "9dd000e3f247",
+          "agent": "phase4-restore",
+          "role": "build",
+          "status": "in_progress",
+          "note": "guard.py built; test failing",
+          "commit": "627476a",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:07:04+01:00"
+      "updated_at": "2026-12-07T04:26:04+01:00"
     },
     {
       "id": "R-035",
@@ -4866,10 +4932,32 @@
           "commit": "1fc75ea",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:20:18+01:00",
+          "report_id": "7dbd6134eabe",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "cloud-off default note in docs/phase4.md; full opt-in mock backend deferred to later build",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T04:26:04+01:00",
+          "report_id": "9dd000e3f247",
+          "agent": "phase4-restore",
+          "role": "build",
+          "status": "in_progress",
+          "note": "docs/phase4.md not yet written",
+          "commit": "627476a",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T02:55:43+01:00"
+      "updated_at": "2026-12-07T04:26:04+01:00"
     },
     {
       "id": "R-036",
@@ -6103,5 +6191,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T04:18:23+01:00"
+  "updated_at": "2026-12-07T04:26:04+01:00"
 }

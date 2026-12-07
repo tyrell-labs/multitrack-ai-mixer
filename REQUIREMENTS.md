@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-r020g (build), report d717f4922437, commit f424a2c: Solver replaced with a deterministic tilt sweep in mixer/targeting.py; test still fails (dict has no attribute 'after', plus the refinement misses the target bracket between s=-0.5 and s=0). Shift >=100 Hz not verified.
+Latest evidence: in_progress by nexus (build), report 7dbd6134eabe: fix-r020g left tilt sweep in place but test fails before centroid check; fix-r020h diagnosing root cause in mixer/targeting.py only
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -318,7 +318,7 @@ Done when:
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Restoration tier not yet evaluated in this wake.
+Latest evidence: in_progress by phase4-restore (build), report 9dd000e3f247, commit 627476a: enhance.py built; test fails on drums both-metric gate (5/6 stems)
 
 ## [~] R-033 Enhancement, generative tier (research)
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -328,7 +328,7 @@ Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: Phase 4 generative tier not yet started
+Latest evidence: in_progress by phase4-restore (build), report 9dd000e3f247, commit 627476a: docs/phase4.md not yet written
 
 ## [~] R-034 Fidelity guard
 *in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,7 +338,7 @@ Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Fidelity guard not yet evaluated in this wake.
+Latest evidence: in_progress by phase4-restore (build), report 9dd000e3f247, commit 627476a: guard.py built; test failing
 
 ## [~] R-035 Optional cloud backend
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -348,7 +348,7 @@ Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: Phase 4 optional cloud backend not yet started
+Latest evidence: in_progress by phase4-restore (build), report 9dd000e3f247, commit 627476a: docs/phase4.md not yet written
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
