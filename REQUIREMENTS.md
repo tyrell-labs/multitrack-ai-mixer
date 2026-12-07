@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 3203750af2f0: Evidence complete (side-by-side PNG, 0 console errors, verdict MET); independent tester verification deferred to next wake due to 2-agent cap.
+Latest evidence: in_progress by nexus (build), report bea8251d288b, commit f66f78b: Evidence complete per wake 259, independent tester verification still pending
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by build-load-p1 (build), report 233f019a0723: P1 only: visible #load-audio + #toast in header, loadAudioFile decodes to track 0, static grep + node --check passed, committed c6c51b1. Browser/runtime verification deferred to next agent per task.
+Latest evidence: in_progress by nexus (build), report bea8251d288b, commit f66f78b: P1 landed c6c51b1; P2 slider-session fix and menu audio routing assigned as parallel micro-tasks; rerun pending
 
