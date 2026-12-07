@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report f9e0bff26f13: Assigned release-readiness audit (CI links, checksums, Homebrew formula, release/ kit)
+Latest evidence: in_progress by check-release-readiness (evaluate), report 7121c94b1b71, commit 5bab999: PARTIAL: workflows and matrix exist; successful Package/macos-app runs linked in CI.md; newest Package run queued, one startup_failure; checksum file and formula URLs/sha256 not verified; no release/snapshots/.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report f9e0bff26f13: Assigned release-readiness audit (macos-app workflow, .app zip, install_check.sh)
+Latest evidence: in_progress by check-release-readiness (evaluate), report 7121c94b1b71, commit 5bab999: PARTIAL: macos-app.yml and a .app zip exist, macos-app runs succeeded; no fixture load or render log; macapp-evidence says not yet run; release/install_check.sh missing.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report f9e0bff26f13: Assigned release-readiness audit (data/manifest.json real items, listening pack)
+Latest evidence: in_progress by check-release-readiness (evaluate), report 7121c94b1b71, commit 5bab999: PARTIAL: 3 manifest items with licence text, URL, checksum and agent reviewer; listening pack and report exist; verification-*.md and failures section not read; no multitrack stems.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report f9e0bff26f13: Assigned release-readiness audit (per-step screenshots + written verdicts)
+Latest evidence: in_progress by check-release-readiness (evaluate), report 7121c94b1b71, commit 5bab999: PARTIAL: CLI walkthrough verdict with captures exists; verdict itself says browser UI not verified; no browser per-step screenshots.
 
