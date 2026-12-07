@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T22:39:27+01:00",
-          "report_id": "e371fc6e67f6",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "12 missing/6 partial/4 dead per 246 audit; two fix agents dispatched (menu/export + tracks/panels); protected selectors preserved",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T22:50:02+01:00",
           "report_id": "f32c44eb54b3",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "4039722",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:46:47+01:00",
+          "report_id": "43a7a42adcb9",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Evidence complete last wake (r028-evidence2, commit aea6965: side-by-side PNG 263KB 1280x1600, console errors 0, all FAILs reclassified). Independent tester verification still pending; not assigned this wake (2-agent cap used by R-046 fix + docs).",
+          "commit": "98e7ed3",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:41:40+01:00"
+      "updated_at": "2026-12-07T23:46:47+01:00"
     },
     {
       "id": "R-029",
@@ -8118,39 +8118,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:02:10+01:00",
-          "report_id": "a015e8d945b3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "usability verdict pending",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T20:09:52+01:00",
-          "report_id": "96ee673fbfa0",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Usability screenshots pending",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T20:16:14+01:00",
-          "report_id": "880b42e4e00f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "No stranger verdict",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:34:09+01:00",
           "report_id": "f9e0bff26f13",
           "agent": "nexus",
@@ -8336,10 +8303,43 @@
           "commit": "98e7ed3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:46:47+01:00",
+          "report_id": "43a7a42adcb9",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Prior walkthrough found P1/P2 BLOCKING (no audio load path; sliders don't write session/undo). This wake: assigned ui-load-fix2 (smart) to fix P1/P2 in mixer/ui with Playwright rerun (load tone.wav, play/meter, measured solo, slider+undo, 0 console errors) writing rerun.md + captures, and r046-verdict-append (cheap, parallel, docs-only) to append severity-labelled Problems (P1/P2 BLOCKING, P3 MAJOR, P4/P5 MINOR, solo unverified) to verdict.md and commit. r046-docs had already written steps.md + r046-requirements-proposed.md (commit 2c6e464) but not the verdict append or commit.",
+          "commit": "98e7ed3",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T23:48:39+01:00",
+          "report_id": "94f796902411",
+          "agent": "ui-load-fix2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Recon re-confirmed only; P1/P2 fixes, rerun tests and rerun.md not implemented. R-042/R-043 regression check not run.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T23:49:59+01:00",
+          "report_id": "11b125a32690",
+          "agent": "r046-verdict-append",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Severity section appended to verdict.md only; uncommitted (no git tool), no hash; steps.md/r046-requirements-proposed.md/mixer untouched",
+          "commit": "016b1dd",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:46:11+01:00"
+      "updated_at": "2026-12-07T23:49:59+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:46:11+01:00"
+  "updated_at": "2026-12-07T23:49:59+01:00"
 }

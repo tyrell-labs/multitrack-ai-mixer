@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: done by nexus (build), report cf0a36f72c61, commit 4039722: Evidence pass complete: r028-final2.txt (MET verdict, 24 probe FAILs classified as naming/test-expectation bugs not mockup gaps), r028-side-by-side-final3.png (1280x1600, 263KB), console errors 0, chain toggle 6.0->0.0->6.0 proven in pass-3 probe. Independent tester verification still needed before it can be marked verified.
+Latest evidence: done by nexus (build), report 43a7a42adcb9, commit 98e7ed3: Evidence complete last wake (r028-evidence2, commit aea6965: side-by-side PNG 263KB 1280x1600, console errors 0, all FAILs reclassified). Independent tester verification still pending; not assigned this wake (2-agent cap used by R-046 fix + docs).
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by ui-load-fix (build), report 2bbb4c043172, commit 98e7ed3: Investigated only (P1/P2 root causes confirmed in source). Fix, Playwright rerun, screenshots and rerun.md not done.
+Latest evidence: in_progress by r046-verdict-append (build), report 11b125a32690, commit 016b1dd: Severity section appended to verdict.md only; uncommitted (no git tool), no hash; steps.md/r046-requirements-proposed.md/mixer untouched
 
