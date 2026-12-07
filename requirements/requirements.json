@@ -7875,17 +7875,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:38:09+01:00",
-          "report_id": "4485810b3ce3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Audit: manifest licence items unverified; listening pack README placeholder; needs real-music checks.",
-          "commit": "7e0cff6",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T21:01:52+01:00",
           "report_id": "cbc64cdbcbc8",
           "agent": "nexus",
@@ -8093,10 +8082,21 @@
           "commit": "3ff4dec",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:45:29+01:00",
+          "report_id": "54adf3e7faa5",
+          "agent": "build-r047-retry",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Clause-d gap remains: run/mix-plan.json still says k-weighting-lite (not BS.1770 gated) despite gated audio measuring -14.0 LUFS.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:39:23+01:00"
+      "updated_at": "2026-12-08T00:45:29+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:43:56+01:00"
+  "updated_at": "2026-12-08T00:45:29+01:00"
 }

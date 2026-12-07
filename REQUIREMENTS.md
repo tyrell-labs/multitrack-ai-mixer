@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 1d71d2804bea, commit 3ff4dec: Clauses a-c PASS, d pending R-047 implementation
+Latest evidence: in_progress by build-r047-retry (build), report 54adf3e7faa5: Clause-d gap remains: run/mix-plan.json still says k-weighting-lite (not BS.1770 gated) despite gated audio measuring -14.0 LUFS.
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
