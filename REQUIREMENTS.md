@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 96ee673fbfa0: UI wired with menu/llm/session; browser smoke pending
+Latest evidence: in_progress by ui-smoke (evaluate), report 19d90b12ef80, commit de50e61: Partial: both viewports load with 0 console errors, __session is non-null, Play/Pause drive the audio clock. NOT verified: the mockup side-by-side checklist and the 'every control changes something real' check were not run.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 96ee673fbfa0: Play/transport wiring landed; clock-advance test pending
+Latest evidence: in_progress by ui-smoke (evaluate), report 19d90b12ef80, commit de50e61: Not evaluated. I did not read its 'done when' text, so I cannot verify it.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 96ee673fbfa0: Open/save/reopen/export wiring landed; browser verification pending
+Latest evidence: in_progress by ui-smoke (evaluate), report 19d90b12ef80, commit de50e61: Not evaluated. I did not read its 'done when' text, so I cannot verify it.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

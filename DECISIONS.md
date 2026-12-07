@@ -20,3 +20,7 @@
 
 ## 2026-12-07 — Wake-up 213
 - Progress: mixer/ui/index.html and mixer/ui/audio.js are in. CI patch pushed; runs 47892484434/47892484332 queued. Assigned parallel micro-tasks: ui-micro-wave (mixer/ui/waveform.js, drawWaveform + playhead, fake 4s buffer Node test) and ui-micro-meter (mixer/ui/meter.js, RMS + meter loop, 4-sample fake analyser test), ≤150 lines each, one file each. Then session.js, menu.js, serve_api.py, one integration pass, then one Playwright browser test. No release requested. 31/38 verified, 7 open (R-028, R-030, R-042, R-043, R-044, R-045, R-046).
+
+## 2026-12-07 — R-028 housekeeping (pan phrases)
+- Pan phrases are in scope for R-022/R-028: 'pan vocals left' and 'pan drums right' must parse; implemented in mixer/ui/llm.js via token-set match and setTrackPan.
+- Browser smoke test is pending.
