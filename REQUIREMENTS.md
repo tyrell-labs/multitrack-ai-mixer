@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 166359f7ccd6: CI evidence write-up assigned to ci-evidence citing green Actions runs from .tyrell/CI.md; formula stamp already merged (9517181).
+Latest evidence: in_progress by ci-evidence (evaluate), report 38fefb602049, commit 15da0f7: Green aggregate Package run 47796727423 and macos-app 47796727593 on cebd280 are linked. Linux and Windows are not individually evidenced. No checksums published and no release cut. Homebrew not checked.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 166359f7ccd6: CI evidence write-up assigned to ci-evidence (macOS run + .tyrell/ci/MultitrackAIMixer-macos.zip); zip copy into release/assets deferred to release cut.
+Latest evidence: in_progress by ci-evidence (evaluate), report 38fefb602049, commit 15da0f7: macos-app 47796727593 built the .app and zip (sha256 624d24f7...c9fae, 91455 bytes) and ran a headless --help and fixture render. No window or UI test, no log excerpt, no install_check.sh run. Zip not in release/assets/ (verified).
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
