@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 511627c5a145: fix-r043-undo-export assigned: fix menu/keyboard undo-redo stale window.__session closure, dynamic export items + CLI parity, re-run open-save-browser.py at 1280x720, regenerate evidence; awaiting measured result.
+Latest evidence: in_progress by fix-r043-undo-export (build), report f8b3f56d9c75, commit 5a4a3ae: Stale-closure fix applied in menu.js (dynamic window.__session); harness assertion fix, export DOM, CLI parity and re-run NOT done (timeout). Previous measured state stands: open/save/reopen PASS, undo FAIL, export FAIL. Not verified.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

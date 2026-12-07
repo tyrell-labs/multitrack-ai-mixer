@@ -7385,17 +7385,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:45:33+01:00",
-          "report_id": "a2f957894f0a",
-          "agent": "ui-micro-menu",
-          "role": "build",
-          "status": "done",
-          "note": "mixer/ui/menu.js (99 lines): attachMenu(engine, session) wires Ctrl/Cmd+Z undo, Ctrl+Shift+Z / Ctrl+Y redo, Ctrl+S save (preventDefault) + menu-undo/menu-redo items calling session/engine undo/redo; verified by Node handleShortcut tests and a minimal-DOM shim test (menu clicks + keydown handlers fire undo/redo/save). No other file touched.",
-          "commit": "2248c61",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T19:47:48+01:00",
           "report_id": "16502ea60255",
           "agent": "ui-micro-session",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:57:16+01:00",
+          "report_id": "f8b3f56d9c75",
+          "agent": "fix-r043-undo-export",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Stale-closure fix applied in menu.js (dynamic window.__session); harness assertion fix, export DOM, CLI parity and re-run NOT done (timeout). Previous measured state stands: open/save/reopen PASS, undo FAIL, export FAIL. Not verified.",
+          "commit": "5a4a3ae",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:52:34+01:00"
+      "updated_at": "2026-12-07T20:57:16+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:52:34+01:00"
+  "updated_at": "2026-12-07T20:57:16+01:00"
 }
