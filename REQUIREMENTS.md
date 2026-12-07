@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report c1e21b5061ba, commit a8f794c: One genuine gap left: window.setChainEnabled/getChain not exposed (last builder stalled 42 steps, no files). Assigned r028-globals to expose globals, re-probe at 1x3s/16kHz 1280x800, and write r028-final2.txt + app/mockup/side-by-side screenshots.
+Latest evidence: in_progress by r028-globals (build), report f33e256f592d, commit f39171a: Globals already present; enabled-flag flips on chip click proven. Filter-gain 6->0, play/exports, screenshots, checklist not proven. Honest verdict: NOT proven/met.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
