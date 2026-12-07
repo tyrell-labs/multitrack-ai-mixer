@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: human_signoff still None on all 3 items; user-gated
+Latest evidence: in_progress by nexus (build), report bb79594f4b5b, commit ab7e8dc: User decided agents sign licences. Two independent parallel licence-audit tasks assigned (licence-first, licence-second); gate change to agent_signoff and full R-045 verification will follow in the next wake-up once their signed evidence is in. Not yet verified this wake-up.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
