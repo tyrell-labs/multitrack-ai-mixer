@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:27:58+01:00",
-          "report_id": "0994b5e7a5ed",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Browser UI not retried (ELDON instruction); documented limitation stands",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:40:24+01:00",
           "report_id": "29d1354ec6f1",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:53:42+01:00",
+          "report_id": "0555523c7042",
+          "agent": "serve-api",
+          "role": "build",
+          "status": "done",
+          "note": "mixer/serve_api.py: BaseHTTPRequestHandler on 127.0.0.1, no CORS-open; GET / serves mixer/ui/index.html, static .js/.css under mixer/ui/, traversal-guarded with 404; GET /api/health -> {\"status\":\"ok\"}; POST /api/render -> 501 {detail: render goes via CLI: mixer run}; start_server(port=8077) + serve_in_background(port=0)->(server,actual_port). 94 lines, stdlib only. Verified by running urllib test.",
+          "commit": "422381c",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:48:25+01:00"
+      "updated_at": "2026-12-07T19:53:42+01:00"
     },
     {
       "id": "R-029",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:22:45+01:00",
-          "report_id": "166359f7ccd6",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Transport/solo/mute/level/A/B/playhead clauses assigned to ui-app-build with signal-measured tests.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:25:06+01:00",
           "report_id": "56dbb38868c5",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:53:42+01:00",
+          "report_id": "0555523c7042",
+          "agent": "serve-api",
+          "role": "build",
+          "status": "done",
+          "note": "Static assets served from mixer/ui/ with correct Content-Type (audio.js -> text/javascript), covered by R-028 verification test.",
+          "commit": "422381c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:48:25+01:00"
+      "updated_at": "2026-12-07T19:53:42+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:18:07+01:00",
-          "report_id": "c31e8266345a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Independent re-check assigned (r043-r045-recheck): runs existing state/redo tests and maps them clause-by-clause against menu+keyboard done-when; evaluator verdict pending.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:19:09+01:00",
           "report_id": "9b219ee52630",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:53:42+01:00",
+          "report_id": "0555523c7042",
+          "agent": "serve-api",
+          "role": "build",
+          "status": "done",
+          "note": "Honest render endpoint: POST /api/render returns 501 pointing to CLI (mixer run); browser renders client-side via Web Audio (audio.js). Covered by R-028 verification test.",
+          "commit": "422381c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:48:25+01:00"
+      "updated_at": "2026-12-07T19:53:42+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T19:48:25+01:00"
+  "updated_at": "2026-12-07T19:53:42+01:00"
 }
