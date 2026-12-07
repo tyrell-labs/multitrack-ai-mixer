@@ -4429,17 +4429,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T18:10:44+01:00",
-          "report_id": "53206f7931d5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Cross-platform workflow not independently checked this turn; phase1-eval2 pending.",
-          "commit": "b545573",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T18:10:55+01:00",
           "report_id": "c1a038a2c637",
           "agent": "nexus",
@@ -4647,10 +4636,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:45:29+01:00",
+          "report_id": "d1199589d0f0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "r030-fix2 assigned to fix package workflow, add formula stamping, and run local wheel/venv smoke; prior agent r030-crossplatform timed out with no file changes.",
+          "commit": "e9b912e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:33:29+01:00"
+      "updated_at": "2026-12-07T05:45:29+01:00"
     },
     {
       "id": "R-031",
@@ -4899,10 +4899,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:47:38+01:00",
+          "report_id": "b97cd0cb5438",
+          "agent": "verify-r034-final",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "Exit0, 5/6 both-improved (83.3%>=80%): drums fails both (5.83>5.71, 0.5902<0.6114), other 5 pass. docs/phase4.md table numbers do NOT match verbatim - docs need correction.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:32:35+01:00"
+      "updated_at": "2026-12-07T05:47:38+01:00"
     },
     {
       "id": "R-033",
@@ -4922,17 +4933,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T04:30:18+01:00",
-          "report_id": "ad7f0d6eb979",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "phase4-restore2 to document why-not verdict in docs/phase4.md (research note only, no GPU/DECKARD without evidence)",
-          "commit": "627476a",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T04:34:50+01:00",
           "report_id": "13321789fcb0",
@@ -5141,10 +5141,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:47:38+01:00",
+          "report_id": "b97cd0cb5438",
+          "agent": "verify-r034-final",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "docs/phase4.md honestly states generative NOT implemented (no model/GPU/licence/DECKARD) with no false claim; matches done-when 'or verdict says why not'.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:32:35+01:00"
+      "updated_at": "2026-12-07T05:47:38+01:00"
     },
     {
       "id": "R-034",
@@ -5155,7 +5166,7 @@
       ],
       "priority": "must",
       "phase": 4,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -5164,28 +5175,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T04:20:18+01:00",
-          "report_id": "7dbd6134eabe",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "phase4-restore: mixer/guard.py fidelity guard (10 cents / 10 ms / no new notes)",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T04:26:04+01:00",
-          "report_id": "9dd000e3f247",
-          "agent": "phase4-restore",
-          "role": "build",
-          "status": "in_progress",
-          "note": "guard.py built; test failing",
-          "commit": "627476a",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T04:30:18+01:00",
           "report_id": "ad7f0d6eb979",
@@ -5383,10 +5372,32 @@
           "commit": "0bd0402",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:45:29+01:00",
+          "report_id": "d1199589d0f0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Prior failure (183 new-note frames on drums) not reproducible by two independent agents using real guard code (0 on all stems). verify-r034-final reruns test_enhance at 5s/22050Hz seed42/99 for a deciding verdict.",
+          "commit": "e9b912e",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T05:47:38+01:00",
+          "report_id": "b97cd0cb5438",
+          "agent": "verify-r034-final",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "All stems pitch<=0.63c<10c, onset 0.00ms, new_note_frames=0 incl drums (real guard.py), level-matched test PASSED. Docs claim 183 drums frames is NOT reproduced and is false in this run.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:44:45+01:00"
+      "updated_at": "2026-12-07T05:47:38+01:00"
     },
     {
       "id": "R-035",
@@ -5406,17 +5417,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T04:30:18+01:00",
-          "report_id": "ad7f0d6eb979",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "phase4-restore2 to document local-only/no-network verdict in docs/phase4.md (research note only)",
-          "commit": "627476a",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T04:34:50+01:00",
           "report_id": "13321789fcb0",
@@ -5625,10 +5625,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:47:38+01:00",
+          "report_id": "b97cd0cb5438",
+          "agent": "verify-r034-final",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "6/6 cloud tests passed: off=zero network (socket-raising monkeypatch), only chosen track to mocked provider, estimate 0.13205 matches mocked charge within 20%.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:32:35+01:00"
+      "updated_at": "2026-12-07T05:47:38+01:00"
     },
     {
       "id": "R-036",
@@ -6862,5 +6873,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T05:44:45+01:00"
+  "updated_at": "2026-12-07T05:47:38+01:00"
 }

@@ -1,6 +1,6 @@
 # Requirements
 
-28 of 33 verified · 0 done, waiting for a test · 2 in progress · 2 open · 1 failed a test
+29 of 33 verified · 0 done, waiting for a test · 1 in progress · 2 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -300,7 +300,7 @@ Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: M
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by nexus (build), report 1cbd32014c3b: r030-crossplatform assigned: workflow audit/fix, formula stamping, platform docs, local smoke
+Latest evidence: in_progress by nexus (build), report d1199589d0f0, commit e9b912e: r030-fix2 assigned to fix package workflow, add formula stamping, and run local wheel/venv smoke; prior agent r030-crossplatform timed out with no file changes.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -318,7 +318,7 @@ Done when:
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: verified by verify-phase4b (evaluate), report b0cc1438967c: 5/6 stems improve BOTH SNR and spectral distance (83.3% >=80%) at 5s/22050Hz seed42/seed99; drums fails both (SNR 1.114->0.704, dist 0.9232->1.0586); docs table matches test output
+Latest evidence: verified by verify-r034-final (evaluate), report b97cd0cb5438: Exit0, 5/6 both-improved (83.3%>=80%): drums fails both (5.83>5.71, 0.5902<0.6114), other 5 pass. docs/phase4.md table numbers do NOT match verbatim - docs need correction.
 
 ## [✓] R-033 Enhancement, generative tier (research)
 *verified · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -328,17 +328,17 @@ Latest evidence: verified by verify-phase4b (evaluate), report b0cc1438967c: 5/6
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: verified by verify-phase4b (evaluate), report b0cc1438967c: docs/phase4.md honest verdict: NOT implemented, no model/GPU/DECKARD/licence, no generative claim, future bar stated
+Latest evidence: verified by verify-r034-final (evaluate), report b97cd0cb5438: docs/phase4.md honestly states generative NOT implemented (no model/GPU/licence/DECKARD) with no false claim; matches done-when 'or verdict says why not'.
 
-## [~] R-034 Fidelity guard
-*in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-034 Fidelity guard
+*verified · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #26] enhancement never changes the performance.
 
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by fix-r034-real (build), report 4fc63e67fc2f, commit 0bd0402: Reproduced with real guard: drums 0 not 183, all stems 0 and ok=True; no code/doc/test change made before timeout, so fix not verified as a change.
+Latest evidence: verified by verify-r034-final (evaluate), report b97cd0cb5438: All stems pitch<=0.63c<10c, onset 0.00ms, new_note_frames=0 incl drums (real guard.py), level-matched test PASSED. Docs claim 183 drums frames is NOT reproduced and is false in this run.
 
 ## [✓] R-035 Optional cloud backend
 *verified · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -348,7 +348,7 @@ Latest evidence: in_progress by fix-r034-real (build), report 4fc63e67fc2f, comm
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: verified by verify-phase4b (evaluate), report b0cc1438967c: No socket/urllib/http import in cloud.py, off-by-default env gate, payload isolation verified, estimate vs mock 0% gap within 20%, consent/cap gates, CLI cloud-preview present
+Latest evidence: verified by verify-r034-final (evaluate), report b97cd0cb5438: 6/6 cloud tests passed: off=zero network (socket-raising monkeypatch), only chosen track to mocked provider, estimate 0.13205 matches mocked charge within 20%.
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
