@@ -1,0 +1,12 @@
+R-043 browser open/save/reopen/undo-redo/export - VERDICT: NOT RUN (time ran out, ~22 min left when stopped)
+This file was written without running the script. No sub-check was measured in Chromium.
+test_scale (intended, NOT executed): 2 tracks, 1 s in-page synthetic sine buffers (440 Hz, no downloaded stems, no file-picker automation), viewport 1280x720, served locally on port 8783.
+Sub-checks (all NOT RUN, therefore FAIL by absence of evidence - not claimed PASS):
+(1) open/load fixture via UI API - NOT RUN. Intended API (documented in open-save-browser.py header): window.Session from mixer/ui/session.js - Session.createSession(tracks,name) / Session.loadSession(json); page session is window.__session.
+(2) 3 changes (level, pan, mute) - NOT RUN. Intended: Session.setTrackLevel(track-1,-3.5), Session.setTrackPan(track-2,0.4), mute via Session.setTracks (session.js has no setTrackMute/setSolo per index.html NL fallback comment).
+(3) save/reload/reopen + serialized-state comparison - NOT RUN. Intended: Session.saveSession -> page.reload -> Session.loadSession -> compare canonical JSON + SHA256.
+(4) Undo/Redo via menu and keyboard - NOT RUN. Intended: #menu-edit -> #menu-undo/#menu-redo in #menu-dropdown, and Ctrl+Z / Ctrl+Shift+Z (menu.js handleShortcut).
+(5) Export - NOT RUN. Code-reading finding (not browser-verified): menu.js exportMaster/exportMix click #btn-export-master/#btn-export-mix and exportPlan/downloadPlan requires session.save(); none of those ids exist in mixer/ui/index.html and plain session state has no .save() method, so UI export appears to be session-JSON only via Session.saveSession - no downloadable WAV exists to compare against CLI baseline hashes in docs/ui-evidence/open-save-reopen-check.txt. The script records downloads and falls back to state-hash comparison instead of inventing a WAV comparison. This must be confirmed by running the script.
+console_error_count: UNKNOWN (script not run)
+Screenshot: docs/ui-evidence/open-save-browser.png is a placeholder image generated offline (solid dark 1280x720) - it is NOT a screenshot of the reopened UI. No browser run occurred.
+Files: only docs/ui-evidence/open-save-browser.py/.txt/.png were created. No product code (mixer/ui/*, CLI) was modified.
