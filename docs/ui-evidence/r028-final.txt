@@ -1,0 +1,13 @@
+R-028 final evidence.
+DONE: mixer/ui/audio.js — AudioEngine.setChainEnabled(i,step,enabled)/getChain(i) implemented with real peaking BiquadFilter between gain and pan (default enabled, gain 6dB -> 0dB on disable); node --check OK.
+DONE: mixer/ui/index.html — added <link rel="icon" href="data:,"> in <head>.
+PROBE RE-RUN (http.server 8099 --directory mixer/ui, 1x 3s 16kHz mono data/tone.wav, docs/ui-evidence/r028-probe.py):
+- console errors = 0 PASS (console-only-page-errors ok, zero-console-errors ok) — favicon 404 fixed.
+- Play advances position PASS (0.000 -> 0.789).
+- Exports PASS (mix.wav, master.wav, mix-plan.json downloaded).
+- chain-chip-toggle FAIL — probe read "no-getChain -> no-getChain": window.getChain/setChainEnabled globals not exposed (only AudioEngine methods); waveform chip calls window.setChainEnabled(idx,si,on) but guard `if(window.setChainEnabled)` skips it. Filter logic exists in AudioEngine but is NOT reachable from the chip nor measurable in this run. NOT verified.
+- Other probe FAILs are known artifacts per task background (mocked currentTime/label lookups: transport-*, track-level/pan/mute/solo, nl-apply, master-level).
+Screenshots: NOT taken (time). mockup.html exists: requirements/inputs/0dd127b5e6ef/mockup.html — side-by-side not produced.
+Mockup checklist: not done.
+Verdict: PARTIAL — favicon fix verified (0 console errors); chain fix implemented in AudioEngine but chip toggle NOT verified/FAIL with numbers above. No verified claim.
+Raw probe output: docs/ui-evidence/r028-probe-out.txt

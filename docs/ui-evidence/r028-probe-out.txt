@@ -1,0 +1,187 @@
+[
+ {
+  "id": "console-only-page-errors",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "transport-btn-play",
+  "ok": false,
+  "detail": "'0:00' -> '0:00'"
+ },
+ {
+  "id": "transport-btn-pause",
+  "ok": false,
+  "detail": "'0:00' -> '0:00'"
+ },
+ {
+  "id": "transport-btn-stop",
+  "ok": false,
+  "detail": "'0:00' -> '0:00'"
+ },
+ {
+  "id": "transport-ab-a",
+  "ok": false,
+  "detail": "'0:00' -> '0:00'"
+ },
+ {
+  "id": "transport-ab-b",
+  "ok": false,
+  "detail": "'0:00' -> '0:00'"
+ },
+ {
+  "id": "undo-exists-no-crash",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "redo-exists-no-crash",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "fixture-upload",
+  "ok": true,
+  "detail": "untitled session \u00b7 1 track"
+ },
+ {
+  "id": "det-text",
+  "ok": true,
+  "detail": "unknown 0%"
+ },
+ {
+  "id": "chain-chips",
+  "ok": true,
+  "detail": "4"
+ },
+ {
+  "id": "descriptors",
+  "ok": true,
+  "detail": "DescriptorsSituation3 stems loaded, studio sessionTechniquebalance + HPF/EQ/Comp"
+ },
+ {
+  "id": "profile",
+  "ok": true,
+  "detail": "profile: -14 LUFS / -1 dBTP"
+ },
+ {
+  "id": "decisions",
+  "ok": true,
+  "detail": "DecisionsHPF 80Hz on low tracksComp 3dB on drums/bassPresence EQ +2dB on leadApp"
+ },
+ {
+  "id": "master-spectrum-nonblank",
+  "ok": true,
+  "detail": "16640"
+ },
+ {
+  "id": "lufs-tp-labels",
+  "ok": true,
+  "detail": "LUFS -60.0 | TP -60.0 dBTP"
+ },
+ {
+  "id": "audio-graph-session",
+  "ok": true,
+  "detail": "{\"hasEngine\": true, \"sessionLoaded\": true, \"tracks\": 1, \"playBtnDisabled\": false, \"applyAllDisabled\": false}"
+ },
+ {
+  "id": "play-advances-position",
+  "ok": true,
+  "detail": "0.000 -> 0.789"
+ },
+ {
+  "id": "chain-chip-toggle",
+  "ok": false,
+  "detail": "no-getChain -> no-getChain"
+ },
+ {
+  "id": "track-level-input",
+  "ok": false,
+  "detail": "level-val='MISSING' after -6"
+ },
+ {
+  "id": "track-pan-input",
+  "ok": false,
+  "detail": "pan-val='MISSING' after 0.4"
+ },
+ {
+  "id": "track-mute-toggle",
+  "ok": false,
+  "detail": "|null"
+ },
+ {
+  "id": "track-solo-toggle",
+  "ok": false,
+  "detail": "|null"
+ },
+ {
+  "id": "nl-apply",
+  "ok": false,
+  "detail": "MISSING"
+ },
+ {
+  "id": "master-level-input",
+  "ok": false,
+  "detail": "None -> None"
+ },
+ {
+  "id": "export-btn-export-mix",
+  "ok": true,
+  "detail": "downloaded=['mix.wav'] label='Export mix'"
+ },
+ {
+  "id": "export-btn-export-master",
+  "ok": true,
+  "detail": "downloaded=['mix.wav', 'master.wav'] label='Export master'"
+ },
+ {
+  "id": "export-btn-export-plan",
+  "ok": true,
+  "detail": "downloaded=['mix.wav', 'master.wav', 'mix-plan.json'] label='Export plan'"
+ },
+ {
+  "id": "apply-all",
+  "ok": true,
+  "detail": "Apply all decisions"
+ },
+ {
+  "id": "menu-menu-file",
+  "ok": true,
+  "detail": "errors=0"
+ },
+ {
+  "id": "menu-menu-save",
+  "ok": true,
+  "detail": "errors=0"
+ },
+ {
+  "id": "menu-menu-open",
+  "ok": true,
+  "detail": "errors=0"
+ },
+ {
+  "id": "menu-menu-load-ref",
+  "ok": true,
+  "detail": "errors=0"
+ },
+ {
+  "id": "menu-menu-new",
+  "ok": true,
+  "detail": "errors=0"
+ },
+ {
+  "id": "menu-menu-export",
+  "ok": true,
+  "detail": "errors=0"
+ },
+ {
+  "id": "keyboard-shortcuts",
+  "ok": true,
+  "detail": "errors=0"
+ },
+ {
+  "id": "zero-console-errors",
+  "ok": true,
+  "detail": "[]"
+ }
+]

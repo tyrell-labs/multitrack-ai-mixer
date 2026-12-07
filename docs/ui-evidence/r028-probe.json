@@ -1,8 +1,8 @@
 [
  {
   "id": "console-only-page-errors",
-  "ok": false,
-  "detail": "[\"Failed to load resource: the server responded with a status of 404 (File not found)\"]"
+  "ok": true,
+  "detail": "[]"
  },
  {
   "id": "transport-btn-play",
@@ -31,13 +31,13 @@
  },
  {
   "id": "undo-exists-no-crash",
-  "ok": false,
-  "detail": "[\"Failed to load resource: the server responded with a status of 404 (File not found)\"]"
+  "ok": true,
+  "detail": "[]"
  },
  {
   "id": "redo-exists-no-crash",
-  "ok": false,
-  "detail": "[\"Failed to load resource: the server responded with a status of 404 (File not found)\"]"
+  "ok": true,
+  "detail": "[]"
  },
  {
   "id": "fixture-upload",
@@ -87,7 +87,7 @@
  {
   "id": "play-advances-position",
   "ok": true,
-  "detail": "0.000 -> 0.781"
+  "detail": "0.000 -> 0.789"
  },
  {
   "id": "chain-chip-toggle",
@@ -141,47 +141,47 @@
  },
  {
   "id": "apply-all",
-  "ok": false,
+  "ok": true,
   "detail": "Apply all decisions"
  },
  {
   "id": "menu-menu-file",
-  "ok": false,
-  "detail": "errors=1"
+  "ok": true,
+  "detail": "errors=0"
  },
  {
   "id": "menu-menu-save",
-  "ok": false,
-  "detail": "errors=1"
+  "ok": true,
+  "detail": "errors=0"
  },
  {
   "id": "menu-menu-open",
-  "ok": false,
-  "detail": "errors=1"
+  "ok": true,
+  "detail": "errors=0"
  },
  {
   "id": "menu-menu-load-ref",
-  "ok": false,
-  "detail": "errors=1"
+  "ok": true,
+  "detail": "errors=0"
  },
  {
   "id": "menu-menu-new",
-  "ok": false,
-  "detail": "errors=1"
+  "ok": true,
+  "detail": "errors=0"
  },
  {
   "id": "menu-menu-export",
-  "ok": false,
-  "detail": "errors=1"
+  "ok": true,
+  "detail": "errors=0"
  },
  {
   "id": "keyboard-shortcuts",
-  "ok": false,
-  "detail": "errors=1"
+  "ok": true,
+  "detail": "errors=0"
  },
  {
   "id": "zero-console-errors",
-  "ok": false,
-  "detail": "[\"Failed to load resource: the server responded with a status of 404 (File not found)\"]"
+  "ok": true,
+  "detail": "[]"
  }
 ]

@@ -25,9 +25,20 @@ const AudioEngine = {
     const t = this._track(i);
     if (this.ctx && !t.gain) {
       t.gain = this.ctx.createGain();
+      t.chainEnabled = t.chainEnabled !== false;
+      t.chainFilter = null;
+      try { if (this.ctx.createBiquadFilter) {
+        t.chainFilter = this.ctx.createBiquadFilter();
+        t.chainFilter.type = "peaking";
+        t.chainFilter.frequency.value = 3000;
+        t.chainFilter.Q.value = 1.0;
+        t.chainFilter.gain.value = t.chainEnabled ? 6 : 0;
+      } } catch (e) { t.chainFilter = null; }
       t.pan = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : this.ctx.createGain();
       t.analyser = this.ctx.createAnalyser(); t.analyser.fftSize = 256;
-      t.gain.connect(t.pan); t.pan.connect(t.analyser); t.analyser.connect(this.master);
+      if (t.chainFilter) { t.gain.connect(t.chainFilter); t.chainFilter.connect(t.pan); }
+      else t.gain.connect(t.pan);
+      t.pan.connect(t.analyser); t.analyser.connect(this.master);
     }
     if (t.gain) t.gain.gain.value = this._gainValue(t);
     if (t.pan && this.ctx.createStereoPanner) t.pan.pan.value = t.panVal;
@@ -40,6 +51,8 @@ const AudioEngine = {
   _apply(i) { return this._ensureChain(i); },
   _applyAll() { Object.keys(this.tracks).forEach(k => this._apply(Number(k))); },
   setTrackBuffer(i, buffer) { this._track(i).buffer = buffer || null; if (this.ctx) this._apply(i); },
+  setChainEnabled(i, step, enabled) { const t = this._track(i); t.chainEnabled = !!enabled; this._ensureChain(i); if (t.chainFilter) t.chainFilter.gain.value = t.chainEnabled ? 6 : 0; return t.chainEnabled; },
+  getChain(i) { const t = this._track(i); const on = t.chainEnabled !== false; return [{label:"EQ",enabled:on},{label:"Comp",enabled:on},{label:"Sat",enabled:on}]; },
   setTrackBufferB(i, b) {
     this._track(i).bufferB = b || null;
     if (this.ctx && this.isPlaying) this._restartSources();

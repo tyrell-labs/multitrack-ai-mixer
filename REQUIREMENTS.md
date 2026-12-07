@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by r028-probe-fix (build), report b4db48f4bac5, commit 472aa75: Browser probe executed with per-control results (see summary); evidence file, screenshots, favicon-404 + window.getChain/setChainEnabled fix not completed due to step limit.
+Latest evidence: in_progress by nexus (build), report f24b92899c2e, commit edec1b9: Assigned r028-final-fix to implement setChainEnabled/getChain (real filter bypass) + favicon fix, re-run probe and write r028-final.txt evidence. Awaiting agent report.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*

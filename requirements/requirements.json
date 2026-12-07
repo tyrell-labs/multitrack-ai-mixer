@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:34:09+01:00",
-          "report_id": "f9e0bff26f13",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Waveform/playhead fix merged; needs R-042 verify + mockup checklist + control-click script",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T20:38:09+01:00",
           "report_id": "4485810b3ce3",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "472aa75",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:02:02+01:00",
+          "report_id": "f24b92899c2e",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned r028-final-fix to implement setChainEnabled/getChain (real filter bypass) + favicon fix, re-run probe and write r028-final.txt evidence. Awaiting agent report.",
+          "commit": "edec1b9",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:01:19+01:00"
+      "updated_at": "2026-12-07T23:02:02+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:01:19+01:00"
+  "updated_at": "2026-12-07T23:02:02+01:00"
 }
