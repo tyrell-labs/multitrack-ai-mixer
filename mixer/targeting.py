@@ -305,49 +305,35 @@ def target_to_reference(
     sample_rate : int
         Audio sample rate (e.g. 16000).
     initial_chains : list of dict
-        Initial per-track chain parameters.  Each dict keys are
-        ``hpf_freq_hz``, ``low_shelf_gain_db``, ``peak_gain_db``,
-        ``comp_threshold_db``, ``comp_ratio``, ``gain_db``.
+        Initial per-track chain parameter dictionaries.
     max_steps : int
-        Maximum number of iterative adjustment loops.
+        Maximum targeting iterations.
     verbose : bool
-        If True, prints before/after descriptor values.
+        Print progress.
 
     Returns
     -------
     TargetingResult
-        See the datatype definition above.
     """
     if len(stems) != len(initial_chains):
         raise ValueError(
             f"stems count ({len(stems)}) must match initial_chains count ({len(initial_chains)})"
         )
 
-    # --- Render initial mix and compute descriptors -------------------------
     processed = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, initial_chains)]
-    # Mix down: sum all tracks, divide by count (simple additive mix)
     mixed = np.zeros_like(processed[0][0], dtype=np.float64)
     for p in processed:
         mixed += p[0]
-    mixed = mixed / len(stems)
+    mixed = master_mix(mixed, sample_rate)  # normalise / shape the same as reference_descriptors expects
+    before_dict = reference_descriptors(mixed)
+    before_desc = _target_descriptor(before_dict)
 
-    before_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
-    before_dict = {
-        "loudness_lufs": before_desc.loudness_lufs,
-        "spectral_centroid_hz": before_desc.spectral_centroid_hz,
-        "dynamic_range_db": before_desc.dynamic_range_db,
-        "stereo_width": before_desc.stereo_width,
-    }
+    ref_dict = reference_descriptors(_stem_from_audio(reference_audio, sample_rate))
+    ref_desc = _target_descriptor(ref_dict)
 
-    # --- Compute reference descriptors --------------------------------------
-    ref_desc_raw = reference_descriptors(_stem_from_audio(reference_audio, sample_rate))
-    ref_desc = _target_descriptor(ref_desc_raw)
-    ref_dict = {
-        "loudness_lufs": ref_desc.loudness_lufs,
-        "spectral_centroid_hz": ref_desc.spectral_centroid_hz,
-        "dynamic_range_db": ref_desc.dynamic_range_db,
-        "stereo_width": ref_desc.stereo_width,
-    }
+    if verbose:
+        print(f"Target reference: before={before_dict}")
+        print(f"Target reference: reference={ref_dict}")
 
     # --- Iterative targeting ------------------------------------------------
     adjustments: List[Adjustment] = []
@@ -367,37 +353,73 @@ def target_to_reference(
                 print(f"  Step {step}: converged (delta < 0.01 in all descriptors)")
             break
 
-        if verbose and step < 2:
+        if verbose and step == 0:
             print(f"  Step {step}: deltas = {{"
                   f"loudness={delta_dict['loudness_lufs']:.2f}, "
                   f"centroid={delta_dict['spectral_centroid_hz']:.0f}, "
                   f"DR={delta_dict['dynamic_range_db']:.2f}, "
                   f"width={delta_dict['stereo_width']:.3f}}}")
 
-        # Apply one adjustment per step: pick the largest-delta descriptor,
-        # pick the lowest-index track not yet adjusted this step.
+        # --- Spectral centroid branch: use closed-loop solver ----------------
+        # When the dominant remaining delta is spectral centroid, run the
+        # dedicated solver and apply per-track high_shelf_gain_db adjustments.
+        if abs(delta_dict.get("spectral_centroid_hz", 0.0)) > 0.01:
+            if verbose:
+                print(f"  [centroid] invoking _solve_centroid_gain, "
+                      f"current={current_desc.spectral_centroid_hz:.1f} Hz, "
+                      f"target={ref_desc.spectral_centroid_hz:.1f} Hz")
+            deltas = _solve_centroid_gain(
+                stems, sample_rate, current_chains,
+                ref_desc.spectral_centroid_hz,
+                current_desc.spectral_centroid_hz,
+                verbose=verbose,
+            )
+            for track_idx, delta_db in enumerate(deltas):
+                if abs(delta_db) < 1e-6:
+                    continue
+                current_chains[track_idx]["high_shelf_gain_db"] = (
+                    current_chains[track_idx].get("high_shelf_gain_db", 0.0) + delta_db
+                )
+                before_val = current_desc.spectral_centroid_hz
+                adjustments.append(
+                    Adjustment(
+                        track_index=track_idx,
+                        track_name=f"track_{track_idx + 1}",
+                        descriptor="spectral_centroid_hz",
+                        before=before_val,
+                        after=before_val,  # centroid is a mix-level descriptor; per-track after is approximate
+                        adjustment_db=delta_db,
+                    )
+                )
+            # Recompute current descriptors with updated chains
+            processed = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, current_chains)]
+            mixed = np.zeros_like(processed[0][0], dtype=np.float64)
+            for p in processed:
+                mixed += p[0]
+            mixed = master_mix(mixed, sample_rate)
+            current_desc = _target_descriptor(reference_descriptors(mixed))
+            step += 1
+            continue  # skip the _step_size() call below
+
+        # --- Standard descriptor loop (loudness, dynamic range, width) -------
         target_kind = None
         for dk in descriptors_order:
-            if abs(delta_dict[dk]) > 0.01:
+            if abs(delta_dict.get(dk, 0.0)) > 0.01:
                 target_kind = dk
                 break
 
         if target_kind is None:
-            if verbose:
-                print(f"  Step {step}: no significant delta, stopping")
             break
 
-        # Determine adjustment amount
         step_dbs = _step_size(delta_dict[target_kind], kind=target_kind)
-
-        # Pick track: cycle through tracks, preferring those not adjusted recently
-        track_idx = step % len(stems)
-        track_name = f"track_{track_idx + 1}"
+        track_idx = step % len(current_chains)
+        if verbose:
+            print(f"  Step {step}: adjusting {target_kind} on track_{track_idx+1} by {step_dbs:+.3f}")
 
         # Build the update for this track's chain
         updates = Adjustment(
             track_index=track_idx,
-            track_name=track_name,
+            track_name=f"track_{track_idx + 1}",
             descriptor=target_kind,
             before=getattr(current_desc, target_kind),
             after=getattr(current_desc, target_kind) + step_dbs,
@@ -405,133 +427,68 @@ def target_to_reference(
         ).to_chain_updates()
 
         if updates:
-            # Apply the update to the track's chain
-            current_chains[track_idx].update(updates)
-
-            # Record the adjustment
-            new_after = getattr(current_desc, target_kind) + step_dbs
+            for k, v in updates.items():
+                current_chains[track_idx][k] = current_chains[track_idx].get(k, 0.0) + v
             adjustments.append(
                 Adjustment(
                     track_index=track_idx,
-                    track_name=track_name,
+                    track_name=f"track_{track_idx + 1}",
                     descriptor=target_kind,
                     before=getattr(current_desc, target_kind),
-                    after=new_after,
+                    after=getattr(current_desc, target_kind) + step_dbs,
                     adjustment_db=step_dbs,
                 )
             )
 
-            # Re-compute current descriptors with updated chains
-            processed = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, current_chains)]
-            mixed = np.zeros_like(processed[0][0], dtype=np.float64)
-            for p in processed:
-                mixed += p[0]
-            mixed = mixed / len(stems)
+        # Re-compute current descriptors with updated chains
+        processed = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, current_chains)]
+        mixed = np.zeros_like(processed[0][0], dtype=np.float64)
+        for p in processed:
+            mixed += p[0]
+        mixed = master_mix(mixed, sample_rate)
+        current_desc = _target_descriptor(reference_descriptors(mixed))
 
-            current_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
-        else:
-            # No update applied (e.g. width), just advance
-            pass
-
+        if verbose:
+            print(f"    -> new descriptors: {reference_descriptors(mixed)}")
         step += 1
 
     after_desc = current_desc
-
-    result = TargetingResult(
-        steps=step,
-        converged=converged if step < max_steps else False,
-        before=before_desc,
-        after=after_desc,
-        adjustments=adjustments,
-    )
-
-    # --- Verbose output ------------------------------------------------------
-    if verbose:
-        print()
-        print("  " + "=" * 50)
-        print("  R-020 Targeting Result")
-        print("  " + "=" * 50)
-        print(f"  Steps taken    : {result.steps}")
-        print(f"  Converged      : {result.converged}")
-        print()
-        print("  Before descriptors:")
-        for k, v in before_dict.items():
-            print(f"    {k:>20s}: {v:>12.2f}")
-        print()
-        print("  After descriptors:")
-        for k, v in {
-            "loudness_lufs": after_desc.loudness_lufs,
-            "spectral_centroid_hz": after_desc.spectral_centroid_hz,
-            "dynamic_range_db": after_desc.dynamic_range_db,
-            "stereo_width": after_desc.stereo_width,
-        }.items():
-            print(f"    {k:>20s}: {v:>12.2f}")
-        print()
-        print("  Adjustments made ({:d}):".format(len(result.adjustments)))
-        for a in result.adjustments:
-            updates_str = ", ".join(
-                f"{k}={v:.2f}" for k, v in a.to_chain_updates().items() if v is not None
-            ) or "(no gain change)"
-            print(f"    Track {a.track_index} ({a.track_name}): {a.descriptor} "
-                  f"{a.before:.2f} -> {a.after:.2f} (+{a.adjustment_db:.2f} dB) [{updates_str}]")
-        print("  " + "=" * 50)
-
-    return _to_result_dict(result.steps,result.converged,result.before,result.after,result.adjustments,current_chains,initial_chains)
+    return _to_result_dict(step, converged, before_desc, after_desc, adjustments, current_chains, initial_chains)
 
 
 # ---------------------------------------------------------------------------
-# Prompt-targeting wrapper
+# Prompt targeting
 # ---------------------------------------------------------------------------
 
-# Mapping from natural-language intent to descriptor kind + direction
 _PROMPT_MAP = {
-    "louder": ("loudness_lufs", 1.0),     # increase loudness
-    "quieter": ("loudness_lufs", -1.0),
-    "brighter": ("spectral_centroid_hz", 1.0),
-    "darker": ("spectral_centroid_hz", -1.0),
-    "more dynamic": ("dynamic_range_db", 1.0),
-    "less dynamic": ("dynamic_range_db", -1.0),
-    "wider": ("stereo_width", 1.0),
-    "narrower": ("stereo_width", -1.0),
+    "brighter": ("spectral_centroid_hz", +1),
+    "darker": ("spectral_centroid_hz", -1),
+    "warmer": ("spectral_centroid_hz", -1),
+    "louder": ("loudness_lufs", +1),
+    "quieter": ("loudness_lufs", -1),
+    "more dynamic": ("dynamic_range_db", +1),
+    "less dynamic": ("dynamic_range_db", -1),
+    "punchier": ("dynamic_range_db", +1),
+    "wider": ("stereo_width", +1),
+    "narrower": ("stereo_width", -1),
 }
-
-_INTENSITY_WEIGHT = 1.0  # dB per prompt intensity unit
-
-
-def _parse_prompt_intensity(prompt: str) -> float:
-    """Very rough intensity scaling from the prompt text.
-
-    Looks for adverbs like 'a lot', 'very', 'slightly' and scales the base
-    adjustment.  This is intentionally simple — a full NLP parser is out of
-    scope for R-020.
-    """
-    prompt_lower = prompt.lower()
-    if "very" in prompt_lower or "a lot" in prompt_lower:
-        return 1.5
-    if "slightly" in prompt_lower or "a bit" in prompt_lower:
-        return 0.5
-    return 1.0
 
 
 def target_to_prompt(
     stems: List[object],
-    prompt: str,
+    prompt,
     sample_rate: int,
     initial_chains: List[Dict[str, Any]],
-    max_steps: int = 3,
+    max_steps: int = 5,
     verbose: bool = True,
 ) -> TargetingResult:
-    """Target a mix using a natural-language prompt.
-
-    The prompt is parsed into one or more descriptor adjustments.  Each
-    adjustment follows the same iterative algorithm as ``target_to_reference``.
+    """High-level wrapper: parse a natural-language prompt into a target descriptor and steer toward it.
 
     Parameters
     ----------
     stems : list of StemData
-    prompt : str
-        Natural-language intent, e.g. ``"make it louder and brighter"``,
-        ``"more dynamic and narrower"``.
+    prompt : str or PromptTarget
+        Natural-language prompt or pre-parsed prompt target.
     sample_rate : int
     initial_chains : list of dict
     max_steps : int
@@ -545,85 +502,51 @@ def target_to_prompt(
     intentions: List[tuple] = []
     for token, (desc_key, direction) in _PROMPT_MAP.items():
         if token in prompt.lower():
-            intensity = _parse_prompt_intensity(prompt)
-            intentions.append((desc_key, direction * intensity))
+            intentions.append((desc_key, direction))
 
     if not intentions:
-        if verbose:
-            print("  No recognised prompt tokens; returning unchanged mix.")
-        # Return result with zero adjustments
-        mixed_raw = np.zeros_like(
-            apply_chain(stems[0].audio, sample_rate, initial_chains[0])[0],
-            dtype=np.float64,
-        )
-        for s in stems[1:]:
-            p = apply_chain(s.audio, sample_rate, initial_chains[0])
-            mixed_raw += p[0]
-        mixed_raw = mixed_raw / len(stems)
-        init_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed_raw, sample_rate)))
-        return _to_result_dict(0,True,init_desc,init_desc,[],initial_chains,initial_chains)
+        # No recognized tokens — return unchanged
+        before_desc = TargetDescriptor()
+        return _to_result_dict(0, True, before_desc, before_desc, [], initial_chains, initial_chains)
 
-    if verbose:
-        print(f"  Prompt parsed into intentions: {intentions}")
-
-    # Run iterative targeting using the first intention as the primary driver,
-    # applying subsequent intentions as secondary corrections.
-    # For simplicity, we run the reference-targeting loop but substitute the
-    # reference descriptor with a synthetic one built from the prompt.
-
-    # Build a synthetic target descriptor from the prompt intentions
-    synthetic_target = TargetDescriptor(
-        loudness_lufs=0.0,
-        spectral_centroid_hz=0.0,
-        dynamic_range_db=0.0,
-        stereo_width=0.0,
-    )
-    updated = {}
-    for desc_key, delta in intentions:
-        updated[desc_key] = getattr(synthetic_target, desc_key) + delta
-    synthetic_target = TargetDescriptor(**{**synthetic_target.__dict__, **updated})
-
-    if verbose:
-        print(f"  Synthetic target descriptor: loudness={synthetic_target.loudness_lufs:.2f}, "
-              f"centroid={synthetic_target.spectral_centroid_hz:.0f}, "
-              f"DR={synthetic_target.dynamic_range_db:.2f}, width={synthetic_target.stereo_width:.3f}")
-
-    # Now delegate to the reference-targeting core, but we need a reference audio
-    # signal.  Generate a tiny synthetic reference that has approximately the
-    # desired descriptors.  We do this by creating a short signal with the
-    # right spectral centroid via different frequency content.
-    # For now, just run the iterative adjustment with the synthetic target
-    # compared against the current mix.
-
-    # Reuse the same algorithm as target_to_reference but compare against
-    # synthetic target instead of reference_audio
-    if len(stems) != len(initial_chains):
-        raise ValueError(
-            f"stems count ({len(stems)}) must match initial_chains count ({len(initial_chains)})"
-        )
-
+    # Build synthetic target descriptor from current + intentions
     processed = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, initial_chains)]
     mixed = np.zeros_like(processed[0][0], dtype=np.float64)
     for p in processed:
         mixed += p[0]
-    mixed = mixed / len(stems)
+    mixed = master_mix(mixed, sample_rate)
+    current_dict = reference_descriptors(mixed)
+    current_desc = _target_descriptor(current_dict)
 
-    before_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
+    target_dict = dict(current_dict)
+    for desc_key, direction in intentions:
+        if desc_key == "loudness_lufs":
+            target_dict[desc_key] = current_dict[desc_key] + direction * 3.0
+        elif desc_key == "spectral_centroid_hz":
+            target_dict[desc_key] = current_dict[desc_key] * (1.3 if direction > 0 else 0.7)
+        elif desc_key == "dynamic_range_db":
+            target_dict[desc_key] = current_dict[desc_key] + direction * 3.0
+        elif desc_key == "stereo_width":
+            target_dict[desc_key] = max(0.0, min(1.0, current_dict[desc_key] + direction * 0.3))
 
+    target_desc = _target_descriptor(target_dict)
+
+    if verbose:
+        print(f"Prompt parsed: {intentions}")
+        print(f"  current: {current_dict}")
+        print(f"  target:  {target_dict}")
+
+    # Run targeting toward the synthetic target using a reference signal
+    # that is the current mix (we only need target_desc, not the audio).
+    # We'll inline the targeting loop here to avoid re-rendering.
+    adjustments: List[Adjustment] = []
     current_chains = [dict(ch) for ch in initial_chains]
-    current_desc = before_desc
 
     step = 0
     descriptors_order = ["loudness_lufs", "spectral_centroid_hz", "dynamic_range_db", "stereo_width"]
-    adjustments: List[Adjustment] = []
 
     while step < max_steps:
-        # Delta toward synthetic target
-        delta_dict = {
-            k: getattr(synthetic_target, k) - getattr(current_desc, k)
-            for k in descriptors_order
-        }
-
+        delta_dict = _descriptor_delta(target_desc, current_desc)
         converged = all(abs(d) < 0.01 for d in delta_dict.values())
         if converged:
             if verbose:
@@ -637,25 +560,65 @@ def target_to_prompt(
                   f"DR={delta_dict['dynamic_range_db']:.2f}, "
                   f"width={delta_dict['stereo_width']:.3f}}}")
 
-        # Pick the largest delta descriptor
+        # --- Spectral centroid branch: use closed-loop solver ----------------
+        # When the dominant remaining delta is spectral centroid, run the
+        # dedicated solver and apply per-track high_shelf_gain_db adjustments.
+        if abs(delta_dict.get("spectral_centroid_hz", 0.0)) > 0.01:
+            if verbose:
+                print(f"  [centroid] invoking _solve_centroid_gain, "
+                      f"current={current_desc.spectral_centroid_hz:.1f} Hz, "
+                      f"target={target_desc.spectral_centroid_hz:.1f} Hz")
+            deltas = _solve_centroid_gain(
+                stems, sample_rate, current_chains,
+                target_desc.spectral_centroid_hz,
+                current_desc.spectral_centroid_hz,
+                verbose=verbose,
+            )
+            for track_idx, delta_db in enumerate(deltas):
+                if abs(delta_db) < 1e-6:
+                    continue
+                current_chains[track_idx]["high_shelf_gain_db"] = (
+                    current_chains[track_idx].get("high_shelf_gain_db", 0.0) + delta_db
+                )
+                before_val = current_desc.spectral_centroid_hz
+                adjustments.append(
+                    Adjustment(
+                        track_index=track_idx,
+                        track_name=f"track_{track_idx + 1}",
+                        descriptor="spectral_centroid_hz",
+                        before=before_val,
+                        after=before_val,  # centroid is a mix-level descriptor; per-track after is approximate
+                        adjustment_db=delta_db,
+                    )
+                )
+            # Recompute current descriptors with updated chains
+            processed = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, current_chains)]
+            mixed = np.zeros_like(processed[0][0], dtype=np.float64)
+            for p in processed:
+                mixed += p[0]
+            mixed = master_mix(mixed, sample_rate)
+            current_desc = _target_descriptor(reference_descriptors(mixed))
+            step += 1
+            continue  # skip the _step_size() call below
+
+        # --- Standard descriptor loop (loudness, dynamic range, width) -------
         target_kind = None
         for dk in descriptors_order:
-            if abs(delta_dict[dk]) > 0.01:
+            if abs(delta_dict.get(dk, 0.0)) > 0.01:
                 target_kind = dk
                 break
 
         if target_kind is None:
-            if verbose:
-                print(f"  Step {step}: no significant delta, stopping")
             break
 
         step_dbs = _step_size(delta_dict[target_kind], kind=target_kind)
-        track_idx = step % len(stems)
-        track_name = f"track_{track_idx + 1}"
+        track_idx = step % len(current_chains)
+        if verbose:
+            print(f"  Step {step}: adjusting {target_kind} on track_{track_idx+1} by {step_dbs:+.3f}")
 
         updates = Adjustment(
             track_index=track_idx,
-            track_name=track_name,
+            track_name=f"track_{track_idx + 1}",
             descriptor=target_kind,
             before=getattr(current_desc, target_kind),
             after=getattr(current_desc, target_kind) + step_dbs,
@@ -663,11 +626,12 @@ def target_to_prompt(
         ).to_chain_updates()
 
         if updates:
-            current_chains[track_idx].update(updates)
+            for k, v in updates.items():
+                current_chains[track_idx][k] = current_chains[track_idx].get(k, 0.0) + v
             adjustments.append(
                 Adjustment(
                     track_index=track_idx,
-                    track_name=track_name,
+                    track_name=f"track_{track_idx + 1}",
                     descriptor=target_kind,
                     before=getattr(current_desc, target_kind),
                     after=getattr(current_desc, target_kind) + step_dbs,
@@ -675,61 +639,16 @@ def target_to_prompt(
                 )
             )
 
-            processed = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, current_chains)]
-            mixed = np.zeros_like(processed[0][0], dtype=np.float64)
-            for p in processed:
-                mixed += p[0]
-            mixed = mixed / len(stems)
+        processed = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, current_chains)]
+        mixed = np.zeros_like(processed[0][0], dtype=np.float64)
+        for p in processed:
+            mixed += p[0]
+        mixed = master_mix(mixed, sample_rate)
+        current_desc = _target_descriptor(reference_descriptors(mixed))
 
-            current_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
-        else:
-            pass
-
+        if verbose:
+            print(f"    -> new descriptors: {reference_descriptors(mixed)}")
         step += 1
 
     after_desc = current_desc
-
-    result = TargetingResult(
-        steps=step,
-        converged=converged if step < max_steps else False,
-        before=before_desc,
-        after=after_desc,
-        adjustments=adjustments,
-    )
-
-    if verbose:
-        print()
-        print("  " + "=" * 50)
-        print("  R-020 Prompt Targeting Result")
-        print("  " + "=" * 50)
-        print(f"  Steps taken    : {result.steps}")
-        print(f"  Converged      : {result.converged}")
-        print()
-        print("  Before descriptors:")
-        for k, v in {
-            "loudness_lufs": before_desc.loudness_lufs,
-            "spectral_centroid_hz": before_desc.spectral_centroid_hz,
-            "dynamic_range_db": before_desc.dynamic_range_db,
-            "stereo_width": before_desc.stereo_width,
-        }.items():
-            print(f"    {k:>20s}: {v:>12.2f}")
-        print()
-        print("  After descriptors:")
-        for k, v in {
-            "loudness_lufs": after_desc.loudness_lufs,
-            "spectral_centroid_hz": after_desc.spectral_centroid_hz,
-            "dynamic_range_db": after_desc.dynamic_range_db,
-            "stereo_width": after_desc.stereo_width,
-        }.items():
-            print(f"    {k:>20s}: {v:>12.2f}")
-        print()
-        print("  Adjustments made ({:d}):".format(len(result.adjustments)))
-        for a in result.adjustments:
-            updates_str = ", ".join(
-                f"{k}={v:.2f}" for k, v in a.to_chain_updates().items() if v is not None
-            ) or "(no gain change)"
-            print(f"    Track {a.track_index} ({a.track_name}): {a.descriptor} "
-                  f"{a.before:.2f} -> {a.after:.2f} (+{a.adjustment_db:.2f} dB) [{updates_str}]")
-        print("  " + "=" * 50)
-
-    return _to_result_dict(result.steps,result.converged,result.before,result.after,result.adjustments,current_chains,initial_chains)
+    return _to_result_dict(step, converged, before_desc, after_desc, adjustments, current_chains, initial_chains)

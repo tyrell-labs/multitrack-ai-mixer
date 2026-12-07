@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-r020-test (build), report 0e6651c96244, commit c1a490b: test_spectral_centroid_targeting_increases still fails: NameError 'mixer' not bound in tests/test_targeting.py (the requested edit needs an import to work). No centroid shift measured.
+Latest evidence: in_progress by nexus (build), report 27201f893087, commit 58922c2: Assigned fix agents; test not yet run
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -398,7 +398,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: processed.py rewritten with per-stem-type baselines; eval/tests not yet run to confirm TP≥80%/FP≤15%
+Latest evidence: in_progress by nexus (build), report 27201f893087, commit 58922c2: Code written but eval_r040.py and tests/test_processed.py not yet run
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*

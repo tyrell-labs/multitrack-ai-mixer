@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T00:45:24+01:00",
-          "report_id": "1e5b2dd69758",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Centroid prompt does not move (3072.78->3072.78Hz); fix-r020b dispatched with measured hypotheses, gate test_r020.py + pytest. Not yet verified.",
-          "commit": "e48e9be",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T00:50:09+01:00",
           "report_id": "738712d3d059",
           "agent": "fix-r020b",
@@ -2921,10 +2910,21 @@
           "commit": "c1a490b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T03:00:06+01:00",
+          "report_id": "27201f893087",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned fix agents; test not yet run",
+          "commit": "58922c2",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T02:58:50+01:00"
+      "updated_at": "2026-12-07T03:00:06+01:00"
     },
     {
       "id": "R-021",
@@ -5704,17 +5704,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T00:24:31+01:00",
-          "report_id": "d772d8550228",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Second rewrite produced no passing run; third diagnostic-first tuning assigned.",
-          "commit": "af16c56",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T00:33:41+01:00",
           "report_id": "4fefc432b4b5",
           "agent": "nexus",
@@ -5922,10 +5911,21 @@
           "commit": "1fc75ea",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T03:00:06+01:00",
+          "report_id": "27201f893087",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Code written but eval_r040.py and tests/test_processed.py not yet run",
+          "commit": "58922c2",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T02:55:43+01:00"
+      "updated_at": "2026-12-07T03:00:06+01:00"
     },
     {
       "id": "R-041",
@@ -6081,5 +6081,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T02:58:50+01:00"
+  "updated_at": "2026-12-07T03:00:06+01:00"
 }
