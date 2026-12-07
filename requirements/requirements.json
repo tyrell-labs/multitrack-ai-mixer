@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:33:00+01:00",
-          "report_id": "19557a109ebd",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Fixes assigned (fix-audio, fix-wave); awaiting retest via transport_check.py",
-          "commit": "b5c0166",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:33:16+01:00",
           "report_id": "200da0f1da07",
@@ -7359,10 +7348,21 @@
           "commit": "92e8416",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:41:45+01:00",
+          "report_id": "dcf573b2ae65",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "transport-check.txt regenerated: checks 1-4 PASS, awaiting independent evaluator verdict on every-track waveform clause",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:40:52+01:00"
+      "updated_at": "2026-12-07T21:41:45+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T21:40:52+01:00"
+  "updated_at": "2026-12-07T21:41:45+01:00"
 }
