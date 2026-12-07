@@ -338,7 +338,7 @@ Latest evidence: verified by verify-phase4b (evaluate), report b0cc1438967c: doc
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by nexus (build), report 61c58c0ce4f0, commit f047536: Active fix assigned; untested thus not verified.
+Latest evidence: in_progress by fix-r034-real (build), report 4fc63e67fc2f, commit 0bd0402: Reproduced with real guard: drums 0 not 183, all stems 0 and ok=True; no code/doc/test change made before timeout, so fix not verified as a change.
 
 ## [✓] R-035 Optional cloud backend
 *verified · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
