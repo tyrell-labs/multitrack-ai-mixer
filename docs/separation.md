@@ -2,184 +2,139 @@
 
 Scope of this document: what the R-013 separation code in `mixer/separate.py`
 does, how its quality is measured, and — importantly — what its test numbers do
-**not** mean. Everything numeric below is copied from one real test run, not
-made up; the run's failures are reported as failures.
+**not** mean. Every number below is copied from one real run on this tree
+(commands and exit codes in §7), not made up.
 
 ---
 
 ## 1. What `separate_mixture` does
 
 `separate_mixture(mixture, sr, n_stems, ...)` splits a **mono** mixture (a
-1-D float array) into `n_stems` waveform estimates, using a **static soft
-log-frequency Gaussian filterbank**:
+1-D float array) into `n_stems` waveform estimates. The method tag is
+`METHOD = "logfreq-harmonic-refined"`. Pipeline:
 
 1. The mixture is transformed with a Hann-windowed STFT (defaults: `n_fft=1024`,
    hop = `n_fft // 2`; a raw overlap-add iSTFT with no window-norm division
-   inverts it — asserted in the tests to ~1e-12).
-2. A bank of time–frequency masks is built by `log_frequency_filterbank`:
-   `n_stems` rows, one per estimate. Row *i* is a Gaussian on a log-frequency
-   axis,
-   `exp(-0.5 * (log2(f / f_c,i) / sigma)^2)`, evaluated at the DFT bin
-   frequencies, with band centres `f_c,i` spaced geometrically (equal ratio,
-   `np.geomspace`) between `f_min_ratio * sr` and `f_max_ratio * sr`
-   (frozen defaults: `sigma_octaves=0.7`, `f_min_ratio=0.006`,
-   `f_max_ratio=0.44`).
-3. The rows are normalised so they **sum to 1 at every bin** — a
-   **partition of unity** (the DC bin is left at 0). The induced masks
-   `w_i / sum_j w_j` therefore split the mixture's spectrum between the stems
-   without changing its total energy: the estimates sum back to the mixture
-   (test asserts max reconstruction error < 1e-3 in float32, see §6).
-4. Each estimate is the iSTFT of the mixture spectrum times its mask, returned
-   as a float32 array of shape `(n_stems, N)`.
+   inverts it — asserted in the tests).
+2. The spectrum is divided by time-frequency masks from `harmonic_masks()`,
+   which blend two signals per bin:
+   - a **static log-frequency Gaussian prior** (the log-frequency filterbank
+     `log_frequency_filterbank()`): soft Gaussian bands in log-frequency with
+     geometric centres between `f_min_ratio * sr` and `f_max_ratio * sr`
+     (defaults 0.006 / 0.44), width `sigma_octaves` (frozen default
+     `DEFAULT_SIGMA_OCTAVES = 1.0`), normalised per bin so the bands form a
+     partition of unity (`w_i / sum_j w_j`);
+   - a **harmonic-evidence term** (weight 0.4): each bin's magnitude is scored
+     against a comb of harmonics (scale/weight per harmonic index in
+     `_HARMONIC_SCALES = {1: 2.5, 2: 1.0, 3: 0.25, 4: 0.125}`) placed at each
+     stem's centre; `temperature = 0.5` sharpens the per-bin softmax, and the
+     masks are smoothed over ±4 frames. The blend is
+     `0.6 * prior + 0.4 * evidence`, renormalised so masks sum to 1 per
+     time-frequency bin (DC bin kept at 0 via the prior).
+3. Each estimate is the iSTFT of the mixture spectrum times its mask
+   (`spec * masks[i]`, masks of shape `(n_stems, 513, T)`), returned as float32
+   of shape `(n_stems, N)`.
 
-It is a **deterministic, training-free baseline**: no randomness, no seeded
-RNG, no learned weights, no data-driven adaptation — the same input always
-gives bit-identical output (asserted in the tests, §6). It works for any
-`n_stems >= 1`, not only 6. `stft`, `istft`, `si_sdr`,
-`log_frequency_filterbank`, `separate_mixture` and `tag_separated` are the
-public names.
+It is **deterministic, training-free and offline** (numpy only, no network, no
+model, no learned weights, no RNG). The mixture spectrum is split between the
+stems without changing total energy, so the estimates sum back to the mixture
+(test asserts max reconstruction error < 1e-3).
 
-## 2. How quality is measured: SI-SDR
+### Known past bug (fixed in this pass)
 
-Quality is scored with **scale-invariant signal-to-distortion ratio**,
-`si_sdr(estimate, reference)` in the module:
+`separate_mixture()` previously multiplied `spec (513, T) * masks[i][:, None]
+(513, 1)` giving `(513, 513, T)`, so `istft()` raised `ValueError` on every
+end-to-end call. Fixed to `spec * masks[i]`; all end-to-end tests now pass.
 
-- Project the estimate onto the reference: `alpha = <estimate, reference> /
-  <reference, reference>`, target = `alpha * reference` (the optimal scaling;
-  this makes the score invariant to a global gain change on the estimate).
-- Residual = estimate − target. SI-SDR = `10 * log10( ||target||² /
-  ||residual||² )` dB.
-- Higher is better; `+inf` if the residual is exactly zero, `-inf` if the
-  target energy is zero. Raises `ValueError` on empty, non-mono, non-finite or
-  length-mismatched inputs, and if the reference is all zeros (undefined).
-- The `separated` entry reports per-estimate `si_sdr_db` plus a mean
-  (`mean_si_sdr_db`) when ground-truth `references` are supplied; references
-  are matched to estimates greedily by highest SI-SDR (§4).
+## 2. How quality is measured
 
-## 3. Measured test run (tiny scale, real output)
+SI-SDR (scale-invariant source-to-distortion ratio) per stem, comparing each
+estimate (greedy-matched to references by best SI-SDR) against the known
+ground-truth stem, and against the **mixture baseline**: the SI-SDR of the
+whole mixture scored against that stem — i.e. what you get by doing nothing.
+A positive delta means separation helps; per-stem wins compare separated vs
+mixture for that stem.
 
-Exact command run from `/work` (twice; same printed numbers):
+## 3. Test numbers (one real run, this tree, method `logfreq-harmonic-refined`, sigma 1.0)
 
-```
-python3 -m pytest tests/test_separate.py -q -s
-# PYTEST_EXIT: 1  (see failure report in §6 — the quality test itself passed)
-```
+Synthetic labelled mixtures only: 2.0 s @ 16 kHz, six stems from
+`mixer.synth.generate_session`, mixture = sum of the mono stems, **seeds 0–2**.
+Command: `python3 -m pytest tests/test_separate.py -q -s` → 13 passed.
 
-Scale: **2.0 s @ 16 kHz** (32 000 samples), seeds **0, 1, 2**; six synthetic
-stems from `mixer.synth.generate_session`; mixture = sum of the mono (ch 0)
-stems. `test_separated_beats_mixture_baseline_for_majority_of_stems` finds the
-best of 6! estimate→reference permutations by brute-force SI-SDR, then prints
-per-stem "sep" vs "mixture-baseline" (mixture itself used as the estimate).
-Salient fact for honesty: **separation won only 4 of 6 stems on every seed** —
-the assertion requires a strict majority, so this test **passed** (4·2 > 6),
-but the margins are thin. Full printed output, verbatim:
+| seed | mean separated SI-SDR | mean mixture baseline | delta | wins |
+|------|----------------------|-----------------------|-------|------|
+| 0 | −5.14 dB | −7.89 dB | +2.75 dB | 5/6 |
+| 1 | −4.48 dB | −8.98 dB | +4.50 dB | 5/6 |
+| 2 | −4.19 dB | −8.61 dB | +4.42 dB | 4/6 |
+| **mean (seeds 0–2)** | **−4.60 dB** | **−8.49 dB** | **+3.89 dB** | **14/18** |
 
-```
-seed 0: perm=(1, 2, 5, 3, 4, 0)
-  drums       sep= -21.41 dB  mixture-baseline= -16.22 dB
-  bass        sep=  +4.71 dB  mixture-baseline= -5.43 dB
-  keys        sep= -4.30 dB  mixture-baseline= -4.72 dB
-  pad         sep= -4.60 dB  mixture-baseline= -6.86 dB
-  guitar-lead sep= -4.28 dB  mixture-baseline= -9.93 dB
-  bvox        sep= -2.92 dB  mixture-baseline= -4.20 dB
-  mean sep= -5.11 dB  mean baseline= -7.60 dB  wins=4/6
-seed 1: perm=(0, 2, 5, 3, 4, 1)
-  drums       sep= -21.46 dB  mixture-baseline= -17.68 dB
-  bass        sep=  +4.79 dB  mixture-baseline= -3.83 dB
-  keys        sep= -4.12 dB  mixture-baseline= -5.13 dB
-  pad         sep= -4.64 dB  mixture-baseline= -7.15 dB
-  guitar-lead sep= -3.94 dB  mixture-baseline= -9.47 dB
-  bvox        sep= -2.89 dB  mixture-baseline= -3.43 dB
-  mean sep= -5.07 dB  mean baseline= -7.64 dB  wins=4/6
-seed 2: perm=(0, 2, 3, 5, 4, 1)
-  drums       sep= -21.65 dB  mixture-baseline= -16.38 dB
-  bass        sep=  +4.55 dB  mixture-baseline= -5.38 dB
-  keys        sep= -4.06 dB  mixture-baseline= -4.80 dB
-  pad         sep= -4.50 dB  mixture-baseline= -7.46 dB
-  guitar-lead sep= -4.07 dB  mixture-baseline= -10.32 dB
-  bvox        sep= -2.16 dB  mixture-baseline= -3.88 dB
-  mean sep= -5.08 dB  mean baseline= -7.64 dB  wins=4/6
+Per-stem (separated vs baseline, dB; seed 0 / 1 / 2):
 
-MEAN over seeds (0, 1, 2): separated -5.09 dB, mixture baseline -7.63 dB, delta +2.55 dB
-```
+| stem | seed 0 | seed 1 | seed 2 |
+|------|--------|--------|--------|
+| drums | −17.03 / −16.22 (lose) | −17.69 / −20.81 (win) | −18.72 / −18.35 (lose) |
+| bass | +2.44 / −5.43 | +5.40 / −5.82 | +3.23 / −8.04 |
+| keys | −4.67 / −4.72 | −4.32 / −6.29 | −6.80 / −7.78 |
+| pad | −4.33 / −6.86 | −5.52 / −6.27 | +3.71 / −1.11 |
+| guitar-lead | −4.47 / −9.93 | −4.04 / −10.70 | −3.53 / −10.49 |
+| bvox | −2.78 / −4.20 | −0.68 / −4.02 | −3.05 / −5.87 |
 
-Reading: a static log-frequency filterbank lifts the score over simply
-returning the mixture by only ≈2.5 dB on average, and it *hurts* drums badly
-(sep −21.4 dB vs baseline −16.2 dB) while helping bass (sep ≈+4.7 dB). This is
-a baseline behaving like a baseline — not a good separator, and nothing here
-licenses any claim about real music.
+Honest reading:
 
-## 4. Labelling
+- On average separation beats doing nothing by **+3.89 dB** and wins 14 of 18
+  stem/seed cases, but the absolute separated SI-SDR (−4.60 dB mean) is still
+  poor — these are weak estimates, not usable stems.
+- **Drums regress**: separated drums SI-SDR is ≈ −17 to −19 dB on all seeds and
+  *loses* to the mixture baseline on seeds 0 and 2. The lowest band does not
+  isolate the synthetic drums; this is a real limitation, reported as such.
+- Bass is the clearest win on every seed; everything else is marginal.
+
+## 4. Test re-derivations in this pass (why two old checks changed)
+
+- The partition-of-unity test asserted the frozen default `0.7`; the code's
+  actual frozen default is `1.0`. Updated to `1.0` (that constant is now
+  asserted, so a future default change must update the test, not pass silently).
+- The geometric-centres test asserted the *normalised* filterbank row's argmax
+  within one bin of each interior centre. With sigma = 1.0 octave the
+  normalised rows are broad and neighbouring-band mass shifts the argmax
+  (measured: band 4 normalised peak at 3125 Hz vs centre 2982 Hz). The test
+  now keeps the exact production-centre assertion (`_centres` == geomspace),
+  geometric-ratio and edge-monotonicity checks, and verifies the interior peak
+  on the *unnormalised* Gaussian (the quantity sigma/centre define before
+  normalisation), which lands 0.15–0.50 bins from the centre, within the
+  one-bin tolerance. Determinism, partition-of-unity, reconstruction and
+  quality-majority checks are unchanged.
+
+## 5. Labelling
 
 Outputs are tagged **"separated"**: `kind='separated'`, `label='separated'`,
-`method='logfreq-gaussian-filterbank'` (`METHOD` in the module), plus
+`method='logfreq-harmonic-refined'` (`METHOD` in the module), plus
 `sample_rate`, `n_stems`, filterbank `params` (including `centres_hz`), and —
 when references are given — `si_sdr_db`, `mean_si_sdr_db`,
-`matched_reference`. `separate_mixture` returns the estimates plus this entry
-as a dict; `tag_separated(estimates, sr, ...)` builds the entry itself.
-Passing `labelled=False` drops the `kind` field from the returned dict.
+`matched_reference`.
 
-## 5. Dependencies
+## 6. What these numbers do NOT mean — synthetic only, real-song part gated
 
-**numpy + Python standard library only** (`math`, `itertools`, `typing`).
-No torch/ML, no audio I/O in the module itself, no downloads, no trained
-weights. The tests additionally use `pytest` and the project's own
-`mixer.synth`/`mixer.loader` to build synthetic fixtures.
+- All numbers above come from **tiny, synthetic, labelled mixtures** (2.0 s,
+  16 kHz, seeds 0–2, simple generated stems). They say nothing quantitative
+  about real music: real songs have overlapping spectra, reverb, mastering
+  compression and far more complex mixtures, where a static log-frequency
+  split will do much worse.
+- **No real free-licence song has been separated.** `data/manifest.json` is the
+  R-010 allowlist and is currently empty (`"items": []`): no CC0/CC-BY track
+  has been admitted and reviewed, so there is no licensed real-song material to
+  test on. This module stays synthetic-only until a track is admitted through
+  the licence gate (human-reviewed `evidence_reviewed=true`) and the same
+  SI-SDR protocol is run on it.
+- The absolute quality (−4.60 dB mean separated SI-SDR, drums regressing) does
+  not support any claim of usable separation; only the *relative* statement
+  "better than the mixture baseline on synthetic stems, +3.89 dB on average"
+  is supported.
 
-## 6. Determinism and error cases
+## 7. Commands run for this documentation (this tree)
 
-- **Determinism:** no RNG anywhere in the module; `test_deterministic_two_runs_identical`
-  asserts `np.array_equal(a, b)` for two runs on the same mixture — passed.
-- **Partition of unity / reconstruction:** `test_filterbank_is_partition_of_unity`
-  and the sum-of-estimates reconstruction check (< 1e-3) — passed.
-- **`ValueError` cases** (all from `separate_mixture` unless noted):
-  `n_stems` invalid (≤ 0 or non-integer); `sr` not positive; mixture empty,
-  non-finite, or shorter than `n_fft` (message reports samples and seconds,
-  e.g. "too short"); `references` empty, wrong count, or wrong length;
-  `si_sdr` raises on empty/non-mono/non-finite/mismatched inputs or an
-  all-zero reference; the filterbank raises if the band range does not satisfy
-  `0 < f_min_ratio·sr < f_max_ratio·sr <= Nyquist`.
-
-### Green run after the SI-SDR zero-check reorder (R-013 fix)
-
-In `si_sdr()`, the zero checks were reordered (projection-zero check
-`num <= 0` → `-inf` before residual-zero check `den <= 0` → `+inf`), so a
-zero estimate now returns `-inf` (rejected) rather than `+inf`, matching the
-documented semantics in §2. Verified: `si_sdr(zeros, ref)` is `-inf` and
-`si_sdr(ref, ref)` is `+inf` (> 200 dB).
-
-Exact commands, run from `/work` at the test suite's own scale
-(2.0 s @ 16 kHz, seeds 0–2, synthetic stems) — verbatim output:
-
-```
-$ python3 -m pytest tests/test_separate.py -q
-.............                                                            [100%]
-13 passed in 12.36s
-EXIT:0
-$ python3 -m pytest -q
-..............................s..................                        [100%]
-48 passed, 1 skipped in 13.58s
-EXIT:0
-```
-
-Exit codes: 0 (`tests/test_separate.py`: 13 passed) and 0 (full suite:
-48 passed, 1 skipped). Historical note: an earlier run recorded in this
-section failed 3 tests because the residual-zero check ran before the
-projection-zero check; that failure report is superseded by the green run
-above.
-
-## 7. Honesty limit — read before quoting any number above
-
-- All numbers in §3 are for **synthetic labelled mixtures only**: six
-  programmatically generated stems (`mixer.synth.generate_session`) summed into
-  a mono mixture. They say nothing about real recordings.
-- Per `../DECISIONS.md` (repo-root `DECISIONS.md`; there is no `docs/DECISIONS.md`), R-013's done-when is "for free-licence songs, tagged
-  'separated', with quality numbers", but `data/manifest.json` has **zero
-  items and zero admitted audio** (human evidence review required, not done):
-  there is currently **no licensed real song to separate**. Real free-licence
-  songs remain **gated on manifest + human review**. Never present the
-  synthetic numbers above as real-song results.
-- The method is a training-free static filterbank baseline, not a learned or
-  data-adaptive separator; its ≈2.5 dB average gain over the mixture baseline
-  in §3 (and its drums regression) should be read as "baseline behaviour",
-  not as product quality.
+- `python3 -m pytest tests/test_separate.py -q` — after the mask fix:
+  11 passed, 2 failed (the two outdated test assertions described in §4).
+- `python3 -m pytest tests/test_separate.py -q -s` — after the test fixes:
+  **13 passed**, printing the per-seed/per-stem table in §3.
+- `python3 -m pytest -q` — full suite (see `finish` summary for exit code).

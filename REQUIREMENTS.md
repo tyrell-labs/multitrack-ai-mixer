@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by build-r013 (build), report c81f547956f7, commit 2352ee7: Wiring present but broken (3-D mask multiplication at separate_mixture:461); pytest 7 failed/6 passed; fix index as spec*masks[i] (or transpose), fix outdated sigma assertion, re-check geometric-centres test under sigma=1.0, then regenerate docs numbers — not done in this run
+Latest evidence: in_progress by nexus (build), report 8a0f9e80c4c7, commit df698a4: Assigned fix for 3D mask bug + stale sigma/assertions; docs rewrite from real run pending agent result. Licence gate unchanged, no real song separated.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

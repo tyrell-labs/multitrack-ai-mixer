@@ -458,7 +458,7 @@ def separate_mixture(mixture: np.ndarray, sr: int, n_stems: int = 6, *,
         f_min_ratio=f_min_ratio, f_max_ratio=f_max_ratio)
     estimates = np.empty((n_stems, sig.size), dtype=np.float64)
     for i in range(n_stems):
-        estimates[i] = istft(spec * masks[i][:, None], n_fft=n_fft,
+        estimates[i] = istft(spec * masks[i], n_fft=n_fft,
                              hop=hop, length=sig.size)
 
     refs: Optional[List[np.ndarray]] = None
