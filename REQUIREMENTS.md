@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -432,8 +432,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Deferred with R-028.
 
-## [~] R-043 Open, save, reopen, export
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-043 Open, save, reopen, export
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Real EditManager.redo() implemented and unit-tested (tests/test_redo_r043.py); independent verification assigned. Remaining known limits: no GUI/keyboard-shortcut coverage, `mixer set` persistence not implemented.
+Latest evidence: failed by verify-r043 (evaluate), report 652c2d2611e1: Clause 3 undo/redo verified at engine level (pytest 10 passed; own probe passed). Clause 1 (open/save/reopen state) not verified: no GUI or session format tested, pan not persisted, mixer set persists nothing. Clause 2 (export identical to CLI) partial: CLI deterministic; no in-app export tested. Limitations: no GUI/keyboard coverage; run-2 hash diff incomplete.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
