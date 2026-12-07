@@ -155,23 +155,42 @@ const AudioEngine = {
     this._updateUI(); this._raf = requestAnimationFrame(() => this._loop());
   },
 };
+/* Session sync helpers (R-046 rerun fixes, defect 1-2):
+   page Track 1 is engine track 0, but session tracks are addressed by real id
+   ("track-1"), never by number. Every helper is a no-op without a session and
+   can never throw into the engine call that precedes it. */
+function _track1Id() {
+  var s = (typeof window !== "undefined") ? window.__session : null;
+  if (s && s.tracks && s.tracks[0] && s.tracks[0].id) return s.tracks[0].id;
+  return "track-1";
+}
+function syncSessionAB(which) {
+  try {
+    var s = (typeof window !== "undefined") ? window.__session : null;
+    var S = (typeof window !== "undefined" && window.Session) ? window.Session : null;
+    if (!s) return;
+    if (S && typeof S.setAB === "function") S.setAB(s, which); /* sets state.ab + undo */
+    if (!s.master) s.master = { levelDb: 0, pan: 0, ab: which, fineTune: {} };
+    s.master.ab = which;
+  } catch (err) {}
+}
 if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", () => {
   const $ = id => document.getElementById(id);
   const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
   on("btn-play", "click", () => AudioEngine.play());
   on("btn-pause", "click", () => AudioEngine.pause());
   on("btn-stop", "click", () => AudioEngine.stop());
-  on("ab-a", "click", () => AudioEngine.setAB("A"));
-  on("ab-b", "click", () => AudioEngine.setAB("B"));
+  on("ab-a", "click", () => { AudioEngine.setAB("A"); syncSessionAB("A"); });
+  on("ab-b", "click", () => { AudioEngine.setAB("B"); syncSessionAB("B"); });
   on("track-1-level", "input", e => {
     const db = (Number(e.target.value) - 100) / 5;
     AudioEngine.setLevel(0, db);
-    if (typeof window !== "undefined" && window.__session && window.Session) try { window.Session.setTrackLevel(0, db); } catch (err) {}
+    if (typeof window !== "undefined" && window.__session && window.Session) try { window.Session.setTrackLevel(window.__session, _track1Id(), db); } catch (err) {}
   });
   on("track-1-pan", "input", e => {
     const pan = Number(e.target.value) / 100;
     AudioEngine.setPan(0, pan);
-    if (typeof window !== "undefined" && window.__session && window.Session) try { window.Session.setTrackPan(0, pan); } catch (err) {}
+    if (typeof window !== "undefined" && window.__session && window.Session) try { window.Session.setTrackPan(window.__session, _track1Id(), pan); } catch (err) {}
   });
   on("track-1-mute", "click", () => { const t = AudioEngine._track(0); AudioEngine.setMute(0, !t.mute); });
   on("track-1-solo", "click", () => { const t = AudioEngine._track(0); AudioEngine.setSolo(0, !t.solo); });

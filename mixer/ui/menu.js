@@ -33,6 +33,19 @@ var MENU = [
 function _sess() { return (typeof window !== "undefined") ? window.__session : null; }
 function _S() { return (typeof window !== "undefined" && window.Session) ? window.Session : null; }
 
+/* Export feedback (R-046 rerun fix, defect 3): best-effort toast text only.
+   Uses the existing #toast element; a missing element or DOM failure must
+   never break the export that triggered it. */
+function _toast(msg) {
+  try {
+    if (typeof document === "undefined") return false;
+    var el = document.getElementById("toast");
+    if (!el) return false;
+    el.textContent = msg;
+    return true;
+  } catch (err) { return false; }
+}
+
 function doUndo() {
   var S = _S(); var s = _sess();
   if (!S || typeof S.undo !== "function" || !s) return false;
@@ -200,7 +213,7 @@ function runAction(action, engine) {
     case "redo": return doRedo();
     case "save": return downloadPlan(s);
     case "exportPlan": return downloadPlan(s);
-    case "exportMix": return downloadWav("mix.wav", 0);
+    case "exportMix": { var ok = downloadWav("mix.wav", 0); if (ok) _toast("Exported mix.wav"); return ok; }
     case "exportMaster": return downloadMasterWav();
     case "open": {
       var inp = document.getElementById("btn-upload-json");
@@ -364,5 +377,5 @@ function attachMenu(engine, session) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { MENU: MENU, handleShortcut: handleShortcut, encodeWav: encodeWav, renderMix: renderMix, attachMenu: attachMenu, estimateLufs: estimateLufs, normalizeMaster: normalizeMaster, updateSessionLines: updateSessionLines };
+  module.exports = { MENU: MENU, handleShortcut: handleShortcut, encodeWav: encodeWav, renderMix: renderMix, attachMenu: attachMenu, estimateLufs: estimateLufs, normalizeMaster: normalizeMaster, updateSessionLines: updateSessionLines, runAction: runAction };
 }
