@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T09:50:15+01:00",
-          "report_id": "f1c691e8e036",
-          "agent": "mac-real-build",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not completed: no SHA256SUMS, release URL, stamped Homebrew formula, or three-platform green Actions evidence was produced.",
-          "commit": "e9290d9",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T09:51:18+01:00",
           "report_id": "aa3e8d14e251",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:06:13+01:00",
+          "report_id": "cda65c334097",
+          "agent": "fix-r030-formula",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Formula stamped locally for v0.1.1 with real URL+sha256; workflows parse. Still needs user dispatch of Package workflow + live run URL + human release-download verification. Install-block diff rendering inconsistency flagged.",
+          "commit": "784b162",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:01:24+01:00"
+      "updated_at": "2026-12-07T11:06:13+01:00"
     },
     {
       "id": "R-031",
@@ -7716,10 +7716,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:06:13+01:00",
+          "report_id": "cda65c334097",
+          "agent": "fix-r030-formula",
+          "role": "build",
+          "status": "in_progress",
+          "note": "macos-app.yml parses OK. Still needs user dispatch + live run URL + *-macos*.zip artifact + macOS launch proof. DECISIONS/REVIEW wake-192 entries written.",
+          "commit": "784b162",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:01:24+01:00"
+      "updated_at": "2026-12-07T11:06:13+01:00"
     },
     {
       "id": "R-045",
@@ -8196,5 +8207,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:02:35+01:00"
+  "updated_at": "2026-12-07T11:06:13+01:00"
 }

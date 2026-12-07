@@ -91,3 +91,9 @@ Open `out/report.html` for the per-run report, or use the interactive local inte
 ## Repository note
 
 This file is part of the repository.
+
+## Wake 192 — batch of human actions (2026-12-07)
+1. Dispatch from GitHub UI: **Package** workflow (.github/workflows/package.yml) and **macOS app** workflow (.github/workflows/macos-app.yml) on main. Paste the two live run URLs into docs/r030-fix-evidence.md / R-030 evidence.
+2. Human licence review/sign-off of the 3 data/manifest.json items for R-045: Clavier (CC0), MacLeod (CC-BY), Buckley (CC-BY).
+3. Publish the v0.1.1 GitHub release asset mixer-0.1.1-py3-none-any.whl and human-verify the download matches sha256 45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055.
+4. Note: the interactive UI (R-028/R-042/R-043) is a documented limitation (docs/ui-limitation.md), not a blocker for this batch.

@@ -70,3 +70,8 @@
   (e.g. mixer/ui/player.html, not report.py), one control at a time, with a
   pre-written tiny Playwright script first. No agent in this wake touches
   mixer/report.py.
+
+## 2026-12-07 — Wake-up 192
+- (a) Per ELDON instruction, no repeat of the monolithic interactive-UI build for R-028/R-042/R-043 — limitation in docs/ui-limitation.md accepted, work moves to other requirements.
+- (b) R-030/R-044 still blocked on the user dispatching the two Actions workflows (Package + macOS app) from the GitHub UI (no sandbox access). Formula stamped locally for v0.1.1: url https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl, sha256 45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055; see docs/r030-fix-evidence.md. No live run URLs exist yet.
+- (c) R-045 human_signoff for 3 manifest items (Clavier CC0, MacLeod CC-BY, Buckley CC-BY) still pending a human.
