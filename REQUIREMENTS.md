@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 166359f7ccd6: v2 UI build assigned to ui-app-build: mixer/ui/ standalone player matching mockup at 1280x720 with full control-effect tests; not yet verified.
+Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: v2 UI not built; browser approach failed 4x per ELDON, not retried; documented limitation remains
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by ci-evidence (evaluate), report 38fefb602049, commit 15da0f7: Green aggregate Package run 47796727423 and macos-app 47796727593 on cebd280 are linked. Linux and Windows are not individually evidenced. No checksums published and no release cut. Homebrew not checked.
+Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: install-check-verify assigned; per-OS Actions evidence still user-dependent
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 166359f7ccd6: Transport/solo/mute/level/A/B/playhead clauses assigned to ui-app-build with signal-measured tests.
+Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: transport not built; browser approach forbidden this wake-up; documented limitation remains
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 166359f7ccd6: UI menu (Open/Save/Export/Undo/Redo) + keyboard shortcuts assigned to ui-app-build; CLI/state layer already passes (10 tests, docs/r043-recheck-195.md).
+Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: CLI/state/undo engine covered per r043-recheck; menu/keyboard missing with no GUI; not retried
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by ci-evidence (evaluate), report 38fefb602049, commit 15da0f7: macos-app 47796727593 built the .app and zip (sha256 624d24f7...c9fae, 91455 bytes) and ran a headless --help and fixture render. No window or UI test, no log excerpt, no install_check.sh run. Zip not in release/assets/ (verified).
+Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: mac-zip-stage assigned to stage CI-built zip into release/assets
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 166359f7ccd6: Pack hashes fixed by wake-194 (4 WAVs, duplicate withdrawn); only human licence sign-off remains, which no agent can provide.
+Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: only human_signoff missing; awaiting human licence sign-off
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 166359f7ccd6: Stranger-usability screenshots/verdict deferred until the real UI exists (ui-app-build evidence); will be re-run against the new page.
+Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: stranger usability test still pending
 

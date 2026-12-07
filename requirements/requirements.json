@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T09:51:18+01:00",
-          "report_id": "aa3e8d14e251",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned ui-transport (step 1: Play/Pause/Stop, waveform+playhead, level/pan/mute/solo, A/B, meters, evidence screenshots/checklist) at 2 stems 10s 16kHz",
-          "commit": "512ffa1",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T09:58:40+01:00",
           "report_id": "9aa646f80b03",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:25:06+01:00",
+          "report_id": "56dbb38868c5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "v2 UI not built; browser approach failed 4x per ELDON, not retried; documented limitation remains",
+          "commit": "33ba8f3",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:22:45+01:00"
+      "updated_at": "2026-12-07T11:25:06+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:11:05+01:00",
-          "report_id": "ae52d2c06939",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Licence part via real-music task; build/checksum part still open",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T10:16:05+01:00",
           "report_id": "db047ea8e558",
@@ -4880,10 +4869,21 @@
           "commit": "15da0f7",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:25:06+01:00",
+          "report_id": "56dbb38868c5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "install-check-verify assigned; per-OS Actions evidence still user-dependent",
+          "commit": "33ba8f3",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:23:54+01:00"
+      "updated_at": "2026-12-07T11:25:06+01:00"
     },
     {
       "id": "R-031",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T09:51:18+01:00",
-          "report_id": "aa3e8d14e251",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned ui-transport with headless Playwright tests: clock advance, solo measured in signal, level within 0.1dB",
-          "commit": "512ffa1",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T09:58:40+01:00",
           "report_id": "9aa646f80b03",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:25:06+01:00",
+          "report_id": "56dbb38868c5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "transport not built; browser approach forbidden this wake-up; documented limitation remains",
+          "commit": "33ba8f3",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:22:45+01:00"
+      "updated_at": "2026-12-07T11:25:06+01:00"
     },
     {
       "id": "R-043",
@@ -7592,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:25:06+01:00",
+          "report_id": "56dbb38868c5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CLI/state/undo engine covered per r043-recheck; menu/keyboard missing with no GUI; not retried",
+          "commit": "33ba8f3",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:22:45+01:00"
+      "updated_at": "2026-12-07T11:25:06+01:00"
     },
     {
       "id": "R-044",
@@ -7826,10 +7837,21 @@
           "commit": "15da0f7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:25:06+01:00",
+          "report_id": "56dbb38868c5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mac-zip-stage assigned to stage CI-built zip into release/assets",
+          "commit": "33ba8f3",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:23:54+01:00"
+      "updated_at": "2026-12-07T11:25:06+01:00"
     },
     {
       "id": "R-045",
@@ -7852,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:17:00+01:00",
-          "report_id": "fabaa969c50b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Pixabay Clavier item unverifiable (403); replacement with fetchable Commons item + gate regeneration assigned. Master already -14.0 LUFS/-2.07 dBTP.",
-          "commit": "df699f9",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:19:28+01:00",
           "report_id": "58924d735652",
@@ -8071,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:25:06+01:00",
+          "report_id": "56dbb38868c5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "only human_signoff missing; awaiting human licence sign-off",
+          "commit": "33ba8f3",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:22:45+01:00"
+      "updated_at": "2026-12-07T11:25:06+01:00"
     },
     {
       "id": "R-046",
@@ -8259,10 +8281,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:25:06+01:00",
+          "report_id": "56dbb38868c5",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "stranger usability test still pending",
+          "commit": "33ba8f3",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:22:45+01:00"
+      "updated_at": "2026-12-07T11:25:06+01:00"
     }
   ],
   "inputs": [
@@ -8328,5 +8361,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:23:54+01:00"
+  "updated_at": "2026-12-07T11:25:06+01:00"
 }
