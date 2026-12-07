@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 5 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
+31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,8 +274,8 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [x] R-028 Interactive interface matching the mockup
-*done · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-028 Interactive interface matching the mockup
+*in_progress · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 The local interface must match mockup 0dd127b5e6ef, not just show sliders. Every visible element of the mockup exists and works: steps, fine-tune bar, tracks table with detected instrument, chain, pan, level, meter, M/S, target, current vs target, profile, master spectrum. Works offline.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: done by rerun-load-play (evaluate), report 409e13a70daf: Load+play elements verified working (#load-audio, #btn-play/#btn-stop, #time-display, meters, #toast, #session-name); full mockup-fidelity not tested in this narrow job.
+Latest evidence: in_progress by nexus (build), report 8a454ebf92e2: Evidence partially rerun (playback + controls screenshots); tester verification waits on slider-fix retest
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [x] R-042 Playback and transport
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-042 Playback and transport
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: done by rerun-load-play (evaluate), report 409e13a70daf: Play/pause/stop + time-display + master/track meters verified advancing in headless Chromium; seek/loop/solo/mute/A-B not covered by this job.
+Latest evidence: in_progress by nexus (build), report 8a454ebf92e2: Play/meters/solo/A-B engine PASS in reruns; slider→session level path needs fix + retest
 
-## [x] R-043 Open, save, reopen, export
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-043 Open, save, reopen, export
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: done by rerun-controls (evaluate), report e56891249fbd: Controls part only: A/B engine A→B (session.master.ab stayed A — noted defect), Export mix.wav 176,444 bytes downloaded, no export toast.
+Latest evidence: in_progress by nexus (build), report 8a454ebf92e2: Export download PASS (176,444 bytes); undo revert PASS via real id; save/reopen path unchanged
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -470,8 +470,8 @@ Done when:
 
 Latest evidence: done by nexus (build), report 8b5b9d2257c4: Builder closed both gaps: UTF-8 manifest verify (3/3 sha256 recomputed, licence_text/URL/id/reviewer evidence present) and release/listening-pack/ with measured before/after wavs (docs/real-music/verification2.md). Independent verify next.
 
-## [x] R-046 Usability acceptance by a stranger
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-046 Usability acceptance by a stranger
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Before any release is called ready, a separate agent with no knowledge of the code tries the app from the README only, with a headless browser, like a first-time user, and records screenshots at each step: open stems, press play, solo a track, change a level, save, reopen, export. Anything confusing, missing or broken becomes a new requirement. Releases state truthfully what is not there yet.
 
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: done by rerun-load-play (evaluate), report 409e13a70daf: Load+play subset only: screenshots 01-load/02-playing + rerun-playback.md committed (dac2f82). Other steps (solo/level/save/export) out of this job's scope.
+Latest evidence: in_progress by nexus (build), report 8a454ebf92e2: Load+play rerun all PASS (dac2f82); controls rerun found slider id-0 bug + A/B session sync + export toast gaps (30ccf7a); build-slider-fix assigned
 

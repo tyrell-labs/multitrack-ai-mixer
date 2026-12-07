@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T23:02:02+01:00",
-          "report_id": "f24b92899c2e",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned r028-final-fix to implement setChainEnabled/getChain (real filter bypass) + favicon fix, re-run probe and write r028-final.txt evidence. Awaiting agent report.",
-          "commit": "edec1b9",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T23:03:44+01:00",
           "report_id": "7ad85a7bbc16",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": "multitrack-ai-mixer/409e13a70daf-02-playing.png",
           "version": 2
+        },
+        {
+          "at": "2026-12-08T00:02:02+01:00",
+          "report_id": "8a454ebf92e2",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Evidence partially rerun (playback + controls screenshots); tester verification waits on slider-fix retest",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T00:01:24+01:00"
+      "updated_at": "2026-12-08T00:02:02+01:00"
     },
     {
       "id": "R-029",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:41:45+01:00",
-          "report_id": "dcf573b2ae65",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "transport-check.txt regenerated: checks 1-4 PASS, awaiting independent evaluator verdict on every-track waveform clause",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:42:27+01:00",
           "report_id": "875f9ad0dbe4",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": "multitrack-ai-mixer/409e13a70daf-02-playing.png",
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:02:02+01:00",
+          "report_id": "8a454ebf92e2",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Play/meters/solo/A-B engine PASS in reruns; slider→session level path needs fix + retest",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:01:24+01:00"
+      "updated_at": "2026-12-08T00:02:02+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:05:42+01:00",
-          "report_id": "a051d777482c",
-          "agent": "run-r043-final",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "open/load PASS; 3 changes+save+reload+reopen identical PASS (same hash); menu undo FAIL (undo_steps_back=False); keyboard undo FAIL (same); redo reports True only because undo never changed anything; export produced no downloads (no mix/master/plan files; CLI comparison not run). Test scale 2 tracks, 1 s synthetic, 1280x720. Root cause not confirmed.",
-          "commit": "e85cbb0",
-          "attachment": "multitrack-ai-mixer/a051d777482c-open-save-browser.png",
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:07:19+01:00",
           "report_id": "7b33f94a6260",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:02:02+01:00",
+          "report_id": "8a454ebf92e2",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Export download PASS (176,444 bytes); undo revert PASS via real id; save/reopen path unchanged",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:00:37+01:00"
+      "updated_at": "2026-12-08T00:02:02+01:00"
     },
     {
       "id": "R-044",
@@ -8108,7 +8108,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T23:11:06+01:00",
-          "report_id": "c1e21b5061ba",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Verdict exists but is CLI-only by agent's own honest scope; only counts as stranger acceptance once R-028 browser UI passes. Blocked behind r028-globals + evaluator.",
-          "commit": "a8f794c",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T23:25:52+01:00",
           "report_id": "8b5b9d2257c4",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": "multitrack-ai-mixer/409e13a70daf-02-playing.png",
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:02:02+01:00",
+          "report_id": "8a454ebf92e2",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Load+play rerun all PASS (dac2f82); controls rerun found slider id-0 bug + A/B session sync + export toast gaps (30ccf7a); build-slider-fix assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:01:24+01:00"
+      "updated_at": "2026-12-08T00:02:02+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:01:24+01:00"
+  "updated_at": "2026-12-08T00:02:02+01:00"
 }
