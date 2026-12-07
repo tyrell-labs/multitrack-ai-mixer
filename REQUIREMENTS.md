@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Undo TypeError fix assigned; UI still unbuilt (mixer/ui/ and docs/ui-evidence/ confirmed empty).
+Latest evidence: in_progress by cli-set-finalize (build), report 88826b631551: Not verified; test_c did not pass to the undo assertions.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Two fixes assigned: edits.py (NL rejection) and __main__.py (CLI set audio delta + NL rejection).
+Latest evidence: in_progress by cli-set-finalize (build), report 88826b631551: test_a still fails: mix RMS ratio -0.02 dB, expected < -0.5 dB; bus ceiling masks the -3 dB drums edit. Not fixed.
 

@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:17:00+01:00",
-          "report_id": "fabaa969c50b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same as R-028; limitation documentation assigned. Not verified.",
-          "commit": "df699f9",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:18:57+01:00",
           "report_id": "6df9f9dec28e",
           "agent": "doc-limit",
@@ -7359,10 +7348,21 @@
           "commit": "4a10789",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:14:18+01:00",
+          "report_id": "88826b631551",
+          "agent": "cli-set-finalize",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not verified; test_c did not pass to the undo assertions.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T12:09:47+01:00"
+      "updated_at": "2026-12-07T12:14:18+01:00"
     },
     {
       "id": "R-043",
@@ -8118,17 +8118,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:28:49+01:00",
-          "report_id": "33a2e80264ad",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CLI-only walkthrough split assigned; browser UI approach not repeated per ELDON bar",
-          "commit": "ce2da70",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:30:13+01:00",
           "report_id": "131eaece97fc",
           "agent": "usability-r046b",
@@ -8336,10 +8325,21 @@
           "commit": "4a10789",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:14:18+01:00",
+          "report_id": "88826b631551",
+          "agent": "cli-set-finalize",
+          "role": "build",
+          "status": "in_progress",
+          "note": "test_a still fails: mix RMS ratio -0.02 dB, expected < -0.5 dB; bus ceiling masks the -3 dB drums edit. Not fixed.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T12:09:47+01:00"
+      "updated_at": "2026-12-07T12:14:18+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T12:09:47+01:00"
+  "updated_at": "2026-12-07T12:14:18+01:00"
 }
