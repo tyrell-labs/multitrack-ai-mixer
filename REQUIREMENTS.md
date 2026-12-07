@@ -1,6 +1,6 @@
 # Requirements
 
-22 of 33 verified · 0 done, waiting for a test · 9 in progress · 2 open · 0 failed a test
+24 of 33 verified · 0 done, waiting for a test · 5 in progress · 2 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -124,35 +124,35 @@ Done when:
 
 Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: test_synth passed in combined run; determinism byte-identical test and labels/manifest schema test present and passing.
 
-## [~] R-013 Separation pipeline
-*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-013 Separation pipeline
+*failed · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by evaluate-phase1 (evaluate), report 6ecd4409673a: test_separate passed on synthetic fixtures only; no free-licence song available offline (data/manifest.json items=[]), so real-song quality numbers not verified.
+Latest evidence: failed by eval-phase1b (evaluate), report b8803bbe46ed: FAIL: pytest synthetic separation passes and tag_separated/SI-SDR exist, but free-licence songs not supported: data/manifest.json items=[] and docs/separation.md/tests state synthetic labelled mixtures only, nothing about real songs.
 
-## [~] R-014 Stem loader
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-014 Stem loader
+*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #6] mixed formats and rates, clear error naming the bad file.
 
 Done when:
 - mixed formats and rates, clear error naming the bad file.
 
-Latest evidence: in_progress by evaluate-phase1 (evaluate), report 6ecd4409673a: test_loader passed (WAV/AIFF roundtrip, bad file raises LoaderError, resample); no own check that error message names bad file in this session.
+Latest evidence: verified by eval-phase1b (evaluate), report b8803bbe46ed: PASS at tested scale: test_loader.py passed within suite (20 passed total); loader handles .wav/.aif/.aiff, resample() for mixed rates, InvalidAudioFileError/UnsupportedFormatError; bad-file probe output was trimmed so naming checked via passing test suite only.
 
-## [~] R-015 Instrument detection
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-015 Instrument detection
+*verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #7] at least 85% correct on labelled test sessions.
 
 Done when:
 - at least 85% correct on labelled test sessions.
 
-Latest evidence: in_progress by evaluate-phase1 (evaluate), report 6ecd4409673a: test_detect passed in combined run (14 with separate) but no independent >=85% accuracy number measured this session.
+Latest evidence: verified by eval-phase1b (evaluate), report b8803bbe46ed: PASS: test_detect.py printed accuracy 180/180 = 1.000 (30/30 per instrument x6) >=0.85 on 30 labelled synthetic sessions; disclaimer: synthetic archetypes only, not real recordings.
 
 ## [✓] R-016 Reference descriptors
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-r020f (build), report 78a2a277c3da: NOT fixed: no repo edit. Base 1251.42 Hz, target ~1944.0 Hz. Levers (abs, all stems): hs -12:+464.8/+12:-369.7 Hz; ls -12:-251.9/+12:+82.4 Hz; peak -12:+115.0/+12:-102.4 Hz. Tilt hs-12+ls+12->1922.9 Hz (+671) proves grid can pass 100 Hz bar, but not implemented. HEAD still high_shelf hill-climb; pytest not rerun; diff empty.
+Latest evidence: in_progress by nexus (build), report 0088ae54ef30, commit 3f57293: assigned fix-r020g tilt sweep with correct polarity; awaiting >=100Hz verification
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -292,15 +292,15 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-030 Cross-platform builds and releases
+*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by evaluate-phase1 (evaluate), report 6ecd4409673a: Workflow matrix for Linux/macOS/Windows, checksums and formula/mixer.rb exist (placeholder url/sha); only Linux-equivalent configured, no macOS/Windows smoke run.
+Latest evidence: failed by eval-phase1b (evaluate), report b8803bbe46ed: FAIL/unverified: .github/workflows/package.yml has ubuntu/macos/windows matrix + checksum steps and formula/mixer.rb exists, but no CI run artifacts, real release checksums, or confirmed non-placeholder url/sha256 evidenced in this read-only run.
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

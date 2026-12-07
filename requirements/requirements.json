@@ -1010,7 +1010,7 @@
       ],
       "priority": "should",
       "phase": 1,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -1019,28 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:20:58+01:00",
-          "report_id": "59cba97153c4",
-          "agent": "separate-build",
-          "role": "build",
-          "status": "in_progress",
-          "note": "No deliverable files written before interruption. Probing only: best blind method (soft log-freq filterbank, sigma 0.7, sr-ratio centres) beats baseline 14/18 stems at 2s/16kHz seeds 0-2. separate.py, test_separate.py, separation.md still to implement. Real admitted song still missing (manifest empty), so R-013 cannot be fully closed.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-06T18:21:55+01:00",
-          "report_id": "afd26edc8fab",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "No deliverable: separate-build interrupted with no files. Synthetic labelled-mixture plan recorded; real free-licence song ground truth still open pending manifest+human review",
-          "commit": "65e4e2e",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:28:40+01:00",
           "report_id": "2218590786ba",
@@ -1238,10 +1216,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:13:37+01:00",
+          "report_id": "0088ae54ef30",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "assigned eval-phase1b read-only verification",
+          "commit": "3f57293",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T04:16:28+01:00",
+          "report_id": "b8803bbe46ed",
+          "agent": "eval-phase1b",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "FAIL: pytest synthetic separation passes and tag_separated/SI-SDR exist, but free-licence songs not supported: data/manifest.json items=[] and docs/separation.md/tests state synthetic labelled mixtures only, nothing about real songs.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:09:14+01:00"
+      "updated_at": "2026-12-07T04:16:28+01:00"
     },
     {
       "id": "R-014",
@@ -1252,7 +1252,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -1261,28 +1261,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:55:14+01:00",
-          "report_id": "c132088a18d9",
-          "agent": "synth-core",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Confirmed test_loader broadcasting/provenance/source_path mismatches vs StemData; no edit or test run completed.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-06T17:55:48+01:00",
-          "report_id": "03c0c86fc87d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "tests/test_loader.py still has (n,1) vs (n,) np.allclose broadcast causing OOM exit 137; fix not applied at last inspection.",
-          "commit": "d697d29",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T17:55:58+01:00",
           "report_id": "4cba19eb7c16",
@@ -1480,10 +1458,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:13:37+01:00",
+          "report_id": "0088ae54ef30",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "assigned eval-phase1b read-only verification",
+          "commit": "3f57293",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T04:16:28+01:00",
+          "report_id": "b8803bbe46ed",
+          "agent": "eval-phase1b",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "PASS at tested scale: test_loader.py passed within suite (20 passed total); loader handles .wav/.aif/.aiff, resample() for mixed rates, InvalidAudioFileError/UnsupportedFormatError; bad-file probe output was trimmed so naming checked via passing test suite only.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:09:14+01:00"
+      "updated_at": "2026-12-07T04:16:28+01:00"
     },
     {
       "id": "R-015",
@@ -1494,7 +1494,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -1503,28 +1503,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T17:57:23+01:00",
-          "report_id": "6bc69cbb9b7a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "filename fix saved; accuracy 60/180=0.333, mixer/detect.py over-predicts drums; detect-fix2 assigned to fix classifier",
-          "commit": "fbd7151",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-06T18:00:26+01:00",
-          "report_id": "d5d81fd42ac5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Classifier still at 0.333 (60/180); detect-fix3 assigned to rewrite mixer/detect.py to reach >=0.85.",
-          "commit": "fae1496",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:02:07+01:00",
           "report_id": "e01104813d61",
@@ -1722,10 +1700,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:13:37+01:00",
+          "report_id": "0088ae54ef30",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "assigned eval-phase1b read-only verification",
+          "commit": "3f57293",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T04:16:28+01:00",
+          "report_id": "b8803bbe46ed",
+          "agent": "eval-phase1b",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "PASS: test_detect.py printed accuracy 180/180 = 1.000 (30/30 per instrument x6) >=0.85 on 30 labelled synthetic sessions; disclaimer: synthetic archetypes only, not real recordings.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:09:14+01:00"
+      "updated_at": "2026-12-07T04:16:28+01:00"
     },
     {
       "id": "R-016",
@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T02:55:43+01:00",
-          "report_id": "128c8f0db72d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "targeting.py fix and test fixture fix assigned; tests not yet re-run",
-          "commit": "1fc75ea",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T02:58:50+01:00",
           "report_id": "0e6651c96244",
           "agent": "fix-r020-test",
@@ -2921,10 +2910,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:13:37+01:00",
+          "report_id": "0088ae54ef30",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "assigned fix-r020g tilt sweep with correct polarity; awaiting >=100Hz verification",
+          "commit": "3f57293",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:13:13+01:00"
+      "updated_at": "2026-12-07T04:13:37+01:00"
     },
     {
       "id": "R-021",
@@ -4419,7 +4419,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -4428,28 +4428,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:07:19+01:00",
-          "report_id": "c743fde0f5d8",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "package.yml CI workflow exists but no independent build verification this wake-up.",
-          "commit": "cd9580b",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-06T18:07:34+01:00",
-          "report_id": "313d8e4ddac0",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Cross-platform build workflow exists (.github/workflows/package.yml); native smoke not yet evidenced.",
-          "commit": "3926058",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:10:08+01:00",
           "report_id": "53ec22e0b9ce",
@@ -4647,10 +4625,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:13:37+01:00",
+          "report_id": "0088ae54ef30",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "assigned eval-phase1b read-only verification",
+          "commit": "3f57293",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T04:16:28+01:00",
+          "report_id": "b8803bbe46ed",
+          "agent": "eval-phase1b",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "FAIL/unverified: .github/workflows/package.yml has ubuntu/macos/windows matrix + checksum steps and formula/mixer.rb exists, but no CI run artifacts, real release checksums, or confirmed non-placeholder url/sha256 evidenced in this read-only run.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:09:14+01:00"
+      "updated_at": "2026-12-07T04:16:28+01:00"
     },
     {
       "id": "R-031",
@@ -6103,5 +6103,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T04:13:13+01:00"
+  "updated_at": "2026-12-07T04:16:28+01:00"
 }
