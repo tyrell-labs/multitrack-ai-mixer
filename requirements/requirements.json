@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:22:45+01:00",
-          "report_id": "166359f7ccd6",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "v2 UI build assigned to ui-app-build: mixer/ui/ standalone player matching mockup at 1280x720 with full control-effect tests; not yet verified.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:25:06+01:00",
           "report_id": "56dbb38868c5",
@@ -4533,10 +4522,21 @@
           "commit": "2248c61",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:47:48+01:00",
+          "report_id": "16502ea60255",
+          "agent": "ui-micro-session",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Interface state object (tracks/levels/pans/master/A-B/fine-tune/ui) implemented and tested; same 4-line overage vs ≤150 cap",
+          "commit": "6eecdec",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:45:33+01:00"
+      "updated_at": "2026-12-07T19:47:48+01:00"
     },
     {
       "id": "R-029",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:49:10+01:00",
-          "report_id": "652c2d2611e1",
-          "agent": "verify-r043",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Clause 3 undo/redo verified at engine level (pytest 10 passed; own probe passed). Clause 1 (open/save/reopen state) not verified: no GUI or session format tested, pan not persisted, mixer set persists nothing. Clause 2 (export identical to CLI) partial: CLI deterministic; no in-app export tested. Limitations: no GUI/keyboard coverage; run-2 hash diff incomplete.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:01:24+01:00",
           "report_id": "4042a8c231e2",
@@ -7603,10 +7592,21 @@
           "commit": "2248c61",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:47:48+01:00",
+          "report_id": "16502ea60255",
+          "agent": "ui-micro-session",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Implemented and Node-tested (round-trip, invalid-JSON throws, undo/redo restore); blocker: 154 lines vs ≤150 cap (4 over), needs trim",
+          "commit": "6eecdec",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:45:33+01:00"
+      "updated_at": "2026-12-07T19:47:48+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T19:45:33+01:00"
+  "updated_at": "2026-12-07T19:47:48+01:00"
 }

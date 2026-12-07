@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 2 done, waiting for a test · 5 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,8 +274,8 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [x] R-028 Interactive interface matching the mockup
-*done · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-028 Interactive interface matching the mockup
+*in_progress · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 The local interface must match mockup 0dd127b5e6ef, not just show sliders. Every visible element of the mockup exists and works: steps, fine-tune bar, tracks table with detected instrument, chain, pan, level, meter, M/S, target, current vs target, profile, master spectrum. Works offline.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: done by ui-micro-menu (build), report a2f957894f0a, commit 2248c61: Menu bar matching mockup/index.html ids (menu-file/menu-edit/menu-view/menu-help buttons + div#menu-dropdown which it populates; existing btn-upload-json/btn-save-plan/btn-export-master/btn-export-mix buttons are wired to the same Open/Save/Export-Master/Export-Mix actions). File: Open/Save/Export Master/Export Mix/Export Plan; Edit: Undo/Redo; Help: shortcuts note. Export-Plan triggers session.save() + Blob download (guarded, no-op in Node).
+Latest evidence: in_progress by ui-micro-session (build), report 16502ea60255, commit 6eecdec: Interface state object (tracks/levels/pans/master/A-B/fine-tune/ui) implemented and tested; same 4-line overage vs ≤150 cap
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -432,8 +432,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report e1426e31d33c: meter.js landed (RMS meter loop); browser Play test still pending
 
-## [x] R-043 Open, save, reopen, export
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-043 Open, save, reopen, export
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: done by ui-micro-menu (build), report a2f957894f0a, commit 2248c61: mixer/ui/menu.js (99 lines): attachMenu(engine, session) wires Ctrl/Cmd+Z undo, Ctrl+Shift+Z / Ctrl+Y redo, Ctrl+S save (preventDefault) + menu-undo/menu-redo items calling session/engine undo/redo; verified by Node handleShortcut tests and a minimal-DOM shim test (menu clicks + keydown handlers fire undo/redo/save). No other file touched.
+Latest evidence: in_progress by ui-micro-session (build), report 16502ea60255, commit 6eecdec: Implemented and Node-tested (round-trip, invalid-JSON throws, undo/redo restore); blocker: 154 lines vs ≤150 cap (4 over), needs trim
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
