@@ -1,0 +1,12 @@
+$ python3 -m mixer run --stems stems --out out --sr 22050 && ls -la out
+mix.wav sha256 673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b
+master.wav sha256 e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8
+{"master_wav": "out/master.wav", "mix_plan_json": "out/mix-plan.json", "mix_plan_md": "out/mix-plan.md", "mix_wav": "out/mix.wav"}
+total 192
+drwxr-xr-x 2 ubuntu ubuntu  4096 Dec  7 09:29 .
+drwx------ 5 ubuntu ubuntu  4096 Dec  7 09:29 ..
+-rw-r--r-- 1 ubuntu ubuntu 88244 Dec  7 09:29 master.wav
+-rw-r--r-- 1 ubuntu ubuntu  1714 Dec  7 09:29 mix-plan.json
+-rw-r--r-- 1 ubuntu ubuntu  1034 Dec  7 09:29 mix-plan.md
+-rw-r--r-- 1 ubuntu ubuntu 88244 Dec  7 09:29 mix.wav
+[exit 0]

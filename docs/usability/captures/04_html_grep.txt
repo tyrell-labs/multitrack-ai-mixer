@@ -1,0 +1,9 @@
+$ grep -c '<script' report.html; grep -c 'http' report.html; grep -o '<h[12][^<]*' report.html; grep -o 'drums.wav' report.html | head -1
+1
+0
+<h1>Multitrack AI Mixer report
+<h2>Master
+<h2>Tracks
+<h2>Warnings
+drums.wav
+[exit 0]

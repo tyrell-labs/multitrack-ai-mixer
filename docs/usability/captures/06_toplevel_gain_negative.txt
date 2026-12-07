@@ -1,0 +1,14 @@
+$ python3 - <<'PY'
+import json,subprocess
+p=json.load(open('out/mix-plan.json'))
+for t in p['tracks']:
+    if t['name']=='drums': t['gain_db']=-6.0
+json.dump(p,open('edited-toplevel.json','w'),indent=2)
+PY
+python3 -m mixer run --stems stems --out out4 --sr 22050 --plan edited-toplevel.json && sha256sum out/mix.wav out4/mix.wav
+mix.wav sha256 673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b
+master.wav sha256 e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8
+{"master_wav": "out4/master.wav", "mix_plan_json": "out4/mix-plan.json", "mix_plan_md": "out4/mix-plan.md", "mix_wav": "out4/mix.wav"}
+673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b  out/mix.wav
+673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b  out4/mix.wav
+[exit 0]

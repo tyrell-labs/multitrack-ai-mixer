@@ -1,0 +1,6 @@
+$ python3 -m mixer run --stems stems --out out2 --sr 22050 --plan edited.json && python3 -m mixer report --plan out2/mix-plan.json --out report2.html
+mix.wav sha256 54d187c5248b3d4385ff92e40414f6b7494d519b9ed559e0c874f2738336205d
+master.wav sha256 3e275ff2007364e77b6a5295a2b23215177f178b85cde793ec390af06fd9ca11
+{"master_wav": "out2/master.wav", "mix_plan_json": "out2/mix-plan.json", "mix_plan_md": "out2/mix-plan.md", "mix_wav": "out2/mix.wav"}
+report written: report2.html
+[exit 0]

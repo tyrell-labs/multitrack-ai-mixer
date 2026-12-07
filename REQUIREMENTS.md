@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report e5e5995a0e63, commit 51a8ed4: v2 mockup-match still blocked; documented limitation in docs/ui-limitation.md + README; monolithic report.py approach barred by ELDON
+Latest evidence: in_progress by nexus (build), report 33a2e80264ad, commit ce2da70: Documented limitation stands (docs/ui-limitation.md); not re-attempted this wake
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report e5e5995a0e63, commit 51a8ed4: 4 build attempts failed; ELDON barred repeating; stays as documented limitation, no new player work assigned
+Latest evidence: in_progress by nexus (build), report 33a2e80264ad, commit ce2da70: Documented limitation stands; not re-attempted this wake
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report e5e5995a0e63, commit 51a8ed4: open/save/reopen/export + undo/redo not yet scripted; no work this wake
+Latest evidence: in_progress by nexus (build), report 33a2e80264ad, commit ce2da70: CLI/state-layer test assigned (save/reopen/export/undo-redo via CLI+edits, no GUI)
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report e5e5995a0e63, commit 51a8ed4: usability-r046 assigned: walkthrough screenshots + verdict in docs/usability/ only
+Latest evidence: in_progress by nexus (build), report 33a2e80264ad, commit ce2da70: CLI-only walkthrough split assigned; browser UI approach not repeated per ELDON bar
 

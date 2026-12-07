@@ -1,0 +1,5 @@
+$ ls stems && python3 -c "import wave;w=wave.open('stems/drums.wav');print('drums.wav', w.getframerate(),'Hz', w.getnframes()/w.getframerate(),'s')"
+bass.wav
+drums.wav
+drums.wav 22050 Hz 2.0 s
+[exit 0]

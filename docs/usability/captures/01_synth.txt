@@ -1,0 +1,26 @@
+$ python3 -m mixer synth --seed 1 --out session --sr 22050 --duration 2 | head -c 400
+{
+  "duration": 2.0,
+  "instruments": [
+    "drums",
+    "bass",
+    "keys",
+    "pad",
+    "guitar-lead",
+    "bvox"
+  ],
+  "key": "F",
+  "sample_rate": 22050,
+  "seed": 1,
+  "stems": [
+    {
+      "channels": 1,
+      "duration": 2.0,
+      "filename": "drums.wav",
+      "instrument": "drums",
+      "path": "drums.wav",
+      "peak": 0.799957,
+      "sample_rate": 22050
+    },
+    {
+      "chann[exit 0]

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multitrack AI Mixer report</title>
+<style>
+:root{--bg:#14161a;--panel:#1b1e24;--panel2:#22262e;--line:#2d323c;
+--ink:#e7e9ee;--mute:#8b93a3;--amber:#f2b34a;--teal:#4cc9b0;--red:#e5594f;--blue:#6aa6ff;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:13px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{margin:0 0 4px;font-size:18px;letter-spacing:.04em}
+header .sub{color:var(--mute);font-family:var(--mono);font-size:11.5px}
+main{padding:14px 18px;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.card h2{margin:0;padding:9px 12px;font-size:11px;letter-spacing:.14em;
+text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
+.card .body{padding:10px 12px}
+table.tracks{width:100%;border-collapse:collapse}
+table.tracks th{text-align:left;font-weight:500;font-size:10px;letter-spacing:.1em;
+text-transform:uppercase;color:var(--mute);padding:7px 8px;border-bottom:1px solid var(--line)}
+table.tracks td{padding:8px;border-bottom:1px solid #23272f;vertical-align:top}
+.tn{font-weight:600}.tf{color:var(--mute);font-family:var(--mono);font-size:10.5px}
+.inst{font-family:var(--mono);font-size:11px;color:var(--teal)}
+.ctl{display:flex;align-items:center;gap:6px}
+.ctl input[type=range]{width:104px;accent-color:var(--amber)}
+.ctl.pan input[type=range]{accent-color:var(--teal)}
+.ctl input[type=number]{width:58px;background:var(--panel2);color:var(--ink);
+border:1px solid var(--line);border-radius:4px;padding:2px 4px;
+font-family:var(--mono);font-size:11px}
+.val{font-family:var(--mono);font-size:11px;color:var(--amber);min-width:52px}
+.ctl.pan .val{color:var(--teal)}
+.fx{display:flex;flex-wrap:wrap;gap:4px;max-width:340px}
+.fx span{background:var(--panel2);border:1px solid var(--line);border-radius:3px;
+padding:1px 6px;font-family:var(--mono);font-size:10.5px}
+.fx span i{font-style:normal;color:var(--amber)}
+.master{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:8px 10px}
+.stat .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.stat .v{font-family:var(--mono);font-size:16px;color:var(--ink)}
+.stat .v em{font-style:normal;font-size:11px;color:var(--mute)}
+.warns{border-color:#6b5420}
+.warns h2{color:var(--amber)}
+.warns ul{margin:4px 0;padding-left:18px;color:var(--amber)}
+.none{color:var(--mute);font-family:var(--mono);font-size:11px}
+.empty{color:var(--mute);font-family:var(--mono);font-size:12px}
+footer{padding:10px 18px 20px;text-align:center;color:var(--mute);
+font-family:var(--mono);font-size:11px}
+@media(max-width:760px){table.tracks th:nth-child(5),table.tracks td:nth-child(5){display:none}}
+</style>
+</head>
+<body>
+<header><h1>Multitrack AI Mixer report</h1><div class="sub">plan version 1.0 &middot; 22050 Hz &middot; 2 track(s)</div></header>
+<main>
+<section class="card"><h2>Master</h2><div class="body"><div class="master"><div class="stat"><div class="k">Target loudness</div><div class="v">-14.0 <em>LUFS</em></div></div><div class="stat"><div class="k">Achieved loudness</div><div class="v">-14.2 <em>LUFS</em></div></div><div class="stat"><div class="k">Target true peak</div><div class="v">-1.0 <em>dBTP</em></div></div><div class="stat"><div class="k">Achieved true peak</div><div class="v">-1.3 <em>dBTP</em></div></div><p class="none">Loudness model: k-weighting-lite (not BS.1770 gated)</p></div></div></section>
+<section class="card"><h2>Tracks</h2><div class="body"><table class="tracks"><thead><tr><th>Track</th><th>Instrument</th><th>Level</th><th>Pan</th><th>Chain / EQ</th></tr></thead><tbody><tr data-track="bass"><td><span class="tn">bass</span><div class="tf">bass.wav</div><div class="tf">balance -10.6 dB</div></td><td><span class="inst">bass</span></td><td><div class="ctl"><input type="range" class="level" data-track="bass" min="-24" max="12" step="0.1" value="0.0" aria-label="level bass"><input type="number" class="level-num" min="-24" max="12" step="0.1" value="0.0" aria-label="level dB bass"><span class="val level-val">0.0 dB</span></div></td><td><div class="ctl pan"><input type="range" class="pan" data-track="bass" min="-1" max="1" step="0.05" value="0.00" aria-label="pan bass"><input type="number" class="pan-num" min="-1" max="1" step="0.05" value="0.00" aria-label="pan bass"><span class="val pan-val">C</span></div></td><td><div class="fx"><span>HPF <i>35 Hz</i></span><span>Low shelf <i>120 Hz</i></span><span>Low shelf <i>2.0 dB</i></span><span>Peak <i>1000 Hz</i></span><span>Peak <i>0.0 dB</i></span><span>Peak Q <i>0.71</i></span><span>High shelf <i>6000 Hz</i></span><span>High shelf <i>-2.0 dB</i></span><span>Comp <i>-18.0 dB</i></span><span>Comp ratio <i>3.0:1</i></span><span>Comp attack <i>10.0 ms</i></span><span>Comp release <i>150 ms</i></span><span>Chain gain <i>0.0 dB</i></span></div></td></tr><tr data-track="drums"><td><span class="tn">drums</span><div class="tf">drums.wav</div><div class="tf">balance -11.9 dB</div></td><td><span class="inst">drums</span></td><td><div class="ctl"><input type="range" class="level" data-track="drums" min="-24" max="12" step="0.1" value="0.0" aria-label="level drums"><input type="number" class="level-num" min="-24" max="12" step="0.1" value="0.0" aria-label="level dB drums"><span class="val level-val">0.0 dB</span></div></td><td><div class="ctl pan"><input type="range" class="pan" data-track="drums" min="-1" max="1" step="0.05" value="0.00" aria-label="pan drums"><input type="number" class="pan-num" min="-1" max="1" step="0.05" value="0.00" aria-label="pan drums"><span class="val pan-val">C</span></div></td><td><div class="fx"><span>HPF <i>40 Hz</i></span><span>Low shelf <i>120 Hz</i></span><span>Low shelf <i>0.0 dB</i></span><span>Peak <i>1000 Hz</i></span><span>Peak <i>0.0 dB</i></span><span>Peak Q <i>0.71</i></span><span>High shelf <i>6000 Hz</i></span><span>High shelf <i>2.0 dB</i></span><span>Comp <i>-18.0 dB</i></span><span>Comp ratio <i>3.0:1</i></span><span>Comp attack <i>10.0 ms</i></span><span>Comp release <i>150 ms</i></span><span>Chain gain <i>-6.0 dB</i></span></div></td></tr></tbody></table></div></section>
+<section class="card"><h2>Warnings</h2><div class="body"><span class="none">Warnings: none.</span></div></section>
+</main>
+<footer>Generated offline by multitrack-ai-mixer</footer>
+<script>
+function fmtDb(v){return parseFloat(v).toFixed(1)+' dB';}
+function panLabel(v){v=parseFloat(v);
+  if(v===0)return 'C';
+  return (v<0?'L':'R')+Math.round(Math.abs(v)*100);}
+function sync(row,slider,num,out,text){
+  if(slider)slider.value=num.value;
+  out.textContent=text;}
+function setNum(num,v){num.value=v;}
+document.querySelectorAll('input.level').forEach(function(el){
+  el.addEventListener('input',function(){
+    var row=el.closest('tr[data-track]');
+    var out=row.querySelector('.level-val');
+    setNum(row.querySelector('.level-num'), parseFloat(el.value).toFixed(1));
+    out.textContent=fmtDb(el.value);});});
+document.querySelectorAll('input.pan').forEach(function(el){
+  el.addEventListener('input',function(){
+    var row=el.closest('tr[data-track]');
+    var out=row.querySelector('.pan-val');
+    setNum(row.querySelector('.pan-num'), parseFloat(el.value).toFixed(2));
+    out.textContent=panLabel(el.value);});});
+document.querySelectorAll('input.level-num').forEach(function(el){
+  el.addEventListener('input',function(){
+    var row=el.closest('tr[data-track]');
+    sync(row,row.querySelector('input.level'),el,
+         row.querySelector('.level-val'),fmtDb(el.value));});});
+document.querySelectorAll('input.pan-num').forEach(function(el){
+  el.addEventListener('input',function(){
+    var row=el.closest('tr[data-track]');
+    sync(row,row.querySelector('input.pan'),el,
+         row.querySelector('.pan-val'),panLabel(el.value));});});
+</script>
+</body>
+</html>

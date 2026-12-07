@@ -1,0 +1,48 @@
+# R-046 usability walkthrough — CLI + static report verdict
+
+**Scope:** CLI-only walkthrough. No browser UI, no Web Audio, no interaction testing.
+Command output was captured to `docs/usability/captures/*.txt`, and each step has a PNG rendering of its capture.
+Files `mixer/report.py`, `mixer/ui/` and browser code were not touched.
+
+**R-046 is NOT claimed verified via browser UI.** This verdict covers only what a stranger can do from the command line
+plus the static HTML report. See `docs/ui-limitation.md`: no interactive transport, no waveforms/playhead,
+no signal-measured solo, no before/after screenshot evidence for the interactive UI.
+
+**Test scale:** tiny. 2-second synthetic session, 22050 Hz, 2 stems (drums, bass), seed 1, mono.
+The full-size confirmation was not run: the task was limited to tiny scale, and no larger input was tested.
+
+## Steps a stranger can take today (run from a clean temp dir; script: `docs/usability/walkthrough.sh`)
+
+| # | Command | Real outcome | Capture |
+|---|---|---|---|
+| 1 | `python3 -m mixer synth --seed 1 --out session --sr 22050 --duration 2` | Writes a labelled session of 6 stems (drums, bass, keys, pad, guitar-lead, bvox) and prints JSON metadata. Exit 0. | `01_synth.txt`, `01_synth.png` |
+| 1b | copy `drums.wav` and `bass.wav` to `stems/` | 2 stems, 22050 Hz, 2.0 s each. | `01b_fixture.txt`, `01b_fixture.png` |
+| 2 | `python3 -m mixer run --stems stems --out out --sr 22050` | Writes `mix.wav`, `master.wav`, `mix-plan.json`, `mix-plan.md` to `out/`. Prints SHA-256 and output paths. Exit 0. | `02_run.txt`, `02_run.png` |
+| 3 | `python3 -m mixer report --plan out/mix-plan.json --out report.html` | `report written: report.html` (8249 bytes). Exit 0. | `03_report.txt`, `03_report.png` |
+| 4 | open `report.html` (no browser; grep only) | 1 `<script>` tag, 0 `http` references, headings `Master`, `Tracks`, `Warnings`, and `drums.wav` appears. Plan content is present. Screenshot of the static file: `04_static_report.png`. | `04_html_grep.txt`, `04_static_report.png` |
+| 5a | `python3 -m mixer set --track drums --gain-db -3` | Prints `drums: requested -3.00 dB, applied -3.00 dB`. **It does not change `mix-plan.json`** (checked by cmp: unchanged). | `05a_set.txt`, `05a_set.png` |
+| 5b | edit `out/mix-plan.json`: set `tracks[drums].chain.gain_db = -6.0`, then `mixer run --plan edited.json --out out2` and `mixer report` | Re-run succeeds. The mix changes: RMS **-25.89 → -29.09 dBFS**. The report is regenerated from the edited plan; I did not check its dB values numerically. | `05b_edit_rerun.txt`, `05c_effect.txt`, `05b_edit_rerun.png`, `05c_effect.png` |
+| 6 | edit top-level `tracks[drums].gain_db = -6.0` and re-run | Re-run succeeds, but **the mix is byte-identical** (same SHA-256 as the baseline). The field is saved in the plan and has no effect on audio. | `06_toplevel_gain_negative.txt`, `06_toplevel_gain_negative.png` |
+
+Plan artefacts are saved to `docs/usability/captures/`: `mix-plan.before.json`, `mix-plan.after-chain-edit.json`,
+`report.before.html`, `report.after-chain-edit.html`.
+
+**Working path for a stranger:** synth → run → report → open the HTML → edit `chain.gain_db` in the plan JSON → re-run with `--plan`.
+
+## What a stranger cannot do (documented limitations, from docs/ui-limitation.md)
+- No interactive transport (Play/pause) and no live audio graph driven by the controls.
+- No canvas waveform or playhead.
+- No signal-measured solo.
+- No interactive before/after screenshot evidence. The static report is the only shipped surface.
+- Whether the static report has any controls was not verified (grep found one `<script>` tag; its behaviour was not tested).
+
+## Problems found (listed as limitations; no new requirements invented, nothing fixed)
+1. **`mixer set` looks like it edits the plan but does not.** It prints `applied -3.00 dB` and leaves `mix-plan.json` unchanged. A stranger will expect a persisted change. Workaround: edit the plan JSON by hand.
+2. **Top-level `tracks[].gain_db` is ignored by `run --plan`** (step 6: identical SHA-256). The edit only takes effect through `tracks[].chain.gain_db` (step 5b). This is a silent failure with no warning. The code comment in `mixer/__main__.py` says the track gain is kept for balance only; that is not stated in the README or in the plan documentation.
+3. `mixer set`, `run --plan` and `report` do not share one editing model (`set` prints a value but does not persist it). A stranger has to know which field is live.
+4. Scale: tested only at 2 s, 22050 Hz, 2 stems. Behaviour at longer durations or with 6 stems was not checked (the 6-stem synth output was generated but not run through `mixer run`).
+
+## Evidence
+- `docs/usability/walkthrough.sh`: script reproducing the steps from a clean temp directory (it prints the work dir in `00_workdir.txt`).
+- `docs/usability/render_captures.py`: renders captures to PNG with Playwright (Chromium, headless). It only screenshots existing static files. No clicks, no keys, no Web Audio.
+- `docs/usability/captures/`: all `.txt` captures, `.png` renderings, and plan/report copies.

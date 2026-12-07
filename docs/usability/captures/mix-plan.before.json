@@ -1,0 +1,71 @@
+{
+  "balance": {
+    "bus_ceiling_dbfs": -1.0,
+    "gains_db": [
+      -7.532473319001858,
+      -11.984609673357475
+    ],
+    "names": [
+      "bass",
+      "drums"
+    ],
+    "shares": [
+      0.8138530549584108,
+      0.9993587363898948
+    ]
+  },
+  "loudness_model": "k-weighting-lite (not BS.1770 gated)",
+  "master": {
+    "achieved_lufs": -14.291637809256827,
+    "achieved_true_peak_dbtp": -1.212976835812198,
+    "loudness_model": "k-weighting-lite (not BS.1770 gated)",
+    "max_true_peak_db": -1.0,
+    "target_lufs": -14.0
+  },
+  "sample_rate": 22050,
+  "tracks": [
+    {
+      "chain": {
+        "comp_attack_ms": 10.0,
+        "comp_ratio": 3.0,
+        "comp_release_ms": 150.0,
+        "comp_threshold_db": -18.0,
+        "gain_db": 0.0,
+        "high_shelf_freq_hz": 6000.0,
+        "high_shelf_gain_db": -2.0,
+        "hpf_freq_hz": 35.0,
+        "low_shelf_freq_hz": 120.0,
+        "low_shelf_gain_db": 2.0,
+        "peak_freq_hz": 1000.0,
+        "peak_gain_db": 0.0,
+        "peak_q": 0.7071
+      },
+      "detected_label": "bass",
+      "gain_db": 0.0,
+      "name": "bass",
+      "source": "bass.wav"
+    },
+    {
+      "chain": {
+        "comp_attack_ms": 10.0,
+        "comp_ratio": 3.0,
+        "comp_release_ms": 150.0,
+        "comp_threshold_db": -18.0,
+        "gain_db": 0.0,
+        "high_shelf_freq_hz": 6000.0,
+        "high_shelf_gain_db": 2.0,
+        "hpf_freq_hz": 40.0,
+        "low_shelf_freq_hz": 120.0,
+        "low_shelf_gain_db": 0.0,
+        "peak_freq_hz": 1000.0,
+        "peak_gain_db": 0.0,
+        "peak_q": 0.7071
+      },
+      "detected_label": "drums",
+      "gain_db": 0.0,
+      "name": "drums",
+      "source": "drums.wav"
+    }
+  ],
+  "version": "1.0"
+}
