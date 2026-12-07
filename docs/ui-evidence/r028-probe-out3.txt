@@ -1,0 +1,119 @@
+serving http://127.0.0.1:60657 DIR /work/mixer/ui PORT 60657
+PASS  globals-AudioEngine  "object"
+PASS  globals-Session  object
+FAIL  globals-buildWaveform  undefined
+PASS  globals-setChainEnabled  function
+PASS  globals-getChain  function
+PASS  globals-position  function
+PASS  globals-_track  function
+PASS  globals-setTrackBuffer  function
+PASS  globals-no-stale-engine  window.engine=undefined
+PASS  dom-id-btn-play  True
+PASS  dom-id-btn-pause  True
+PASS  dom-id-btn-stop  True
+PASS  dom-id-ab-a  True
+PASS  dom-id-ab-b  True
+FAIL  dom-id-track-input  False
+FAIL  dom-id-track-1  False
+PASS  dom-id-track-1-level  True
+PASS  dom-id-track-1-pan  True
+PASS  dom-id-track-1-mute  True
+PASS  dom-id-track-1-solo  True
+PASS  dom-id-track-1-meter  True
+PASS  dom-id-master-meter  True
+PASS  dom-id-master-meter-l  True
+PASS  dom-id-master-meter-r  True
+PASS  dom-id-time-display  True
+FAIL  dom-id-track-masters  False
+PASS  dom-id-menu-file  True
+PASS  dom-id-btn-upload-json  True
+FAIL  dom-id-llm-prompt  False
+PASS  dom-3-chain-chips  count=3 texts=['EQ', 'Comp', 'Sat']
+FAIL  dom-track-masters-label  
+PASS  text-Multitrack AI Mixer  True
+PASS  text-Play  True
+PASS  text-Pause  True
+PASS  text-Stop  True
+PASS  text-A  True
+PASS  text-B  True
+FAIL  text-Analysis  False
+FAIL  text-Level  False
+FAIL  text-Pan  False
+FAIL  text-Mute  False
+FAIL  text-Solo  False
+FAIL  text-Meter  False
+PASS  text-Master  True
+PASS  text-Undo  True
+PASS  text-Redo  True
+FAIL  text-Export Mix WAV  False
+FAIL  text-Export Master WAV  False
+FAIL  text-Export Plan  False
+FAIL  text-mix-plan.json  False
+FAIL  text-track-1  False
+FAIL  text-Chain  False
+FAIL  text-why  False
+PASS  dom-wave-canvases  [{"id": "", "cls": "", "w": 300, "h": 150}, {"id": "", "cls": "", "w": 300, "h": 150}, {"id": "", "cls": "", "w": 300, "h": 150}, {"id": "master-spectrum", "cls": "", "w": 260, "h": 64}]
+FAIL  load-fixture-via-setTrackBuffer  {"ok": true, "frames": 132300, "rate": 44100, "ch": 1, "duration": 3}
+PASS  play-position-advances  [{"ok": true, "pos": 0.020317460317460317, "playing": true, "ctx": "running", "time": "0:00"}, {"ok": true, "pos": 0.17124716553287983, "playing": true, "ctx": "running", "time": "0:00"}]
+PASS  play-isPlaying  [{"ok": true, "pos": 0.17124716553287983, "playing": true, "ctx": "running", "time": "0:00"}]
+PASS  play-ctx-running  [{"ok": true, "pos": 0.17124716553287983, "playing": true, "ctx": "running", "time": "0:00"}]
+PASS  chain-gain-before-6db  {"ok": true, "gain": 6, "chain": [{"label": "EQ", "enabled": true}, {"label": "Comp", "enabled": true}, {"label": "Sat", "enabled": true}]}
+PASS  chain-click-gain-0  {"ok": true, "gain": 0, "chain": [{"label": "EQ", "enabled": false}, {"label": "Comp", "enabled": false}, {"label": "Sat", "enabled": false}], "enabled": false}
+PASS  chain-click-enabled-false  {"ok": true, "gain": 0, "chain": [{"label": "EQ", "enabled": false}, {"label": "Comp", "enabled": false}, {"label": "Sat", "enabled": false}], "enabled": false}
+PASS  chain-click-restores-6db  {"ok": true, "gain": 6, "chain": [{"label": "EQ", "enabled": true}, {"label": "Comp", "enabled": true}, {"label": "Sat", "enabled": true}]}
+PASS  chain-API-setChainEnabled  {"ok": true, "gain": 0, "chain": [{"label": "EQ", "enabled": false}, {"label": "Comp", "enabled": false}, {"label": "Sat", "enabled": false}], "win": "function", "eng": "function"}
+PASS  chain-API-restore  {"ok": true, "gain": 6, "chain": [{"label": "EQ", "enabled": true}, {"label": "Comp", "enabled": true}, {"label": "Sat", "enabled": true}]}
+FAIL  control-level-input  {"ok": true, "levelDb": -20, "gainVal": 0.10000000149011612}
+FAIL  control-level-restore  {"ok": true, "levelDb": -20}
+FAIL  control-pan-input  {"ok": true, "panVal": 0.01, "slider": "1"}
+PASS  control-pan-restore  {"ok": true, "panVal": 0}
+PASS  control-mute-click  {"ok": true, "mute": true, "audible": [{"buffer": null, "bufferB": null, "gain": {}, "pan": {}, "analyser": {}, "levelDb": -6, "panVal": 0, "mute": false, "solo": false, "ab": "A", "source": null, "chainEnabled": true, "chainFilter": {}}, {"buffer": null, "bufferB": null, "gain": {}, "pan": {}, "analyser": {}, "levelDb": -6, "panVal": 0, "mute": false, "solo": false, "ab": "A", "source": null, "chainEnabled": true, "chainFilter": {}}], "gainVal": 0}
+PASS  control-mute-untoggle  {"ok": true, "mute": false, "audible": [{"buffer": {}, "bufferB": {}, "gain": {}, "pan": {}, "analyser": {}, "levelDb": -20, "panVal": 0, "mute": false, "solo": false, "ab": "A", "source": {}, "chainEnabled": true, "chainFilter": {}}, {"buffer": null, "bufferB": null, "gain": {}, "pan": {}, "analyser": {}, "levelDb": -6, "panVal": 0, "mute": false, "solo": false, "ab": "A", "source": null, "chainEnabled": true, "chainFilter": {}}, {"buffer": null, "bufferB": null, "gain": {}, "pan": {}, "analyser": {}, "levelDb": -6, "panVal": 0, "mute": false, "solo": false, "ab": "A", "source": null, "chainEnabled": true, "chainFilter": {}}], "gainVal": 0.10000000149011612}
+PASS  control-solo-click  {"ok": true, "solo": true, "audible": [{"buffer": {}, "bufferB": {}, "gain": {}, "pan": {}, "analyser": {}, "levelDb": -20, "panVal": 0, "mute": false, "solo": true, "ab": "A", "source": {}, "chainEnabled": true, "chainFilter": {}}]}
+PASS  control-solo-untoggle  {"ok": true, "solo": false, "audible": [{"buffer": {}, "bufferB": {}, "gain": {}, "pan": {}, "analyser": {}, "levelDb": -20, "panVal": 0, "mute": false, "solo": false, "ab": "A", "source": {}, "chainEnabled": true, "chainFilter": {}}, {"buffer": null, "bufferB": null, "gain": {}, "pan": {}, "analyser": {}, "levelDb": -6, "panVal": 0, "mute": false, "solo": false, "ab": "A", "source": null, "chainEnabled": true, "chainFilter": {}}, {"buffer": null, "bufferB": null, "gain": {}, "pan": {}, "analyser": {}, "levelDb": -6, "panVal": 0, "mute": false, "solo": false, "ab": "A", "source": null, "chainEnabled": true, "chainFilter": {}}]}
+PASS  control-pause  {"ok": true, "playing": false}
+PASS  control-resume  {"ok": true, "playing": true, "pos": 2.5483900226757368}
+PASS  control-stop  {"ok": true, "playing": false, "pos": 0}
+PASS  ab-b-click-switches  {"before": {"ok": true, "ab": "A", "abA": "", "abB": ""}, "after": {"ok": true, "ab": "B", "trackAb": "B", "abA": "", "abB": "", "hasBufferB": true, "curBufLen": 132300}}
+PASS  ab-a-click-restores  {"ok": true, "ab": "A", "trackAb": "A"}
+PASS  wave-canvas-exists  {"ok": true, "canvas": {"id": "", "cls": "", "w": 570, "h": 48, "rect": {"x": 189, "y": 113.65625, "w": 570, "h": 48}, "hasPixels": true}, "playhead": {"tag": "DIV", "cls": "playhead", "id": "", "rect": {"x": 418.953125, "y": 113.65625, "w": 2, "h": 48}, "styleLeft": "40.3447%"}, "time": "0:01", "meterFill": "4%", "pos": 1.2190476190476192}
+PASS  wave-playhead-moves  {"w0": {"ok": true, "canvas": {"id": "", "cls": "", "w": 570, "h": 48, "rect": {"x": 189, "y": 113.65625, "w": 570, "h": 48}, "hasPixels": true}, "playhead": {"tag": "DIV", "cls": "playhead", "id": "", "rect": {"x": 418.953125, "y": 113.65625, "w": 2, "h": 48}, "styleLeft": "40.3447%"}, "time": "0:01", "meterFill": "4%", "pos": 1.2190476190476192}, "w1": {"ok": true, "playhead": {"rect": {"x": 571.15625}, "styleLeft": "67.0476%"}, "time": "0:02", "meterFill": "4%", "pos": 2.0230385487528344}}
+PASS  wave-position-advances  {"p0": 1.2190476190476192, "p1": 2.0230385487528344}
+PASS  time-display-updates  {"t0": "0:01", "t1": "0:02"}
+PASS  meters-present  {"fill0": "4%", "fill1": "4%"}
+PASS  export-mix.wav  {"ok": true, "menu": {"ok": true, "display": "block", "text": "Export Mix WAV   Ctrl+Shift+E"}, "filename": "mix.wav", "saved": "/work/docs/ui-evidence/r028-probe-mix.wav", "size": 176444}
+PASS  export-master.wav  {"ok": true, "menu": {"ok": true, "display": "block", "text": "Export Master WAV   Ctrl+Shift+M"}, "filename": "master.wav", "saved": "/work/docs/ui-evidence/r028-probe-master.wav", "size": 176444}
+PASS  export-plan  {"ok": true, "menu": {"ok": true, "display": "block", "text": "Export Plan"}, "filename": "mix-plan.json", "saved": "/work/docs/ui-evidence/r028-probe-mix-plan.json", "size": 213}
+PASS  screenshot-app  docs/ui-evidence/r028-app-final3.png
+PASS  screenshot-mockup  file:///work/requirements/inputs/0dd127b5e6ef/mockup.html -> docs/ui-evidence/r028-mockup-final3.png
+FAIL  screenshot-sidebyside  ModuleNotFoundError: No module named 'PIL'
+
+CONSOLE_ERRORS count=0
+PASS  console-errors-zero  count=0 texts=[]
+
+SUMMARY passes=65/89 fails=24
+  FAILED globals-buildWaveform: undefined
+  FAILED dom-id-track-input: False
+  FAILED dom-id-track-1: False
+  FAILED dom-id-track-masters: False
+  FAILED dom-id-llm-prompt: False
+  FAILED dom-track-masters-label: 
+  FAILED text-Analysis: False
+  FAILED text-Level: False
+  FAILED text-Pan: False
+  FAILED text-Mute: False
+  FAILED text-Solo: False
+  FAILED text-Meter: False
+  FAILED text-Export Mix WAV: False
+  FAILED text-Export Master WAV: False
+  FAILED text-Export Plan: False
+  FAILED text-mix-plan.json: False
+  FAILED text-track-1: False
+  FAILED text-Chain: False
+  FAILED text-why: False
+  FAILED load-fixture-via-setTrackBuffer: {"ok": true, "frames": 132300, "rate": 44100, "ch": 1, "duration": 3}
+  FAILED control-level-input: {"ok": true, "levelDb": -20, "gainVal": 0.10000000149011612}
+  FAILED control-level-restore: {"ok": true, "levelDb": -20}
+  FAILED control-pan-input: {"ok": true, "panVal": 0.01, "slider": "1"}
+  FAILED screenshot-sidebyside: ModuleNotFoundError: No module named 'PIL'
+RESULT_JSON {"globals-AudioEngine": {"pass": true, "detail": "\"object\""}, "globals-Session": {"pass": true, "detail": "object"}, "globals-buildWaveform": {"pass": false, "detail": "undefined"}, "globals-setChainEnabled": {"pass": true, "detail": "function"}, "globals-getChain": {"pass": true, "detail": "function"}, "globals-position": {"pass": true, "detail": "function"}, "globals-_track": {"pass": true, "detail": "function"}, "globals-setTrackBuffer": {"pass": true, "detail": "function"}, "globals-no-stale-engine": {"pass": true, "detail": "window.engine=undefined"}, "dom-id-btn-play": {"pass": true, "detail": "True"}, "dom-id-btn-pause": {"pass": true, "detail": "True"}, "dom-id-btn-stop": {"pass": true, "detail": "True"}, "dom-id-ab-a": {"pass": true, "detail": "True"}, "dom-id-ab-b": {"pass": true, "detail": "True"}, "dom-id-track-input": {"pass": false, "detail": "False"}, "dom-id-track-1": {"pass": false, "detail": "False"}, "dom-id-track-1-level": {"pass": true, "detail": "True"}, "dom-id-track-1-pan": {"pass": true, "detail": "True"}, "dom-id-track-1-mute": {"pass": true, "detail": "True"}, "dom-id-track-1-solo": {"pass": true, "detail": "True"}, "dom-id-track-1-meter": {"pass": true, "detail": "True"}, "dom-id-master-meter": {"pass": true, "detail": "True"}, "dom-id-master-meter-l": {"pass": true, "detail": "True"}, "dom-id-master-meter-r": {"pass": true, "detail": "True"}, "dom-id-time-display": {"pass": true, "detail": "True"}, "dom-id-track-masters": {"pass": false, "detail": "False"}, "dom-id-menu-file": {"pass": true, "detail": "True"}, "dom-id-btn-upload-json": {"pass": true, "detail": "True"}, "dom-id-llm-prompt": {"pass": false, "detail": "False"}, "dom-3-chain-chips": {"pass": true, "detail": "count=3 texts=['EQ', 'Comp', 'Sat']"}, "dom-track-masters-label": {"pass": false, "detail": ""}, "text-Multitrack AI Mixer": {"pass": true, "detail": "True"}, "text-Play": {"pass": true, "detail": "True"}, "text-Pause": {"pass": true, "detail": "True"}, "text-Stop": {"pass": true, "detail": "True"}, "text-A": {"pass": true, "detail": "True"}, "text-B": {"pass": true, "detail": "True"}, "text-Analysis": {"pass": false, "detail": "False"}, "text-Level": {"pass": false, "detail": "False"}, "text-Pan": {"pass": false, "detail": "False"}, "text-Mute": {"pass": false, "detail": "False"}, "text-Solo": {"pass": false, "detail": "False"}, "text-Meter": {"pass": false, "detail": "False"}, "text-Master": {"pass": true, "detail": "True"}, "text-Undo": {"pass": true, "detail": "True"}, "text-Redo": {"pass": true, "detail": "True"}, "text-Export Mix WAV": {"pass": false, "detail": "False"}, "text-Export Master WAV": {"pass": false, "detail": "False"}, "text-Export Plan": {"pass": false, "detail": "False"}, "text-mix-plan.json": {"pass": false, "detail": "False"}, "text-track-1": {"pass": false, "detail": "False"}, "text-Chain": {"pass": false, "detail": "False"}, "text-why": {"pass": false, "detail": "False"}, "dom-wave-canvases": {"pass": true, "detail": "[{\"id\": \"\", \"cls\": \"\", \"w\": 300, \"h\": 150}, {\"id\": \"\", \"cls\": \"\", \"w\": 300, \"h\": 150}, {\"id\": \"\", \"cls\": \"\", \"w\": 300, \"h\": 150}, {\"id\": \"master-spectrum\", \"cls\": \"\", \"w\": 260, \"h\": 64}]"}, "load-fixture-via-setTrackBuffer": {"pass": false, "detail": "{\"ok\": true, \"frames\": 132300, \"rate\": 44100, \"ch\": 1, \"duration\": 3}"}, "play-position-advances": {"pass": true, "detail": "[{\"ok\": true, \"pos\": 0.020317460317460317, \"playing\": true, \"ctx\": \"running\", \"time\": \"0:00\"}, {\"ok\": true, \"pos\": 0.17124716553287983, \"playing\": true, \"ctx\": \"running\", \"time\": \"0:00\"}]"}, "play-isPlaying": {"pass": true, "detail": "[{\"ok\": true, \"pos\": 0.17124716553287983, \"playing\": true, \"ctx\": \"running\", \"time\": \"0:00\"}]"}, "play-ctx-running": {"pass": true, "detail": "[{\"ok\": true, \"pos\": 0.17124716553287983, \"playing\": true, \"ctx\": \"running\", \"time\": \"0:00\"}]"}, "chain-gain-before-6db": {"pass": true, "detail": "{\"ok\": true, \"gain\": 6, \"chain\": [{\"label\": \"EQ\", \"enabled\": true}, {\"label\": \"Comp\", \"enabled\": true}, {\"label\": \"Sat\", \"enabled\": true}]}"}, "chain-click-gain-0": {"pass": true, "detail": "{\"ok\": true, \"gain\": 0, \"chain\": [{\"label\": \"EQ\", \"enabled\": false}, {\"label\": \"Comp\", \"enabled\": false}, {\"label\": \"Sat\", \"enabled\": false}], \"enabled\": false}"}, "chain-click-enabled-false": {"pass": true, "detail": "{\"ok\": true, \"gain\": 0, \"chain\": [{\"label\": \"EQ\", \"enabled\": false}, {\"label\": \"Comp\", \"enabled\": false}, {\"label\": \"Sat\", \"enabled\": false}], \"enabled\": false}"}, "chain-click-restores-6db": {"pass": true, "detail": "{\"ok\": true, \"gain\": 6, \"chain\": [{\"label\": \"EQ\", \"enabled\": true}, {\"label\": \"Comp\", \"enabled\": true}, {\"label\": \"Sat\", \"enabled\": true}]}"}, "chain-API-setChainEnabled": {"pass": true, "detail": "{\"ok\": true, \"gain\": 0, \"chain\": [{\"label\": \"EQ\", \"enabled\": false}, {\"label\": \"Comp\", \"enabled\": false}, {\"label\": \"Sat\", \"enabled\": false}], \"win\": \"function\", \"eng\": \"function\"}"}, "chain-API-restore": {"pass": true, "detail": "{\"ok\": true, \"gain\": 6, \"chain\": [{\"label\": \"EQ\", \"enabled\": true}, {\"label\": \"Comp\", \"enabled\": true}, {\"label\": \"Sat\", \"enabled\": true}]}"}, "control-level-input": {"pass": false, "detail": "{\"ok\": true, \"levelDb\": -20, \"gainVal\": 0.10000000149011612}"}, "control-level-restore": {"pass": false, "detail": "{\"ok\": true, \"levelDb\": -20}"}, "control-pan-input": {"pass": false, "detail": "{\"ok\": true, \"panVal\": 0.01, \"slider\": \"1\"}"}, "control-pan-restore": {"pass": true, "detail": "{\"ok\": true, \"panVal\": 0}"}, "control-mute-click": {"pass": true, "detail": "{\"ok\": true, \"mute\": true, \"audible\": [{\"buffer\": null, \"bufferB\": null, \"gain\": {}, \"pan\": {}, \"analyser\": {}, \"levelDb\": -6, \"panVal\": 0, \"mute\": false, \"solo\": false, \"ab\": \"A\", \"source\": null, \"chainEnabled\": true, \"chainFilter\": {}}, {\"buffer\": null, \"bufferB\": null, \"gain\": {}, \"pan\": {}, \"analyser\": {}, \"levelDb\": -6, \"panVal\": 0, \"mute\": false, \"solo\": false, \"ab\": \"A\", \"source\": null, \"chainEnabled\": true, \"chainFilter\": {}}], \"gainVal\": 0}"}, "control-mute-untoggle": {"pass": true, "detail": "{\"ok\": true, \"mute\": false, \"audible\": [{\"buffer\": {}, \"bufferB\": {}, \"gain\": {}, \"pan\": {}, \"analyser\": {}, \"levelDb\": -20, \"panVal\": 0, \"mute\": false, \"solo\": false, \"ab\": \"A\", \"source\": {}, \"chainEnabled\": true, \"chainFilter\": {}}, {\"buffer\": null, \"bufferB\": null, \"gain\": {}, \"pan\": {}, \"analyser\": {}, \"levelDb\": -6, \"panVal\": 0, \"mute\": false, \"solo\": false, \"ab\": \"A\", \"source\": null, \"chainEnabled\": true, \"chainFilter\": {}}, {\"buffer\": null, \"bufferB\": null, \"gain\": {}, \"pan\": {}, \"analyse"}, "control-solo-click": {"pass": true, "detail": "{\"ok\": true, \"solo\": true, \"audible\": [{\"buffer\": {}, \"bufferB\": {}, \"gain\": {}, \"pan\": {}, \"analyser\": {}, \"levelDb\": -20, \"panVal\": 0, \"mute\": false, \"solo\": true, \"ab\": \"A\", \"source\": {}, \"chainEnabled\": true, \"chainFilter\": {}}]}"}, "control-solo-untoggle": {"pass": true, "detail": "{\"ok\": true, \"solo\": false, \"audible\": [{\"buffer\": {}, \"bufferB\": {}, \"gain\": {}, \"pan\": {}, \"analyser\": {}, \"levelDb\": -20, \"panVal\": 0, \"mute\": false, \"solo\": false, \"ab\": \"A\", \"source\": {}, \"chainEnabled\": true, \"chainFilter\": {}}, {\"buffer\": null, \"bufferB\": null, \"gain\": {}, \"pan\": {}, \"analyser\": {}, \"levelDb\": -6, \"panVal\": 0, \"mute\": false, \"solo\": false, \"ab\": \"A\", \"source\": null, \"chainEnabled\": true, \"chainFilter\": {}}, {\"buffer\": null, \"bufferB\": null, \"gain\": {}, \"pan\": {}, \"analyse"}, "control-pause": {"pass": true, "detail": "{\"ok\": true, \"playing\": false}"}, "control-resume": {"pass": true, "detail": "{\"ok\": true, \"playing\": true, \"pos\": 2.5483900226757368}"}, "control-stop": {"pass": true, "detail": "{\"ok\": true, \"playing\": false, \"pos\": 0}"}, "ab-b-click-switches": {"pass": true, "detail": "{\"before\": {\"ok\": true, \"ab\": \"A\", \"abA\": \"\", \"abB\": \"\"}, \"after\": {\"ok\": true, \"ab\": \"B\", \"trackAb\": \"B\", \"abA\": \"\", \"abB\": \"\", \"hasBufferB\": true, \"curBufLen\": 132300}}"}, "ab-a-click-restores": {"pass": true, "detail": "{\"ok\": true, \"ab\": \"A\", \"trackAb\": \"A\"}"}, "wave-canvas-exists": {"pass": true, "detail": "{\"ok\": true, \"canvas\": {\"id\": \"\", \"cls\": \"\", \"w\": 570, \"h\": 48, \"rect\": {\"x\": 189, \"y\": 113.65625, \"w\": 570, \"h\": 48}, \"hasPixels\": true}, \"playhead\": {\"tag\": \"DIV\", \"cls\": \"playhead\", \"id\": \"\", \"rect\": {\"x\": 418.953125, \"y\": 113.65625, \"w\": 2, \"h\": 48}, \"styleLeft\": \"40.3447%\"}, \"time\": \"0:01\", \"meterFill\": \"4%\", \"pos\": 1.2190476190476192}"}, "wave-playhead-moves": {"pass": true, "detail": "{\"w0\": {\"ok\": true, \"canvas\": {\"id\": \"\", \"cls\": \"\", \"w\": 570, \"h\": 48, \"rect\": {\"x\": 189, \"y\": 113.65625, \"w\": 570, \"h\": 48}, \"hasPixels\": true}, \"playhead\": {\"tag\": \"DIV\", \"cls\": \"playhead\", \"id\": \"\", \"rect\": {\"x\": 418.953125, \"y\": 113.65625, \"w\": 2, \"h\": 48}, \"styleLeft\": \"40.3447%\"}, \"time\": \"0:01\", \"meterFill\": \"4%\", \"pos\": 1.2190476190476192}, \"w1\": {\"ok\": true, \"playhead\": {\"rect\": {\"x\": 571.15625}, \"styleLeft\": \"67.0476%\"}, \"time\": \"0:02\", \"meterFill\": \"4%\", \"pos\": 2.0230385487528344}}"}, "wave-position-advances": {"pass": true, "detail": "{\"p0\": 1.2190476190476192, \"p1\": 2.0230385487528344}"}, "time-display-updates": {"pass": true, "detail": "{\"t0\": \"0:01\", \"t1\": \"0:02\"}"}, "meters-present": {"pass": true, "detail": "{\"fill0\": \"4%\", \"fill1\": \"4%\"}"}, "export-mix.wav": {"pass": true, "detail": "{\"ok\": true, \"menu\": {\"ok\": true, \"display\": \"block\", \"text\": \"Export Mix WAV   Ctrl+Shift+E\"}, \"filename\": \"mix.wav\", \"saved\": \"/work/docs/ui-evidence/r028-probe-mix.wav\", \"size\": 176444}"}, "export-master.wav": {"pass": true, "detail": "{\"ok\": true, \"menu\": {\"ok\": true, \"display\": \"block\", \"text\": \"Export Master WAV   Ctrl+Shift+M\"}, \"filename\": \"master.wav\", \"saved\": \"/work/docs/ui-evidence/r028-probe-master.wav\", \"size\": 176444}"}, "export-plan": {"pass": true, "detail": "{\"ok\": true, \"menu\": {\"ok\": true, \"display\": \"block\", \"text\": \"Export Plan\"}, \"filename\": \"mix-plan.json\", \"saved\": \"/work/docs/ui-evidence/r028-probe-mix-plan.json\", \"size\": 213}"}, "screenshot-app": {"pass": true, "detail": "docs/ui-evidence/r028-app-final3.png"}, "screenshot-mockup": {"pass": true, "detail": "file:///work/requirements/inputs/0dd127b5e6ef/mockup.html -> docs/ui-evidence/r028-mockup-final3.png"}, "screenshot-sidebyside": {"pass": false, "detail": "ModuleNotFoundError: No module named 'PIL'"}, "console-errors-zero": {"pass": true, "detail": "count=0 texts=[]"}}
