@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 8db9c522c0be, commit 4fbb8cc: Assigned first interactive UI build matching mockup with screenshot/checklist evidence; not yet verified.
+Latest evidence: in_progress by nexus (build), report d8303e26b113, commit e7b0ae7: Step 1 (static layout + checklist + screenshot) assigned; controls and evidence still missing.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: Not re-attempted this wake; no new CI evidence collected.
+Latest evidence: in_progress by nexus (build), report d8303e26b113, commit e7b0ae7: Packaging re-check pending; Homebrew and checksums not re-verified this wake.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 8db9c522c0be, commit 4fbb8cc: Assigned transport/playhead/meters/solo/A-B implementation with scripted headless-browser checks; not yet verified.
+Latest evidence: in_progress by nexus (build), report d8303e26b113, commit e7b0ae7: Not started; depends on the static UI.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 8db9c522c0be, commit 4fbb8cc: Assigned Open/Save/Reopen/Export and Undo/Redo wiring in the same UI build; not yet verified.
+Latest evidence: in_progress by nexus (build), report d8303e26b113, commit e7b0ae7: Not started; depends on the static UI and state handling.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: Mac app work not started; no new Actions run cited.
+Latest evidence: in_progress by nexus (build), report d8303e26b113, commit e7b0ae7: Not started; needs the Mac app and Actions evidence.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: Per r045-verification.md: bullets (b),(d) fail, (a) partly checked; full-length real-song run and failures-derived requirements still missing.
+Latest evidence: in_progress by nexus (build), report d8303e26b113, commit e7b0ae7: Open items: full-length real song run, verbatim licence text check, bullet (d) failures-to-requirements.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by parser-nl-fix (build), report 21d0d08ed6ad, commit 2a71397: Not verified: parser conflict blocks the usability acceptance path.
+Latest evidence: in_progress by nexus (build), report d8303e26b113, commit e7b0ae7: Stranger usability test needs the UI first.
 
