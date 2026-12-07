@@ -1,6 +1,6 @@
 # Requirements
 
-32 of 33 verified · 1 done, waiting for a test · 0 in progress · 0 open · 0 failed a test
+32 of 33 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: test_synth passed in combined run; determinism byte-identical test and labels/manifest schema test present and passing.
 
-## [x] R-013 Separation pipeline
-*done · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-013 Separation pipeline
+*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: done by build-r013-fix2 (build), report 597dc9159257, commit 0f3214a: Rewrote docs/separation.md §7 with canonical loader numbers (sep. +4.9836/-5.2362 mean -0.1263; swapped -1.2126/-5.9643/-3.5884; base. +4.8296/-5.3058/-0.2381; delta +0.1541/+0.0696/+0.1118; recon 3.353e-08; identity; 20-30s 16kHz mono ch0, no norm). Command `python3 tools/r013_real_separation.py`. Superseded note added (lost /tmp FFT+peak-norm script); caveats kept. §8 updated; STEP 4 note appended. Verified: script exit 0, JSON identical; pytest 13 passed.
+Latest evidence: in_progress by nexus (build), report 8c0998c78334: Canonical loader-based script and corrected docs §7 landed; awaiting independent re-verification (verify-r013-final) before verified claim.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
