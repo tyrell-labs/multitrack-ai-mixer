@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:33:00+01:00",
-          "report_id": "19557a109ebd",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same fixes support interactive UI checklist; awaiting retest",
-          "commit": "b5c0166",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T20:33:16+01:00",
           "report_id": "200da0f1da07",
           "agent": "fix-wave",
@@ -4533,10 +4522,21 @@
           "commit": "34ff57d",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:58:21+01:00",
+          "report_id": "f4ca7e9eab10",
+          "agent": "uifix-tracks-250",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Inspection only: HTML ids present, but chain/master wiring gaps in audio.js remain (no setChainEnabled/getChain/__masterGain); no fixes applied, evidence file not written.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:53:40+01:00"
+      "updated_at": "2026-12-07T22:58:21+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:53:40+01:00"
+  "updated_at": "2026-12-07T22:58:21+01:00"
 }

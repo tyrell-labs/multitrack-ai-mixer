@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report c72769dfe603, commit 34ff57d: HTML fix landed (uifix-html-249). Dispatched uifix-menu-250 (menu.js/session.js: stereo renderMix/encodeWav, -14 LUFS/-1 dBTP master, menu toggle, session lines, guarded buttons) and uifix-tracks-250 (reconcile/verify audio/waveform/meter/llm.js vs new HTML ids) in parallel with disjoint file ownership. Awaiting reports before browser verification and fresh mockup audit.
+Latest evidence: in_progress by uifix-tracks-250 (build), report f4ca7e9eab10: Inspection only: HTML ids present, but chain/master wiring gaps in audio.js remain (no setChainEnabled/getChain/__masterGain); no fixes applied, evidence file not written.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
