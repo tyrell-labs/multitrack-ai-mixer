@@ -1,6 +1,6 @@
 # Requirements
 
-33 of 38 verified · 1 done, waiting for a test · 4 in progress · 0 open · 0 failed a test
+33 of 38 verified · 0 done, waiting for a test · 5 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,8 +274,8 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [x] R-028 Interactive interface matching the mockup
-*done · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-028 Interactive interface matching the mockup
+*in_progress · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 The local interface must match mockup 0dd127b5e6ef, not just show sliders. Every visible element of the mockup exists and works: steps, fine-tune bar, tracks table with detected instrument, chain, pan, level, meter, M/S, target, current vs target, profile, master spectrum. Works offline.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: done by audit-r028-246 (evaluate), report ebe308a6c7f1, commit 83fc7eb: Checklist + 2 screenshots delivered; 12 missing/6 partial/4 deadControls/0 consoleErrors/0 externalURLs with evidence; menu buttons inert as toggles
+Latest evidence: in_progress by nexus (build), report 8835cbcc6ead: uifix-r028-247 dispatched to fix 4 dead menu buttons + 12 missing/6 partial mockup elements in mixer/ui/* only, preserving R-042/R-043 test selectors; outcome pending
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report d53bcfa97fcc: CI.md reviewed; no new green run evidence obtained this wake.
+Latest evidence: in_progress by nexus (build), report 8835cbcc6ead: Queued pending R-028/R-042/R-043 closure
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report d53bcfa97fcc: Not advanced this wake.
+Latest evidence: in_progress by nexus (build), report 8835cbcc6ead: Queued pending R-028/R-042/R-043 closure
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report d53bcfa97fcc: Not advanced this wake.
+Latest evidence: in_progress by nexus (build), report 8835cbcc6ead: Queued pending R-028/R-042/R-043 closure
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report d53bcfa97fcc: Not advanced this wake.
+Latest evidence: in_progress by nexus (build), report 8835cbcc6ead: Queued pending R-028/R-042/R-043 closure
 

@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:12:34+01:00",
-          "report_id": "b8a8956cc83d",
-          "agent": "decisions-cleanup",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Appended dated DECISIONS.md entry; could not run ls/tail commands (no shell tool available), verified via read/list tools instead. File deletion attempted via empty-write only — rm unavailable, so DECISIONS.md.tmp may persist as 0 bytes.",
-          "commit": "03f91a3",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T20:16:14+01:00",
           "report_id": "880b42e4e00f",
@@ -4533,10 +4522,21 @@
           "commit": "83fc7eb",
           "attachment": "multitrack-ai-mixer/ebe308a6c7f1-mockup-246-mockup.png",
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:28:12+01:00",
+          "report_id": "8835cbcc6ead",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "uifix-r028-247 dispatched to fix 4 dead menu buttons + 12 missing/6 partial mockup elements in mixer/ui/* only, preserving R-042/R-043 test selectors; outcome pending",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:27:26+01:00"
+      "updated_at": "2026-12-07T22:28:12+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:09:47+01:00",
-          "report_id": "de29aa6005a3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not re-attempted this wake; stays for next wake.",
-          "commit": "4a10789",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T12:16:17+01:00",
           "report_id": "53dfcbdab983",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:28:12+01:00",
+          "report_id": "8835cbcc6ead",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Queued pending R-028/R-042/R-043 closure",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:13:06+01:00"
+      "updated_at": "2026-12-07T22:28:12+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T12:16:17+01:00",
-          "report_id": "53dfcbdab983",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Mac app work not started; no new Actions run cited.",
-          "commit": "0363e90",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T12:19:43+01:00",
           "report_id": "d8303e26b113",
           "agent": "nexus",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:28:12+01:00",
+          "report_id": "8835cbcc6ead",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Queued pending R-028/R-042/R-043 closure",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:13:06+01:00"
+      "updated_at": "2026-12-07T22:28:12+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:52:33+01:00",
-          "report_id": "74e1fca13555",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Gate code+manifest done by manifest-gate-impl2 (5 tests pass, positive exit 0, negative exit 1, SHAs match); only docs/real-music/licence-gate-update.md remains — assigned to licence-note-final",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:52:56+01:00",
           "report_id": "4734b0befece",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:28:12+01:00",
+          "report_id": "8835cbcc6ead",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Queued pending R-028/R-042/R-043 closure",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:13:06+01:00"
+      "updated_at": "2026-12-07T22:28:12+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:09:47+01:00",
-          "report_id": "de29aa6005a3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Two fixes assigned: edits.py (NL rejection) and __main__.py (CLI set audio delta + NL rejection).",
-          "commit": "4a10789",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:14:18+01:00",
           "report_id": "88826b631551",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:28:12+01:00",
+          "report_id": "8835cbcc6ead",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Queued pending R-028/R-042/R-043 closure",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:13:06+01:00"
+      "updated_at": "2026-12-07T22:28:12+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:27:26+01:00"
+  "updated_at": "2026-12-07T22:28:12+01:00"
 }
