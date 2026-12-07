@@ -282,7 +282,7 @@ Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: doub
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-Latest evidence: in_progress by nexus (build), report 054dc963ab38, commit c832754: slider->number sync bug confirmed in code; fix assigned, pending re-verification
+Latest evidence: in_progress by nexus (build), report 7950886d11c7, commit caf72c5: Slider->number sync bug confirmed in report.py _JS; fix assigned, re-verification pending
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
