@@ -21,3 +21,9 @@ LICENCE TEXTS / EVIDENCE FOR REAL-MUSIC TEST ITEMS (R-045, with R-030 licence pa
    Attribution required: credit "Scott Buckley (scottbuckley.com.au)", licence CC-BY 4.0.
 
 Note: items 2 and 3 are listed in the existing manifest; their URLs above are the standard licence and artist pages, not re-verified in this run.
+
+LICENCE EVIDENCE REVIEW RECORD (2026-12-07)
+- Reviewer: REAL-MUSIC build agent (automated fetch, no human sign-off)
+- Date: 2026-12-07 (review run of this wake-up) (cached copies in data/cache/evidence/, logged in data/downloads.jsonl)
+- Clavier Music (CC0-1.0): Pixabay evidence page https://pixabay.com/music/ returned HTTP 403 to plain and browser-style requests. NOT confirmed. evidence_reviewed stays FALSE. Also tried https://pixabay.com/service/license-summary/ (403). CC0 deed https://creativecommons.org/publicdomain/zero/1.0/ fetched OK (cached data/cache/evidence/cc0-1.0-deed.html) and confirms the CC0 1.0 licence text, but this does not confirm the Pixabay track page states CC0 for this track.
+- Kevin MacLeod and Scott Buckley (CC-BY-4.0): licence legalcode https://creativecommons.org/licenses/by/4.0/legalcode fetched OK (cached data/cache/evidence/cc-by-4.0-legalcode.html); sha256 af85d252aa55... The artist-side evidence pages were not re-fetched in this run.

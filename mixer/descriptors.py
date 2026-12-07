@@ -114,3 +114,72 @@ def reference_descriptors(path: Union[str, Path, StemData]) -> Dict[str, float]:
         if not math.isfinite(v):
             raise ValueError(f"descriptor {k} is not finite for '{stem.source_path}'")
     return out
+
+
+# ------------------------------------------------------- BS.1770 gated loudness
+_KW_TAPS = 8192  # K-weighting impulse response truncated here (decay < 1e-15 by then at 44.1-48 kHz)
+
+
+def _biquad_ir(b, a, n: int) -> np.ndarray:
+    """Impulse response of a direct-form-I biquad, first n samples."""
+    h = np.zeros(n)
+    x1 = x2 = y1 = y2 = 0.0
+    for i in range(n):
+        xi = 1.0 if i == 0 else 0.0
+        yi = b[0] * xi + b[1] * x1 + b[2] * x2 - a[0] * y1 - a[1] * y2
+        h[i] = yi
+        x2, x1, y2, y1 = x1, xi, y1, yi
+    return h
+
+
+def k_weighting_fir(sr: int, n: int = _KW_TAPS) -> np.ndarray:
+    """BS.1770-4 K-weighting (pre-filter shelf + RLB high-pass) as an FIR.
+    Coefficients are the BS.1770 analogue design evaluated at sr (same as
+    docs/real-music/measure.py). Deterministic, numpy only."""
+    sr = int(sr)
+    f0, G, Q = 1681.974450955533, 3.999843853973347, 0.7071752369554196
+    K = math.tan(math.pi * f0 / sr)
+    Vh = 10 ** (G / 20.0)
+    Vb = Vh ** 0.4996667741545416
+    a0 = 1.0 + K / Q + K * K
+    b1 = [(Vh + Vb * K / Q + K * K) / a0, 2 * (K * K - Vh) / a0, (Vh - Vb * K / Q + K * K) / a0]
+    a1 = [2 * (K * K - 1.0) / a0, (1.0 - K / Q + K * K) / a0]
+    f0, Q = 38.13547087602444, 0.5003270373238773
+    K = math.tan(math.pi * f0 / sr)
+    a0 = 1.0 + K / Q + K * K
+    b2 = [1.0 / a0, -2.0 / a0, 1.0 / a0]
+    a2 = [2 * (K * K - 1.0) / a0, (1.0 - K / Q + K * K) / a0]
+    h = _biquad_ir(b1, a1, n)
+    return np.convolve(h, _biquad_ir(b2, a2, n))[:n]
+
+
+def bs1770_integrated_lufs(audio: np.ndarray, sr: int) -> float:
+    """Gated integrated loudness per ITU-R BS.1770-4 / EBU R128.
+    audio: (N,) or (N,C) float; 400 ms blocks, 75 % overlap, absolute gate
+    -70 LUFS, relative gate -10 LU. Returns -inf if no block passes."""
+    x = np.asarray(audio, dtype=np.float64)
+    if x.ndim == 1:
+        x = x[:, None]
+    sr = int(sr)
+    n_taps = min(_KW_TAPS, max(1, x.shape[0]))
+    h = k_weighting_fir(sr, n_taps)
+    nfft = 1 << int(np.ceil(np.log2(x.shape[0] + n_taps)))
+    H = np.fft.rfft(h, nfft)
+    y = np.fft.irfft(np.fft.rfft(x, nfft, axis=0) * H[:, None], nfft, axis=0)[: x.shape[0]]
+    block = int(round(0.4 * sr))
+    step = int(round(0.1 * sr))
+    if x.shape[0] < block:
+        return float("-inf")
+    starts = np.arange(0, x.shape[0] - block + 1, step)
+    csum = np.concatenate([np.zeros((1, y.shape[1])), np.cumsum(y * y, axis=0)], axis=0)
+    ms = (csum[starts + block] - csum[starts]) / block  # (blocks, C)
+    z = ms.sum(axis=1)  # unity channel weights (L/R)
+    lk = -0.691 + 10.0 * np.log10(z + 1e-300)
+    g1 = lk > -70.0
+    if not np.any(g1):
+        return float("-inf")
+    rel = -0.691 + 10.0 * np.log10(np.mean(z[g1]) + 1e-300) - 10.0
+    g2 = lk > rel
+    if not np.any(g2):
+        return float("-inf")
+    return float(-0.691 + 10.0 * np.log10(np.mean(z[g2]) + 1e-300))

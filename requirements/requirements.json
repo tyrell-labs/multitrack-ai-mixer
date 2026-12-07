@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T06:11:10+01:00",
-          "report_id": "3fc3304d93c5",
-          "agent": "report-ui",
-          "role": "build",
-          "status": "in_progress",
-          "note": "report.py + CLI report/serve + tests/test_report.py built; pytest 5/5 passed (2.49s); browser rendered but 1 JS console error in slider sync not yet fixed; needs JS debug + re-test + cleanup of _report_preview.html before verified",
-          "commit": "b4f89ef",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T06:12:22+01:00",
           "report_id": "5b03d5daec62",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:06:44+01:00",
+          "report_id": "eca95975320f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "assigned to ui-transport: real Web Audio transport in report.py",
+          "commit": "7f08b4e",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:04:48+01:00"
+      "updated_at": "2026-12-07T10:06:44+01:00"
     },
     {
       "id": "R-029",
@@ -4661,28 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T04:13:37+01:00",
-          "report_id": "0088ae54ef30",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "assigned eval-phase1b read-only verification",
-          "commit": "3f57293",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T04:16:28+01:00",
-          "report_id": "b8803bbe46ed",
-          "agent": "eval-phase1b",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "FAIL/unverified: .github/workflows/package.yml has ubuntu/macos/windows matrix + checksum steps and formula/mixer.rb exists, but no CI run artifacts, real release checksums, or confirmed non-placeholder url/sha256 evidenced in this read-only run.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T05:33:29+01:00",
           "report_id": "1cbd32014c3b",
@@ -4880,10 +4858,32 @@
           "commit": "9b1deec",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T10:06:44+01:00",
+          "report_id": "eca95975320f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "assigned to real-music: LICENSES/ATTRIBUTION regeneration via gate",
+          "commit": "7f08b4e",
+          "attachment": null,
+          "version": 2
+        },
+        {
+          "at": "2026-12-07T10:09:45+01:00",
+          "report_id": "f23a8dcc5104",
+          "agent": "real-music",
+          "role": "build",
+          "status": "in_progress",
+          "note": "sha256 matches the cache for all 3 items. CC-BY-4.0 legalcode and CC0 deed fetched. Clavier evidence not confirmed, so the gate exits 1 and LICENSES.md/ATTRIBUTION.md were not regenerated. A human must review the Pixabay page.",
+          "commit": "6715a3a",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T10:01:14+01:00"
+      "updated_at": "2026-12-07T10:09:45+01:00"
     },
     {
       "id": "R-031",
@@ -7194,10 +7194,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:06:44+01:00",
+          "report_id": "eca95975320f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "assigned to ui-transport: Playwright signal-based playback tests",
+          "commit": "7f08b4e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:04:48+01:00"
+      "updated_at": "2026-12-07T10:06:44+01:00"
     },
     {
       "id": "R-043",
@@ -7422,10 +7433,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T10:06:44+01:00",
+          "report_id": "eca95975320f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "assigned to real-music: licence gate fix + master loudness fix + full remeasure",
+          "commit": "7f08b4e",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T10:09:45+01:00",
+          "report_id": "f23a8dcc5104",
+          "agent": "real-music",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Master loudness now -14.00 LUFS / -2.07 dBTP on the full 60.7 s Clavier song (gated BS.1770). Manifest gate still fails: Clavier evidence_reviewed is false because the Pixabay evidence page returned 403.",
+          "commit": "6715a3a",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T10:04:48+01:00"
+      "updated_at": "2026-12-07T10:09:45+01:00"
     },
     {
       "id": "R-046",
@@ -7547,5 +7580,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T10:04:48+01:00"
+  "updated_at": "2026-12-07T10:09:45+01:00"
 }

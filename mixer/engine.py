@@ -14,7 +14,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 
 import numpy as np
 
-from mixer.descriptors import reference_descriptors
+from mixer.descriptors import bs1770_integrated_lufs, reference_descriptors
 from mixer.loader import MixerError, StemData
 
 __all__ = [
@@ -431,21 +431,23 @@ def master_mix(audio: Any, sr: int, target_lufs: float = -14.0, max_tp_db: float
         info = {"achieved_lufs": float(_lufs(y, sr)), "achieved_true_peak_dbtp": -70.0,
                 "target_lufs": float(target_lufs), "max_tp_db": float(max_tp_db)}
         return y, info
-    y = y * (10.0 ** ((float(target_lufs) - _lufs(y, sr)) / 20.0))
+    # 1) Gain-only convergence on gated BS.1770 integrated loudness (<=5 steps, +-0.3 LU).
+    #    Gain is applied before limiting so loudness is converged first.
     for _ in range(5):
-        y = _soft_limit(y, sr, ceiling_lin)
-        short = float(target_lufs) - _lufs(y, sr)
-        if abs(short) <= 1.0:
+        meas = bs1770_integrated_lufs(y, sr)
+        diff = float(target_lufs) - meas
+        if not math.isfinite(diff) or abs(diff) <= 0.3:
             break
-        y = y * (10.0 ** (short / 20.0))
+        y = y * (10.0 ** (diff / 20.0))
+    # 2) True-peak ceiling enforced LAST (soft limiter only if the converged gain overshoots).
     if _true_peak(y) > ceiling_lin:
         y = _soft_limit(y, sr, ceiling_lin)
     info = {
-        "achieved_lufs": float(_lufs(y, sr)),
+        "achieved_lufs": float(bs1770_integrated_lufs(y, sr)),
         "achieved_true_peak_dbtp": float(true_peak_db(y)),
         "target_lufs": float(target_lufs),
         "max_tp_db": float(max_tp_db),
-        "loudness_model": "K-weighting-lite (not BS.1770 gated)",
+        "loudness_model": "ITU-R BS.1770-4 gated integrated (K-weighting + 400 ms gate)",
     }
     return y, info
 

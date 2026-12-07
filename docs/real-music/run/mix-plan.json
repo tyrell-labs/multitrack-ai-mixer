@@ -13,8 +13,8 @@
   },
   "loudness_model": "k-weighting-lite (not BS.1770 gated)",
   "master": {
-    "achieved_lufs": -14.012205192885173,
-    "achieved_true_peak_dbtp": -2.0471735501179302,
+    "achieved_lufs": -14.002299397461758,
+    "achieved_true_peak_dbtp": -2.0569817718213947,
     "loudness_model": "k-weighting-lite (not BS.1770 gated)",
     "max_true_peak_db": -1.0,
     "target_lufs": -14.0
