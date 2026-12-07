@@ -398,7 +398,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report deeefd7970ac, commit 5b47747: Assigned verify-r040 to run eval_r040.py and test_processed.py and record exact TP/FP vs 80%/15%
+Latest evidence: in_progress by verify-r040 (build), report bafec0f3bdea: Unverified: full eval/pytest timed out at 120s; partial dry FP 4/6 on seed42 suggests no-baseline fallback too sensitive. No fix applied due to time limit.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
