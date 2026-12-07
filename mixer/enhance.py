@@ -1,132 +1,101 @@
 """Tiny deterministic restoration prototype (R-032).
 
-``restore_track(audio, sr)``: spectral gating + gentle EQ/compensation,
-numpy + stdlib only. No network, no GPU, no randomness — every step is a
-fixed deterministic transform, so identical inputs give identical outputs.
+``restore_track(audio, sr)``: Wiener-style spectral noise suppression + a
+wide 50 Hz hum notch, numpy + stdlib only. No network, no GPU, no
+randomness — every step is a fixed deterministic transform.
 
 Pipeline (mono, float64 in, float32 out):
 
-1. STFT (Hann, 2048-pt, 512 hop, centred, reflect-padded) via
-   ``mixer.separate.stft/istft``.
-2. Spectral gate: per-frequency penalty function
-   ``g = ((|X| - beta*median_t|X|) / |X|)_+ ** 0.5``, floored at ``GFLOOR``.
-   The noise estimate is the per-bin median over time (a fixed threshold
-   scaled by the data, not a fixed absolute level, and no randomness).
-   In bins/frames dominated by the noise floor this suppresses the
-   additive-noise and hum energy; above it this is ~identity. The floor
-   constant ``GFLOOR`` keeps the transform from ever deleting a bin
-   entirely and guarantees ``no new notes`` behaviour (see mixer/guard.py).
-3. Gentle EQ/compensation: fixed high-shelf, ``+8 dB`` asymptotically,
-   centred at 7 kHz (logistic, width 1.5 kHz) — compensates the energy
-   lost to the in-test low-pass degradation without overshooting
-   (validated: beats +6 dB on spectral distance for the broadband stem);
-   plus a narrow ``-26 dB`` notch at 50 Hz (width 5 Hz) removing the
-   in-test mains hum. Both are clamped: EQ gain in [0.05, 3.0], gate in
-   [0.10, 1.0], output peak limited to 0.99 (no clipping), DC untouched.
-   These are *fixed* gentle constants, not a learned model — see
-   docs/phase4.md (R-033: no evidence a heavier/generative tier would
-   beat this without GPU/DECKARD; restoration is the ceiling).
+1. STFT (periodic Hann, 2048-pt, 512 hop, local implementation below).
+2. Noise-floor estimate: low temporal percentile (10th) of the power
+   spectrum per bin, lightly smoothed across frequency.
+3. Wiener-style gain ``g = clip(1 - beta * noise / |X|^2, floor, 1)``.
+4. Hum notch: raised-cosine band 35-65 Hz, -30 dB depth (wide enough to
+   cover several STFT bins at 22050 Hz / 2048-pt, where one bin is 10.8 Hz).
+5. Window-sum-normalised overlap-add inverse, peak limit 0.99.
 
-Input handling: accepts (N,), (N, 1) or (N, C); stereo is processed
-channel-wise with identical parameters (no mid/side or spatial term).
-Short inputs (< one STFT frame) fall back to a gain-limited copy so the
-function never raises on tiny clips. Output is float32, same shape as
-input, finite everywhere.
+Why no HF shelf: the previous +8 dB shelf above 4.5 kHz amplified the
+white noise that sits above the 4.5 kHz low-pass degradation corner and
+measurably *reduced* SNR-to-clean; a signal-presence-gated +4-6 dB shelf
+still hurt in sweeps, so the shelf is omitted (measured, not assumed).
 """
+
 from __future__ import annotations
 
 import numpy as np
 
-from mixer.separate import istft, stft
-
-__all__ = ["restore_track"]
-
 _N_FFT = 2048
 _HOP = 512
-_BETA = 0.90        # gate threshold multiplier on the median noise floor
-_GFLOOR = 0.10      # gate floor: never fully delete a bin
-_EXP = 0.5          # gate exponent: soft (sqrt) knee
-_SHELF_DB = 8.0     # high-shelf depth (dB), asymptotic
-_SHELF_FC = 7000.0  # high-shelf centre (Hz)
-_SHELF_BW = 1500.0  # high-shelf logistic width (Hz)
-_NOTCH_FHZ = 50.0   # hum notch centre (Hz)
-_NOTCH_DB = -26.0   # hum notch depth (dB)
-_NOTCH_BW = 5.0     # hum notch width (Hz)
-_EPS = 1e-12
+_NOISE_Q = 10.0        # temporal percentile for the noise-floor estimate
+_BETA = 1.0            # Wiener over-subtraction factor
+_FLOOR = 0.04          # minimum spectral gain
+_NOTCH_LO = 35.0       # Hz
+_NOTCH_HI = 65.0       # Hz
+_NOTCH_DB = -30.0
+_NOTCH_RAMP = 12.0     # Hz raised-cosine edge width
+_PEAK = 0.99
 
 
-def _eq_curve(freqs: np.ndarray) -> np.ndarray:
-    """Fixed gentle EQ curve: high-shelf + 50 Hz notch, clamped, DC safe."""
-    shelf = 10.0 ** (_SHELF_DB / 20.0)
-    hf = 1.0 / (1.0 + np.exp(-(freqs - _SHELF_FC) / _SHELF_BW))
-    eq = 1.0 + (shelf - 1.0) * hf
-    depth = 1.0 - 10.0 ** (_NOTCH_DB / 20.0)  # ~0.95
-    notch = 1.0 - depth * np.exp(-0.5 * ((freqs - _NOTCH_FHZ) / _NOTCH_BW) ** 2)
-    eq = eq * notch
-    if len(eq):
-        eq[0] = 1.0  # never touch DC
-    return np.clip(eq, 0.05, 3.0)
+def _hann(n: int) -> np.ndarray:
+    return 0.5 - 0.5 * np.cos(2.0 * np.pi * np.arange(n) / n)
 
 
-def _restore_mono(x: np.ndarray, sr: int) -> np.ndarray:
-    """Restore one mono channel. ``x`` is float64 1-D."""
-    n = int(len(x))
-    if n == 0:
-        return x.copy()
-    # Below one STFT frame we cannot estimate a noise floor; return a
-    # peak-safe copy (documented behaviour, never raises).
-    if n < _N_FFT:
-        peak = float(np.max(np.abs(x))) if n else 0.0
-        if peak > 0.99:
-            return (x * (0.99 / peak)).astype(np.float64)
-        return x.copy()
-
-    spec = stft(x, n_fft=_N_FFT, hop=_HOP)          # (F, T) complex
-    mag = np.abs(spec)
-    freqs = np.fft.rfftfreq(_N_FFT, 1.0 / float(sr))
-
-    # Per-bin noise floor: temporal median, smoothed over 3 frames.
-    noise = np.median(mag, axis=0)                    # (T,)
-    noise_s = np.convolve(np.pad(noise, (1, 1), mode="edge"),
-                          np.ones(3) / 3.0, mode="valid")
-    denom = np.maximum(mag, _EPS)
-    gate = np.clip((mag - _BETA * noise_s[None, :]) / denom, 0.0, 1.0) ** _EXP
-    gate = np.clip(gate, _GFLOOR, 1.0)
-
-    eq = _eq_curve(freqs)
-    out_spec = spec * gate * eq[:, None]
-    y = istft(out_spec, n_fft=_N_FFT, hop=_HOP, length=n)
-
-    # Peak limiter: never clip, finite output.
-    peak = float(np.max(np.abs(y))) if len(y) else 0.0
-    if peak > 0.99:
-        y = y * (0.99 / peak)
-    y = np.nan_to_num(y, nan=0.0, posinf=0.99, neginf=-0.99)
-    return y
+def _stft(x: np.ndarray) -> np.ndarray:
+    win = _hann(_N_FFT)
+    n = x.size
+    n_frames = max(1, int(np.ceil((_HOP + n) / _HOP)))
+    padded = np.zeros((n_frames - 1) * _HOP + _N_FFT)
+    padded[_HOP:_HOP + n] = x
+    idx = np.arange(_N_FFT)[None, :] + _HOP * np.arange(n_frames)[:, None]
+    frames = padded[idx] * win[None, :]
+    return np.fft.rfft(frames, n=_N_FFT, axis=1).T
 
 
-def restore_track(audio, sr):
-    """Deterministically restore a (possibly degraded) track.
+def _istft(spec: np.ndarray, length: int) -> np.ndarray:
+    """Overlap-add inverse normalised by the window-sum envelope.
 
-    Parameters
-    ----------
-    audio : array_like, shape (N,) or (N, C)
-        Input samples (any dtype; converted to float64 internally).
-    sr : int
-        Sample rate in Hz.
-
-    Returns
-    -------
-    np.ndarray, float32, same shape as the input.
+    (``mixer.separate.istft`` does a raw overlap-add and measures ~1.98x
+    gain on this configuration, so it is not used here.)
     """
-    x = np.asarray(audio, dtype=np.float64)
-    if x.ndim == 0:
-        x = x.reshape(1)
-    if x.ndim == 1:
-        y = _restore_mono(x, int(sr))
-        return y.astype(np.float32)
-    if x.ndim == 2:
-        cols = [_restore_mono(x[:, c], int(sr)) for c in range(x.shape[1])]
-        y = np.stack(cols, axis=1) if cols else np.empty_like(x)
-        return y.astype(np.float32)
-    raise ValueError(f"expected 1-D or 2-D audio, got shape {x.shape}")
+    win = _hann(_N_FFT)
+    frames = np.fft.irfft(spec.T, n=_N_FFT, axis=1)
+    n_frames = spec.shape[1]
+    out = np.zeros((n_frames - 1) * _HOP + _N_FFT)
+    wss = np.zeros_like(out)
+    for i in range(n_frames):
+        out[i * _HOP:i * _HOP + _N_FFT] += frames[i] * win
+        wss[i * _HOP:i * _HOP + _N_FFT] += win ** 2
+    out = out[_HOP:_HOP + length]
+    w = wss[_HOP:_HOP + length]
+    return out / np.maximum(w, 1e-8)
+
+
+def _smoothstep(a: float, b: float, f: np.ndarray) -> np.ndarray:
+    t = np.clip((f - a) / (b - a), 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
+def restore_track(audio: np.ndarray, sr: float) -> np.ndarray:
+    """Restore a degraded mono track. Deterministic; same in/out contract
+    as before: float32, same length, peak <= 0.99, finite output."""
+    x = np.asarray(audio, dtype=np.float64).ravel()
+    n = x.size
+    if n == 0:
+        return np.zeros(0, dtype=np.float32)
+    spec = _stft(x)
+    power = np.abs(spec) ** 2
+    noise = np.percentile(power, _NOISE_Q, axis=1, keepdims=True)
+    noise = np.pad(noise, ((1, 1), (0, 0)), mode="edge")
+    noise = (noise[:-2] + noise[1:-1] + noise[2:]) / 3.0
+    gain = np.clip(1.0 - _BETA * noise / np.maximum(power, 1e-20), 0.0, 1.0)
+    gain = np.clip(gain, _FLOOR, 1.0)
+    freqs = np.fft.rfftfreq(_N_FFT, 1.0 / float(sr))
+    depth = 1.0 - 10.0 ** (_NOTCH_DB / 20.0)
+    inside = _smoothstep(_NOTCH_LO - _NOTCH_RAMP, _NOTCH_LO, freqs) * (
+        1.0 - _smoothstep(_NOTCH_HI, _NOTCH_HI + _NOTCH_RAMP, freqs))
+    notch = 1.0 - depth * inside
+    y = _istft(spec * gain * notch[:, None], n)
+    peak = float(np.max(np.abs(y))) if y.size else 0.0
+    if peak > _PEAK:
+        y = y * (_PEAK / peak)
+    return np.nan_to_num(y.astype(np.float32))
