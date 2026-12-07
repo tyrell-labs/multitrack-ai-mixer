@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 731c98f81ca5: Crash fixed by fix-r020d, but centroid shift only 32.5 Hz vs required >=100 Hz; solver saturates at high_shelf limits. Needs a solver redesign (use additional chain parameters, e.g. peak/low_shelf, not only high_shelf) and re-test at 5s/22050Hz.
+Latest evidence: in_progress by fix-r020e (build), report 7f484089d17c: Redesign not implemented - no file changed. Only diagnostic probes run; prescribed template found sign-inverted on this fixture (needs low_shelf positive to darken).
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -398,7 +398,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: verified by eval-r040 (evaluate), report 413724fd3556: pytest tests/test_processed.py: 1 passed in 9.08s (13.42s first run), test asserts pooled TP>=80% and FP<=15% on 5s@22050Hz seeds 42,7,1,2,3 (30 dry+90 processed). Per-seed partial counts captured (see summary); exact pooled totals truncated/not available, not estimated. eval_r040.py search script completed exit 0 on retry (<110s, exact time not captured).
+Latest evidence: verified by eval-r040b (evaluate), report a460ef3fd74c: pytest tests/test_processed.py PASSED in 7.91s; direct run pooled TP 83/90=92.2% (eq 30/30, reverb 25/30, comp 28/30), dry FP 3/30=10.0% - meets >=80%/<=15%. eval_r040.py timed out/incomplete, not counted.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
