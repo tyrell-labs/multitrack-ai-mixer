@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 5 in progress · 0 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -432,8 +432,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report c31e8266345a: Same step-1 task covers clock/playhead/level-signal portion only; solo signal check and A/B toggle are explicitly still missing and assigned to a later step.
 
-## [~] R-043 Open, save, reopen, export
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-043 Open, save, reopen, export
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report c31e8266345a: Independent re-check assigned (r043-r045-recheck): runs existing state/redo tests and maps them clause-by-clause against menu+keyboard done-when; evaluator verdict pending.
+Latest evidence: failed by r043-r045-recheck (evaluate), report 9b219ee52630, commit f5bfb15: Engine/CLI tests pass (10 passed, exit 0). Menu and keyboard undo/redo not covered (no GUI code or tests). Pan not in persisted plan schema; mute/solo persistence unconfirmed.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -457,8 +457,8 @@ Done when:
 
 Latest evidence: in_progress by merge-r030-formula (build), report 07b918b2b17b, commit 9517181: Context only: main's wake-192 DECISIONS.md/REVIEW.md entries were preserved during the merge attempt; no separate R-044 verification claimed.
 
-## [~] R-045 Real music from the internet
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-045 Real music from the internet
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report c31e8266345a: Same re-check task confirms wake-194 pack fixes on disk (4 WAVs, hashes, WITHDRAWN note, gate exit 0) and records remaining human_signoff blocker; not claimed verified.
+Latest evidence: failed by r043-r045-recheck (evaluate), report 9b219ee52630, commit f5bfb15: Machine clauses pass: pack cleanup, README hashes, WITHDRAWN note, gate exit 0. Human sign-off missing: human_signoff None on all 3 manifest items.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
