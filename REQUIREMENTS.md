@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 4 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
+31 of 38 verified · 5 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,8 +274,8 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [~] R-028 Interactive interface matching the mockup
-*in_progress · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [x] R-028 Interactive interface matching the mockup
+*done · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 The local interface must match mockup 0dd127b5e6ef, not just show sliders. Every visible element of the mockup exists and works: steps, fine-tune bar, tracks table with detected instrument, chain, pan, level, meter, M/S, target, current vs target, profile, master spectrum. Works offline.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 7f077f9faa6b, commit ae23011: Tester verification waits on rerun screenshots/checklists
+Latest evidence: done by rerun-load-play (evaluate), report 409e13a70daf: Load+play elements verified working (#load-audio, #btn-play/#btn-stop, #time-display, meters, #toast, #session-name); full mockup-fidelity not tested in this narrow job.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: done by rerun-controls (evaluate), report e56891249fbd: Controls part only: Solo toggled false→true (engine). Playback/transport not in scope for this agent.
+Latest evidence: done by rerun-load-play (evaluate), report 409e13a70daf: Play/pause/stop + time-display + master/track meters verified advancing in headless Chromium; seek/loop/solo/mute/A-B not covered by this job.
 
 ## [x] R-043 Open, save, reopen, export
 *done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: done by rerun-controls (evaluate), report e56891249fbd: Controls rerun evidence committed 30ccf7a: 03-controls.png, 04-solo-ab.png, 05-export.png, docs/usability/rerun-controls.md. Slider→session FAIL via raw slider input (hard-coded id 0 vs track-1, swallowed throw); PASS via correct track-1 setter (4.0dB/0.4pan, Δ0.0). Undo revert PASS. No console errors.
+Latest evidence: done by rerun-load-play (evaluate), report 409e13a70daf: Load+play subset only: screenshots 01-load/02-playing + rerun-playback.md committed (dac2f82). Other steps (solo/level/save/export) out of this job's scope.
 

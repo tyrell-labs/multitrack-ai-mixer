@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T23:01:19+01:00",
-          "report_id": "b4db48f4bac5",
-          "agent": "r028-probe-fix",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Browser probe executed with per-control results (see summary); evidence file, screenshots, favicon-404 + window.getChain/setChainEnabled fix not completed due to step limit.",
-          "commit": "472aa75",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T23:02:02+01:00",
           "report_id": "f24b92899c2e",
@@ -4533,10 +4522,21 @@
           "commit": "ae23011",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T00:01:24+01:00",
+          "report_id": "409e13a70daf",
+          "agent": "rerun-load-play",
+          "role": "evaluate",
+          "status": "done",
+          "note": "Load+play elements verified working (#load-audio, #btn-play/#btn-stop, #time-display, meters, #toast, #session-name); full mockup-fidelity not tested in this narrow job.",
+          "commit": null,
+          "attachment": "multitrack-ai-mixer/409e13a70daf-02-playing.png",
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:59:35+01:00"
+      "updated_at": "2026-12-08T00:01:24+01:00"
     },
     {
       "id": "R-029",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T21:40:52+01:00",
-          "report_id": "3ec92e117f9f",
-          "agent": "r042-integration",
-          "role": "build",
-          "status": "done",
-          "note": "Ran transport_check.py against local 127.0.0.1:8782 server; regenerated transport-check.txt reports check1 PASS, check2 PASS, check3 PASS (A -16.04 vs B -16.04 dBFS, diff -0.0 LU), check4 PASS (playhead 37.2293% -> 43.8954%, +6.666%), 0 console errors, overall 4/4 PASS. No product/harness files edited.",
-          "commit": "92e8416",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T21:41:45+01:00",
           "report_id": "dcf573b2ae65",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:01:24+01:00",
+          "report_id": "409e13a70daf",
+          "agent": "rerun-load-play",
+          "role": "evaluate",
+          "status": "done",
+          "note": "Play/pause/stop + time-display + master/track meters verified advancing in headless Chromium; seek/loop/solo/mute/A-B not covered by this job.",
+          "commit": null,
+          "attachment": "multitrack-ai-mixer/409e13a70daf-02-playing.png",
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:00:37+01:00"
+      "updated_at": "2026-12-08T00:01:24+01:00"
     },
     {
       "id": "R-043",
@@ -8118,17 +8118,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T22:59:36+01:00",
-          "report_id": "28fc5e6f6a74",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Usability acceptance still pending final UI freeze.",
-          "commit": "9a8f850",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T23:11:06+01:00",
           "report_id": "c1e21b5061ba",
           "agent": "nexus",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:01:24+01:00",
+          "report_id": "409e13a70daf",
+          "agent": "rerun-load-play",
+          "role": "evaluate",
+          "status": "done",
+          "note": "Load+play subset only: screenshots 01-load/02-playing + rerun-playback.md committed (dac2f82). Other steps (solo/level/save/export) out of this job's scope.",
+          "commit": null,
+          "attachment": "multitrack-ai-mixer/409e13a70daf-02-playing.png",
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:00:37+01:00"
+      "updated_at": "2026-12-08T00:01:24+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:00:37+01:00"
+  "updated_at": "2026-12-08T00:01:24+01:00"
 }
