@@ -1,0 +1,23 @@
+LICENCE TEXTS / EVIDENCE FOR REAL-MUSIC TEST ITEMS (R-045, with R-030 licence part)
+
+1. Clavier Music - "Relaxing piano music 351844" (WAV, 48 kHz stereo, 60.696 s)
+   Licence: CC0-1.0 (Creative Commons Zero v1.0 Universal)
+   Licence URL: https://creativecommons.org/publicdomain/zero/1.0/
+   Source / evidence page: https://pixabay.com/music/ (Pixabay music page; Clavier Music is the credited artist)
+   sha256: a15b26b3671c49c56beeedff2943baaaeecda5e62bdf1e9e8eac8b151f38f093
+   Summary of CC0-1.0 legal code: the author has waived, to the extent possible, all copyright and related rights, and the work may be copied, modified, distributed and performed, even for commercial purposes, without asking permission. No attribution is legally required.
+   STATUS: evidence_reviewed = false. A human has NOT yet confirmed the Pixabay page states CC0 for this track. The manifest gate therefore rejects the item until that review is recorded.
+
+2. Kevin MacLeod - "Stay The Course" (MP3)
+   Licence: CC-BY-4.0 (Creative Commons Attribution 4.0 International)
+   Licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+   Source: https://incompetech.com/ (Kevin MacLeod, Incompetech)
+   Attribution required: credit "Kevin MacLeod (incompetech.com)", licence CC-BY 4.0.
+
+3. Scott Buckley - "Pathfinder" (OGA)
+   Licence: CC-BY-4.0 (Creative Commons Attribution 4.0 International)
+   Licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+   Source: https://www.scottbuckley.com.au/ (Scott Buckley)
+   Attribution required: credit "Scott Buckley (scottbuckley.com.au)", licence CC-BY 4.0.
+
+Note: items 2 and 3 are listed in the existing manifest; their URLs above are the standard licence and artist pages, not re-verified in this run.
