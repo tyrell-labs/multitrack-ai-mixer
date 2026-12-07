@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Pending same-viewport mockup comparison and per-element checklist after R-042/R-043 land.
+Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: blocked on R-042/R-043 transport + open/save behaviour
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Audit: Package matrix exists but newest run queued; SHA256SUMS/formula URLs unverified; release/snapshots missing.
+Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: CI runs queued (47904568348/47904568316), not yet green
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report a6e773208b11, commit 62d2bc8: Diagnosed A/B doubling and frozen playhead; fix assigned but not completed/verified this wake.
+Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: fix-r042-final dispatched: A/B overlap + frozen playhead, re-run transport_check.py
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report a6e773208b11, commit 62d2bc8: menu.js stale-session fix present; evidence rerun assigned but not completed this wake; WAV export gap remains.
+Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: run-r043-final dispatched: rerun open-save-browser.py to verify menu.js dynamic __session fix + export gap
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Audit: macos-app workflow and .app zip exist in CI artefacts; release/assets/mixer-0.1.1-macos.zip still the old zip (not -macos.zip of MacApp), install_check unverified.
+Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: depends on R-030 CI + transport fixes
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Audit: manifest licence items unverified; listening pack README placeholder; needs real-music checks.
+Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: real-audio work not started
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Audit: usability verdict/status gaps remain; needs screenshot-per-step verdict.
+Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: usability acceptance not started
 
