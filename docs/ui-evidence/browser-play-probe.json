@@ -1,0 +1,43 @@
+{
+ "before_play": {
+  "engine": true,
+  "isPlaying": false,
+  "ctx": null,
+  "ctxTime": null,
+  "pos": 0,
+  "sessionNonNull": true,
+  "timeDisplay": "0:00",
+  "sources": 0
+ },
+ "play_t1": {
+  "engine": true,
+  "isPlaying": true,
+  "ctx": "running",
+  "ctxTime": 0.4295691609977324,
+  "pos": 0.4295691609977324,
+  "sessionNonNull": true,
+  "timeDisplay": "0:00",
+  "sources": 0
+ },
+ "play_t2": {
+  "engine": true,
+  "isPlaying": true,
+  "ctx": "running",
+  "ctxTime": 1.9301587301587302,
+  "pos": 1.9301587301587302,
+  "sessionNonNull": true,
+  "timeDisplay": "0:01",
+  "sources": 0
+ },
+ "after_pause": {
+  "engine": true,
+  "isPlaying": false,
+  "ctx": "suspended",
+  "ctxTime": 2.089795918367347,
+  "pos": 2.0810884353741494,
+  "sessionNonNull": true,
+  "timeDisplay": "0:02",
+  "sources": 0
+ },
+ "console_errors": []
+}

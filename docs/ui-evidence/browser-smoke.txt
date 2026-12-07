@@ -1,0 +1,29 @@
+UI-SMOKE browser evidence — mixer/ui/index.html
+Served:   python3 -m http.server 8765 --bind 127.0.0.1 --directory mixer/ui  (HTTP 200 on /index.html)
+Tool:     Python Playwright (headless Chromium), scripts in docs/ui-evidence/browser_smoke.py and browser_play_probe.py
+Fixture:  none needed (UI smoke only, no audio files loaded)
+
+VIEWPORTS
+- 1280x720: page loaded, title "Multitrack AI Mixer", console errors = 0, window.__session non-null (typeof object). Screenshot: browser-smoke-1280.png
+- 1440x900: page loaded, title "Multitrack AI Mixer", console errors = 0, window.__session non-null. Screenshot: browser-smoke-1440.png
+- browser_test tool (default viewport, 5s): console_errors=[], frames_per_second=62.
+
+CONSOLE ERRORS: 0 at 1280, 0 at 1440, 0 after Play/Pause (pageerror and console.error both captured).
+
+__session: present after load at both viewports. Keys: version, name, tracks, master, ui, undoStack, redoStack.
+
+PLAY (1280x720, probe script)
+- before Play: AudioEngine present, isPlaying=false, ctx=null, position=0, timeDisplay "0:00"
+- click #btn-play, +0.4s: isPlaying=true, ctx.state=running, ctx.currentTime=0.421 s
+- +1.5s more: clock advanced to ~1.93 s (audio clock moving)
+- click #btn-pause (+0.3s): isPlaying=false, ctx.state=suspended, clock frozen at ~2.09 s. Probe output: browser-play-probe.json. Screenshot during/after play: browser-smoke-play.png
+- Note: meter movement during Play was not separately measured in this smoke.
+
+MISSING / BROKEN CONTROLS
+- Buttons present in DOM at load include menu-file, menu-edit, menu-view, menu-help, btn-play, btn-pause (full list in browser-smoke-raw.json).
+- Not checked in this smoke: each control's effect (R-028 "no dead buttons"), mockup side-by-side comparison, solo/mute audibility, A/B, seek, save/reopen/export. Those belong to the feature testers.
+
+NOT VERIFIED / DEVIATIONS
+- The first script's clock probe used wrong property names (window.__session.audio); the play-state fields it printed were null. The authoritative clock result comes from browser_play_probe.py which reads AudioEngine directly.
+- External URLs grep (http(s):// or // in index.html and ui/*.js, excluding w3.org): no matches found.
+- sources=0 during Play: no audio tracks loaded in this smoke, so the clock advances with nothing to play. Solo/level/audibility not tested.

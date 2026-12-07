@@ -1,0 +1,44 @@
+{
+ "1280": {
+  "console_errors": [],
+  "session_present": true,
+  "title": "Multitrack AI Mixer",
+  "console_errors_after_play": []
+ },
+ "session_type": "object",
+ "buttons": [
+  "menu-file|File",
+  "menu-edit|Edit",
+  "menu-view|View",
+  "menu-help|Help",
+  "btn-play|Play",
+  "btn-pause|Pause",
+  "btn-stop|Stop",
+  "ab-a|A",
+  "ab-b|B",
+  "track-1-mute|M",
+  "track-1-solo|S",
+  "nl-apply|Apply"
+ ],
+ "play_click": "ok",
+ "play_state": {
+  "keys": [
+   "version",
+   "name",
+   "tracks",
+   "master",
+   "ui",
+   "undoStack",
+   "redoStack"
+  ],
+  "isPlaying": null,
+  "ctxTime": null,
+  "position": null
+ },
+ "clock_before": "n/a",
+ "1440": {
+  "console_errors": [],
+  "session_present": true,
+  "title": "Multitrack AI Mixer"
+ }
+}
