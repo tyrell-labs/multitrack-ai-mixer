@@ -19,3 +19,20 @@
   is O(n*m) and likely the bottleneck. Fix by FFT convolution (mathematically equivalent)
   and profiling processed_score; do not weaken thresholds.
 - Assigned two parallel narrow tasks on disjoint files. No Phase-4 work until R-040 verified.
+
+## 2026-12-07 — Wake-up 118
+- Queen re-inspected confirmatory facts: mixer/loader.py StemData fields are
+  (audio, sample_rate, channels, source_path, provenance), so any positional
+  StemData(mix, sr, "mix", {}) construction is wrong and must become keyword form
+  (channels=int(audio.shape[1])). mixer/engine.py master_mix/apply_chain return (audio, info)
+  tuples, so callers in mixer/targeting.py must unpack them and pass _stem_from_audio(...)
+  StemData to reference_descriptors, never bare arrays/tuples.
+- Decision (default, reversible): fix callers, not the engine signature — R-017/R-018/R-019
+  are verified against the (audio, info) return, so changing it would break verified code.
+- Assigned two parallel narrow fixes on disjoint files: fix-r020c owns only
+  mixer/targeting.py (R-020); fix-r040c owns only mixer/processed.py,
+  tests/test_processed.py, eval_r040.py (R-040), replacing np.convolve reverb with FFT
+  convolution and reporting exact TP/FP. Thresholds in tests are not to be weakened.
+- Other "done, waiting for a test" items (R-011, R-012, R-014, R-015, R-016, R-030) and
+  Phase 4 (R-032–R-035) are deferred to the next wake after these two blockers are measured,
+  to keep each wake to at most two assignments and avoid untested stacking.

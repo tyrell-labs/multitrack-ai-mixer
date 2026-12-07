@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report a3ddaa8135a2, commit 7d9954c: tuple bug; fix assigned, retest pending
+Latest evidence: in_progress by nexus (build), report 297772775ec2, commit 186ff47: Unverified: last pytest FAILED, tuple/centroid solver bug diagnosed, no passing run or ≥100Hz shift measured this wake
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -398,7 +398,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report a3ddaa8135a2, commit 7d9954c: 120s timeout; FFT fix + TP/FP measurement assigned
+Latest evidence: in_progress by nexus (build), report 297772775ec2, commit 186ff47: Unverified: eval/test timed out at 120s, TP/FP never confirmed vs ≥80%/≤15% thresholds
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
