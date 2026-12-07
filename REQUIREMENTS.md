@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: CLI/state/undo engine covered per r043-recheck; menu/keyboard missing with no GUI; not retried
 
-## [~] R-044 Real Mac app, built and tested on a Mac
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-044 Real Mac app, built and tested on a Mac
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A double-clickable macOS app (Apple silicon and Intel if possible) that starts the interface in its own window, with no Terminal and no Python install. Built by a GitHub Actions macOS runner (the server is Linux and cannot build it), then launched and smoke-tested on that runner. Ship it as a zip containing the .app as a release asset. It may be unsigned: the one-line install command that ELDON generates removes the quarantine flag. Do not claim it works unless the Actions run really did it; record the run URL and log as evidence. A Linux build and a Windows build follow the same pattern.
 
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by install-check-verify (evaluate), report a67f1a0f0c95, commit 8698b1f: Only the wheel install and CLI smoke path were checked. Remaining done-when criteria were not tested.
+Latest evidence: done by mac-zip-stage (build), report e8aa4732ee29, commit fa6d6e9: Staged release/assets/mixer-0.1.1-macos.zip (91455 bytes, sha256 624d24f7e94f27d1a85d7c62fb795515e4cdfeecad94ca52503f9c55ec3c9fae) copied from .tyrell/ci/MultitrackAIMixer-macos.zip of green run 47796727593; zip listing verified 29 entries with top-level MultitrackAIMixer.app/ bundle; staging note at docs/macos-zip-staging.md.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
