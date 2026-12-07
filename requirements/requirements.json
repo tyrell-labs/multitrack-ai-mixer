@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T09:58:40+01:00",
-          "report_id": "9aa646f80b03",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Landscaped: package.yml is 3-OS matrix but wheel-only, formula placeholders, no macOS Actions evidence. Release checksums/formula deferred until R-044 .app exists.",
-          "commit": "9c89bad",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T10:01:14+01:00",
           "report_id": "0494110376a3",
           "agent": "real-music",
@@ -4880,10 +4869,21 @@
           "commit": "9517181",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:11:50+01:00",
+          "report_id": "a24a23b51662",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "r030-merge-evidence assigned: re-verify merged v0.1.1 formula stamp and write missing evidence doc; live Actions runs still need user dispatch",
+          "commit": "b13cbf7",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:11:14+01:00"
+      "updated_at": "2026-12-07T11:11:50+01:00"
     },
     {
       "id": "R-031",
@@ -7766,7 +7766,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7775,17 +7775,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:04:48+01:00",
-          "report_id": "f2657a8a4850",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Prior work exists, but manifest gate fails on unreviewed evidence and full-song master misses the loudness target.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:06:44+01:00",
           "report_id": "eca95975320f",
@@ -7994,10 +7983,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:11:50+01:00",
+          "report_id": "a24a23b51662",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "fix-r045-pack assigned: README hash table correction + duplicate-file resolution; human_signoff still the blocker",
+          "commit": "b13cbf7",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:02:35+01:00"
+      "updated_at": "2026-12-07T11:11:50+01:00"
     },
     {
       "id": "R-046",
@@ -8229,5 +8229,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:11:14+01:00"
+  "updated_at": "2026-12-07T11:11:50+01:00"
 }
