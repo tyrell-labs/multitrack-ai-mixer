@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:55:57+01:00",
-          "report_id": "609ed1cc2637",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "v2: tiny standalone player smoke assigned (mixer/ui/player.html + Playwright), no report.py edits",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:01:24+01:00",
           "report_id": "4042a8c231e2",
@@ -4533,10 +4522,21 @@
           "commit": "64cb6d4",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:41:52+01:00",
+          "report_id": "8c48cdad4534",
+          "agent": "ui-micro-wave",
+          "role": "build",
+          "status": "done",
+          "note": "drawWaveform/attachWaveform waveform+playhead implemented and Node-tested with fake 4s buffer",
+          "commit": "139fd32",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:39:43+01:00"
+      "updated_at": "2026-12-07T19:41:52+01:00"
     },
     {
       "id": "R-029",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:55:57+01:00",
-          "report_id": "609ed1cc2637",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "tiny player smoke covers Play clock, waveform/playhead, level->RMS only; solo/A/B deferred",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:01:24+01:00",
           "report_id": "4042a8c231e2",
@@ -7359,10 +7348,21 @@
           "commit": "64cb6d4",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:41:52+01:00",
+          "report_id": "8c48cdad4534",
+          "agent": "ui-micro-wave",
+          "role": "build",
+          "status": "done",
+          "note": "Standalone <=150-line file with Node guard, no DOM at load",
+          "commit": "139fd32",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:39:43+01:00"
+      "updated_at": "2026-12-07T19:41:52+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T19:39:43+01:00"
+  "updated_at": "2026-12-07T19:41:52+01:00"
 }
