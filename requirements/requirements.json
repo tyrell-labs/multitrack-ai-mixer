@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T21:01:52+01:00",
-          "report_id": "cbc64cdbcbc8",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI runs queued (47904568348/47904568316), not yet green",
-          "commit": "5df5a33",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T21:07:19+01:00",
           "report_id": "7b33f94a6260",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T00:27:16+01:00",
+          "report_id": "0921750dc085",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Independent tester verification assigned against exact done-when clauses; CI snapshot shows green macos-app/Package runs and bundle checksums in .tyrell/ci, but release-asset evidence not yet verified.",
+          "commit": "7c58a2d",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T00:26:30+01:00"
+      "updated_at": "2026-12-08T00:27:16+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T21:07:19+01:00",
-          "report_id": "7b33f94a6260",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "no new CI evidence",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T21:38:07+01:00",
           "report_id": "a834231f35b4",
           "agent": "nexus",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:27:16+01:00",
+          "report_id": "0921750dc085",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Independent tester verification assigned; macos-app 47940762147 is green, but app launch/fixture render and *-macos*.zip release asset still need clause-by-clause evidence.",
+          "commit": "7c58a2d",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:26:30+01:00"
+      "updated_at": "2026-12-08T00:27:16+01:00"
     },
     {
       "id": "R-045",
@@ -7865,7 +7865,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:09:52+01:00",
-          "report_id": "96ee673fbfa0",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Real music manifest pending",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:16:14+01:00",
           "report_id": "880b42e4e00f",
@@ -8093,10 +8082,21 @@
           "commit": "b08fd6d",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:27:16+01:00",
+          "report_id": "0921750dc085",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Clauses (a)-(c) verified; only clause (d) fails. Requirement-change JSON task assigned to file the derived requirement without editing REQUIREMENTS.md.",
+          "commit": "7c58a2d",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:23:59+01:00"
+      "updated_at": "2026-12-08T00:27:16+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:26:30+01:00"
+  "updated_at": "2026-12-08T00:27:16+01:00"
 }

@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 0 done, waiting for a test · 2 in progress · 0 open · 1 failed a test
+35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 7c3ad7408220: CI snapshot 00:24Z: Package 47940762040 queued on 3c66497, no new checksums/bundles; pending green run + tester verification.
+Latest evidence: in_progress by nexus (build), report 0921750dc085, commit 7c58a2d: Independent tester verification assigned against exact done-when clauses; CI snapshot shows green macos-app/Package runs and bundle checksums in .tyrell/ci, but release-asset evidence not yet verified.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,10 +455,10 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 7c3ad7408220: macos-app 47940762147 queued on 3c66497; green 47942587513 on 92ddeb3 exists but zip is older artifact; no verified launch/render evidence yet.
+Latest evidence: in_progress by nexus (build), report 0921750dc085, commit 7c58a2d: Independent tester verification assigned; macos-app 47940762147 is green, but app launch/fixture render and *-macos*.zip release asset still need clause-by-clause evidence.
 
-## [!] R-045 Real music from the internet
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-045 Real music from the internet
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: failed by verify-r045-rerun (evaluate), report 8706bb23ba12, commit b08fd6d: Clauses a-c PASS with measured numbers; clause d FAILS: failures documented but no derived requirement exists. Report committed as docs/verification/r045-verify-fix.md (b08fd6d).
+Latest evidence: in_progress by nexus (build), report 0921750dc085, commit 7c58a2d: Clauses (a)-(c) verified; only clause (d) fails. Requirement-change JSON task assigned to file the derived requirement without editing REQUIREMENTS.md.
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
