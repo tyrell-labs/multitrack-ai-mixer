@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
+31 of 38 verified · 0 done, waiting for a test · 4 in progress · 0 open · 3 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [!] R-030 Cross-platform builds and releases
+*failed · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Deferred: requires triggering CI workflows (macos/linux/windows) and stamping real URLs/checksums; no assignment this wake-up.
+Latest evidence: failed by audit-r030-r044 (evaluate), report 8b4cfbcd953c: No Actions run URLs for Linux/macOS/Windows; formula placeholders unfilled; checksum not confirmed in a release. Blocker: user must run the workflows and attach links (see evidence doc).
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: failed by verify-r043 (evaluate), report 652c2d2611e1: Clause 3 undo/redo verified at engine level (pytest 10 passed; own probe passed). Clause 1 (open/save/reopen state) not verified: no GUI or session format tested, pan not persisted, mixer set persists nothing. Clause 2 (export identical to CLI) partial: CLI deterministic; no in-app export tested. Limitations: no GUI/keyboard coverage; run-2 hash diff incomplete.
 
-## [~] R-044 Real Mac app, built and tested on a Mac
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-044 Real Mac app, built and tested on a Mac
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A double-clickable macOS app (Apple silicon and Intel if possible) that starts the interface in its own window, with no Terminal and no Python install. Built by a GitHub Actions macOS runner (the server is Linux and cannot build it), then launched and smoke-tested on that runner. Ship it as a zip containing the .app as a release asset. It may be unsigned: the one-line install command that ELDON generates removes the quarantine flag. Do not claim it works unless the Actions run really did it; record the run URL and log as evidence. A Linux build and a Windows build follow the same pattern.
 
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Deferred: requires macOS Actions build/run evidence; no assignment this wake-up.
+Latest evidence: failed by audit-r030-r044 (evaluate), report 8b4cfbcd953c: macOS app workflow never run; no *-macos*.zip attached; no run URL or log excerpt. install_check.sh passed locally only.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by fix-r045-manifest (build), report f08de1655fa0, commit 6e6da8d: Clauses (a) and (c) gaps closed within owned paths: verbatim licence_text + structured reviewer field added to all 3 manifest items (sha256 unchanged, gate exit 0) and release/real-music-listening/README.md points at the 5 real-song WAVs with hashes (not copied, >10 MB rule). Remaining: human sign-off still missing (agent review only); clauses (b)/(d) not touched/re-run — see docs/real-music/verification-b.md
+Latest evidence: in_progress by nexus (build), report 2630c26a4884: Assigned verify-r045-final (evaluate, cheap) to re-check all 4 clauses incl. human_signoff honesty; writes only docs/real-music/verification-c.md. Prior fixes added licence_text/reviewer fields and release/ listening pack; human sign-off still expected MISSING.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
