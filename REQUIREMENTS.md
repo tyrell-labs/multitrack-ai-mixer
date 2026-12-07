@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 4 in progress · 0 open · 3 failed a test
+31 of 38 verified · 1 done, waiting for a test · 3 in progress · 0 open · 3 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -457,8 +457,8 @@ Done when:
 
 Latest evidence: failed by audit-r030-r044 (evaluate), report 8b4cfbcd953c: macOS app workflow never run; no *-macos*.zip attached; no run URL or log excerpt. install_check.sh passed locally only.
 
-## [~] R-045 Real music from the internet
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-045 Real music from the internet
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 609ed1cc2637: licence_text copy-paste defect + sha256 recompute assigned; human sign-off remains missing by design
+Latest evidence: done by fix-r045-licence (build), report ad14d067cad5, commit 511b4c4: Licence-text fix built and self-checked; NOT verified — human signoff still MISSING on all 3 items per task instruction.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
