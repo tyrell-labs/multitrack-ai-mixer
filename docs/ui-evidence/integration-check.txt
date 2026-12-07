@@ -1,0 +1,4 @@
+# integration check 2026-12-07T19:02:45Z
+GET / -> 200
+GET /api/health -> {"status":"ok"} 200
+after kill (server stopped, port 18099): 000

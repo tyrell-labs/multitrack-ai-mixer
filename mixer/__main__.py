@@ -216,8 +216,8 @@ def main(argv=None) -> int:
             print(f"report written: {args.out}"); return 0
         if args.cmd=="serve":
             if args.api:
-                from .serve_api import serve_in_background
-                srv=serve_in_background(port=args.port); print("serving API on http://127.0.0.1:%d"%srv.server_address[1], flush=True); srv.serve_forever(); return 0
+                from .serve_api import start_server
+                srv=start_server(args.port); print("serving API on http://127.0.0.1:%d"%srv.server_address[1], flush=True); srv.serve_forever(); return 0
             from .report import serve as serve_report
             return serve_report(args.plan,port=args.port,title=args.title)
     except (LoaderError,MixerError,ValueError,OSError) as e:

@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T12:16:41+01:00",
-          "report_id": "8db9c522c0be",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned first interactive UI build matching mockup with screenshot/checklist evidence; not yet verified.",
-          "commit": "4fbb8cc",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T12:19:43+01:00",
           "report_id": "d8303e26b113",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "42911c4",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:02:59+01:00",
+          "report_id": "956f019f4a37",
+          "agent": "index-wire",
+          "role": "build",
+          "status": "in_progress",
+          "note": "index.html wired: script tags, menu-dropdown, btn-upload-json, bootstrap with guards. Not yet exercised in a browser.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:02:40+01:00"
+      "updated_at": "2026-12-07T20:02:59+01:00"
     },
     {
       "id": "R-029",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T11:47:08+01:00",
-          "report_id": "a47c71d79974",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Still open; headless transport test pending.",
-          "commit": "001a265",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T12:09:47+01:00",
           "report_id": "de29aa6005a3",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:02:59+01:00",
+          "report_id": "956f019f4a37",
+          "agent": "index-wire",
+          "role": "build",
+          "status": "in_progress",
+          "note": "nl-apply click routes to MixerLLM.parseCommand or shows 'NL unavailable'. Not tested in a browser.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:02:10+01:00"
+      "updated_at": "2026-12-07T20:02:59+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:25:06+01:00",
-          "report_id": "56dbb38868c5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CLI/state/undo engine covered per r043-recheck; menu/keyboard missing with no GUI; not retried",
-          "commit": "33ba8f3",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:27:58+01:00",
           "report_id": "0994b5e7a5ed",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:02:59+01:00",
+          "report_id": "956f019f4a37",
+          "agent": "index-wire",
+          "role": "build",
+          "status": "in_progress",
+          "note": "serve --api flag calls serve_api.start_server; server returned 200 on / and /api/health at 127.0.0.1:18099 (evidence in docs/ui-evidence/integration-check.txt).",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:02:10+01:00"
+      "updated_at": "2026-12-07T20:02:59+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:02:40+01:00"
+  "updated_at": "2026-12-07T20:02:59+01:00"
 }

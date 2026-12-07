@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by llm-verify (build), report 800c555f6149, commit 42911c4: Same unit evidence as R-022. Only a stub session was used; no browser or UI check. Pan command unsupported.
+Latest evidence: in_progress by index-wire (build), report 956f019f4a37: index.html wired: script tags, menu-dropdown, btn-upload-json, bootstrap with guards. Not yet exercised in a browser.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report a015e8d945b3: index-wire wires transport controls; browser play test pending
+Latest evidence: in_progress by index-wire (build), report 956f019f4a37: nl-apply click routes to MixerLLM.parseCommand or shows 'NL unavailable'. Not tested in a browser.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report a015e8d945b3: index-wire serve wiring; scripted save/reopen pending
+Latest evidence: in_progress by index-wire (build), report 956f019f4a37: serve --api flag calls serve_api.start_server; server returned 200 on / and /api/health at 127.0.0.1:18099 (evidence in docs/ui-evidence/integration-check.txt).
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
