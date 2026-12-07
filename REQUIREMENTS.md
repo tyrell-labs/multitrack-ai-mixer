@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 2 done, waiting for a test · 5 in progress · 0 open · 0 failed a test
+31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 33a2e80264ad, commit ce2da70: Documented limitation stands (docs/ui-limitation.md); not re-attempted this wake
+Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: v2 still open; static report + docs/ui-limitation.md remain the shipped fallback. ELDON bar (4x failed Web Audio attempts) not repeated; no new UI work assigned this wake-up.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [x] R-030 Cross-platform builds and releases
-*done · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: done by nexus (build), report e5e5995a0e63, commit 51a8ed4: previously done; CI green-run links in evidence still need independent confirmation on next wake
+Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: Previously marked done but never independently verified; independent evidence check assigned (verify-release-evidence, docs/release-evidence-check.md) covering Actions runs, checksums, Homebrew formula reality.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 33a2e80264ad, commit ce2da70: Documented limitation stands; not re-attempted this wake
+Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: Still open. ELDON bar on repeating the failed standalone-player/browser approach respected; no report.py/mixer/ui/ work assigned.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by state-r043 (build), report bbf6d06517df, commit 4de0992: Partial: CLI/state-layer tests written (tests/test_state_r043.py) but one test fails (likely mono/stereo WAV channel assumption, unconfirmed) and docs/state-evidence.md is not written. Missing in code: edit save/reopen API, redo, pan in plan. GUI shortcuts out of scope. Not verified.
+Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: tests/test_state_r043.py exists (5/6 passing in last run, mono-WAV assertion suspected). Assigned fix-r043-test to fix minimally, re-run pytest, and write docs/state-evidence.md. EditManager has no redo (documented surrogate); GUI undo/redo still open.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by macapp-r044 (build), report a4d50a9468ba, commit 1d8844e: Builder share done: tools/make_app.py + .github/workflows/macos-app.yml + docs/macapp-evidence.md written; local Linux structure test PASS (plist/zip/modes/launcher --help). CI job not yet run (no run URL), macOS never opened/ran — not verified per instructions.
+Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: tools/make_app.py + workflow + docs/macapp-evidence.md delivered; local Linux structure test PASS, macOS CI job NOT yet run (no run URL). No token blocker for unsigned build. Assigned verify-release-evidence to independently check R-030/R-044 evidence.
 
 ## [x] R-045 Real music from the internet
 *done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by usability-r046b (evaluate), report 131eaece97fc, commit b4a6b1a: CLI + static-report walkthrough only (docs/usability/verdict.md). Not verified via browser UI; that part was excluded by the split. The top-level track gain_db edit is ignored and `mixer set` does not persist, both recorded as limitations.
+Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: CLI-only walkthrough + verdict.md + captures completed by usability-r046b (honest CLI-scope, no browser UI). Problems listed (set-live-mix gap DELTA explained; new requirement suggestions). Full R-046 (interactive UI stranger test) still open.
 
