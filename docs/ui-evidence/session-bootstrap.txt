@@ -1,0 +1,29 @@
+R-042/R-043 session bootstrap fix — evidence (no browser run, per instructions)
+Session.js globals (read head + tail, not guessed): exposes window.Session
+(root.Session) = { VERSION, createSession, saveSession, loadSession, snapshot,
+restore, undo, redo, getTracks, setTracks, setTrackLevel, setTrackPan,
+setMasterLevel, setAB, validate, throwIfInvalid, SessionStore } where
+SessionStore is an alias factory wrapping createSession. There is no
+SessionStore global and no setMute/setSolo in session.js.
+
+Changes (mixer/ui/index.html only; inline bootstrap):
+1. Session creation now calls S.createSession() (falling back to
+   S.SessionStore() then new window.SessionStore()), assigns the result to
+   window.__session, all in try/catch with console.warn. Previously
+   `new window.Session()` was attempted (Session is a plain object, so it
+   threw and left the session null).
+2. NL apply: parses with window.MixerLLM.parseCommand(text), then calls
+   MixerLLM.applyCommand(session, parsed) when present (3-arg form
+   (session, engine, parsed) when its declared arity requires it), else a
+   guarded duck-typed fallback using session.setTrackLevel/setTrackPan/
+   setMute/setSolo or the Session static forms, then direct track mutation.
+   Result/reason is shown in the result element (finds nl-status/nl-result/
+   nl-output, else creates <div id="nl-status"> after the .nl block).
+   All missing-global paths are wrapped in try/catch and logged.
+3. All 26 existing ids preserved; script-tag order unchanged:
+   waveform.js, meter.js, session.js, audio.js, menu.js, llm.js.
+
+Verification: node --check on extracted inline script -> OK.
+grep confirmed: createSession, window.__session, applyCommand,
+setTrackLevel/setTrackPan/setMute/setSolo, nl-status, MixerLLM calls present.
+git diff --stat: only mixer/ui/index.html changed (plus this evidence note).
