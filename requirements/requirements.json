@@ -4299,7 +4299,7 @@
       ],
       "priority": "should",
       "phase": 5,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -4307,9 +4307,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-07T06:03:45+01:00",
+          "report_id": "95f43e6bad04",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "report-ui assigned: offline static HTML report + interactive interface matching mockup, `mixer report`/`mixer serve` commands",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-07T06:03:45+01:00"
     },
     {
       "id": "R-029",
@@ -4428,17 +4440,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:18:20+01:00",
-          "report_id": "ff303198bbe4",
-          "agent": "phase1-verify",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "(a) SHA256 met static, (b) venv install met static not executed, (c) formula/mixer.rb MISSING -> fail, (d) matrix/actions/packaging met static (py3.11 only). Local offline wheel ok, no sidecar, venv smoke blocked ensurepip.",
-          "commit": "0077e6a",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:28:11+01:00",
           "report_id": "433f36613c10",
@@ -4647,10 +4648,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:03:45+01:00",
+          "report_id": "95f43e6bad04",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "stamper tested on /tmp copy, platforms doc written; native CI/macOS/Windows/ruby/Homebrew tap and approval remain gaps",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:59:31+01:00"
+      "updated_at": "2026-12-07T06:03:45+01:00"
     },
     {
       "id": "R-031",
@@ -4661,7 +4673,7 @@
       ],
       "priority": "should",
       "phase": 5,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -4669,9 +4681,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-07T06:03:45+01:00",
+          "report_id": "95f43e6bad04",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "cost-speed assigned: timing helper, scripts/measure.py -> docs/cost-speed.md, README Logic export/apply-plan section",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-07T06:03:45+01:00"
     },
     {
       "id": "R-032",
@@ -6873,5 +6897,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T06:01:13+01:00"
+  "updated_at": "2026-12-07T06:03:45+01:00"
 }

@@ -1,6 +1,6 @@
 # Requirements
 
-29 of 33 verified · 0 done, waiting for a test · 1 in progress · 2 open · 1 failed a test
+29 of 33 verified · 0 done, waiting for a test · 3 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,13 +274,15 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [ ] R-028 Static HTML report
-*open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-028 Static HTML report
+*in_progress · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #20] (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
+
+Latest evidence: in_progress by nexus (build), report 95f43e6bad04: report-ui assigned: offline static HTML report + interactive interface matching mockup, `mixer report`/`mixer serve` commands
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -300,15 +302,17 @@ Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: M
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: in_progress by r030-close (build), report e6290a501ef4: Close-out subtask done: stamper tested on /tmp copy (PASS, ruby unavailable noted), garbled-text check clean (no fixes needed), docs/phase-1-platforms.md committed as 67fc9e6. R-030 overall remains in_progress: native macOS/Windows CI, Homebrew tap, and user release approval still outstanding per doc.
+Latest evidence: in_progress by nexus (build), report 95f43e6bad04: stamper tested on /tmp copy, platforms doc written; native CI/macOS/Windows/ruby/Homebrew tap and approval remain gaps
 
-## [ ] R-031 Cost and speed report
-*open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-031 Cost and speed report
+*in_progress · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #23] per run; README with how to export stems from Logic and apply the plan.
 
 Done when:
 - per run; README with how to export stems from Logic and apply the plan.
+
+Latest evidence: in_progress by nexus (build), report 95f43e6bad04: cost-speed assigned: timing helper, scripts/measure.py -> docs/cost-speed.md, README Logic export/apply-plan section
 
 ## [✓] R-032 Enhancement, restoration tier
 *verified · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
