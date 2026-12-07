@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
+35 of 38 verified · 0 done, waiting for a test · 2 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [!] R-030 Cross-platform builds and releases
+*failed · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 0921750dc085, commit 7c58a2d: Independent tester verification assigned against exact done-when clauses; CI snapshot shows green macos-app/Package runs and bundle checksums in .tyrell/ci, but release-asset evidence not yet verified.
+Latest evidence: failed by verify-r030 (evaluate), report 321638559fb2: Clauses 1-2 PASS, install_check PASS (exit 0); Clause 3 FAIL: formula sha256 45559ffe... stale vs current wheel 51f81001... Details in docs/verification/r030-verify.md, final line 'R-030: FAIL'.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 0921750dc085, commit 7c58a2d: Independent tester verification assigned; macos-app 47940762147 is green, but app launch/fixture render and *-macos*.zip release asset still need clause-by-clause evidence.
+Latest evidence: in_progress by nexus (build), report 33e26ae3d9c8: Deferred until R-030 evidence lands and queued CI runs complete; do not verify yet
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by req-change-r045 (build), report ad8c17af981b: Filing only: clause (d) still fails on real audio (ungated -11.61 LUFS vs -14 +/-1); R-047 created to track closing it in shipped path. REQUIREMENTS.md not edited.
+Latest evidence: in_progress by nexus (build), report 33e26ae3d9c8: Clause (d) addressed via R-047; needs re-verification after R-047 build lands
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
