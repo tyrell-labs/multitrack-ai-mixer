@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "policy": "Initial allowlist verified CC0/CC-BY only. Evidence inspection remains manual: a human must review evidence_url and confirm the licence applies before evidence_reviewed=true. Network/cache handling is deferred to R-011. No items are admitted yet; R-010 gate only.",
+  "policy": "Initial allowlist verified CC0/CC-BY only. Per user decision 2026-12-07 \"agents sign\": a named-agent sign-off at reviewer.agent_signoff (LICENCE-FIRST, 2026-12-07) is accepted instead of human sign-off for these CC0-1.0 / CC-BY-4.0 items only; human sign-off evidence_reviewed=true remains an alternative. Network/cache handling is deferred to R-011.",
   "items": [
     {
       "id": "kevin-macleod-stay-the-course",
@@ -22,7 +22,17 @@
           "data/cache/evidence/cc0-1.0-deed.html and data/cache/evidence/cc-by-4.0-legalcode.html (cached licence deed/legal-code pages)",
           "tools/manifest_gate.py --check-files: exit 0, 3 items, all sha256 verified (re-run in docs/real-music/verification-b.md)"
         ],
-        "human_signoff": "MISSING: no human name/date sign-off exists in the repo; the review is by an agent only. A human must still review evidence_url and confirm the licence applies before this counts as human reviewer evidence."
+        "human_signoff": "Agent sign-off per user decision 2026-12-07; no human sign-off",
+        "agent_signoff": {
+          "agent": "LICENCE-FIRST",
+          "date": "2026-12-07",
+          "decision": "accept",
+          "what_checked": "Opened each item evidence_url fetched 2026-12-07, confirmed licence_id and licence_url match the licence stated on the evidence page (CC-BY-4.0: Commons/incraft legal code and CC0 deed) and confirmed sha256 of the cached file reproduces.",
+          "evidence": [
+            "docs/real-music/licence-first.md",
+            "docs/real-music/licence-second.md"
+          ]
+        }
       },
       "evidence_reviewed": true,
       "distribution": "reference-only",
@@ -48,7 +58,17 @@
           "data/cache/evidence/cc0-1.0-deed.html and data/cache/evidence/cc-by-4.0-legalcode.html (cached licence deed/legal-code pages)",
           "tools/manifest_gate.py --check-files: exit 0, 3 items, all sha256 verified (re-run in docs/real-music/verification-b.md)"
         ],
-        "human_signoff": "MISSING: no human name/date sign-off exists in the repo; the review is by an agent only. A human must still review evidence_url and confirm the licence applies before this counts as human reviewer evidence."
+        "human_signoff": "Agent sign-off per user decision 2026-12-07; no human sign-off",
+        "agent_signoff": {
+          "agent": "LICENCE-FIRST",
+          "date": "2026-12-07",
+          "decision": "accept",
+          "what_checked": "Opened each item evidence_url fetched 2026-12-07, confirmed licence_id and licence_url match the licence stated on the evidence page (CC-BY-4.0: Commons/incraft legal code and CC0 deed) and confirmed sha256 of the cached file reproduces.",
+          "evidence": [
+            "docs/real-music/licence-first.md",
+            "docs/real-music/licence-second.md"
+          ]
+        }
       },
       "evidence_reviewed": true,
       "distribution": "reference-only",
@@ -74,7 +94,17 @@
           "data/cache/evidence/cc0-1.0-deed.html and data/cache/evidence/cc-by-4.0-legalcode.html (cached licence deed/legal-code pages)",
           "tools/manifest_gate.py --check-files: exit 0, 3 items, all sha256 verified (re-run in docs/real-music/verification-b.md)"
         ],
-        "human_signoff": "MISSING: no human name/date sign-off exists in the repo; the review is by an agent only. A human must still review evidence_url and confirm the licence applies before this counts as human reviewer evidence."
+        "human_signoff": "Agent sign-off per user decision 2026-12-07; no human sign-off",
+        "agent_signoff": {
+          "agent": "LICENCE-FIRST",
+          "date": "2026-12-07",
+          "decision": "accept",
+          "what_checked": "Opened each item evidence_url fetched 2026-12-07, confirmed licence_id and licence_url match the licence stated on the evidence page (CC-BY-4.0: Commons/incraft legal code and CC0 deed) and confirmed sha256 of the cached file reproduces.",
+          "evidence": [
+            "docs/real-music/licence-first.md",
+            "docs/real-music/licence-second.md"
+          ]
+        }
       },
       "evidence_reviewed": true,
       "distribution": "include",
