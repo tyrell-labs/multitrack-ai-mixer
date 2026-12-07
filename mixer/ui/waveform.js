@@ -116,10 +116,62 @@ function attachWaveform(container, getBuffer, getPos) {
   return canvas;
 }
 
+
+/* R-042: bind every AudioEngine track to its #track-N-wave container.
+   Page Track 1 is engine track 0, so container index is track index + 1.
+   Redraws when the track buffer object changes (setTrackBuffer swaps it).
+   No-op without DOM/AudioEngine (Node/tests): no DOM access at load. */
+function attachAllWaveforms(engine) {
+  if (typeof document === "undefined" || typeof window === "undefined") return [];
+  var eng = engine || (typeof AudioEngine !== "undefined" ? AudioEngine : null);
+  if (!eng || !eng.tracks) return [];
+  var handles = [];
+  /* AudioEngine.tracks is a sparse object keyed by track index (0,1,2,...),
+     not an array — iterate its own keys, sorted, and map engine index i
+     to page container #track-(i+1)-wave (Page Track 1 is engine track 0).
+     Track 1 is already bound by index.html's inline script, so skip any
+     container that already has a canvas (avoids a second playhead/canvas). */
+  /* Tracks are sparse; fall back to 0..2 (the three .track rows) so
+     containers are bound before any buffer is injected. Missing engine
+     track objects are tolerated by attachWaveform (buffer = null). */
+  var keys = Object.keys(eng.tracks);
+  if (keys.length === 0) keys = ["0", "1", "2"];
+  for (var k = 0; k < keys.length; k++) {
+    var idx = Number(keys[k]);
+    if (!isFinite(idx)) continue;
+    var container = document.getElementById("track-" + (idx + 1) + "-wave");
+    if (!container) continue;
+    if (container.querySelector && container.querySelector("canvas")) continue;
+    var handle = attachWaveform(
+      container,
+      function (i) { return function () { var t = eng.tracks[i]; return t && t.buffer; }; }(idx),
+      function () { return typeof eng.position === "function" ? eng.position() : 0; }
+    );
+    if (handle) handles.push(handle);
+  }
+  return handles;
+}
+
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("DOMContentLoaded", function () {
+    try {
+      /* waveform.js loads before audio.js, so AudioEngine may not exist yet;
+         index.html assigns window.AudioEngine in its own listener. Poll
+         briefly until the engine is present, then bind tracks 2..n. */
+      var tries = 0;
+      (function boot() {
+        if (typeof AudioEngine !== "undefined") { attachAllWaveforms(AudioEngine); return; }
+        if (++tries < 50 && typeof setTimeout === "function") setTimeout(boot, 50);
+      })();
+    } catch (e) { /* never surface console errors from waveform boot */ }
+  });
+}
+
 if (typeof window !== "undefined") {
   window.drawWaveform = drawWaveform;
   window.attachWaveform = attachWaveform;
+  window.attachAllWaveforms = attachAllWaveforms;
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { drawWaveform: drawWaveform, attachWaveform: attachWaveform };
+  module.exports = { drawWaveform: drawWaveform, attachWaveform: attachWaveform, attachAllWaveforms: attachAllWaveforms };
 }
