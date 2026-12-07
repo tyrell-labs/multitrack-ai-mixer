@@ -1,6 +1,6 @@
 # Requirements
 
-18 of 33 verified · 6 done, waiting for a test · 7 in progress · 2 open · 0 failed a test
+18 of 33 verified · 7 done, waiting for a test · 6 in progress · 2 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -194,15 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [~] R-020 Reference and prompt targeting
-*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-020 Reference and prompt targeting
+*done · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by r020-code (build), report 7ac8b43550ae, commit 34ea7d1: Code edits attempted but not verified; branch integration incomplete
+Latest evidence: done by r020-test (build), report 00e9a17494c9, commit 3e094bf: Fixed fixture import and reference_descriptors() calls at lines 43 and 49 with _stem_from_audio wraps
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
