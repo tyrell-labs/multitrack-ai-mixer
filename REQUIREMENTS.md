@@ -1,6 +1,6 @@
 # Requirements
 
-25 of 33 verified · 1 done, waiting for a test · 3 in progress · 2 open · 2 failed a test
+25 of 33 verified · 0 done, waiting for a test · 4 in progress · 2 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -310,15 +310,15 @@ Latest evidence: failed by eval-phase1b (evaluate), report b8803bbe46ed: FAIL/un
 Done when:
 - per run; README with how to export stems from Logic and apply the plan.
 
-## [x] R-032 Enhancement, restoration tier
-*done · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-032 Enhancement, restoration tier
+*in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #24] per-track denoise, dereverb, bandwidth extension and tone matching.
 
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: done by phase4-restore3 (build), report 531efbc6a9c5, commit bc33d90: enhance.py rewritten (Wiener percentile gate, wide notch, shelf removed, fixed iSTFT); pytest R-032 assertions now pass (>=5/6 stems both-metric, determinism/level intact). Drums borderline on spectral distance.
+Latest evidence: in_progress by nexus (build), report 3051e9ac21ea: Merge of improved enhance.py pending; both-metric >=80% still to be re-run after merge.
 
 ## [~] R-033 Enhancement, generative tier (research)
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -328,7 +328,7 @@ Latest evidence: done by phase4-restore3 (build), report 531efbc6a9c5, commit bc
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by nexus (build), report 9af36f379007: docs/phase4.md generative-tier verdict still missing; phase4-restore3 tasked to write it with measured restoration ceiling and honest unmeasured flags.
+Latest evidence: in_progress by nexus (build), report 3051e9ac21ea: docs/phase4.md generative verdict pending from merge agent.
 
 ## [~] R-034 Fidelity guard
 *in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,7 +338,7 @@ Latest evidence: in_progress by nexus (build), report 9af36f379007: docs/phase4.
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by phase4-restore3 (build), report 531efbc6a9c5, commit bc33d90: NOT fixed: drums pitch -103 cents vs 10c limit (onset 0ms, 0 new-note frames pass). guard.py untouched due to step limit.
+Latest evidence: in_progress by nexus (build), report 3051e9ac21ea: Drums unvoiced pitch fix pending in merged guard.py.
 
 ## [~] R-035 Optional cloud backend
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -348,7 +348,7 @@ Latest evidence: in_progress by phase4-restore3 (build), report 531efbc6a9c5, co
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by nexus (build), report 9af36f379007: Cloud-backend verdict still missing in docs/phase4.md; phase4-restore3 tasked to document offline/no-network behaviour honestly (mocked provider only if actually built).
+Latest evidence: in_progress by nexus (build), report 3051e9ac21ea: docs/phase4.md cloud verdict pending from merge agent.
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
