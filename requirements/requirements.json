@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:33:22+01:00",
-          "report_id": "3dd693b8274e",
-          "agent": "fix-audio",
-          "role": "build",
-          "status": "done",
-          "note": "A/B: B stub removed, bufferB added with setTrackBufferB, live restart on setAB; syntax checked only, not run in a browser",
-          "commit": "0f8419e",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T20:34:09+01:00",
           "report_id": "f9e0bff26f13",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "9a8f850",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:01:19+01:00",
+          "report_id": "b4db48f4bac5",
+          "agent": "r028-probe-fix",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Browser probe executed with per-control results (see summary); evidence file, screenshots, favicon-404 + window.getChain/setChainEnabled fix not completed due to step limit.",
+          "commit": "472aa75",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:59:36+01:00"
+      "updated_at": "2026-12-07T23:01:19+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:59:36+01:00"
+  "updated_at": "2026-12-07T23:01:19+01:00"
 }
