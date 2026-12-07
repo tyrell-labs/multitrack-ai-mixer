@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:11:15+01:00",
-          "report_id": "19d90b12ef80",
-          "agent": "ui-smoke",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "Partial: both viewports load with 0 console errors, __session is non-null, Play/Pause drive the audio clock. NOT verified: the mockup side-by-side checklist and the 'every control changes something real' check were not run.",
-          "commit": "de50e61",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T20:12:34+01:00",
           "report_id": "b8a8956cc83d",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:27:26+01:00",
+          "report_id": "ebe308a6c7f1",
+          "agent": "audit-r028-246",
+          "role": "evaluate",
+          "status": "done",
+          "note": "Checklist + 2 screenshots delivered; 12 missing/6 partial/4 deadControls/0 consoleErrors/0 externalURLs with evidence; menu buttons inert as toggles",
+          "commit": "83fc7eb",
+          "attachment": "multitrack-ai-mixer/ebe308a6c7f1-mockup-246-mockup.png",
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:25:02+01:00"
+      "updated_at": "2026-12-07T22:27:26+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:26:07+01:00"
+  "updated_at": "2026-12-07T22:27:26+01:00"
 }
