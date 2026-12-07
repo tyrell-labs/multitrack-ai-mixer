@@ -135,9 +135,9 @@ def run_render(stems, out, sr=22050, plan_path=None, master_lufs=-14.0):
             "shares":[float(x) for x in bal.get("shares",[])],
             "bus_ceiling_dbfs":float(bus_ceiling)},
         "master":{"target_lufs":float(master_lufs),"max_true_peak_db":float(plan["master"]["max_true_peak_db"]) if plan else -1.0,
-            "loudness_model":"k-weighting-lite (not BS.1770 gated)",
+            "loudness_model":"ITU-R BS.1770-4 gated integrated (K-weighting + 400 ms gate)",
             "achieved_lufs":minfo.get("achieved_lufs"),"achieved_true_peak_dbtp":minfo.get("achieved_true_peak_dbtp")},
-        "loudness_model":"k-weighting-lite (not BS.1770 gated)"}
+        "loudness_model":"ITU-R BS.1770-4 gated integrated (K-weighting + 400 ms gate)"}
     validate_mix_plan(final)
     (outp/"mix-plan.json").write_text(json.dumps(final,sort_keys=True,indent=2)+"\n")
     (outp/"mix-plan.md").write_text(render_plan_markdown(final))
