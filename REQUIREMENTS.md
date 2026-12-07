@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: Final per-clause evidence sweep assigned
+Latest evidence: in_progress by r030-r044-final (evaluate), report cda09363d4be, commit 27d2322: FAIL: per-OS Linux/Windows run evidence missing (aggregate Package run 47796727423 only); no run on HEAD; wheel hash mismatch between release asset and CI build; release not confirmed published; SHA256SUMS.txt created locally.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 0994b5e7a5ed: Final per-clause evidence sweep assigned
+Latest evidence: in_progress by r030-r044-final (evaluate), report cda09363d4be, commit 27d2322: FAIL: no window/launch run or log excerpt for the .app (headless --help only, run 47796727593). Zip contains the .app and install_check passes (exit 0).
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
