@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [~] R-042 Playback and transport
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-042 Playback and transport
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report f9e0bff26f13: Assigned retest-transport2 to run transport_check.py after fix-audio/fix-wave merge
+Latest evidence: failed by retest-transport2 (evaluate), report 7c003c56087c, commit 5e577d0: Checks 1, 2, 4 pass and playhead motion, Play clock and A/B level (via recheck) pass. Official transport_check.py check3 fails because the test loads only one buffer and its note is stale. Fix the test and rerun before verifying.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
