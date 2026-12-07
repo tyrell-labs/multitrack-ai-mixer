@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Independent measured verification assigned to evaluate agent verify-r045 (checksums, one full-length real-song LUFS/dBTP run, listening-pack presence, recorded failures); currently done awaiting a test.
+Latest evidence: in_progress by verify-r045 (evaluate), report 69ae6a5e1cb1: Not verified. (b) PASS on the Clavier song (-14.0 LUFS, -2.07 dBTP). (a) unconfirmed because the manifest read failed (UnicodeDecodeError), only one checksum was verified. (c) NOT MET: wavs are in docs/real-music/listening-pack/, none in release/. (d) met by real-music-report.md. Fix: make manifest readable as UTF-8 and check evidence fields, copy before/after wavs into release/, rerun the check on all 3 songs.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
