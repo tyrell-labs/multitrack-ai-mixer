@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: Previously marked done but never independently verified; independent evidence check assigned (verify-release-evidence, docs/release-evidence-check.md) covering Actions runs, checksums, Homebrew formula reality.
+Latest evidence: in_progress by verify-release-evidence (evaluate), report 51673664447c: Evidence check only, not verified. No Actions run URL for any OS in the repo. Checksum sidecar exists only for local 0.1.0 in dist/. Formula url/sha256 are TO_BE_STAMPED placeholders (formula/mixer.rb L41-42). Publisher log claims releases exist but conflicts with docs/phase-1-platforms.md Section 5; unverified on GitHub.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: tools/make_app.py + workflow + docs/macapp-evidence.md delivered; local Linux structure test PASS, macOS CI job NOT yet run (no run URL). No token blocker for unsigned build. Assigned verify-release-evidence to independently check R-030/R-044 evidence.
+Latest evidence: in_progress by verify-release-evidence (evaluate), report 51673664447c: Evidence check only, not verified. docs/macapp-evidence.md L65-71 states the macos-app workflow has not been run and has no run URL. Local Linux structure test is claimed in the doc and was not re-run.
 
 ## [x] R-045 Real music from the internet
 *done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
