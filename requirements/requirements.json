@@ -8118,17 +8118,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:37:24+01:00",
-          "report_id": "7121c94b1b71",
-          "agent": "check-release-readiness",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "PARTIAL: CLI walkthrough verdict with captures exists; verdict itself says browser UI not verified; no browser per-step screenshots.",
-          "commit": "5bab999",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:38:09+01:00",
           "report_id": "4485810b3ce3",
           "agent": "nexus",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:50:45+01:00",
+          "report_id": "233f019a0723",
+          "agent": "build-load-p1",
+          "role": "build",
+          "status": "in_progress",
+          "note": "P1 only: visible #load-audio + #toast in header, loadAudioFile decodes to track 0, static grep + node --check passed, committed c6c51b1. Browser/runtime verification deferred to next agent per task.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:50:22+01:00"
+      "updated_at": "2026-12-07T23:50:45+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:50:22+01:00"
+  "updated_at": "2026-12-07T23:50:45+01:00"
 }

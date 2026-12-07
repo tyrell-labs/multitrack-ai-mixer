@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 3203750af2f0: P1/P2 still unfixed; split into one-function-per-agent tasks this wake — P1 agent assigned first, P2/sliders + rerun queued after it lands.
+Latest evidence: in_progress by build-load-p1 (build), report 233f019a0723: P1 only: visible #load-audio + #toast in header, loadAudioFile decodes to track 0, static grep + node --check passed, committed c6c51b1. Browser/runtime verification deferred to next agent per task.
 
