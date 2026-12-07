@@ -1,6 +1,6 @@
 # Requirements
 
-32 of 33 verified · 1 done, waiting for a test · 0 in progress · 0 open · 0 failed a test
+32 of 33 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: test_synth passed in combined run; determinism byte-identical test and labels/manifest schema test present and passing.
 
-## [x] R-013 Separation pipeline
-*done · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-013 Separation pipeline
+*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: done by research-r013 (build), report 4f09d10c4cad, commit 3c715a8: Licence research only: 5 CC-BY candidates + 2 rejected pd files in research/r013-candidates.md; no audio downloaded, manifest empty, no item admitted. Human review still required for all evidence_urls.
+Latest evidence: in_progress by build-r013 (build), report 7a2bd8c27480, commit e2813e9: Prototype helper harmonic_masks() added to mixer/separate.py (METHOD renamed, sigma 0.7→1.0); prototype masks improved synthetic mean SI-SDR -4.77→-3.27dB vs -8.49 baseline, but separate_mixture not yet rewired and docs/tests not updated — not claimable yet.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
