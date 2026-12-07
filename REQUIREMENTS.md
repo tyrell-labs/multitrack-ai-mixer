@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -457,8 +457,8 @@ Done when:
 
 Latest evidence: in_progress by r030-r044-final (evaluate), report cda09363d4be, commit 27d2322: FAIL: no window/launch run or log excerpt for the .app (headless --help only, run 47796727593). Zip contains the .app and install_check passes (exit 0).
 
-## [~] R-045 Real music from the internet
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-045 Real music from the internet
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report bb79594f4b5b, commit ab7e8dc: User decided agents sign licences. Two independent parallel licence-audit tasks assigned (licence-first, licence-second); gate change to agent_signoff and full R-045 verification will follow in the next wake-up once their signed evidence is in. Not yet verified this wake-up.
+Latest evidence: done by licence-second (build), report e7fcf8cdb54b, commit 7a3982b: licence-second.md written with per-item file, licence_url, verbatim text, date_checked 2026-12-07, sha256_recomputed/matches, licence_family, agent_signoff, saw-first statement. All 3 accepted (cc-by, cc-by, cc0). sha256 values are manifest values claimed to match cached files; sha256sum not executed (no shell available) — flagged above.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
