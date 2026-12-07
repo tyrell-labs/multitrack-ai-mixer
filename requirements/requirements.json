@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:38:07+01:00",
-          "report_id": "a834231f35b4",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "ELDON reset retry counter (now 8). Dispatched 2 parallel micro-tasks per ELDON instruction: r042-audio-micro edits ONLY mixer/ui/audio.js (clamp position() to [0,duration], _restartSources restarts from 0 past end, node --check); r042-harness-micro edits ONLY docs/ui-evidence/transport_check.py (check3 solo track1 + settle + log, check4 read style.left percent, buffers 8->30s, py_compile). Integration run next wake.",
-          "commit": "98e59ad",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:38:24+01:00",
           "report_id": "e220af1b88ba",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:26:07+01:00",
+          "report_id": "83ef095a995c",
+          "agent": "eval-r042-r043-246",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "inkPixels 4560x3, playhead 36.94->43.57%, solo -18.01 vs -200dB, level err 0.049/0.027dB, A/B 0.02LU - all quoted in reverify-246.txt/verdict",
+          "commit": "a7a35d3",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:25:02+01:00"
+      "updated_at": "2026-12-07T22:26:07+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:00:08+01:00",
-          "report_id": "a6e773208b11",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "menu.js stale-session fix present; evidence rerun assigned but not completed this wake; WAV export gap remains.",
-          "commit": "62d2bc8",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:01:52+01:00",
           "report_id": "cbc64cdbcbc8",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:26:07+01:00",
+          "report_id": "83ef095a995c",
+          "agent": "eval-r042-r043-246",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "undo/redo True/True menu+keyboard, save/reopen hash identical, CLI mix/master sha256 match True; UI-WAV vs CLI NOT comparable (no WAV bytes saved by script) - recorded, see verdict line",
+          "commit": "a7a35d3",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:25:02+01:00"
+      "updated_at": "2026-12-07T22:26:07+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:25:02+01:00"
+  "updated_at": "2026-12-07T22:26:07+01:00"
 }

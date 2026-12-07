@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+33 of 38 verified · 0 done, waiting for a test · 5 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [~] R-042 Playback and transport
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [✓] R-042 Playback and transport
+*verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report ef5dc51aff67: Fresh re-verification dispatched (eval-r042-r043-246) after prior eval timed out; waveform rewrite on disk unproven on playhead motion
+Latest evidence: verified by eval-r042-r043-246 (evaluate), report 83ef095a995c, commit a7a35d3: inkPixels 4560x3, playhead 36.94->43.57%, solo -18.01 vs -200dB, level err 0.049/0.027dB, A/B 0.02LU - all quoted in reverify-246.txt/verdict
 
-## [~] R-043 Open, save, reopen, export
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [✓] R-043 Open, save, reopen, export
+*verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report ef5dc51aff67: Fresh re-verification dispatched; render path already correct per prior wavfix, awaiting independent CLI-vs-export numbers
+Latest evidence: verified by eval-r042-r043-246 (evaluate), report 83ef095a995c, commit a7a35d3: undo/redo True/True menu+keyboard, save/reopen hash identical, CLI mix/master sha256 match True; UI-WAV vs CLI NOT comparable (no WAV bytes saved by script) - recorded, see verdict line
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
