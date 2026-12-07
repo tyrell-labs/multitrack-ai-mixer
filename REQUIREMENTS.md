@@ -1,6 +1,6 @@
 # Requirements
 
-24 of 33 verified · 1 done, waiting for a test · 4 in progress · 2 open · 2 failed a test
+25 of 33 verified · 1 done, waiting for a test · 3 in progress · 2 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -194,15 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [~] R-020 Reference and prompt targeting
-*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-020 Reference and prompt targeting
+*verified · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 9af36f379007: Dual-access targeting fix landed in mixer/targeting.py (fix-r020i); independent verification assigned to verify-r020-final this wake — centroid shift and suite result not yet confirmed.
+Latest evidence: verified by verify-r020-final (evaluate), report a84f4959adaa: Bright/reference direction verified: pytest 2/2 pass; probe shift +575.5Hz (1254.42->1829.92, indep 1834.87) >=100Hz test threshold; dual attr+dict access works. Caveat: true dark-direction and legacy test_r020.py not run (see summary).
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
