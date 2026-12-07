@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:53:42+01:00",
-          "report_id": "0555523c7042",
-          "agent": "serve-api",
-          "role": "build",
-          "status": "done",
-          "note": "Honest render endpoint: POST /api/render returns 501 pointing to CLI (mixer run); browser renders client-side via Web Audio (audio.js). Covered by R-028 verification test.",
-          "commit": "422381c",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T19:54:17+01:00",
           "report_id": "11b90ef37557",
@@ -7603,10 +7592,21 @@
           "commit": "5df5a33",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:05:42+01:00",
+          "report_id": "a051d777482c",
+          "agent": "run-r043-final",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "open/load PASS; 3 changes+save+reload+reopen identical PASS (same hash); menu undo FAIL (undo_steps_back=False); keyboard undo FAIL (same); redo reports True only because undo never changed anything; export produced no downloads (no mix/master/plan files; CLI comparison not run). Test scale 2 tracks, 1 s synthetic, 1280x720. Root cause not confirmed.",
+          "commit": "e85cbb0",
+          "attachment": "multitrack-ai-mixer/a051d777482c-open-save-browser.png",
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:01:52+01:00"
+      "updated_at": "2026-12-07T21:05:42+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T21:04:49+01:00"
+  "updated_at": "2026-12-07T21:05:42+01:00"
 }

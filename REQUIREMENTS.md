@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -432,8 +432,8 @@ Done when:
 
 Latest evidence: in_progress by fix-r042-final (build), report 5ae9ff7cab0e, commit 3ac64a0: Checks 3 and 4 still failing. Check 4 cause identified: playhead pins at 100% after 8 s because position() is not clamped to duration; test reads px via getComputedStyle. Check 3 diagnosis (a) (A+B source overlap) disproved: source count stays at 1 per track. Real check3 cause not found; master-analyser measurement suspected. No code changed.
 
-## [~] R-043 Open, save, reopen, export
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-043 Open, save, reopen, export
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: run-r043-final dispatched: rerun open-save-browser.py to verify menu.js dynamic __session fix + export gap
+Latest evidence: failed by run-r043-final (evaluate), report a051d777482c, commit e85cbb0: open/load PASS; 3 changes+save+reload+reopen identical PASS (same hash); menu undo FAIL (undo_steps_back=False); keyboard undo FAIL (same); redo reports True only because undo never changed anything; export produced no downloads (no mix/master/plan files; CLI comparison not run). Test scale 2 tracks, 1 s synthetic, 1280x720. Root cause not confirmed.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
