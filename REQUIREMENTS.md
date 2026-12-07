@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by ui-smoke (evaluate), report 19d90b12ef80, commit de50e61: Partial: both viewports load with 0 console errors, __session is non-null, Play/Pause drive the audio clock. NOT verified: the mockup side-by-side checklist and the 'every control changes something real' check were not run.
+Latest evidence: in_progress by decisions-cleanup (build), report b8a8956cc83d, commit 03f91a3: Appended dated DECISIONS.md entry; could not run ls/tail commands (no shell tool available), verified via read/list tools instead. File deletion attempted via empty-write only — rm unavailable, so DECISIONS.md.tmp may persist as 0 bytes.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*

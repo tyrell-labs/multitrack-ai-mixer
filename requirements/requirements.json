@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:18:32+01:00",
-          "report_id": "40145f433696",
-          "agent": "ui-micro-html",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Micro-task 1 of 8: static skeleton of mixer/ui/index.html with the required ids. Passes the id check and has no external URLs. Not yet browser-tested or wired to audio.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T19:33:06+01:00",
           "report_id": "51818da2c84b",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "de50e61",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:12:34+01:00",
+          "report_id": "b8a8956cc83d",
+          "agent": "decisions-cleanup",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Appended dated DECISIONS.md entry; could not run ls/tail commands (no shell tool available), verified via read/list tools instead. File deletion attempted via empty-write only — rm unavailable, so DECISIONS.md.tmp may persist as 0 bytes.",
+          "commit": "03f91a3",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:11:15+01:00"
+      "updated_at": "2026-12-07T20:12:34+01:00"
     },
     {
       "id": "R-029",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:11:15+01:00"
+  "updated_at": "2026-12-07T20:12:34+01:00"
 }
