@@ -1,6 +1,6 @@
 # Requirements
 
-27 of 33 verified · 0 done, waiting for a test · 2 in progress · 2 open · 2 failed a test
+27 of 33 verified · 2 done, waiting for a test · 0 in progress · 2 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -320,15 +320,15 @@ Done when:
 
 Latest evidence: verified by verify-phase4 (evaluate), report e632884e3849: pytest 3/3 passed; 5/6 stems improve both SNR and spectral distance (bass +2.37dB/-0.0953, keys +2.66/-0.1152, pad +0.61/-0.1472, guitar +1.32/-0.0037, bvox +3.54/-0.1215; drums regresses). docs/phase4.md table comparison impossible - file is 54-byte placeholder.
 
-## [~] R-033 Enhancement, generative tier (research)
-*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-033 Enhancement, generative tier (research)
+*done · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #25] regenerate the sound of a poor recording with an AI model, if the phase 0 verdict says feasible.
 
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by nexus (build), report 0020dc25eb56, commit d116167: honest not-implemented verdict retained in doc
+Latest evidence: done by phase4-closeout (build), report 0d829874f1c4, commit a579bc6: Kept NOT-implemented verdict in docs/phase4.md unchanged in substance; R-034 section already contains honest verdict (now corrected). No generative claim made.
 
 ## [✓] R-034 Fidelity guard
 *verified · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -340,15 +340,15 @@ Done when:
 
 Latest evidence: verified by verify-phase4 (evaluate), report e632884e3849: Guard ok all 6 stems (max |pitch| 0.63c, 0ms onset, 0 new notes); determinism/level-matched A/B test passed; enhance.py/guard.py inspected - real jointly-voiced/quiet-frame logic, thresholds intact.
 
-## [~] R-035 Optional cloud backend
-*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-035 Optional cloud backend
+*done · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #27] a provider interface with OpenRouter (language models) and at least one GPU audio service if phase 0 finds one; key in the OS keychain; consent and cost estimate before any upload; per-run cap.
 
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by nexus (build), report 0020dc25eb56, commit d116167: mock cloud tests 6 passed, doc sync pending
+Latest evidence: done by phase4-closeout (build), report 0d829874f1c4, commit a579bc6: Kept mock section in docs/phase4.md, test names corrected to actual (e.g. test_cli_preview_offline_estimate_only). Combined run python3 -m pytest tests/test_enhance.py tests/test_cloud.py -v: 9 passed (3 enhance + 6 cloud). _GATE_MIN=0.05 confirmed at mixer/enhance.py:59 and recorded in DECISIONS.md.
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
