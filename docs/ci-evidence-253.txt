@@ -1,0 +1,138 @@
+CI / RELEASE EVIDENCE INSPECTION — R-030 & R-044
+Agent: CI-EVIDENCE-253 | Date: 2026-12-07 | Inspection only (no builds, no CI triggered)
+Method: read-only file inspection via tools. No shell/unzip available in this
+environment, so zip contents below are as recorded in prior docs (not re-listed
+this run). Exact done-when wording is paraphrased from
+docs/r030-r044-evidence-final.md (REQUIREMENTS.md read was truncated; treat
+paraphrases as approximate).
+
+======================================================================
+1. CI RUNS (.tyrell/CI.md / .tyrell/ci/)
+======================================================================
+- ACCESS LIMIT: /workspace/.tyrell/CI.md could NOT be read (path outside /work;
+  .tyrell/ not present in this worktree). Status below comes from
+  docs/r030-r044-evidence-wake197.md and docs/r030-r044-evidence-final.md.
+- Package workflow run 47796727423 — completed/success, commit cebd280
+  https://github.com/tyrell-labs/multitrack-ai-mixer/actions/runs/47796727423
+- macos-app workflow run 47796727593 — completed/success, commit cebd280
+  https://github.com/tyrell-labs/multitrack-ai-mixer/actions/runs/47796727593
+- Per-OS Linux/Windows job results: NOT FOUND — only the aggregate Package
+  conclusion is recorded (known wake-197 caveat).
+- No run covers HEAD 84f7236.
+- macOS run DID build/test the .app: it ran tools/make_app.py, produced
+  .tyrell/ci/MultitrackAIMixer-macos.zip (per docs/macos-zip-staging.md),
+  launched headless `--help` (see §3).
+
+======================================================================
+2. WORKFLOWS
+======================================================================
+.github/workflows/package.yml (6887 bytes)
+  - Matrix: Linux/macOS/Windows native runners -> universal wheel + sdist ->
+    per-platform bundles. Triggers: push to main + manual dispatch.
+.github/workflows/macos-app.yml (2558 bytes)
+  - macos-latest, Python 3.11. Builds wheel, runs tools/make_app.py, then:
+    * launches bundle headless: MultitrackAIMixer.app/Contents/MacOS/
+      MultitrackAIMixer --help  (workflows/macos-app.yml L48 per final evidence)
+    * loads tiny synthetic fixture and renders via `python3 -m mixer run`
+      (NOT through the app's own GUI/launch) — fixture render is a Python-
+      module render, not an app window render.
+  - No log excerpt from this run is stored in the repo.
+
+======================================================================
+3. RELEASE DIRECTORY (complete listing)
+======================================================================
+release/SUMMARY.md                                    (1400 bytes)
+release/assets/SHA256SUMS.txt                         (183 bytes, 2 lines)
+release/assets/mixer-0.1.1-macos.zip                  (91455 bytes)
+release/assets/mixer-0.1.1-py3-none-any.whl           (88319 bytes)
+release/install.json                                  (375 bytes)
+release/install_check.sh                              (1176 bytes)
+release/real-music-listening/README.md                (2515 bytes, pointer only)
+release/snapshots/01-report-overview.png
+release/snapshots/02-report-scroll-760.png
+release/snapshots/03-command-line-run.png
+No dist/ directory in repo listing.
+
+release/assets/SHA256SUMS.txt (verbatim):
+  624d24f7e94f27d1a85d7c62fb795515e4cdfeecad94ca52503f9c55ec3c9fae  mixer-0.1.1-macos.zip
+  45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055  mixer-0.1.1-py3-none-any.whl
+Note: window-wheel mismatch — CI-built wheel .tyrell/ci/mixer-0.1.1-py3-none-any.whl
+hashes 0737cdd0726327214df38c339e40f456502bfaf50884ad9945f1c533dce5071c
+(differs from the release-asset wheel above).
+
+======================================================================
+4. HOMEBREW FORMULA — formula/mixer.rb (2764 bytes)
+======================================================================
+- URL (real): https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl
+- sha256: 45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055
+  (matches release/assets wheel; version "0.1.1")
+- NO placeholders found (no TODO/PLACEHOLDER/TO_BE_STAMPED/all-zeros) per
+  docs/r030-fix-evidence.md and docs/r030-r044-evidence-final.md.
+- NOT verified: the URL resolving — no published v0.1.1 GitHub release was
+  confirmed in evidence (private repo, no live check). install.json confirms
+  download needs `gh` signed in to the private repo.
+
+======================================================================
+5. release/install_check.sh (1176 bytes) — what it does
+======================================================================
+Installs the given wheel into a clean temp folder (mktemp -d; pip --target
+"$T/site", --no-index), then from that temp cwd runs: import mixer (asserts
+path is inside $T/site), `mixer synth` (5 s @ 16 kHz), `mixer run`,
+checks mix.wav/master.wav/mix-plan.json/mix-plan.md non-empty, `mixer report`,
+`mixer --help`; prints "install check passed: <wheel>". Exit 0 = pass.
+Last known result (recorded, not re-run this session):
+  `bash release/install_check.sh release/assets/mixer-0.1.1-py3-none-any.whl`
+  exit 0, output "install check passed: mixer-0.1.1-py3-none-any.whl"
+  (docs/install-check-evidence.md; confirmed docs/r030-r044-evidence-final.md).
+
+======================================================================
+6. *-macos*.zip ASSET
+======================================================================
+EXISTS: release/assets/mixer-0.1.1-macos.zip (91455 bytes, sha256 624d24f7…)
+staged from .tyrell/ci/MultitrackAIMixer-macos.zip, run 47796727593
+(docs/macos-zip-staging.md). Recorded contents: 29 entries, top-level
+MultitrackAIMixer.app/ containing Contents/Info.plist and Contents/MacOS/
+MultitrackAIMixer — i.e. it DOES contain the .app (contents NOT re-listed
+this run: no shell/unzip tool available).
+
+======================================================================
+7. PER-REQUIREMENT VERDICTS
+======================================================================
+R-030 Cross-platform builds, checksums, Homebrew formula — overall NOT MET
+ [1] "Actions runs for macOS, Linux, Windows green and linked" .... NOT MET
+     Package 47796727423 + macos-app 47796727593 green (cebd280), but no
+     per-OS Linux/Windows job evidence; no run on HEAD 84f7236.
+ [2] "Checksums published with the release" ..................... NOT MET
+     SHA256SUMS.txt exists locally only; no published release verified.
+ [3] "Homebrew formula has real URLs/checksums, not placeholders"  PARTIAL
+     Real URL + real sha256, no placeholders (formula/mixer.rb), but URL
+     resolution unproven and sha matches release-asset wheel, not CI wheel.
+
+R-044 macOS .app built+launched+fixture render — overall NOT MET
+ [1] "macOS Actions run builds .app, launches it, loads fixture, renders;
+      run URL + log excerpt in evidence" ........................ NOT MET
+     Build: YES (47796727593). Launch: headless --help only, no window.
+     Fixture render: via `python3 -m mixer`, not via the app. No log excerpt
+     stored in repo.
+ [2] "Release asset *-macos*.zip containing the .app" ........... MET (on disk)
+     release/assets/mixer-0.1.1-macos.zip, 29 entries incl. the .app.
+     (Local asset staged into repo; published-release status unconfirmed.)
+ [3] "release/install_check.sh passes on a clean folder" ........ MET (wheel)
+     exit 0 recorded (see §5); temp-dir install = clean folder. Not re-run
+     this session.
+
+======================================================================
+8. REMAINING GAPS (concrete)
+======================================================================
+1. No per-OS Linux/Windows Actions run links — only aggregate Package run.
+2. No CI run on HEAD 84f7236; latest runs are on cebd280.
+3. No macOS run log excerpt in repo; app launch is headless --help only,
+   fixture render bypasses the app (python3 -m mixer).
+4. No published/validated GitHub release v0.1.1 — formula URL and
+   SHA256SUMS.txt are local/unverified; needs `gh` (private repo).
+5. Wheel identity conflict: release wheel 45559ffe… vs CI wheel 0737cdd0…
+   — decide canonical, rebuild/re-stamp formula + SHA256SUMS to match.
+6. .tyrell/ci bundle sidecar checksums not verified against files.
+7. install_check.sh pass is recorded evidence only — not re-run this session.
+8. This session could not read /workspace/.tyrell/CI.md or re-list the macOS
+   zip (tooling limits); both should be re-checked with shell access.
