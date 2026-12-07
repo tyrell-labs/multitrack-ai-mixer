@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:02:10+01:00",
-          "report_id": "a015e8d945b3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "index-wire wires transport controls; browser play test pending",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:02:59+01:00",
           "report_id": "956f019f4a37",
           "agent": "index-wire",
@@ -7359,10 +7348,21 @@
           "commit": "ef6590f",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:52:34+01:00",
+          "report_id": "511627c5a145",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "fix-r042-ab-playhead assigned: probe, fix A/B duplicate sources + frozen playhead, re-run transport_check.py at 900x600/8s sines, regenerate evidence; awaiting measured result.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:44:36+01:00"
+      "updated_at": "2026-12-07T20:52:34+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:42:38+01:00",
-          "report_id": "e1426e31d33c",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "session.js + menu.js assigned",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T19:45:33+01:00",
           "report_id": "a2f957894f0a",
@@ -7603,10 +7592,21 @@
           "commit": "90e40d9",
           "attachment": "multitrack-ai-mixer/928f64bc282f-open-save-browser.png",
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:52:34+01:00",
+          "report_id": "511627c5a145",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "fix-r043-undo-export assigned: fix menu/keyboard undo-redo stale window.__session closure, dynamic export items + CLI parity, re-run open-save-browser.py at 1280x720, regenerate evidence; awaiting measured result.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:51:08+01:00"
+      "updated_at": "2026-12-07T20:52:34+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:51:08+01:00"
+  "updated_at": "2026-12-07T20:52:34+01:00"
 }
