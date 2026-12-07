@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T21:21:53+01:00",
-          "report_id": "14b04112113d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "targeting.py fixes committed partially; test_r020.py still failing — return type contract mismatch",
-          "commit": "1545911",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T21:24:13+01:00",
           "report_id": "505b7c5068bd",
           "agent": "fix-phase3",
@@ -2921,10 +2910,21 @@
           "commit": "1e94acd",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T01:01:51+01:00",
+          "report_id": "8ef8a5c03acc",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "FAILED: prompt spectral_centroid does not move (3072.78→3072.78 Hz). Needs fix in mixer/targeting.py.",
+          "commit": "3bdfb4f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T00:50:09+01:00"
+      "updated_at": "2026-12-07T01:01:51+01:00"
     },
     {
       "id": "R-021",
@@ -5709,10 +5709,21 @@
           "commit": "4bee072",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T01:01:51+01:00",
+          "report_id": "8ef8a5c03acc",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "FAILED: detector saturates on dry stems (~0.89). Needs rewrite in mixer/processed.py.",
+          "commit": "3bdfb4f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T00:59:02+01:00"
+      "updated_at": "2026-12-07T01:01:51+01:00"
     },
     {
       "id": "R-041",
@@ -5868,5 +5879,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T00:59:02+01:00"
+  "updated_at": "2026-12-07T01:01:51+01:00"
 }

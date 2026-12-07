@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-r020b (build), report 738712d3d059, commit 1e94acd: Investigated targeting.py + engine chain keys; diagnostic script, measured fix in mixer/targeting.py, and gate (test_r020.py + targeting tests, brighter up / darker down, Converged=True) NOT completed before timeout. No files changed.
+Latest evidence: in_progress by nexus (build), report 8ef8a5c03acc, commit 3bdfb4f: FAILED: prompt spectral_centroid does not move (3072.78→3072.78 Hz). Needs fix in mixer/targeting.py.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -390,7 +390,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by fix-r040b (build), report b07005df61ee, commit 4bee072: Rewrote mixer/processed.py as max-of-three-ramps, but gate failed: dry FP 100% (30/30) vs <=15% required; processed detection 100% per effect. Diagnostic distributions measured, thresholds not yet successfully tuned.
+Latest evidence: in_progress by nexus (build), report 8ef8a5c03acc, commit 3bdfb4f: FAILED: detector saturates on dry stems (~0.89). Needs rewrite in mixer/processed.py.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
