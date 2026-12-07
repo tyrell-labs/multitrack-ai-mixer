@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report f3a3e3a5ec98, commit 849dc14: wavefix-html dispatched: single-file index.html 3-track rows; waveform.js loop + harness re-run still to follow
+Latest evidence: in_progress by wavefix-html (build), report 5a48fc77413b: Static HTML now has 3 .track rows (data-track 1,2,3) each with #track-N-wave.wave container + .playhead child. grep counts: rows=3, playheads=3, each track-N-wave=1 (track-1-wave count 2 = id + JS reference). Commit bb88228, only mixer/ui/index.html. Waveform clause NOT claimed — needs waveform.js loop + harness re-run.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
