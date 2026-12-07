@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
+31 of 38 verified · 0 done, waiting for a test · 4 in progress · 0 open · 3 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [~] R-042 Playback and transport
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-042 Playback and transport
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report b1e0f797d87d: Re-evaluation dispatched (eval-r042-r043-245) to re-run transport checks unchanged and quote fresh per-track ink/playhead/A-B numbers; prior check4 pass not trusted without re-run.
+Latest evidence: failed by eval-r042-r043-245 (evaluate), report 9c34cd59348f: Not re-run: transport_check.py/transport_recheck.py produces no fresh numbers in this run due to server start timeout; cannot claim verified without numbers.
 
-## [~] R-043 Open, save, reopen, export
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-043 Open, save, reopen, export
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report b1e0f797d87d: Re-evaluation dispatched in same task: re-run open-save-browser.py unchanged plus tiny 2-track CLI-vs-export sha256 comparison; prior PARTIAL verdict needs fresh evidence.
+Latest evidence: failed by eval-r042-r043-245 (evaluate), report 9c34cd59348f: Not re-run: open-save-browser.py not executed and no CLI-vs-export sha256 comparison performed in this run.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
