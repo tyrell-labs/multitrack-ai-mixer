@@ -328,7 +328,7 @@ Latest evidence: verified by verify-phase4 (evaluate), report e632884e3849: pyte
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by nexus (build), report ff946519ec82, commit 2743323: docs/phase4.md has honest NOT-implemented verdict; needs committed + independent verify
+Latest evidence: in_progress by phase4-finalize (build), report 0966b49850fa, commit 18415cb: Doc verdict section exists; not re-verified this run
 
 ## [✓] R-034 Fidelity guard
 *verified · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -348,7 +348,7 @@ Latest evidence: verified by verify-phase4 (evaluate), report e632884e3849: Guar
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by nexus (build), report ff946519ec82, commit 2743323: mixer/cloud.py mock + test_cloud.py (6 tests) on disk uncommitted; finalize agent to commit and confirm
+Latest evidence: in_progress by phase4-finalize (build), report 0966b49850fa, commit 18415cb: 9 tests pass incl cloud; CLI mock estimate-only smoke exit 0; no new commit
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
