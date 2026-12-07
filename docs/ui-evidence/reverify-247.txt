@@ -1,0 +1,87 @@
+REVERIFY-247 fresh R-043 UI-vs-CLI WAV byte comparison (tiny scale, R-246 NOT COMPARABLE gap closure)
+Date: fresh run, no reuse of prior txt except as noted in header
+Scope: ONLY docs/ui-evidence/open-save-browser.py (+ its outputs). mixer/ui/*, mixer/*.py,
+  transport_check.py/transport_recheck.py untouched (git status confirms only open-save-browser.py/
+  .txt/.png modified + 3 new ui-* files).
+Change (additive only, no assertion/selector/output line removed in open-save-browser.py):
+  - docstring R-247 addendum; detached-server fallback (srv=None if :8783 already bound, curl-verified);
+  - step (5): page.on("download") now also collects Download objects; after existing export_state_hash
+    line, each download is saved via Download.save_as() to docs/ui-evidence/ui-<suggested_filename>
+    and its bytes+sha256 recorded (R["export_saved"]); two new output lines appended:
+    "Export saved bytes (R-247 actual download bytes): ..." and "UI WAV sha256: ...".
+    Existing "Export downloads: ..." line is kept verbatim.
+
+STEP 1 — CLI fixture (2s, 22050Hz, 2-track synth, mixer run first), exit codes + hashes on disk
+fixture: mixer synth --seed 1 --sr 22050 --duration 2, stems drums.wav+bass.wav (2 tracks, 2s, 22050Hz)
+$ /usr/bin/python3 -m mixer synth --seed 1 --out /tmp/cli247/synth --sr 22050 --duration 2
+exit=0 stdout: {"duration": 2.0, "instruments": ["drums","bass","keys","pad","guitar-lead","bvox"], "sample_rate": 22050, ...}
+  (synth writes 6 stems; reverify-246 used the drums+bass 2-track subset — reproduced below by copying
+   drums.wav+bass.wav to /tmp/cli247/stems/)
+$ mkdir -p /tmp/cli247/stems && cp /tmp/cli247/synth/drums.wav /tmp/cli247/synth/bass.wav /tmp/cli247/stems/
+$ /usr/bin/python3 -m mixer run --stems /tmp/cli247/stems --out /tmp/cli247/first --sr 22050
+exit=0 stdout=mix.wav sha256 673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b
+master.wav sha256 e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8
+{"master_wav": "/tmp/cli247/first/master.wav", "mix_plan_json": "/tmp/cli247/first/mix-plan.json", "mix_plan_md": "/tmp/cli247/first/mix-plan.md", "mix_wav": "/tmp/cli247/first/mix.wav"}
+ stderr=
+$ /usr/bin/python3 -m mixer run --stems /tmp/cli247/stems --out /tmp/cli247/reopen --sr 22050 --plan /tmp/cli247/first/mix-plan.json
+exit=0 stdout=mix.wav sha256 673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b
+master.wav sha256 e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8
+{"master_wav": "/tmp/cli247/reopen/master.wav", "mix_plan_json": "/tmp/cli247/reopen/mix-plan.json", "mix_plan_md": "/tmp/cli247/reopen/mix-plan.md", "mix_wav": "/tmp/cli247/reopen/mix.wav"}
+ stderr=
+mix.wav first_sha256=673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b reopen_sha256=673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b match=True
+master.wav first_sha256=e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8 reopen_sha256=e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8 match=True
+  => CLI hashes are byte-identical to reverify-246 (673a... / e9eb...), confirming the same fixture.
+CLI files: mix.wav 88244 bytes mono 22050Hz 16-bit; master.wav 88244 bytes mono 22050Hz 16-bit.
+
+STEP 2 — detached server (separate calls, as instructed)
+call A: cd /work && nohup python3 -m http.server 8783 --directory . > /tmp/http8783.log 2>&1 & echo "started pid $!"; sleep 2; cat /tmp/http8783.log
+  (first attempt's pkill variant exited -15 before serving; second attempt's foreground `run` wrapper hit its
+   own 60s timeout while holding the nohup'd server — the server itself survived as a detached daemon)
+call B: curl -s -o /dev/null -w "%{http_code}\n" --max-time 5 http://127.0.0.1:8783/mixer/ui/index.html
+  -> 200; index.html head bytes confirmed (<!doctype html> ... <title>Multitrack AI Mixer</title>)
+
+STEP 3 — browser run (90s per-script timeout), full output (exit=0, empty stderr)
+$ timeout 90 python3 docs/ui-evidence/open-save-browser.py > /tmp/osb247.out 2>/tmp/osb247.err; echo "open-save exit=$?"
+open-save exit=0
+--- STDERR --- (empty)
+--- STDOUT ---
+R-043 browser open/save/reopen/undo-redo/export - verdict
+test_scale: 2 tracks, 1s in-page synthetic sine buffers (440Hz, no downloaded stems), 1280x720, port 8783
+open/load via Session.loadSession(createSession fixture): PASS
+3 changes (level track-1=-3.5dB, pan track-2=0.4, mute track-2=true) + save/reload/reopen identical: PASS hash_before=7721553f0799a17a122d6484410015162b3eacc5fa79a188fbf03c2b1ee29dc2 hash_after=7721553f0799a17a122d6484410015162b3eacc5fa79a188fbf03c2b1ee29dc2
+Undo/Redo via menu: {'undo_steps_back': True, 'redo_steps_forward': True}
+Undo/Redo via keyboard Ctrl+Z/Ctrl+Shift+Z: {'undo_steps_back': True, 'redo_steps_forward': True}
+Export downloads: ['mix-plan.json', 'master.wav', 'mix.wav'] state_hash=b79619ff6763888ad2e991bb88ed1e1b4d06208768322390d0f3a749fc98da7b (see .py header: UI export is session-JSON only; no WAV to compare vs CLI hashes in open-save-reopen-check.txt)
+Export saved bytes (R-247 actual download bytes): {'mix-plan.json': {'path': 'docs/ui-evidence/ui-mix-plan.json', 'bytes': 280, 'sha256': 'f1afde6b0fcb2bf13891ffa47a500c7ab01d64b0ad934d6131b104377eb57e09'}, 'master.wav': {'path': 'docs/ui-evidence/ui-master.wav', 'bytes': 88244, 'sha256': '3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615'}, 'mix.wav': {'path': 'docs/ui-evidence/ui-mix.wav', 'bytes': 88244, 'sha256': '3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615'}}
+UI WAV sha256: mix.wav=3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615 master.wav=3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615 mix-plan.json=f1afde6b0fcb2bf13891ffa47a500c7ab01d64b0ad934d6131b104377eb57e09
+console_error_count: 0 errors=[]
+
+Saved UI bytes on disk (docs/ui-evidence/ui-*):
+  ui-mix.wav       88244 bytes mono 44100Hz 16-bit PCM  sha256=3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615
+  ui-master.wav    88244 bytes mono 44100Hz 16-bit PCM  sha256=3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615
+  ui-mix-plan.json   280 bytes  sha256=f1afde6b0fcb2bf13891ffa47a500c7ab01d64b0ad934d6131b104377eb57e09
+  (sha256sum of the saved files matches the script's printed hashes exactly, verified post-run)
+
+UI-vs-CLI comparison (R-043 'identical to CLI run' clause — now COMPARABLE, and NOT identical):
+  mix.wav:    UI 3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615  vs CLI 673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b  match=False
+  master.wav: UI 3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615  vs CLI e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8  match=False
+Why they differ (precise, from code+fixture inspection — see verdict for the serialization note):
+  1. Different audio: the browser fixture uses in-page 1s 440Hz sines (0.1 amplitude, one buffer shared by both
+     tracks), NOT the CLI stems (drums.wav+bass.wav, 2s, loudness-balanced). No wonder bytes differ.
+  2. Different rate: UI encodeWav emits 44100Hz (AudioContext sampleRate); CLI emits 22050Hz (--sr 22050).
+     Same byte length (1s vs 2s at 2x rate), different samples.
+  3. Different processing: UI renderMix() sums track buffers with level/mute only (pan not applied to the
+     mono sum; mixer/ui/menu.js renderMix) and master = same mix with master level (0 dB in fixture, hence
+     ui-mix.wav == ui-master.wav byte-for-byte, same sha256). CLI applies balance/loudness gain staging
+     (gains_db -7.53/-11.98) + mastering to -14 LUFS with true-peak ceiling — a different mix by design.
+  4. There is no maintained WAV twin: menu.js exportMix/exportMaster are the only UI WAV producers
+     (Blob -> <a download>, 16-bit PCM mono via encodeWav). Nothing in mixer/ui/* renders at 22050Hz,
+     applies the CLI balance/loudness/mastering chain, or produces stereo CLI-compatible WAV.
+  Side effect (script's own output, also in open-save-browser.txt/png — pre-existing script outputs):
+    open-save-browser.py overwrites docs/ui-evidence/open-save-browser.txt and .png on every run.
+
+test_scale: 2s stereo fixture at 22050Hz, 2 tracks -> CORRECTED: 2s MONO fixture at 22050Hz, 2 tracks
+  (drums.wav+bass.wav are 1-channel each per synth metadata; CLI output is mono 22050Hz 16-bit).
+  Browser side: 2 tracks, 1s in-page synthetic sine buffers (440Hz), 1280x720, port 8783.
+Full-size confirmation: none run (single tiny-scale run only, per task; CLI determinism re-run first vs
+  reopen vs reverify-246 all byte-identical, which is the full determinism check available at this scale).

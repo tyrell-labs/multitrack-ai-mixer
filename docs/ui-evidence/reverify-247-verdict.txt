@@ -1,0 +1,16 @@
+R-043 REVERIFY-247 VERDICT (R-246 NOT COMPARABLE gap closed with actual UI download bytes)
+Scale: 2s mono fixture 22050Hz, 2 tracks (drums.wav+bass.wav, synth seed 1) + browser 2-track 1s 440Hz sine fixture, 1280x720, port 8783
+Commands/exit codes: synth exit=0; mixer run first exit=0; mixer run reopen exit=0; detached server curl 200; timeout 90 python3 docs/ui-evidence/open-save-browser.py exit=0, stderr empty, console_error_count=0.
+
+R-043 PARTIAL-PASS: save/reopen hash match=True (hash_before=hash_after=7721553f0799a17a122d6484410015162b3eacc5fa79a188fbf03c2b1ee29dc2; open/load via Session.loadSession(createSession fixture): PASS)
+R-043 undo/redo PASS: menu undo_steps_back=True redo_steps_forward=True; keyboard Ctrl+Z/Ctrl+Shift+Z undo_steps_back=True redo_steps_forward=True
+R-043 UI-WAV-vs-CLI sha256 match=False for mix.wav: UI 3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615 vs CLI 673a177273664519e745b9955197b906bc6811f046c7cc171e596a38e0b3529b (saved: docs/ui-evidence/ui-mix.wav, 88244 bytes, mono 44100Hz 16-bit)
+R-043 UI-WAV-vs-CLI sha256 match=False for master.wav: UI 3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615 vs CLI e9ebf141685430a161d80484970d047cc5a13499b5fcca92885f6ca207b284b8 (saved: docs/ui-evidence/ui-master.wav, 88244 bytes, mono 44100Hz 16-bit)
+R-043 'identical to CLI run' clause: NOW COMPARABLE but still FAILING (not blocked) — this is the honest result, not a test artifact.
+
+What byte the UI actually produces and why (serialized for queen's next wake):
+- UI export (mixer/ui/menu.js exportMix/exportMaster, Blob -> <a download>, 16-bit PCM mono via encodeWav) produces a real WAV band: 1s mono 44100Hz, unweighted sum of the in-page buffers with per-track level/mute only (pan is ignored in the mono sum; master == mix at 0 dB master level, hence ui-mix.wav and ui-master.wav are byte-identical, sha256 3fa20276...).
+- The CLI (mixer run --sr 22050) produces 2s mono 22050Hz WAVs after balance gain staging (gains_db -7.53/-11.98) + loudness mastering to -14 LUFS with -1 dBFS ceiling — different audio, different rate, different chain. Even at equal rate/audio, byte-identity would require the UI to (a) render at the CLI sample rate, (b) apply the CLI balance/loudness/mastering chain, and (c) use the same input stems — 3 app changes in mixer/ui/*, owned by the parallel agent, NOT doable from open-save-browser.py.
+- Next wake app change to serialize (for the parallel mixer/ui/* owner): make the UI render/export use the same fixture stems + render at the mix sample rate with the CLI gain/loudness/mastering chain, OR explicitly accept UI-vs-CLI WAVs as different render paths and narrow R-043's 'identical to CLI run' clause to plan/state-JSON identity (which PASSes: state hash + save/reopen identical, export state_hash=b79619ff6763888ad2e991bb88ed1e1b4d06208768322390d0f3a749fc98da7b). Byte comparison infrastructure now exists in open-save-browser.py (Download.save_as -> docs/ui-evidence/ui-* + printed sha256) so any future app-side render change can be compared the same way.
+
+test_scale: 2s mono fixture 22050Hz, 2 tracks; browser 2 tracks 1s 440Hz sines, 1280x720, port 8783. Full-size confirmation: none (tiny scale only, per task); CLI first-vs-reopen-vs-reverify-246 hashes byte-identical (673a.../e9eb...), confirming determinism of the fixture.
