@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T00:11:39+01:00",
-          "report_id": "af85404d3e3d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Verify-phase3 agent dispatched to locate and test targeting implementation and a small held-out directional check.",
-          "commit": "4741e5e",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T00:13:24+01:00",
           "report_id": "3db67ab6ec31",
           "agent": "verify-phase3",
@@ -2921,10 +2910,21 @@
           "commit": "a35e3f7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T02:19:53+01:00",
+          "report_id": "334df4f3a4b0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Root cause confirmed: _step_size() clamps at ±2.0 dB; _solve_centroid_gain() exists but not wired. fix-r020-final assigned to apply fix.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T02:18:39+01:00"
+      "updated_at": "2026-12-07T02:19:53+01:00"
     },
     {
       "id": "R-021",
@@ -5660,17 +5660,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T23:58:23+01:00",
-          "report_id": "e1bc1305b48a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "mixer/processed.py missing; build-processed assigned to implement heuristic detector + tests, target >=80% TP / <=15% FP",
-          "commit": "3523cb4",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T00:09:55+01:00",
           "report_id": "907ac2fd9199",
           "agent": "build-processed",
@@ -5878,10 +5867,21 @@
           "commit": "a35e3f7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T02:19:53+01:00",
+          "report_id": "334df4f3a4b0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Root cause confirmed: global thresholds fail on per-stem-type variation. fix-r040-final assigned to calibrate per-stem baselines and rewrite.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T02:18:39+01:00"
+      "updated_at": "2026-12-07T02:19:53+01:00"
     },
     {
       "id": "R-041",
@@ -6037,5 +6037,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T02:18:39+01:00"
+  "updated_at": "2026-12-07T02:19:53+01:00"
 }

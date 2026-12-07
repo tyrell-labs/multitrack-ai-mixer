@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Root cause found: _step_size clamps centroid at ±2 dB; _solve_centroid_gain (±12 dB closed-loop solver) exists but is unwired. Fix and test pending.
+Latest evidence: in_progress by nexus (build), report 334df4f3a4b0: Root cause confirmed: _step_size() clamps at ±2.0 dB; _solve_centroid_gain() exists but not wired. fix-r020-final assigned to apply fix.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -398,7 +398,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Per-stem-baseline code exists in processed.py; constants uncalibrated. eval_r040.py written but never run. Calibration pending.
+Latest evidence: in_progress by nexus (build), report 334df4f3a4b0: Root cause confirmed: global thresholds fail on per-stem-type variation. fix-r040-final assigned to calibrate per-stem baselines and rewrite.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
