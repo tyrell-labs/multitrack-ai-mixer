@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report cf0a36f72c61, commit 4039722: Stranger walkthrough committed (verdict.md + 9 step screenshots + captures) but steps.md/problems-with-severity/requirements-proposed missing and the two BLOCKING defects (no audio-load path, sliders don't write session/undo) unfixed. r046-docs (writing, cheap) writes steps.md + severity + requirements-proposed; ui-load-fix (build, smart) fixes P1/P2 in mixer/ui/ and re-tests in headless Chromium (load→Play→solo→slider→undo).
+Latest evidence: in_progress by r046-docs (build), report 5d4c23f49e23, commit 2c6e464: steps.md and r046-requirements-proposed.md written but uncommitted; verdict.md append pending
 
