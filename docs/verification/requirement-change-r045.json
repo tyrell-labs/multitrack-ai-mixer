@@ -1,0 +1,20 @@
+{
+  "changes": [
+    {
+      "op": "add",
+      "id": "R-047",
+      "title": "Gated BS.1770 loudness applied by default in the shipped render path, verified on the real-song fixtures",
+      "description": "On the real-song fixture (docs/real-music/run/master.wav rendered from the licensed real stems), the ungated engine master measured -11.61 LUFS integrated under gated BS.1770 measurement, i.e. 2.39 LU over the -14 LUFS +/-1 target of R-045 (docs/real-music/real-music-report.md, docs/verification/r045-verify.md, docs/verification/r045-verify-fix.md). A gated BS.1770 pass over the same audio reaches -14.0 LUFS / -2.07 dBTP (docs/real-music/listening-pack/after-master-gated-bs1770.wav). The shipped render path must therefore apply (or default to) gated BS.1770 loudness normalisation, not ungated K-weighting, so that the default output on real audio meets target without a manual post-pass.",
+      "acceptance": [
+        "The shipped render path (mixer entry point used to produce the listening-pack master) applies gated BS.1770 loudness by default (no opt-in flag required), with the gate parameters recorded in the render log or manifest",
+        "On the real-song fixture docs/real-music/run/master.wav (or a re-render from the same licensed stems in data/manifest.json), the default-rendered master measures between -15.0 and -13.0 LUFS integrated under gated BS.1770 measurement (docs/real-music/measure.py or equivalent), re-measured after the fix",
+        "The same default-rendered master measures -1.0 dBTP or lower (true-peak ceiling of R-045), with the true-peak value reported",
+        "The old ungated-vs-gated failure mode is shown closed: the pre-fix -11.61 LUFS figure is superseded by a post-fix measurement on the same fixture, and docs/real-music/real-music-report.md (or the verification doc) records both numbers side by side",
+        "Regression: the synthetic fixtures still render within -14 LUFS +/-1 and -1 dBTP (no regression on the R-045 synthetic legs)"
+      ],
+      "priority": "must",
+      "reason": "R-045 clause (d) fails: real-audio loudness failure is documented (ungated -11.61 LUFS vs -14 target; gated pass -14.0 LUFS / -2.07 dBTP) but no requirement tracked closing the gap in the shipped path. Filed without editing REQUIREMENTS.md per platform rules.",
+      "phase": 5
+    }
+  ]
+}
