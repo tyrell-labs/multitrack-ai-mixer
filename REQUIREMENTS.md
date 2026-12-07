@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by r046-docs (build), report 5d4c23f49e23, commit 2c6e464: steps.md and r046-requirements-proposed.md written but uncommitted; verdict.md append pending
+Latest evidence: in_progress by ui-load-fix (build), report 2bbb4c043172, commit 98e7ed3: Investigated only (P1/P2 root causes confirmed in source). Fix, Playwright rerun, screenshots and rerun.md not done.
 
