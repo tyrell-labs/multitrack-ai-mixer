@@ -13,12 +13,15 @@
   var ACTIONS = [
     ["unsolo", ["unsolo", "un solo", "solo off", "quitar solo", "quita el solo", "sin solo"], false],
     ["unmute", ["unmute", "unsilence", "reactiva", "reactivar", "enciende", "encender", "activa", "activar"], false],
-    ["pan", ["pan left", "pan to the left", "pan izquierda", "panear a la izquierda", "a la izquierda", "to the left"], -0.5],
-    ["pan", ["pan right", "pan to the right", "pan derecha", "panear a la derecha", "a la derecha", "to the right"], 0.5],
+    ["panLeft", ["pan left", "pan to the left", "pan izquierda", "panear a la izquierda", "a la izquierda", "to the left"], -1],
+    ["panRight", ["pan right", "pan to the right", "pan derecha", "panear a la derecha", "a la derecha", "to the right"], 1],
     ["mute", ["mute", "silence", "silencio", "silenciar", "silencia", "apaga", "apagar", "turn off"], true],
     ["solo", ["solo"], true],
     ["louder", ["louder", "more volume", "volume up", "turn up", "increase volume", "raise volume", "mas fuerte", "sube el volumen", "subir volumen", "mas volumen", "mas alto", "volumen alto"], 3],
     ["quieter", ["quieter", "less volume", "volume down", "turn down", "lower volume", "decrease volume", "menos fuerte", "mas bajo", "menos volumen", "baja el volumen", "bajar volumen", "menos alto", "volumen bajo"], -3]];
+  var PAN_ACTIONS = {};
+  for (var pi = 0; pi < ACTIONS.length; pi++)
+    if (ACTIONS[pi][0] === "panLeft" || ACTIONS[pi][0] === "panRight") PAN_ACTIONS[ACTIONS[pi][0]] = ACTIONS[pi][2];
   function norm(s) {
     return String(s == null ? "" : s).toLowerCase().normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ")
@@ -34,14 +37,22 @@
   function parseCommand(text) {
     var t = norm(text);
     if (!t) return { ok: false, reason: "empty command" };
-    var pad = " " + t + " ";
-    for (var i = 0; i < ACTIONS.length; i++)
-      for (var j = 0; j < ACTIONS[i][1].length; j++)
+    var pad = " " + t + " ", i, j;
+    for (i = 0; i < ACTIONS.length; i++)
+      for (j = 0; j < ACTIONS[i][1].length; j++)
         if (pad.indexOf(" " + ACTIONS[i][1][j] + " ") !== -1) {
           var r = { ok: true, track: findTrack(t), action: ACTIONS[i][0], value: ACTIONS[i][2] };
-          if (ACTIONS[i][0] === "pan") r.direction = ACTIONS[i][2] < 0 ? "left" : "right";
+          if (ACTIONS[i][0] === "panLeft" || ACTIONS[i][0] === "panRight")
+            r.direction = ACTIONS[i][0] === "panLeft" ? "left" : "right";
           return r;
         }
+    if (pad.indexOf(" pan ") !== -1 || pad.indexOf(" paneo ") !== -1) {
+      var value = -1, direction = "left";
+      if (pad.indexOf(" right ") !== -1 || pad.indexOf(" derecha ") !== -1) { value = 1; direction = "right"; }
+      else if (pad.indexOf(" left ") !== -1 || pad.indexOf(" izquierda ") !== -1) { value = -1; direction = "left"; }
+      var panAct = value < 0 ? "panLeft" : "panRight", panR = { ok: true, track: findTrack(t), action: panAct, value: value, amount: value, direction: direction };
+      return panR;
+    }
     return { ok: false, reason: "unknown command" };
   }
   function tracksOf(session) {
@@ -78,9 +89,9 @@
       done = call(session && (session.setTrackLevel || session.setLevel), session, session, r.id, nv) || done;
       done = call(engine && (engine.setTrackLevel || engine.setLevel), engine, session, r.idx, nv) || done;
       if (!done && r.obj) { r.obj.levelDb = nv; done = true; }
-    } else if (a === "pan") {
-      var cp = r.obj && r.obj.pan != null ? r.obj.pan : (r.obj && r.obj.panVal != null ? r.obj.panVal : 0);
-      var np = Math.max(-1, Math.min(1, cp + (v || 0)));
+    } else if (a === "panLeft" || a === "panRight" || a === "pan") {
+      var panVal = (a in PAN_ACTIONS) ? PAN_ACTIONS[a] : (typeof parsed.amount === "number" ? parsed.amount : (typeof v === "number" ? v : (parsed.direction === "right" ? 1 : -1)));
+      var np = Math.max(-1, Math.min(1, panVal));
       done = call(session && (session.setTrackPan || session.setPan), session, session, r.id, np) || done;
       done = call(engine && (engine.setTrackPan || engine.setPan), engine, session, r.idx, np) || done;
       if (!done && r.obj) { r.obj.pan = np; r.obj.panVal = np; done = true; }
