@@ -1,6 +1,6 @@
 # Requirements
 
-32 of 33 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
+32 of 33 verified · 0 done, waiting for a test · 0 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: test_synth passed in combined run; determinism byte-identical test and labels/manifest schema test present and passing.
 
-## [~] R-013 Separation pipeline
-*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-013 Separation pipeline
+*failed · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report fb118d6a0efa: Build complete per docs/separation.md §7 (2 CC-BY real songs, tagged separated, SI-SDR +1.3919 mean vs +1.1514 baseline); independent verification assigned, verdict pending - not yet marked verified.
+Latest evidence: failed by verify-r013 (evaluate), report c57eba5af09d: Licences/hashes/gate/tag/method PASS and separation reproduced at 10s/16kHz mono, but docs/separation.md §7 claimed SI-SDR numbers (Stay +3.4876, Path -0.7038, mean +1.3919, baseline +1.1514, delta +0.2405, recon 2.22e-16) NOT reproduced; actual = +6.9345/-6.2816 mean +0.3265, baseline -0.1214, delta +0.4478, recon 3.58e-08 (matches builder results.json). Drift >0.1dB.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
