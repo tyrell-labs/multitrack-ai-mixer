@@ -65,9 +65,9 @@ function attachMenu(engine, session) {
     save: function () { var s = document.getElementById("btn-save-plan"); if (s) s.click(); },
     exportMaster: function () { var b = document.getElementById("btn-export-master"); if (b) b.click(); },
     exportMix: function () { var b = document.getElementById("btn-export-mix"); if (b) b.click(); },
-    undo: function () { if (session && typeof session.undo === "function") session.undo(); else if (engine && typeof engine.undo === "function") engine.undo(); },
-    redo: function () { if (session && typeof session.redo === "function") session.redo(); else if (engine && typeof engine.redo === "function") engine.redo(); },
-    exportPlan: function () { downloadPlan(session); },
+    undo: function () { var s = (typeof window !== "undefined" && window.__session) || session; if (s && typeof s.undo === "function") s.undo(); else if (engine && typeof engine.undo === "function") engine.undo(); },
+    redo: function () { var s = (typeof window !== "undefined" && window.__session) || session; if (s && typeof s.redo === "function") s.redo(); else if (engine && typeof engine.redo === "function") engine.redo(); },
+    exportPlan: function () { downloadPlan((typeof window !== "undefined" && window.__session) || session); },
     viewWaveform: function () { },
     help: function () { }
   };
