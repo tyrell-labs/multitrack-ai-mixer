@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:53:42+01:00",
-          "report_id": "0555523c7042",
-          "agent": "serve-api",
-          "role": "build",
-          "status": "done",
-          "note": "mixer/serve_api.py: BaseHTTPRequestHandler on 127.0.0.1, no CORS-open; GET / serves mixer/ui/index.html, static .js/.css under mixer/ui/, traversal-guarded with 404; GET /api/health -> {\"status\":\"ok\"}; POST /api/render -> 501 {detail: render goes via CLI: mixer run}; start_server(port=8077) + serve_in_background(port=0)->(server,actual_port). 94 lines, stdlib only. Verified by running urllib test.",
-          "commit": "422381c",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T19:54:17+01:00",
           "report_id": "11b90ef37557",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:38:09+01:00",
+          "report_id": "4485810b3ce3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Pending same-viewport mockup comparison and per-element checklist after R-042/R-043 land.",
+          "commit": "7e0cff6",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:34:09+01:00"
+      "updated_at": "2026-12-07T20:38:09+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:25:49+01:00",
-          "report_id": "a67f1a0f0c95",
-          "agent": "install-check-verify",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "Wheel install check passed (exit 0) and 5 s CLI smoke test passed. Other platforms, checksums, Homebrew and CI builds were not tested, so not verified.",
-          "commit": "8698b1f",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:27:58+01:00",
           "report_id": "0994b5e7a5ed",
@@ -4880,10 +4869,21 @@
           "commit": "5bab999",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:38:09+01:00",
+          "report_id": "4485810b3ce3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Audit: Package matrix exists but newest run queued; SHA256SUMS/formula URLs unverified; release/snapshots missing.",
+          "commit": "7e0cff6",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:37:24+01:00"
+      "updated_at": "2026-12-07T20:38:09+01:00"
     },
     {
       "id": "R-031",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:53:42+01:00",
-          "report_id": "0555523c7042",
-          "agent": "serve-api",
-          "role": "build",
-          "status": "done",
-          "note": "Static assets served from mixer/ui/ with correct Content-Type (audio.js -> text/javascript), covered by R-028 verification test.",
-          "commit": "422381c",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T19:54:17+01:00",
           "report_id": "11b90ef37557",
@@ -7359,10 +7348,21 @@
           "commit": "5e577d0",
           "attachment": "multitrack-ai-mixer/7c003c56087c-transport-check.png",
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:38:09+01:00",
+          "report_id": "4485810b3ce3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Test defect identified (check3 same-signal A/B, stale notes); fix-transport-test assigned to load distinct B buffer, measure playhead motion, rerun. Prior: solo/live-level/waveform pass, 0 console errors, supplementary recheck A/B PASS (diff -0.01 dB).",
+          "commit": "7e0cff6",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:36:24+01:00"
+      "updated_at": "2026-12-07T20:38:09+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:17:30+01:00",
-          "report_id": "cc5e8997ed04",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Pending UI micro-tasks",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T19:17:47+01:00",
           "report_id": "531f930c71ef",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:38:09+01:00",
+          "report_id": "4485810b3ce3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CLI baseline complete (mix/master/plan hashes in open-save-reopen-check.txt); r043-browser assigned to run the browser flow (open, 3 changes, save, reopen, Undo/Redo, export compare, screenshot).",
+          "commit": "7e0cff6",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:34:09+01:00"
+      "updated_at": "2026-12-07T20:38:09+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:26:51+01:00",
-          "report_id": "e8aa4732ee29",
-          "agent": "mac-zip-stage",
-          "role": "build",
-          "status": "done",
-          "note": "Staged release/assets/mixer-0.1.1-macos.zip (91455 bytes, sha256 624d24f7e94f27d1a85d7c62fb795515e4cdfeecad94ca52503f9c55ec3c9fae) copied from .tyrell/ci/MultitrackAIMixer-macos.zip of green run 47796727593; zip listing verified 29 entries with top-level MultitrackAIMixer.app/ bundle; staging note at docs/macos-zip-staging.md.",
-          "commit": "fa6d6e9",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:27:58+01:00",
           "report_id": "0994b5e7a5ed",
@@ -7848,10 +7837,21 @@
           "commit": "5bab999",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:38:09+01:00",
+          "report_id": "4485810b3ce3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Audit: macos-app workflow and .app zip exist in CI artefacts; release/assets/mixer-0.1.1-macos.zip still the old zip (not -macos.zip of MacApp), install_check unverified.",
+          "commit": "7e0cff6",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:37:24+01:00"
+      "updated_at": "2026-12-07T20:38:09+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:40:24+01:00",
-          "report_id": "29d1354ec6f1",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "manifest-agent-signoff assigned: agent_signoff in manifest_gate.py, manifest updated from licence-first.md, SHA-256 recomputed from files (licence-second hashes unverified).",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:45:22+01:00",
           "report_id": "19d7d5e3f9cb",
@@ -8093,10 +8082,21 @@
           "commit": "5bab999",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:38:09+01:00",
+          "report_id": "4485810b3ce3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Audit: manifest licence items unverified; listening pack README placeholder; needs real-music checks.",
+          "commit": "7e0cff6",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:37:24+01:00"
+      "updated_at": "2026-12-07T20:38:09+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:45:56+01:00",
-          "report_id": "96217ad779f1",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "cli-set-impl implementing mixer set persistence + run --plan gain_db application per diagnosed spec; tests/walkthrough after. Not yet verified this wake.",
-          "commit": "9b11789",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:47:08+01:00",
           "report_id": "a47c71d79974",
@@ -8336,10 +8325,21 @@
           "commit": "5bab999",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:38:09+01:00",
+          "report_id": "4485810b3ce3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Audit: usability verdict/status gaps remain; needs screenshot-per-step verdict.",
+          "commit": "7e0cff6",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:37:24+01:00"
+      "updated_at": "2026-12-07T20:38:09+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:37:24+01:00"
+  "updated_at": "2026-12-07T20:38:09+01:00"
 }

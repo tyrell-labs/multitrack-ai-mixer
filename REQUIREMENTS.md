@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report f9e0bff26f13: Waveform/playhead fix merged; needs R-042 verify + mockup checklist + control-click script
+Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Pending same-viewport mockup comparison and per-element checklist after R-042/R-043 land.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by check-release-readiness (evaluate), report 7121c94b1b71, commit 5bab999: PARTIAL: workflows and matrix exist; successful Package/macos-app runs linked in CI.md; newest Package run queued, one startup_failure; checksum file and formula URLs/sha256 not verified; no release/snapshots/.
+Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Audit: Package matrix exists but newest run queued; SHA256SUMS/formula URLs unverified; release/snapshots missing.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [!] R-042 Playback and transport
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-042 Playback and transport
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: failed by retest-transport2 (evaluate), report 7c003c56087c, commit 5e577d0: Checks 1, 2, 4 pass and playhead motion, Play clock and A/B level (via recheck) pass. Official transport_check.py check3 fails because the test loads only one buffer and its note is stale. Fix the test and rerun before verifying.
+Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Test defect identified (check3 same-signal A/B, stale notes); fix-transport-test assigned to load distinct B buffer, measure playhead motion, rerun. Prior: solo/live-level/waveform pass, 0 console errors, supplementary recheck A/B PASS (diff -0.01 dB).
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report f9e0bff26f13: Queued after R-042 verified: browser save/close/reopen + export parity + undo/redo
+Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: CLI baseline complete (mix/master/plan hashes in open-save-reopen-check.txt); r043-browser assigned to run the browser flow (open, 3 changes, save, reopen, Undo/Redo, export compare, screenshot).
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by check-release-readiness (evaluate), report 7121c94b1b71, commit 5bab999: PARTIAL: macos-app.yml and a .app zip exist, macos-app runs succeeded; no fixture load or render log; macapp-evidence says not yet run; release/install_check.sh missing.
+Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Audit: macos-app workflow and .app zip exist in CI artefacts; release/assets/mixer-0.1.1-macos.zip still the old zip (not -macos.zip of MacApp), install_check unverified.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by check-release-readiness (evaluate), report 7121c94b1b71, commit 5bab999: PARTIAL: 3 manifest items with licence text, URL, checksum and agent reviewer; listening pack and report exist; verification-*.md and failures section not read; no multitrack stems.
+Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Audit: manifest licence items unverified; listening pack README placeholder; needs real-music checks.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by check-release-readiness (evaluate), report 7121c94b1b71, commit 5bab999: PARTIAL: CLI walkthrough verdict with captures exists; verdict itself says browser UI not verified; no browser per-step screenshots.
+Latest evidence: in_progress by nexus (build), report 4485810b3ce3, commit 7e0cff6: Audit: usability verdict/status gaps remain; needs screenshot-per-step verdict.
 
