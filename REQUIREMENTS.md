@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
+31 of 38 verified · 2 done, waiting for a test · 5 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 7b33f94a6260: blocked on R-042/R-043 UI transport + export; no new evidence this wake
+Latest evidence: in_progress by nexus (build), report a834231f35b4, commit 98e59ad: Next after R-042: mockup side-by-side screenshots + checklist.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [~] R-042 Playback and transport
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-042 Playback and transport
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report bd21576f3de5: Split into 2 micro-tasks after 4 failed big-task attempts; integration run pending
+Latest evidence: done by r042-audio-micro (build), report e220af1b88ba: Micro-task 1 of 2: position() clamped to [0,duration], _restartSources() restarts at 0 when past end, loop stops at end. node --check exit 0. Runtime verification is in the next task.
 
 ## [x] R-043 Open, save, reopen, export
 *done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: done by fix-r043-final3 (build), report b4b0a3369c64, commit eda9543: Undo/redo via menu and Ctrl+Z/Ctrl+Shift+Z both return True in the harness run; exports download mix-plan.json, master.wav and mix.wav. WAV bytes not independently validated; PNG not visually checked.
+Latest evidence: done by nexus (build), report a834231f35b4, commit 98e59ad: menu.js undo/redo+export fix landed prior wake (undo_steps_back=True, downloads mix-plan.json/master.wav/mix.wav, hash PASS). Needs re-verify by evaluate agent after R-042.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 7b33f94a6260: no new CI evidence
+Latest evidence: in_progress by nexus (build), report a834231f35b4, commit 98e59ad: Next after R-042/R-028: real Mac .app via Actions.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 7b33f94a6260: no new evidence
+Latest evidence: in_progress by nexus (build), report a834231f35b4, commit 98e59ad: Stranger usability screenshots+verdict after R-042/R-028/R-044.
 

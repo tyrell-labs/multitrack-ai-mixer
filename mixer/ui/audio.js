@@ -58,8 +58,14 @@ const AudioEngine = {
     const anySolo = list.some(t => t.solo);
     return list.filter(t => (anySolo ? t.solo : !t.mute));
   },
-  position() {
-    return this.ctx && this.isPlaying ? this._pos + (this.ctx.currentTime - this._startCtx) : this._pos;
+  _duration() { // longest loaded buffer (A or B) across tracks, seconds
+    return Object.values(this.tracks).reduce((m, t) => Math.max(m,
+      t.buffer ? t.buffer.duration : 0, t.bufferB ? t.bufferB.duration : 0), 0);
+  },
+  position() { // clamped to [0, duration]
+    const raw = this.ctx && this.isPlaying ? this._pos + (this.ctx.currentTime - this._startCtx) : this._pos;
+    const dur = this._duration();
+    return dur > 0 ? Math.max(0, Math.min(dur, raw)) : Math.max(0, raw);
   },
   _startSources() {
     Object.keys(this.tracks).forEach(k => {
@@ -79,6 +85,8 @@ const AudioEngine = {
   },
   _restartSources() { // re-create sources from the current playhead (live A/B switch, buffer swap)
     this._pos = this.position(); this._startCtx = this.ctx.currentTime;
+    const dur = this._duration();
+    if (dur > 0 && this._pos >= dur) this._pos = 0; // at end: restart instead of starting silent past end
     this._stopSources(); this._startSources();
   },
   play() {
@@ -125,6 +133,11 @@ const AudioEngine = {
   },
   _loop() {
     if (!this.isPlaying) return;
+    const dur = this._duration();
+    if (dur > 0 && this.position() >= dur) { // reached end: stop, keep position at duration
+      this._pos = dur; this._stopSources(); this.isPlaying = false;
+      cancelAnimationFrame(this._raf); this._updateUI(); return;
+    }
     this._updateUI(); this._raf = requestAnimationFrame(() => this._loop());
   },
 };
