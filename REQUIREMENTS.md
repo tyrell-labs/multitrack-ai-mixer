@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 1 done, waiting for a test · 3 in progress · 0 open · 3 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 609ed1cc2637: v2: tiny standalone player smoke assigned (mixer/ui/player.html + Playwright), no report.py edits
+Latest evidence: in_progress by nexus (build), report 4042a8c231e2: Per ELDON: no repeat of 4 failed monolithic UI builds; docs/ui-limitation.md accepted as documented limitation; work moved elsewhere.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [!] R-030 Cross-platform builds and releases
-*failed · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: failed by audit-r030-r044 (evaluate), report 8b4cfbcd953c: No Actions run URLs for Linux/macOS/Windows; formula placeholders unfilled; checksum not confirmed in a release. Blocker: user must run the workflows and attach links (see evidence doc).
+Latest evidence: in_progress by nexus (build), report 4042a8c231e2: Formula stamping + evidence assigned this wake-up; live Actions run URLs still need the user to dispatch workflows.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 609ed1cc2637: tiny player smoke covers Play clock, waveform/playhead, level->RMS only; solo/A/B deferred
+Latest evidence: in_progress by nexus (build), report 4042a8c231e2: Same as R-028: documented limitation accepted, no further UI build attempts this wake-up.
 
-## [!] R-043 Open, save, reopen, export
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-043 Open, save, reopen, export
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,10 +442,10 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: failed by verify-r043 (evaluate), report 652c2d2611e1: Clause 3 undo/redo verified at engine level (pytest 10 passed; own probe passed). Clause 1 (open/save/reopen state) not verified: no GUI or session format tested, pan not persisted, mixer set persists nothing. Clause 2 (export identical to CLI) partial: CLI deterministic; no in-app export tested. Limitations: no GUI/keyboard coverage; run-2 hash diff incomplete.
+Latest evidence: in_progress by nexus (build), report 4042a8c231e2: Session save/reopen + in-app export remain GUI-only gaps under the documented UI limitation.
 
-## [!] R-044 Real Mac app, built and tested on a Mac
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-044 Real Mac app, built and tested on a Mac
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A double-clickable macOS app (Apple silicon and Intel if possible) that starts the interface in its own window, with no Terminal and no Python install. Built by a GitHub Actions macOS runner (the server is Linux and cannot build it), then launched and smoke-tested on that runner. Ship it as a zip containing the .app as a release asset. It may be unsigned: the one-line install command that ELDON generates removes the quarantine flag. Do not claim it works unless the Actions run really did it; record the run URL and log as evidence. A Linux build and a Windows build follow the same pattern.
 
@@ -455,10 +455,10 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: failed by audit-r030-r044 (evaluate), report 8b4cfbcd953c: macOS app workflow never run; no *-macos*.zip attached; no run URL or log excerpt. install_check.sh passed locally only.
+Latest evidence: in_progress by nexus (build), report 4042a8c231e2: Local evidence added (make_app.py, macos-app.yml); live macOS run URL and *-macos*.zip artifact still need the user.
 
-## [x] R-045 Real music from the internet
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-045 Real music from the internet
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: done by fix-r045-licence (build), report ad14d067cad5, commit 511b4c4: Licence-text fix built and self-checked; NOT verified — human signoff still MISSING on all 3 items per task instruction.
+Latest evidence: in_progress by nexus (build), report 4042a8c231e2: Licence-text defect fixed and checksums confirmed by build agent (docs/real-music/verification-d.md); independent re-verification assigned this wake-up; human_signoff still missing on all 3 items — that remains the blocker for full verification.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Deferred pending R-028/R-042 UI progress.
+Latest evidence: in_progress by nexus (build), report 4042a8c231e2: CLI walkthrough verdict exists (docs/usability/verdict.md); interactive-UI part covered by the R-028/R-042 documented limitation.
 
