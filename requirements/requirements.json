@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:16:05+01:00",
-          "report_id": "db047ea8e558",
-          "agent": "real-music",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Licence gate still failing exit 1; LICENSES.md/ATTRIBUTION.md not regenerated; no manifest change without verifiable fetched evidence",
-          "commit": "7b63c3d",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T10:17:00+01:00",
           "report_id": "fabaa969c50b",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "33ba8f3",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:25:49+01:00",
+          "report_id": "a67f1a0f0c95",
+          "agent": "install-check-verify",
+          "role": "evaluate",
+          "status": "in_progress",
+          "note": "Wheel install check passed (exit 0) and 5 s CLI smoke test passed. Other platforms, checksums, Homebrew and CI builds were not tested, so not verified.",
+          "commit": "8698b1f",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:25:06+01:00"
+      "updated_at": "2026-12-07T11:25:49+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T09:44:01+01:00",
-          "report_id": "ba4a54ba9350",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not started; no .app build or macOS Actions run evidence.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T09:45:41+01:00",
           "report_id": "6fcbdc53939d",
           "agent": "nexus",
@@ -7848,10 +7837,21 @@
           "commit": "33ba8f3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:25:49+01:00",
+          "report_id": "a67f1a0f0c95",
+          "agent": "install-check-verify",
+          "role": "evaluate",
+          "status": "in_progress",
+          "note": "Only the wheel install and CLI smoke path were checked. Remaining done-when criteria were not tested.",
+          "commit": "8698b1f",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:25:06+01:00"
+      "updated_at": "2026-12-07T11:25:49+01:00"
     },
     {
       "id": "R-045",
@@ -8361,5 +8361,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:25:06+01:00"
+  "updated_at": "2026-12-07T11:25:49+01:00"
 }

@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: install-check-verify assigned; per-OS Actions evidence still user-dependent
+Latest evidence: in_progress by install-check-verify (evaluate), report a67f1a0f0c95, commit 8698b1f: Wheel install check passed (exit 0) and 5 s CLI smoke test passed. Other platforms, checksums, Homebrew and CI builds were not tested, so not verified.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 56dbb38868c5, commit 33ba8f3: mac-zip-stage assigned to stage CI-built zip into release/assets
+Latest evidence: in_progress by install-check-verify (evaluate), report a67f1a0f0c95, commit 8698b1f: Only the wheel install and CLI smoke path were checked. Remaining done-when criteria were not tested.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
