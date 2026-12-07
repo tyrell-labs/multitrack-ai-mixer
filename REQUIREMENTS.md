@@ -390,7 +390,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 0e7106ff1761: fix-r040g assigned to implement dual-feature processed detection (crest factor + HF energy ratio)
+Latest evidence: in_progress by fix-r040g (build), report bbbcccca588f, commit 8c263c9: Multi-feature approach implemented but dry FP 70% > 15% target; processed TP 83% ≥ 80% target. Needs per-stem baseline refinement.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
