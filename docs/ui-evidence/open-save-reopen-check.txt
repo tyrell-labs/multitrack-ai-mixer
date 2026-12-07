@@ -1,0 +1,7 @@
+R-043 open/save/reopen/export check - PARTIAL (time ran out)
+Scale: 5 stems, 6 s, 16 kHz, synth seed 7 (in /tmp/r043/stems, not committed)
+CLI run: python3 -m mixer run --stems /tmp/r043/stems --out /tmp/r043/cli --sr 16000
+77968836215a7de315c2c8ca2e253794f23ba0f4b0bea9d80ad9e049f214077d  /tmp/r043/cli/mix.wav
+61bde342ca68a78dd401bf9d26cffa988e9dcb3028825e00b59866d6f99ffa0f  /tmp/r043/cli/master.wav
+7ca6d1850bb0f8e8346b121625ab10801a68ee61059f0de8a0bcb326b32e0353  /tmp/r043/cli/mix-plan.json
+NOT RUN: browser open/change 3 things, save/close/reopen parity, export parity from UI, Undo/Redo (menu + keys), PNG screenshot.

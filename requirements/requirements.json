@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:35:39+01:00",
-          "report_id": "7ea99162f577",
-          "agent": "ui-micro-audio",
-          "role": "build",
-          "status": "done",
-          "note": "audio.js bound to index.html ids: transport, level/pan/mute/solo, A/B, meters, time-display; UI controls wired.",
-          "commit": "314b12d",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T19:39:43+01:00",
           "report_id": "b0fa01caf928",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:24:44+01:00",
+          "report_id": "55bf13d0c0ba",
+          "agent": "fix-transport",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Preserved by not touching files, but not re-verified this run",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:16:14+01:00"
+      "updated_at": "2026-12-07T20:24:44+01:00"
     },
     {
       "id": "R-029",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:17:47+01:00",
-          "report_id": "531f930c71ef",
-          "agent": "ui-micro-html",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Menu bar and transport ids present in the markup; behaviour belongs to menu.js and audio.js in later tasks.",
-          "commit": "a40229e",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T19:33:06+01:00",
           "report_id": "51818da2c84b",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:24:44+01:00",
+          "report_id": "55bf13d0c0ba",
+          "agent": "fix-transport",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Investigated only, no edits; solo/A-B/waveform fixes not implemented or verified",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:19:15+01:00"
+      "updated_at": "2026-12-07T20:24:44+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:19:15+01:00"
+  "updated_at": "2026-12-07T20:24:44+01:00"
 }

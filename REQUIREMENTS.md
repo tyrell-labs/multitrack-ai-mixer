@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 880b42e4e00f: Smoke passed, mockup checklist + dead-button script missing
+Latest evidence: in_progress by fix-transport (build), report 55bf13d0c0ba: Preserved by not touching files, but not re-verified this run
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 437383b0bf95: fix-transport assigned: solo all-track re-apply, B audible cross-fade, waveform+playhead wiring; transport_check.py had check1/check3/check4 FAIL, check2 PASS
+Latest evidence: in_progress by fix-transport (build), report 55bf13d0c0ba: Investigated only, no edits; solo/A-B/waveform fixes not implemented or verified
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
