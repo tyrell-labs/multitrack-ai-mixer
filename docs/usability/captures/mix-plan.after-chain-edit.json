@@ -2,22 +2,22 @@
   "balance": {
     "bus_ceiling_dbfs": -1.0,
     "gains_db": [
-      -10.575297294964976,
-      -11.944315189326916
+      -7.532473319001858,
+      -11.984609673357475
     ],
     "names": [
       "bass",
       "drums"
     ],
     "shares": [
-      0.9406373872902073,
-      0.9976797995552882
+      0.8138530549584108,
+      0.9993587363898948
     ]
   },
   "loudness_model": "k-weighting-lite (not BS.1770 gated)",
   "master": {
-    "achieved_lufs": -14.214378980347831,
-    "achieved_true_peak_dbtp": -1.325858816372748,
+    "achieved_lufs": -14.169401162161554,
+    "achieved_true_peak_dbtp": -1.7350711906931957,
     "loudness_model": "k-weighting-lite (not BS.1770 gated)",
     "max_true_peak_db": -1.0,
     "target_lufs": -14.0

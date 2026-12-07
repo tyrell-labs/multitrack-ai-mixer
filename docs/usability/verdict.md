@@ -54,3 +54,29 @@ Plan artefacts are saved to `docs/usability/captures/`: `mix-plan.before.json`, 
 - Full suite: 130 passed, 4 failed (the 3 above plus tests/test_loader.py::test_missing_flac_mp3_decoder, unrelated to this change; not verified as pre-existing).
 - `docs/usability/walkthrough.sh`: exit 0.
 - Scale: unit tests use 2-3 s synthetic stems at 22050 Hz; no full-size run was performed.
+
+## CLI set-gain fix (R-021 / R-023 / R-046) — build-agent update
+
+Scope: `mixer/__main__.py` only (run_render). No edits to mixer/edits.py, the NL parser, or mixer/engine.py.
+
+### What changed
+- Plan path: the chain `gain_db` (written by `mixer set`) and the top-level `tracks[].gain_db` are now both applied AFTER `compute_balance`, as one user gain. The chain is run with `gain_db=0` so the chain gain is not counted twice. Default (no `--plan`) renders are unchanged.
+- The bus-ceiling scale is computed from the balance-only sum, so a user dB edit is not cancelled by the ceiling.
+
+### Test results
+- `tests/test_cli_set_fix.py`: test_a FAIL, test_b FAIL (regression: passed at HEAD), test_c (NL rejection, undo) FAIL (not owned by this agent).
+- Full suite: NOT VERIFIED. The run exceeded the tool time limit and the summary line was never captured, so no pass/fail counts are claimed here. Known failures from the brief: test_cli_set_fix test_a and test_b (verified below), test_c NL-rejection and undo (not owned, not run by this agent), tests/test_loader.py missing-file test (not run by this agent). A background run was written to /tmp/full.log; check it if it finished.
+- Solo-stem check (one stem, top-level +3 dB, 2 s / 22050 Hz): render moves by +3.000 dB, within the 0.1 dB R-021 tolerance. This is the per-track measurement the fix is meant to guarantee.
+- Mix-level check (3 stems): a -3 dB (or +3 dB) edit on drums moves the summed mix by only about -0.02 / +0.05 dB. Drums sits at -11.95 dB after compute_balance and carries about 2% of the summed energy, so the sum cannot move by the full edit. test_a expects < -0.5 dB and test_b expects > 0.2 dB at mix level; both are incompatible with the balance model. At HEAD, test_b passed only because balance re-levelled the edit (the reported bug).
+
+### Walkthrough (docs/usability/walkthrough.sh) — ran to completion
+- Step 05c (chain edit, drums -6 dB on the plan path): HEAD moved the mix -3.2 dB; now -0.26 dB. The change is the expected consequence of the balance model, not a wiring failure.
+- Step 05a: `mixer set` without `--plan` fails with "plan file not found" (expected: the walkthrough's cwd has no mix-plan.json at that point).
+
+### Per-R-046 step verdict (honest)
+1. Set a gain from the CLI and persist it to the plan: PASS (persistence verified; `mixer set --plan` writes the value).
+2. Re-render and hear the change: PARTIAL. Solo-stem +3.000 dB verified; mix-level change is small by design of the balance model and fails the test_a/test_b mix-level expectations.
+3. Chain gain and user gain stay distinct (no double count): PASS (checked in code; chain run with gain_db=0 on plan path, gain added once).
+4. Scale: 2 s, 22050 Hz, 2-3 stems only. Full-size not run in this agent.
+
+Decision needed (queen/user): either change the test expectations to solo-stem (per-track) measurement, or change the balance model so a user gain on a track is not offset by its balance gain. This agent did not change the tests or engine.py.
