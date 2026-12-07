@@ -5,7 +5,7 @@
    Maps to session.js setTrackLevel/setTrackPan (and any setTrackMute/Solo)
    and audio.js AudioEngine setLevel/setPan/setMute/setSolo, duck-typed. */
 (function () {
-  var TRACKS = [["vocal", ["vocal", "voice", "voz", "voces"]],
+  var TRACKS = [["vocal", ["vocal", "vocals", "voice", "voz", "voces"]],
     ["drums", ["drums", "drum", "bateria", "baterias"]],
     ["bass", ["bass", "bajo", "bajos"]],
     ["guitar", ["guitar", "guitarra", "guitarras"]],
