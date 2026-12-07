@@ -1,9 +1,16 @@
-## Wake 96 — decision
-- Second processed rewrite (instrument-conditional features) still left no passing pytest run; verify-phase3 timed out before running anything. Dispatched 2 parallel disjoint tasks: fix-processed2 (R-040, owns only mixer/processed.py, diagnostic score-distribution run first then minimal tuning, pooled 30 dry + 90 processed at 5s@22050Hz) and verify3b (read-only R-039/R-025/R-020, both pytest and plain-script runs with numbers). No release; phase 3 remains open after this wake.
+# Multitrack AI Mixer — decisions log
 
-## Wake 98 — decision
-- Phase 3: R-039 and R-025 verified by verify3b; R-020 fails only on prompt spectral_centroid (3072.78->3072.78 Hz, Converged=False in test_r020.py); R-040 fails after 3 attempts (score saturates at 0.889 on dry, no passing pytest run). Root cause for agents that ran out of steps: open-ended diagnostics.
-- Fix strategy this wake: two parallel, disjoint single-file fixes, each hypothesis-driven and capped at ONE diagnostic run + ONE full-file write + ONE test gate + at most ONE threshold/scaling tuning pass, then honest report.
-  - R-020 (mixer/targeting.py only): test the concrete suspects in one script — adjustment overwrite (not accumulate) of peak_gain_db, default peak_freq_hz=1000 Hz being ineffective for centroid, and single-track-per-step being too weak on a 3-stem mix. Pick the smallest measured fix (accumulate, move peak to ~5 kHz and/or apply to all tracks, sane Hz->dB scaling), gate with python3 test_r020.py + pytest.
-  - R-040 (mixer/processed.py only): abandon class-voting; score = max of three ramps with instrument-robust cues — raw peak for compression (fixture normalises to ~0.7), local 3.2 kHz bump vs neighbouring bands for EQ, gap-fill/low-floor rise for reverb. One pooled diagnostic (seeds 42,7,1,2,3; 30 dry / 30 eq / 30 reverb / 30 comp; 5s@22050Hz) sets thresholds, gate with pytest tests/test_processed.py + plain run.
-- No release: phase 3 must-haves R-020/R-040 unverified; complex voting approach abandoned because it saturates on dry (reverb/abs-peak sub-scores =1 on dry). Reversible: previous detector version remains in git history.
+## Wake 97 — parallel fix dispatch
+- R-020 failed only on prompt spectral_centroid (3072.78→3072.78 Hz). R-040 detector saturates on dry stems after 3 attempts.
+- Dispatched 2 parallel single-file fixes (disjoint ownership): fix-r020-centroid (mixer/targeting.py) and fix-r040-final (mixer/processed.py).
+
+## Wake 98 — narrowed single-file fixes
+- fix-r020b (mixer/targeting.py): diagnostic + minimal fix, gate on test_r020.py + pytest. Failed (time cutoff).
+- fix-r040b (mixer/processed.py): max-of-three-ramps rewrite, gate pytest + plain. Failed (score still saturates).
+
+## Wake 99 — diagnosis before next fix
+- Root cause hypotheses:
+  - R-020: peak_gain_db at default 1 kHz may be too weak; high_shelf or higher peak freq needed; also possible overwrite vs accumulate across tracks.
+  - R-040: per-class feature overlap too high (dry vs EQ bump/tilt medians overlap); need non-saturated, capped sub-scores with thresholds from fresh per-class dump.
+- Dispatched 2 cheap diagnostic agents (no edits): diag-r020 and diag-r040 to confirm exact numbers before next fix round.
+- No release requested: phase 3 must-haves R-020 and R-040 remain unverified.

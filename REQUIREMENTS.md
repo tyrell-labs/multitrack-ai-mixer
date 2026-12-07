@@ -390,7 +390,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report 1e5b2dd69758, commit e48e9be: Detector saturates at 0.889 on dry after 3 failed attempts; fix-r040b dispatched with abandoned voting, max-of-three ramps tuned on pooled fixture. Not yet verified.
+Latest evidence: in_progress by fix-r040b (build), report b07005df61ee, commit 4bee072: Rewrote mixer/processed.py as max-of-three-ramps, but gate failed: dry FP 100% (30/30) vs <=15% required; processed detection 100% per effect. Diagnostic distributions measured, thresholds not yet successfully tuned.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
