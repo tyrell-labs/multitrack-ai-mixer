@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 4042a8c231e2: Per ELDON: no repeat of 4 failed monolithic UI builds; docs/ui-limitation.md accepted as documented limitation; work moved elsewhere.
+Latest evidence: in_progress by nexus (build), report c31e8266345a: Step-1 standalone player assigned (ui-player-step1): new mixer/ui/player.html with Play/Pause/Stop, per-track waveform+playhead, level sliders, meter, clock; test-first. Not claimed verified; mockup side-by-side still missing.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 4042a8c231e2: Same as R-028: documented limitation accepted, no further UI build attempts this wake-up.
+Latest evidence: in_progress by nexus (build), report c31e8266345a: Same step-1 task covers clock/playhead/level-signal portion only; solo signal check and A/B toggle are explicitly still missing and assigned to a later step.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 4042a8c231e2: Session save/reopen + in-app export remain GUI-only gaps under the documented UI limitation.
+Latest evidence: in_progress by nexus (build), report c31e8266345a: Independent re-check assigned (r043-r045-recheck): runs existing state/redo tests and maps them clause-by-clause against menu+keyboard done-when; evaluator verdict pending.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by fix-r045-pack (build), report a054af20dd79, commit 89c764e: Partial fix only: corrected release-pointer README hashes, removed byte-identical before-master-ungated.wav and withdrew its -11.61 LUFS 'before' claim, dropped absent noclip row, wrote verification-f.md. Human sign-off still MISSING (data/manifest.json untouched, human-only) — R-045 NOT verified.
+Latest evidence: in_progress by nexus (build), report c31e8266345a: Same re-check task confirms wake-194 pack fixes on disk (4 WAVs, hashes, WITHDRAWN note, gate exit 0) and records remaining human_signoff blocker; not claimed verified.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

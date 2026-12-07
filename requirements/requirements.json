@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T06:37:08+01:00",
-          "report_id": "3b08ce5d060f",
-          "agent": "evaluator-r028",
-          "role": "evaluate",
-          "status": "verified",
-          "note": "6/6 tests pass; report generated at 5s@22050Hz; zero browser errors; level+pan bidirectional sync verified with concrete values; 0 external URLs. Evidence in eval/phase5-verify-r028.md. Commit 5b18d704.",
-          "commit": "b7c9f57",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T09:44:01+01:00",
           "report_id": "ba4a54ba9350",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:18:07+01:00",
+          "report_id": "c31e8266345a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Step-1 standalone player assigned (ui-player-step1): new mixer/ui/player.html with Play/Pause/Stop, per-track waveform+playhead, level sliders, meter, clock; test-first. Not claimed verified; mockup side-by-side still missing.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:01:24+01:00"
+      "updated_at": "2026-12-07T11:18:07+01:00"
     },
     {
       "id": "R-029",
@@ -7348,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:18:07+01:00",
+          "report_id": "c31e8266345a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same step-1 task covers clock/playhead/level-signal portion only; solo signal check and A/B toggle are explicitly still missing and assigned to a later step.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:01:24+01:00"
+      "updated_at": "2026-12-07T11:18:07+01:00"
     },
     {
       "id": "R-043",
@@ -7537,10 +7548,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:18:07+01:00",
+          "report_id": "c31e8266345a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Independent re-check assigned (r043-r045-recheck): runs existing state/redo tests and maps them clause-by-clause against menu+keyboard done-when; evaluator verdict pending.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:01:24+01:00"
+      "updated_at": "2026-12-07T11:18:07+01:00"
     },
     {
       "id": "R-044",
@@ -7776,17 +7798,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:09:45+01:00",
-          "report_id": "f23a8dcc5104",
-          "agent": "real-music",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Master loudness now -14.00 LUFS / -2.07 dBTP on the full 60.7 s Clavier song (gated BS.1770). Manifest gate still fails: Clavier evidence_reviewed is false because the Pixabay evidence page returned 403.",
-          "commit": "6715a3a",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:11:05+01:00",
           "report_id": "ae52d2c06939",
           "agent": "nexus",
@@ -7994,10 +8005,21 @@
           "commit": "89c764e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:18:07+01:00",
+          "report_id": "c31e8266345a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same re-check task confirms wake-194 pack fixes on disk (4 WAVs, hashes, WITHDRAWN note, gate exit 0) and records remaining human_signoff blocker; not claimed verified.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:15:38+01:00"
+      "updated_at": "2026-12-07T11:18:07+01:00"
     },
     {
       "id": "R-046",
@@ -8229,5 +8251,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:15:38+01:00"
+  "updated_at": "2026-12-07T11:18:07+01:00"
 }
