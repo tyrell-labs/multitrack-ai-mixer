@@ -4682,7 +4682,7 @@
       ],
       "priority": "must",
       "phase": 4,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -4877,10 +4877,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:11:21+01:00",
+          "report_id": "e632884e3849",
+          "agent": "verify-phase4",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "pytest 3/3 passed; 5/6 stems improve both SNR and spectral distance (bass +2.37dB/-0.0953, keys +2.66/-0.1152, pad +0.61/-0.1472, guitar +1.32/-0.0037, bvox +3.54/-0.1215; drums regresses). docs/phase4.md table comparison impossible - file is 54-byte placeholder.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:09:26+01:00"
+      "updated_at": "2026-12-07T05:11:21+01:00"
     },
     {
       "id": "R-033",
@@ -4891,7 +4902,7 @@
       ],
       "priority": "should",
       "phase": 4,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -5064,10 +5075,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:11:21+01:00",
+          "report_id": "e632884e3849",
+          "agent": "verify-phase4",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "No generative code and docs/phase4.md has no verdict (54-byte placeholder). Neither done-when branch (beats restoration OR explains why not/no model/GPU/DECKARD) satisfied.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:09:26+01:00"
+      "updated_at": "2026-12-07T05:11:21+01:00"
     },
     {
       "id": "R-034",
@@ -5078,7 +5100,7 @@
       ],
       "priority": "must",
       "phase": 4,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -5273,10 +5295,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:11:21+01:00",
+          "report_id": "e632884e3849",
+          "agent": "verify-phase4",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "Guard ok all 6 stems (max |pitch| 0.63c, 0ms onset, 0 new notes); determinism/level-matched A/B test passed; enhance.py/guard.py inspected - real jointly-voiced/quiet-frame logic, thresholds intact.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:09:26+01:00"
+      "updated_at": "2026-12-07T05:11:21+01:00"
     },
     {
       "id": "R-035",
@@ -5287,7 +5320,7 @@
       ],
       "priority": "should",
       "phase": 4,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -5460,10 +5493,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T05:11:21+01:00",
+          "report_id": "e632884e3849",
+          "agent": "verify-phase4",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "No cloud/provider/mock implementation in mixer/ and no cloud tests in tests/ (grep found none). Cannot verify cloud-off no-network, payload isolation, or estimate-vs-charge.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T05:09:26+01:00"
+      "updated_at": "2026-12-07T05:11:21+01:00"
     },
     {
       "id": "R-036",
@@ -6697,5 +6741,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T05:09:26+01:00"
+  "updated_at": "2026-12-07T05:11:21+01:00"
 }

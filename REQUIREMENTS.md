@@ -1,6 +1,6 @@
 # Requirements
 
-25 of 33 verified · 0 done, waiting for a test · 4 in progress · 2 open · 2 failed a test
+27 of 33 verified · 0 done, waiting for a test · 0 in progress · 2 open · 4 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -310,45 +310,45 @@ Latest evidence: failed by eval-phase1b (evaluate), report b8803bbe46ed: FAIL/un
 Done when:
 - per run; README with how to export stems from Logic and apply the plan.
 
-## [~] R-032 Enhancement, restoration tier
-*in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-032 Enhancement, restoration tier
+*verified · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #24] per-track denoise, dereverb, bandwidth extension and tone matching.
 
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: in_progress by nexus (build), report c52ad0cb4ad5: Builder claims 5/6 stems improved; awaiting tester verification (verify-phase4).
+Latest evidence: verified by verify-phase4 (evaluate), report e632884e3849: pytest 3/3 passed; 5/6 stems improve both SNR and spectral distance (bass +2.37dB/-0.0953, keys +2.66/-0.1152, pad +0.61/-0.1472, guitar +1.32/-0.0037, bvox +3.54/-0.1215; drums regresses). docs/phase4.md table comparison impossible - file is 54-byte placeholder.
 
-## [~] R-033 Enhancement, generative tier (research)
-*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-033 Enhancement, generative tier (research)
+*failed · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #25] regenerate the sound of a poor recording with an AI model, if the phase 0 verdict says feasible.
 
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by nexus (build), report c52ad0cb4ad5: Awaiting tester verdict on generative-tier honesty.
+Latest evidence: failed by verify-phase4 (evaluate), report e632884e3849: No generative code and docs/phase4.md has no verdict (54-byte placeholder). Neither done-when branch (beats restoration OR explains why not/no model/GPU/DECKARD) satisfied.
 
-## [~] R-034 Fidelity guard
-*in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-034 Fidelity guard
+*verified · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #26] enhancement never changes the performance.
 
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by nexus (build), report c52ad0cb4ad5: Builder claims guard ok on all stems; awaiting tester verification.
+Latest evidence: verified by verify-phase4 (evaluate), report e632884e3849: Guard ok all 6 stems (max |pitch| 0.63c, 0ms onset, 0 new notes); determinism/level-matched A/B test passed; enhance.py/guard.py inspected - real jointly-voiced/quiet-frame logic, thresholds intact.
 
-## [~] R-035 Optional cloud backend
-*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-035 Optional cloud backend
+*failed · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #27] a provider interface with OpenRouter (language models) and at least one GPU audio service if phase 0 finds one; key in the OS keychain; consent and cost estimate before any upload; per-run cap.
 
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by nexus (build), report c52ad0cb4ad5: Awaiting tester verification of cloud payload isolation/estimate.
+Latest evidence: failed by verify-phase4 (evaluate), report e632884e3849: No cloud/provider/mock implementation in mixer/ and no cloud tests in tests/ (grep found none). Cannot verify cloud-off no-network, payload isolation, or estimate-vs-charge.
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
