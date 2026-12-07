@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T23:34:10+01:00",
-          "report_id": "c154e96107c6",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "test_r020.py must stay green after parser/undo fix",
-          "commit": "00378f6",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T00:11:39+01:00",
           "report_id": "af85404d3e3d",
           "agent": "nexus",
@@ -2921,10 +2910,21 @@
           "commit": "e4bdfd7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T02:18:39+01:00",
+          "report_id": "fe3763185c27",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Root cause found: _step_size clamps centroid at ±2 dB; _solve_centroid_gain (±12 dB closed-loop solver) exists but is unwired. Fix and test pending.",
+          "commit": "a35e3f7",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T02:17:48+01:00"
+      "updated_at": "2026-12-07T02:18:39+01:00"
     },
     {
       "id": "R-021",
@@ -4682,7 +4682,7 @@
       ],
       "priority": "must",
       "phase": 4,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -4690,9 +4690,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-07T02:18:39+01:00",
+          "report_id": "fe3763185c27",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Phase 4 restoration benchmark not started.",
+          "commit": "a35e3f7",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-07T02:18:39+01:00"
     },
     {
       "id": "R-033",
@@ -4703,7 +4715,7 @@
       ],
       "priority": "should",
       "phase": 4,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -4711,9 +4723,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-07T02:18:39+01:00",
+          "report_id": "fe3763185c27",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Phase 4 generative verdict not started.",
+          "commit": "a35e3f7",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-07T02:18:39+01:00"
     },
     {
       "id": "R-034",
@@ -4724,7 +4748,7 @@
       ],
       "priority": "must",
       "phase": 4,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -4732,9 +4756,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-07T02:18:39+01:00",
+          "report_id": "fe3763185c27",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Phase 4 fidelity guard not started.",
+          "commit": "a35e3f7",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-07T02:18:39+01:00"
     },
     {
       "id": "R-035",
@@ -4745,7 +4781,7 @@
       ],
       "priority": "should",
       "phase": 4,
-      "status": "open",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -4753,9 +4789,21 @@
           "id": "9bc5c8a5bbfa"
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "at": "2026-12-07T02:18:39+01:00",
+          "report_id": "fe3763185c27",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Phase 4 optional cloud backend not started.",
+          "commit": "a35e3f7",
+          "attachment": null,
+          "version": 1
+        }
+      ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-06T11:38:52+01:00"
+      "updated_at": "2026-12-07T02:18:39+01:00"
     },
     {
       "id": "R-036",
@@ -5612,17 +5660,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T23:39:56+01:00",
-          "report_id": "52795f4954eb",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "build-039-040 building processed-track detector",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T23:58:23+01:00",
           "report_id": "e1bc1305b48a",
           "agent": "nexus",
@@ -5830,10 +5867,21 @@
           "commit": "e4bdfd7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T02:18:39+01:00",
+          "report_id": "fe3763185c27",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Per-stem-baseline code exists in processed.py; constants uncalibrated. eval_r040.py written but never run. Calibration pending.",
+          "commit": "a35e3f7",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T02:17:48+01:00"
+      "updated_at": "2026-12-07T02:18:39+01:00"
     },
     {
       "id": "R-041",
@@ -5989,5 +6037,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T02:17:48+01:00"
+  "updated_at": "2026-12-07T02:18:39+01:00"
 }

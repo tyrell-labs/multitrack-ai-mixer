@@ -1,6 +1,6 @@
 # Requirements
 
-18 of 33 verified · 6 done, waiting for a test · 3 in progress · 6 open · 0 failed a test
+18 of 33 verified · 6 done, waiting for a test · 7 in progress · 2 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report a32155085ca3, commit e4bdfd7: step_size clamp too small for 100Hz centroid shift; closed-loop gain search needed
+Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Root cause found: _step_size clamps centroid at ±2 dB; _solve_centroid_gain (±12 dB closed-loop solver) exists but is unwired. Fix and test pending.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -310,37 +310,45 @@ Latest evidence: done by nexus (build), report 1839f8b34b25: Linux-only wheel ev
 Done when:
 - per run; README with how to export stems from Logic and apply the plan.
 
-## [ ] R-032 Enhancement, restoration tier
-*open · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-032 Enhancement, restoration tier
+*in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #24] per-track denoise, dereverb, bandwidth extension and tone matching.
 
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-## [ ] R-033 Enhancement, generative tier (research)
-*open · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Phase 4 restoration benchmark not started.
+
+## [~] R-033 Enhancement, generative tier (research)
+*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #25] regenerate the sound of a poor recording with an AI model, if the phase 0 verdict says feasible.
 
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-## [ ] R-034 Fidelity guard
-*open · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Phase 4 generative verdict not started.
+
+## [~] R-034 Fidelity guard
+*in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #26] enhancement never changes the performance.
 
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-## [ ] R-035 Optional cloud backend
-*open · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Phase 4 fidelity guard not started.
+
+## [~] R-035 Optional cloud backend
+*in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #27] a provider interface with OpenRouter (language models) and at least one GPU audio service if phase 0 finds one; key in the OS keychain; consent and cost estimate before any upload; per-run cap.
 
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
+
+Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Phase 4 optional cloud backend not started.
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -390,7 +398,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report a32155085ca3, commit e4bdfd7: eval_r040.py never run; global thresholds cause high dry FP; per-stem baseline needed
+Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Per-stem-baseline code exists in processed.py; constants uncalibrated. eval_r040.py written but never run. Calibration pending.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
