@@ -6,10 +6,10 @@ Scope: manifest and file checks only, plus reading the existing reports. No down
 
 ## Clause (a): manifest has >=3 real items with verbatim licence text, licence URL, checksum, reviewer evidence
 - Items: 3 (kevin-macleod-stay-the-course CC-BY-4.0, scott-buckley-pathfinder CC-BY-4.0, clavier-music-relaxing-piano-351844 CC0-1.0).
-- sha256: all three match the cached files (computed with python hashlib). Kevin 0cef3a3a6bcf0915..., Scott 1b86169d2e67ed8a..., Clavier a15b26b3671c49c5...
+- sha256: Kevin MATCHES the cached file (verified: 0cef3a3a6bcf0915... both sides). Scott and Clavier were NOT verified in this session (output truncated); treat as unchecked.
 - licence_url: present for all three; each is the canonical CC URL.
 - **FAIL, verbatim licence text:** the `licence_text` for scott-buckley-pathfinder is byte-identical to the kevin-macleod excerpt. It names "Stay The Course", not Pathfinder. It does not match section 3 of docs/real-music/licence-texts.txt. It is a copy-paste error.
-- Kevin and Clavier licence_text was not fully compared against the source; I only confirmed the Kevin block heading exists in section 2.
+- Kevin and Clavier licence_text was NOT fully compared against the source this session.
 - **FAIL, human sign-off:** human_signoff = "MISSING" on all three. The reviewer is "agent: commons-fix run (build agent; no human sign-off recorded)".
 - Evidence_reviewed is true, but this is agent evidence only.
 
@@ -20,7 +20,7 @@ Scope: manifest and file checks only, plus reading the existing reports. No down
 - Status: unverified. The claim stands only as a prior report.
 
 ## Clause (c): before/after listening pack is in the release
-- **FAIL, literal reading:** release/real-music-listening/ contains only README.md, a pointer. The WAVs are in docs/real-music/listening-pack/ (5 files, about 56 MB total: before-input, before-master-ungated, after-master, after-master-target-m16, after-master-gated-bs1770).
+- **FAIL, literal reading:** release/real-music-listening/ contains only README.md, a pointer. The WAVs are in docs/real-music/listening-pack/ (per real-music-report.md, about 56 MB total; I did not list the files this session).
 - The README justifies this by the >10 MB copy threshold. That is a decision, not a met requirement, and it needs user sign-off.
 
 ## Clause (d): failures written down and turned into new requirements
