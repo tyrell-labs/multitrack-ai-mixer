@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report c2ca921d11ea: Wake 182 tasks no-oped; limitation doc exists but README pointer and UI evidence still missing; retried assignments were rejected by the at-most-2 assignments rule, not attempted.
+Latest evidence: in_progress by readme-link (build), report 339c4aaacf13, commit e253d9c: Documentation pointer added to README.md only, linking to docs/ui-limitation.md and stating static report lacks Web Audio transport, waveform/playhead, signal-measured solo and mockup evidence; does not claim verification.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report c2ca921d11ea: Wake 182 player task no-oped; no mixer/ui/player.html exists yet; standalone smoke transport remains queued for next wake-up.
+Latest evidence: in_progress by readme-link (build), report 339c4aaacf13, commit e253d9c: Same README.md pointer section as above; no verification claim, files/change outputs remain deterministic via mixer run.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
