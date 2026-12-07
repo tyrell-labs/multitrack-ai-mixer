@@ -1,4 +1,4 @@
-"""CLI: python -m mixer synth|info|detect|run|set. Spec: contract §7, §8, phase2 §6-7.
+"""CLI: python -m mixer synth|info|detect|run|set|cloud-preview. Spec: contract §7, §8, phase2 §6-7, phase4 §R-035. cloud-preview is opt-in, offline estimate-only by default (estimate-only never sends).
 Plan helpers: validate_mix_plan (tiny stdlib schema check), render_plan_markdown.
 """
 from __future__ import annotations
@@ -160,6 +160,7 @@ def main(argv=None) -> int:
     d=sub.add_parser("detect",help="detect_instrument for PATH"); d.add_argument("path")
     r=sub.add_parser("run",help="render mix+master+plan"); r.add_argument("--stems",required=True); r.add_argument("--out",required=True); r.add_argument("--sr",type=int,default=22050); r.add_argument("--plan",default=None); r.add_argument("--master-lufs",type=float,default=-14.0)
     st=sub.add_parser("set",help="applied gain check"); st.add_argument("--track",required=True); st.add_argument("--gain-db",type=float,required=True)
+    cp=sub.add_parser("cloud-preview",help="opt-in cloud cost preview (offline; estimate-only never uploads; without --estimate-only the mock provider is used in-process only)"); cp.add_argument("--track",required=True); cp.add_argument("--provider",default="mock",choices=["mock"]); cp.add_argument("--estimate-only",action="store_true",default=True); cp.add_argument("--send",action="store_true",help="opt-in: send to the injected mock transport (no real network)"); cp.add_argument("--consent",action="store_true",help="explicit consent, required when sending")
     args=p.parse_args(argv)
     try:
         if args.cmd=="synth":
@@ -170,6 +171,29 @@ def main(argv=None) -> int:
             label,conf=detect_instrument(Path(args.path)); print(json.dumps({"path":str(args.path),"label":label,"confidence":round(conf,6)},sort_keys=True,indent=2)); return 0
         if args.cmd=="run": return run_render(args.stems,args.out,sr=args.sr,plan_path=args.plan,master_lufs=args.master_lufs)
         if args.cmd=="set": return run_set(args.track,args.gain_db)
+        if args.cmd=="cloud-preview":
+            from .cloud import MockTransport, cloud_preview
+            stem=load_stem(args.track)
+            audio=np.ascontiguousarray(stem.audio,dtype=np.float32)
+            if audio.ndim==2: audio=audio[:,0]
+            do_send=bool(getattr(args,"send",False))
+            if do_send:
+                result=cloud_preview(audio.tobytes(),
+                    name=Path(args.track).name,
+                    sample_rate=int(stem.sample_rate),
+                    duration_s=float(stem.duration),
+                    consent=bool(args.consent),
+                    transport=MockTransport(),
+                    estimate_only=False)
+                print(json.dumps({"track":Path(args.track).name,"provider":result["provider"],"sent":result["sent"],"estimate":result["estimate"],"charge":result["charge"]},sort_keys=True,indent=2))
+            else:
+                result=cloud_preview(audio.tobytes(),
+                    name=Path(args.track).name,
+                    sample_rate=int(stem.sample_rate),
+                    duration_s=float(stem.duration),
+                    estimate_only=True)
+                print(json.dumps({"track":Path(args.track).name,"provider":result["provider"],"provider_requested":args.provider,"cloud_enabled":False,"estimate_only":True,"sent":False,"estimate":result["estimate"],"charge":None,"within_cap":result["within_cap"],"payload_bytes":result["payload_bytes"],"sha256":result["sha256"]},sort_keys=True,indent=2))
+            return 0
     except (LoaderError,MixerError,ValueError,OSError) as e:
         print(f"error: {e}",file=sys.stderr); return 1
     return 1

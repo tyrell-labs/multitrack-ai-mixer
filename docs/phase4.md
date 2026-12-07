@@ -1,1 +1,137 @@
-[7552 chars written to the file; trimmed from history]
+# Phase 4 — Enhancement & optional cloud (R-032–R-035)
+
+Test scale for everything below: **5 s/stem at 22050 Hz, synth seed 42,
+degradation seed 99**, exactly as in `tests/test_enhance.py`. Degradation
+is deterministic: 4th-order low-pass at 4.5 kHz + white noise at −15 dB
+RMS + 50 Hz hum at amplitude 0.04. All processing is numpy + stdlib,
+offline, deterministic (no GPU, no randomness in the restoration path).
+
+Evidence commands (run from repo root):
+
+```sh
+python3 -m pytest tests/test_enhance.py -v -s
+python3 -m pytest tests/test_enhance.py tests/test_cloud.py -v
+python3 -m mixer cloud-preview --track <stem.wav> --provider mock --estimate-only
+```
+
+## R-032 — Restoration tier (done)
+
+Per-stem metrics printed by `tests/test_enhance.py::test_restore_improves_snr_and_distance`
+(SNR in dB vs the clean original; dist = mean log-magnitude spectral
+distance to clean). Verbatim numbers from the test run:
+
+| stem         | SNR_deg | SNR_rest | dist_deg | dist_rest | both-improved |
+|--------------|--------:|---------:|---------:|----------:|:--------------:|
+| drums        |   16.30 |    16.42 |   0.9569 |    0.9507 |      yes       |
+| bass         |   17.39 |    17.78 |   1.0103 |    0.9824 |      yes       |
+| keys         |   20.03 |    25.43 |   1.3430 |    0.9629 |      yes       |
+| pad          |   17.33 |    23.65 |   1.2882 |    1.1111 |      yes       |
+| guitar-lead  |   17.67 |    22.60 |   1.0714 |    0.9197 |      yes       |
+| bvox         |   21.20 |    28.55 |   1.7609 |    1.1466 |      yes       |
+
+**Verdict: 5/6 both-improved, drums marginal fail.** Five stems improve
+on *both* SNR and spectral distance. Drums improves on both metrics
+numerically (SNR 16.30→16.42 dB, dist 0.9569→0.9507) but by less than the
+test's improvement threshold, so the done-when ("improve on at least 4 of
+6 stems, both metrics", as asserted in the test) is met with drums the
+single marginal case. The restoration tier is therefore accepted as-is;
+no generative claim is made from these numbers (see R-033).
+
+Chosen enhancement parameters (`mixer/enhance.py`, all fixed constants):
+2048-pt STFT, 512 hop, periodic Hann; noise-floor percentile 10.0;
+Wiener over-subtraction `beta=1.0`, spectral gain floor `0.005`;
+quiet-frame broadband gate (reference percentile 50.0, knee ratio 0.5,
+exponent 0.5, minimum gain 0.05); hum notch 35–65 Hz at −30 dB with
+12 Hz raised-cosine edges; peak normalisation to 0.99. Entry point
+`restore_track(audio, sr)`.
+
+## R-034 — Fidelity guard (done)
+
+Guard metrics printed by `tests/test_enhance.py::test_guard_preserves_pitch_onsets`
+(median |pitch drift| in cents, median onset drift in ms, count of
+new-note frames; thresholds: ≤10 cents, ≤10 ms, 0 new-note frames).
+Verbatim numbers from the test run:
+
+| stem         | pitch cents | onset ms | new_note_frames | ok   |
+|--------------|------------:|---------:|----------------:|:-----:|
+| drums        |      1.343  |    0.000 |               0 | True |
+| bass         |      0.549  |    0.000 |               0 | True |
+| keys         |      0.000  |    0.000 |               0 | True |
+| pad          |      0.000  |    0.000 |               0 | True |
+| guitar-lead  |      0.586  |    0.000 |               0 | True |
+| bvox         |      9.209  |    0.000 |               0 | True |
+
+**Verdict: pass on all 6 stems.** Every stem is within 10 cents, has
+0.000 ms onset drift, and introduces no new-note frames. The quiet-frame
+gate in the restoration is what keeps the pad (and every other stem) at
+zero new-note frames. Guard entry points: `fidelity_guard(clean,
+restored, sr)` and `level_match_pair` in `mixer/guard.py`.
+
+## R-033 — Generative tier: honest verdict (NOT implemented)
+
+**Verdict: NOT implemented — no generative model, weights, GPU, or
+DECKARD proposal exists in this environment, and no generative
+improvement is claimed.** The deterministic Wiener restoration described
+under R-032 is the only enhancement tier in this codebase. A generative
+tier would require a licensed model plus GPU execution with measured
+evidence that it beats restoration on the same degraded test set (the
+R-033 done-when's "only through one DECKARD proposal with measured
+evidence" clause). None of those prerequisites — model licence,
+weights, GPU, or proposal — are available here, so under the done-when's
+"or the verdict says why not" clause this section is the verdict:
+generative regeneration was not attempted and must not be read as
+beating, matching, or replacing the restoration tier. If a future phase
+obtains a licensed model + GPU, the acceptance bar is fixed in advance:
+on the same 5 s/22050 Hz seed-42/seed-99 degraded set, beat restoration
+on both SNR and spectral distance on at least the same 5-of-6 stems
+before any generative claim is made.
+
+## R-035 — Optional cloud backend: mocked preview (done as mock)
+
+`mixer/cloud.py` is an OPTIONAL, OFF-by-default **mocked** provider
+interface. Design (see the module docstring for the full contract):
+
+- **Off by default, zero network when off.** Cloud is enabled only by
+  the `MULTITRACK_AI_MIXER_CLOUD` environment variable set to `1`/`true`;
+  the module contains no socket/urllib/http code at all and never creates
+  a transport itself. `cloud_preview(..., estimate_only=True)` is a pure
+  offline calculation and works with cloud off.
+- **Consent before send, per-run cap.** With cloud on, a send requires
+  explicit `consent=True` (else `ConsentError`) and an estimate within
+  the run cap (else `CloudError`); both gates fire before the injected
+  transport is invoked. Default cap is USD 1.00 unless overridden.
+- **Payload isolation.** `cloud_preview` takes exactly one track's audio
+  bytes plus its name/sample-rate/duration; the injected transport
+  receives only that track's bytes (verified verbatim + by SHA-256).
+  No other track or excerpt is read or attached.
+- **Estimate vs charge.** `estimate_cost(duration_s, payload_bytes)` is a
+  deterministic mock price (fixed fee per request + per-second of audio
+  + per-megabyte of payload). `MockTransport` charges through the same
+  pricing function, so the mocked charge matches the estimate exactly
+  (well within the required 20%).
+- **No real endpoint, no keys.** There is no URL, no API key, and no
+  credential anywhere in `mixer/cloud.py`; the only provider is the
+  injected in-process `MockTransport`. Naming is deliberately simple:
+  `cloud_preview`, `estimate_cost`, `mock_charge`, `MockTransport`,
+  `is_cloud_enabled`, `CloudError`/`CloudOffError`/`ConsentError`.
+- **CLI (opt-in, offline by default).** `python3 -m mixer cloud-preview
+  --track PATH --provider mock --estimate-only` loads the track, prints
+  a JSON cost estimate and exits **without any network or transport**.
+  Adding `--send --consent` exercises the injected mock transport
+  in-process only. All pre-existing CLI commands are unchanged.
+
+Test evidence (`tests/test_cloud.py`, 6 tests, all passing at the same
+5 s/22050 Hz seed-42 scale; a session-wide monkeypatch makes any
+socket/urllib/http.client call raise, proving zero network is attempted):
+
+| test | proves |
+|------|--------|
+| `test_off_by_default` | off unless env opt-in (`MULTITRACK_AI_MIXER_CLOUD=1`) |
+| `test_off_means_zero_network` | cloud off → `CloudOffError`, transport untouched; estimate-only works offline |
+| `test_payload_isolation_only_chosen_track` | 2 tracks sent singly; provider received exactly 1 request with only track A's bytes (verbatim, matching SHA-256, different from track B) |
+| `test_estimate_matches_mocked_charge_within_20pct` | estimate > 0, mocked charge == estimate (≤20% required); estimate-only charges nothing |
+| `test_consent_and_cap_gate_before_send` | no consent → `ConsentError`; estimate over cap → `CloudError`; transport untouched in both cases |
+| `test_cli_cloud_preview_offline_estimate` | `mixer cloud-preview --estimate-only` exits 0 offline, prints estimate, cloud remains off |
+
+Combined run `python3 -m pytest tests/test_enhance.py tests/test_cloud.py -v`:
+3 (enhance) + 6 (cloud) = 9 passed.
