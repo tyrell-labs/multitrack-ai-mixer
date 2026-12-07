@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report cbc64cdbcbc8, commit 5df5a33: fix-r042-final dispatched: A/B overlap + frozen playhead, re-run transport_check.py
+Latest evidence: in_progress by fix-r042-final (build), report 5ae9ff7cab0e, commit 3ac64a0: Checks 3 and 4 still failing. Check 4 cause identified: playhead pins at 100% after 8 s because position() is not clamped to duration; test reads px via getComputedStyle. Check 3 diagnosis (a) (A+B source overlap) disproved: source count stays at 1 per track. Real check3 cause not found; master-analyser measurement suspected. No code changed.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

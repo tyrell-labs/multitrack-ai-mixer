@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:05:22+01:00",
-          "report_id": "a2f91f6e24b6",
-          "agent": "session-bootstrap",
-          "role": "build",
-          "status": "done",
-          "note": "bootstrap calls Session.createSession and assigns window.__session; node --check passed",
-          "commit": "dbbcd8c",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:09:52+01:00",
           "report_id": "96ee673fbfa0",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": "5df5a33",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:04:49+01:00",
+          "report_id": "5ae9ff7cab0e",
+          "agent": "fix-r042-final",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Checks 3 and 4 still failing. Check 4 cause identified: playhead pins at 100% after 8 s because position() is not clamped to duration; test reads px via getComputedStyle. Check 3 diagnosis (a) (A+B source overlap) disproved: source count stays at 1 per track. Real check3 cause not found; master-analyser measurement suspected. No code changed.",
+          "commit": "3ac64a0",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:01:52+01:00"
+      "updated_at": "2026-12-07T21:04:49+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T21:01:52+01:00"
+  "updated_at": "2026-12-07T21:04:49+01:00"
 }
