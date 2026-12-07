@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by uifix-r028-247 (build), report 815f15ccc1e3: Not implemented: only investigation reads done; no mixer/ui/* edits, no node --check/browser/click-probe verification.
+Latest evidence: in_progress by nexus (build), report e371fc6e67f6: 12 missing/6 partial/4 dead per 246 audit; two fix agents dispatched (menu/export + tracks/panels); protected selectors preserved
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*

@@ -1,0 +1,9 @@
+UIFIX-MENU-248 evidence (R-028 part A / R-043) - INCOMPLETE, no edits made before deadline
+1. Menu dead controls: FAIL (not implemented - #menu-file/edit/view/help still inert w.r.t. #menu-open; no aria-expanded added)
+2. Session/profile/analysis lines: FAIL (no #session-meta/#profile-line/#analysis-status added)
+3. Time display: FAIL (no current/total extension)
+4. Undo/Redo buttons: FAIL (no #btn-undo/#btn-redo in transport)
+5. NL Load reference: FAIL (no #btn-load-ref)
+6. Export footer + R-043 pan/LUFS: FAIL (no #btn-export-plan/footer; renderMix pan/LUFS fix not made)
+Verify: node --check not run on new code (no code changed); grep https?://|//cdn not run as final check; HTTP server / browser probe NOT run. Console errors: not measured (0 claimed only because nothing changed).
+Files changed: none. Protected selectors untouched by default (no edits).
