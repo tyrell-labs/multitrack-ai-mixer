@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by retest-r043 (evaluate), report d9889e27ed38, commit 4a7c5f3: Menu wiring was read in menu.js but not exercised in a browser.
+Latest evidence: in_progress by fix-audio-solo-ab (build), report 9aa029736aa7: API compatibility inspected via index.html/session.js; no audio.js change made so compatibility unchanged
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by fix-transport (build), report 55bf13d0c0ba: Investigated only, no edits; solo/A-B/waveform fixes not implemented or verified
+Latest evidence: in_progress by fix-audio-solo-ab (build), report 9aa029736aa7: Fixed not implemented: solo re-apply-all and A/B B-path still stub in audio.js; node --check passed, transport_check not run
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

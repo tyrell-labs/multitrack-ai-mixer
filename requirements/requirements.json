@@ -4315,28 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:41:52+01:00",
-          "report_id": "8c48cdad4534",
-          "agent": "ui-micro-wave",
-          "role": "build",
-          "status": "done",
-          "note": "drawWaveform/attachWaveform waveform+playhead implemented and Node-tested with fake 4s buffer",
-          "commit": "139fd32",
-          "attachment": null,
-          "version": 2
-        },
-        {
-          "at": "2026-12-07T19:42:14+01:00",
-          "report_id": "0da95af6ec46",
-          "agent": "ui-micro-meter",
-          "role": "build",
-          "status": "done",
-          "note": "rmsFromAnalyser/peakHold/updateMeters set track/master/L/R fills; verified rms=0.5 and width formulas in Node + fake DOM.",
-          "commit": "73e037b",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T19:42:38+01:00",
           "report_id": "e1426e31d33c",
           "agent": "nexus",
@@ -4533,10 +4511,32 @@
           "commit": "4a7c5f3",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:25:48+01:00",
+          "report_id": "5f0705c395d1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Waveform/playhead fix part of mockup UI",
+          "commit": "7289ea4",
+          "attachment": null,
+          "version": 2
+        },
+        {
+          "at": "2026-12-07T20:32:24+01:00",
+          "report_id": "9aa029736aa7",
+          "agent": "fix-audio-solo-ab",
+          "role": "build",
+          "status": "in_progress",
+          "note": "API compatibility inspected via index.html/session.js; no audio.js change made so compatibility unchanged",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:25:27+01:00"
+      "updated_at": "2026-12-07T20:32:24+01:00"
     },
     {
       "id": "R-029",
@@ -7141,28 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:33:06+01:00",
-          "report_id": "51818da2c84b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "AudioEngine micro-task covers play clock (position()), level/pan/mute/solo wiring to existing ids; browser playback test still pending after all micro-files land.",
-          "commit": "59dcf31",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T19:35:39+01:00",
-          "report_id": "7ea99162f577",
-          "agent": "ui-micro-audio",
-          "role": "build",
-          "status": "done",
-          "note": "Play/pause/stop clock via AudioContext; position() from currentTime-startContextTime; pause suspends, stop resets to 0; node-checked, playback logic unit-tested.",
-          "commit": "314b12d",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T19:39:43+01:00",
           "report_id": "b0fa01caf928",
           "agent": "nexus",
@@ -7359,10 +7337,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:25:48+01:00",
+          "report_id": "5f0705c395d1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Split fixes assigned: audio.js solo+A/B, waveform/playhead wiring",
+          "commit": "7289ea4",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T20:32:24+01:00",
+          "report_id": "9aa029736aa7",
+          "agent": "fix-audio-solo-ab",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Fixed not implemented: solo re-apply-all and A/B B-path still stub in audio.js; node --check passed, transport_check not run",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:24:44+01:00"
+      "updated_at": "2026-12-07T20:32:24+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:25:27+01:00"
+  "updated_at": "2026-12-07T20:32:24+01:00"
 }
