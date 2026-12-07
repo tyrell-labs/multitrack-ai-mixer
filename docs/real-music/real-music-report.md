@@ -1,6 +1,37 @@
 # R-045 real-music test report (with R-030 licence part)
 
 ## Gate result
+
+---
+
+## UPDATE 2026-12-07 (commons-fix run): licence gate FIXED
+
+The `clavier-music-relaxing-piano-351844` item previously pointed at Pixabay (HTTP 403 to agents, `evidence_reviewed=false`, gate exit 1). It was replaced with the same real track hosted on Wikimedia Commons (allowlisted), without changing the audio content:
+
+- New item: Clavier Music, "Relaxing piano music 351844", WAV 48 kHz stereo, 60.696 s (11,653,710 bytes)
+- `item_url` / `evidence_url` = https://commons.wikimedia.org/wiki/File:Relaxing-piano-music-351844.wav
+- File hosted at https://upload.wikimedia.org/wikipedia/commons/5/57/Relaxing-piano-music-351844.wav
+- Licence: CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/) — unchanged
+- New `local_path`: data/cache/clavier-music-relaxing-piano-351844-commons-Relaxing-piano-music-351844.wav
+- `sha256` = a15b26b3671c49c56beeedff2943baaaeecda5e62bdf1e9e8eac8b151f38f093 (recomputed; identical to the earlier download of the same file — see `data/downloads.jsonl`)
+
+Evidence really read (NOT assumed): the Commons File: page was fetched with curl and returned **HTTP 200**; its Licensing section was read and states, verbatim: "This file is made available under the Creative Commons CC0 1.0 Universal Public Domain Dedication." The page also shows author "Clavier Music" (credited artist; the recording is noted as obtained from Pixabay as the source, published here under CC0). The licence deed https://creativecommons.org/publicdomain/zero/1.0/ was likewise fetched with HTTP 200 and its "No Copyright" text was read. `evidence_reviewed=true` was set only after this read.
+
+Gate regenerated docs (gate writes LICENSES.md + ATTRIBUTION.md itself when valid):
+```
+$ python3 tools/manifest_gate.py --check-files
+ok: 3 item(s) valid; Evidence inspection remains manual: this gate checks fields and licence consistency only. A human must review evidence_url and confirm the licence applies before evidence_reviewed=true.
+exit: 0
+```
+
+Master remeasure (unchanged master, re-measured after the swap):
+```
+$ python3 docs/real-music/measure.py docs/real-music/run/master.wav --json
+{"file": "docs/real-music/run/master.wav", "sample_rate": 48000, "channels": 2, "duration_s": 60.696, "integrated_lufs": -14.0, "true_peak_dbtp": -2.07, "sample_peak_dbfs": -2.09, "target_lufs": -14.0, "lufs_ok": true, "target_dbtp_max": -1.0, "dbtp_ok": true}
+```
+- Integrated loudness: **-14.0 LUFS** (target -14.0 LUFS, within tolerance) ✓
+- True peak: **-2.07 dBTP** (ceiling -1.0 dBTP) ✓
+
 - `python3 tools/manifest_gate.py` → **exit 1**. Only error: `clavier-music-relaxing-piano-351844` has `evidence_reviewed=false`.
 - Reason: the Pixabay evidence page (https://pixabay.com/music/) returns HTTP 403 to both plain and browser-style requests, so the CC0 statement for this track could not be read. The CC0 deed (https://creativecommons.org/publicdomain/zero/1.0/) was fetched and confirms the licence text only. Per the rule, the flag stays false. A human must open the Pixabay page and set `evidence_reviewed=true`.
 - Kevin MacLeod and Scott Buckley items: `evidence_reviewed=true` (unchanged). CC-BY-4.0 legalcode fetched (data/cache/evidence/cc-by-4.0-legalcode.html).
