@@ -4682,7 +4682,7 @@
       ],
       "priority": "must",
       "phase": 4,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -4778,10 +4778,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:43:47+01:00",
+          "report_id": "531efbc6a9c5",
+          "agent": "phase4-restore3",
+          "role": "build",
+          "status": "done",
+          "note": "enhance.py rewritten (Wiener percentile gate, wide notch, shelf removed, fixed iSTFT); pytest R-032 assertions now pass (>=5/6 stems both-metric, determinism/level intact). Drums borderline on spectral distance.",
+          "commit": "bc33d90",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:38:49+01:00"
+      "updated_at": "2026-12-07T04:43:47+01:00"
     },
     {
       "id": "R-033",
@@ -4987,10 +4998,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:43:47+01:00",
+          "report_id": "531efbc6a9c5",
+          "agent": "phase4-restore3",
+          "role": "build",
+          "status": "in_progress",
+          "note": "NOT fixed: drums pitch -103 cents vs 10c limit (onset 0ms, 0 new-note frames pass). guard.py untouched due to step limit.",
+          "commit": "bc33d90",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:38:49+01:00"
+      "updated_at": "2026-12-07T04:43:47+01:00"
     },
     {
       "id": "R-035",
@@ -6323,5 +6345,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T04:38:49+01:00"
+  "updated_at": "2026-12-07T04:43:47+01:00"
 }

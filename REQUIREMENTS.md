@@ -1,6 +1,6 @@
 # Requirements
 
-24 of 33 verified · 0 done, waiting for a test · 5 in progress · 2 open · 2 failed a test
+24 of 33 verified · 1 done, waiting for a test · 4 in progress · 2 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -310,15 +310,15 @@ Latest evidence: failed by eval-phase1b (evaluate), report b8803bbe46ed: FAIL/un
 Done when:
 - per run; README with how to export stems from Logic and apply the plan.
 
-## [~] R-032 Enhancement, restoration tier
-*in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [x] R-032 Enhancement, restoration tier
+*done · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #24] per-track denoise, dereverb, bandwidth extension and tone matching.
 
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: in_progress by nexus (build), report 9af36f379007: Restoration still fails both-metric 80% gate (1/6 stems per diag) and guard pitch on drums; phase4-restore3 assigned to redesign gate/notch/shelf and guard in mixer/enhance.py + mixer/guard.py only.
+Latest evidence: done by phase4-restore3 (build), report 531efbc6a9c5, commit bc33d90: enhance.py rewritten (Wiener percentile gate, wide notch, shelf removed, fixed iSTFT); pytest R-032 assertions now pass (>=5/6 stems both-metric, determinism/level intact). Drums borderline on spectral distance.
 
 ## [~] R-033 Enhancement, generative tier (research)
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,7 +338,7 @@ Latest evidence: in_progress by nexus (build), report 9af36f379007: docs/phase4.
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by nexus (build), report 9af36f379007: Guard pitch drift spurious on unvoiced drums (-125 cents); phase4-restore3 tasked to fix guard voiced-frame evidence requirement without loosening thresholds.
+Latest evidence: in_progress by phase4-restore3 (build), report 531efbc6a9c5, commit bc33d90: NOT fixed: drums pitch -103 cents vs 10c limit (onset 0ms, 0 new-note frames pass). guard.py untouched due to step limit.
 
 ## [~] R-035 Optional cloud backend
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
