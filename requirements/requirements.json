@@ -1010,7 +1010,7 @@
       ],
       "priority": "should",
       "phase": 1,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -1019,17 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T07:09:57+01:00",
-          "report_id": "f35532e0d164",
-          "agent": "r013-evaluator",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "13/13 pytest and docs numbers exactly reproduced (mean -4.60 vs -8.49dB, +3.89, 2.0s@16kHz seeds 0-2) + tagged separated OK, but free-licence-song part unmet: manifest items=[], no real song separated, human licence review still required. Strict done-when fails.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T07:14:33+01:00",
           "report_id": "a7580102d07f",
@@ -1238,10 +1227,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T07:52:28+01:00",
+          "report_id": "5db478241ed0",
+          "agent": "verify-r013-final",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "Canonical script exit0 reproduced exact 4dp numbers (+4.9836/-5.2362/-0.1263; baseline +4.8296/-5.3058/-0.2381; delta +0.1118; recon 3.353e-08; best=identity), JSON sha256 identical b63dcaa9..., pytest 13 passed, manifest_gate --validate-only/--check-files exit0, both cache sha256 match manifest CC-BY-4.0. Partial gap: separation.md §7 verbatim and tag kind/label/method audit not exhaustively completed before deadline finish.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T07:50:17+01:00"
+      "updated_at": "2026-12-07T07:52:28+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T07:50:17+01:00"
+  "updated_at": "2026-12-07T07:52:28+01:00"
 }

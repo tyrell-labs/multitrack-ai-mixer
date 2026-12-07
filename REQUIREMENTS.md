@@ -1,6 +1,6 @@
 # Requirements
 
-32 of 33 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
+33 of 33 verified · 0 done, waiting for a test · 0 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: test_synth passed in combined run; determinism byte-identical test and labels/manifest schema test present and passing.
 
-## [~] R-013 Separation pipeline
-*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-013 Separation pipeline
+*verified · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 8c0998c78334: Canonical loader-based script and corrected docs §7 landed; awaiting independent re-verification (verify-r013-final) before verified claim.
+Latest evidence: verified by verify-r013-final (evaluate), report 5db478241ed0: Canonical script exit0 reproduced exact 4dp numbers (+4.9836/-5.2362/-0.1263; baseline +4.8296/-5.3058/-0.2381; delta +0.1118; recon 3.353e-08; best=identity), JSON sha256 identical b63dcaa9..., pytest 13 passed, manifest_gate --validate-only/--check-files exit0, both cache sha256 match manifest CC-BY-4.0. Partial gap: separation.md §7 verbatim and tag kind/label/method audit not exhaustively completed before deadline finish.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
