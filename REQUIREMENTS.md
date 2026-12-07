@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 27201f893087, commit 58922c2: Assigned fix agents; test not yet run
+Latest evidence: in_progress by r020-code (build), report 7ac8b43550ae, commit 34ea7d1: Code edits attempted but not verified; branch integration incomplete
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*

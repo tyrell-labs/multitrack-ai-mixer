@@ -325,7 +325,7 @@ def target_to_reference(
     for p in processed:
         mixed += p[0]
     mixed = master_mix(mixed, sample_rate)  # normalise / shape the same as reference_descriptors expects
-    before_dict = reference_descriptors(mixed)
+    before_dict = reference_descriptors(_stem_from_audio(mixed, sample_rate))
     before_desc = _target_descriptor(before_dict)
 
     ref_dict = reference_descriptors(_stem_from_audio(reference_audio, sample_rate))
