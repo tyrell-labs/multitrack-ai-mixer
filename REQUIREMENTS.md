@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report f9efc6ae62fe: Clause (b) passed (full 60.7s Clavier run: -14.0 LUFS, -2.07 dBTP), clause (d) documented; clause (a) fails on missing verbatim licence text / structured reviewer fields and clause (c) listening pack not in release — fix assigned; released listening-pack copy pending.
+Latest evidence: in_progress by fix-r045-manifest (build), report f08de1655fa0, commit 6e6da8d: Clauses (a) and (c) gaps closed within owned paths: verbatim licence_text + structured reviewer field added to all 3 manifest items (sha256 unchanged, gate exit 0) and release/real-music-listening/README.md points at the 5 real-song WAVs with hashes (not copied, >10 MB rule). Remaining: human sign-off still missing (agent review only); clauses (b)/(d) not touched/re-run — see docs/real-music/verification-b.md
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
