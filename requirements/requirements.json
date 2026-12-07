@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T06:38:47+01:00",
-          "report_id": "9825037f2125",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Known open should-priority item (separation pipeline). Not a blocker for must-have release; documented as limitation in REVIEW.md.",
-          "commit": "fe833cd",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T06:40:17+01:00",
           "report_id": "e5f84ee7f0e7",
           "agent": "nexus",
@@ -1238,10 +1227,21 @@
           "commit": "610cb32",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T07:26:17+01:00",
+          "report_id": "e0895cdce629",
+          "agent": "r013-evidence",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Step 1 evidence only: 2 CC-BY-4.0 candidates verified via Commons extmetadata, 1 failed candidate excluded; nothing admitted/downloaded, manifest untouched, evidence_reviewed unset. Full direct URL for candidate 1 truncated by 429, LicenseUrl for candidate 2 pending re-fetch.",
+          "commit": "dee5484",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T07:23:01+01:00"
+      "updated_at": "2026-12-07T07:26:17+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T07:23:01+01:00"
+  "updated_at": "2026-12-07T07:26:17+01:00"
 }
