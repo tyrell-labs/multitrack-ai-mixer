@@ -1,6 +1,6 @@
 # Requirements
 
-30 of 33 verified · 0 done, waiting for a test · 0 in progress · 0 open · 3 failed a test
+30 of 33 verified · 0 done, waiting for a test · 2 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,15 +274,15 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [!] R-028 Static HTML report
-*failed · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-028 Static HTML report
+*in_progress · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #20] (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-Latest evidence: failed by final-evaluator (evaluate), report 12dc6f43f020: pytest tests/test_report.py 5 passed and report/serve --help exist, but browser slider sync + zero console errors + no http URLs on a real tiny-run report not verified this run; manual run failed with wrong CLI arg --session (needs --stems).
+Latest evidence: in_progress by nexus (build), report bd05e5e330f7: pytest 5 passed previously; browser slider/console check rerun with correct CLI assigned
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -294,15 +294,15 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [!] R-030 Cross-platform builds and releases
-*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: failed by final-evaluator (evaluate), report 12dc6f43f020: Partial inspection of docs/phase-1-platforms.md + .github/workflows/package.yml only; ruby CI/Homebrew tap/approval overclaim audit incomplete; no mac/Win builds attempted per task.
+Latest evidence: in_progress by nexus (build), report bd05e5e330f7: doc audit completion assigned; prior partial says local-only honest, gaps unverified in full
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

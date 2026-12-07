@@ -4299,7 +4299,7 @@
       ],
       "priority": "should",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -4373,10 +4373,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:21:24+01:00",
+          "report_id": "bd05e5e330f7",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "pytest 5 passed previously; browser slider/console check rerun with correct CLI assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:20:59+01:00"
+      "updated_at": "2026-12-07T06:21:24+01:00"
     },
     {
       "id": "R-029",
@@ -4486,7 +4497,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -4495,17 +4506,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:31:38+01:00",
-          "report_id": "2bb3a2d81835",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Formula/matrix/README present statically; local wheel+SHA256+venv smoke missing; pack-verify2 assigned to produce evidence.",
-          "commit": "541d04c",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T18:36:50+01:00",
           "report_id": "32b6b12e2018",
@@ -4714,10 +4714,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:21:24+01:00",
+          "report_id": "bd05e5e330f7",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "doc audit completion assigned; prior partial says local-only honest, gaps unverified in full",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:20:59+01:00"
+      "updated_at": "2026-12-07T06:21:24+01:00"
     },
     {
       "id": "R-031",
@@ -6996,5 +7007,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T06:20:59+01:00"
+  "updated_at": "2026-12-07T06:21:24+01:00"
 }
