@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
+35 of 38 verified · 1 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [x] R-030 Cross-platform builds and releases
+*done · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 1d71d2804bea, commit 3ff4dec: Formula sha256 re-stamp assigned after clause 3 FAIL
+Latest evidence: done by fix-r030-formula (build), report 105629a1525a, commit dd52ee6: Clause 3 checksum currency fixed: formula/mixer.rb lines 14+41 stale 45559ffe... replaced with 51f81001...; sha256sum asset matches; grep stale exit 1, new/URL exit 0; correction appended to docs/verification/r030-verify.md. Only owned files touched.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*

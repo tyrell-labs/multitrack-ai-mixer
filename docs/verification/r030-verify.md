@@ -140,3 +140,70 @@ Clean-folder install from another cwd, synth → run → report all produced out
 | install_check.sh | PASS (exit 0) |
 
 R-030: FAIL
+---
+
+## Correction — 2026-12-07 (FIX-R030-FORMULA): clause 3 checksum currency now PASS
+
+This correction appends to, and does not rewrite, the verification history
+above (including the earlier clause-3 FAIL and the `R-030: FAIL` summary).
+It records only the fix for the sole failing clause: stale formula checksum.
+
+### Change (exact lines changed)
+
+File: `formula/mixer.rb` — 2 lines changed, both replacing the stale
+sha256 `45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055`
+with `51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8`:
+
+- line 14 (header comment): `#   sha256 "51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8"`
+- line 41 (`url` block): `sha256 "51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8"`
+
+No other lines in `formula/mixer.rb` were changed. No files under
+`mixer/`, `release/assets/`, `.github/`, `release/listening-pack/` or
+`docs/real-music/` were touched.
+
+### Evidence
+
+Formula sha256 (line 41):
+
+```
+  sha256 "51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8"
+```
+
+Asset checksum (`sha256sum release/assets/mixer-0.1.1-py3-none-any.whl`, exit 0):
+
+```
+51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8  release/assets/mixer-0.1.1-py3-none-any.whl
+```
+
+The two hashes match exactly:
+- formula sha256: `51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8`
+- `sha256sum` asset: `51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8`
+
+Grep output (`grep -n '45559ffe' formula/mixer.rb` — no matches, exit 1;
+`grep -n '51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8' formula/mixer.rb` — exit 0;
+`grep -n 'https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl' formula/mixer.rb` — exit 0):
+
+```
+$ grep -n '45559ffe' formula/mixer.rb
+# (no output)
+# exit: 1
+
+$ grep -n '51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8' formula/mixer.rb
+14:#   sha256 "51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8"
+41:  sha256 "51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8"
+# exit: 0
+
+$ grep -n 'https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl' formula/mixer.rb
+13:#   url    "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl"
+40:  url "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl"
+# exit: 0
+```
+
+### Verdict on clause 3 (checksum currency)
+
+**PASS.** The formula checksum is no longer stale: `formula/mixer.rb`
+line 41 now equals the sha256 of the current release asset
+`release/assets/mixer-0.1.1-py3-none-any.whl`, and no occurrence of the
+stale `45559ffe...` hash remains in the formula. The URL is unchanged
+and remains
+`https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl`.

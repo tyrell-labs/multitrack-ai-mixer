@@ -11,7 +11,7 @@
 #
 # Stamped for release v0.1.1 (see docs/r030-fix-evidence.md):
 #   url    "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl"
-#   sha256 "45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055"
+#   sha256 "51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8"
 # The sha256 is the hash of release/assets/mixer-0.1.1-py3-none-any.whl
 # computed locally (docs/r030-fix-evidence.md). The URL is the GitHub
 # release download URL derived from the git remote
@@ -38,7 +38,7 @@ class Mixer < Formula
 
   # Stamped for release v0.1.1 (see header and docs/r030-fix-evidence.md).
   url "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl"
-  sha256 "45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055"
+  sha256 "51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8"
 
   depends_on "python@3.12"
 
