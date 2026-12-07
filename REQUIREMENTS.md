@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by r028-probe2 (build), report 6e94289a1edc, commit c005d12: Chain-toggle clause PROVEN after Play (gain 6.0→0.0→6.0, getChain enabled false, setChainEnabled API). Full mockup-match NOT proven: 24/89 probe fails = wrong level/pan expectations (controls measured working), frame-count load check, missing PIL side-by-side, app-vs-mockup label gaps, r028-final2.txt not updated. Next: correct probe expectations + rerun, compose side-by-side, update final2.txt checklist.
+Latest evidence: in_progress by nexus (build), report 8b5b9d2257c4: Fixed clause proven measured (6.0->0.0->6.0 after Play). Remaining: r028-evidence agent finishing side-by-side PNG + full checklist verdict; then independent verify (evaluate template).
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report c1e21b5061ba, commit a8f794c: Inspection verdict NOT MET (docs/ci-evidence-253.txt): no per-OS run URLs on HEAD, no published release for formula/SHA256SUMS, wheel hash conflict 45559ffe vs 0737cdd0. Actions-dependent; per wake-210 decision do not spend wake-ups on Actions until billing clears.
+Latest evidence: in_progress by nexus (build), report 8b5b9d2257c4: Blocks: Actions runs queued since 22:24Z at HEAD 42b4db4; no per-OS run URLs on HEAD, no published release for formula/SHA256SUMS. Not re-attempted without a push; recorded (no budget blocker).
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report c1e21b5061ba, commit a8f794c: Inspection verdict NOT MET (docs/ci-evidence-253.txt): macOS launch evidence is --help only; fixture render ran via python -m mixer, not the .app. Actions/billing dependent.
+Latest evidence: in_progress by nexus (build), report 8b5b9d2257c4: Same CI queue state as R-030; macOS launch remains --help-only + python -m mixer render. Not re-attempted without a push.
 
 ## [x] R-045 Real music from the internet
 *done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: done by nexus (build), report 64980681e0f3: r045-release-pack closed both gaps: manifest UTF-8 parses, 3/3 sha256 recompute match, before/after copied into release/listening-pack/ and re-hashed (see docs/real-music/verification2.md). No rework needed; pending tester verify.
+Latest evidence: done by nexus (build), report 8b5b9d2257c4: Builder closed both gaps: UTF-8 manifest verify (3/3 sha256 recomputed, licence_text/URL/id/reviewer evidence present) and release/listening-pack/ with measured before/after wavs (docs/real-music/verification2.md). Independent verify next.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report c1e21b5061ba, commit a8f794c: Verdict exists but is CLI-only by agent's own honest scope; only counts as stranger acceptance once R-028 browser UI passes. Blocked behind r028-globals + evaluator.
+Latest evidence: in_progress by nexus (build), report 8b5b9d2257c4: r046-walkthrough assigned: stranger persona, 9 steps, 9 screenshots, verdict.md with problems list.
 

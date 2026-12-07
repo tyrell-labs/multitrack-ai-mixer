@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T22:23:14+01:00",
-          "report_id": "40288eb43efc",
-          "agent": "audit-r028-245",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Audit incomplete: no checklist/screenshots/notes produced within budget; counts unknown. Evidence gathered (mockup vs UI read) summarized in summary only.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T22:25:02+01:00",
           "report_id": "ef5dc51aff67",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "c005d12",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:25:52+01:00",
+          "report_id": "8b5b9d2257c4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Fixed clause proven measured (6.0->0.0->6.0 after Play). Remaining: r028-evidence agent finishing side-by-side PNG + full checklist verdict; then independent verify (evaluate template).",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:24:08+01:00"
+      "updated_at": "2026-12-07T23:25:52+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:32:15+01:00",
-          "report_id": "715fa6f5e41f",
-          "agent": "ci-fix-mac",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Investigated package.yml; no workflow edit saved yet. Needs push to re-run Actions.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T19:33:06+01:00",
           "report_id": "51818da2c84b",
@@ -4880,10 +4869,21 @@
           "commit": "a8f794c",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:25:52+01:00",
+          "report_id": "8b5b9d2257c4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Blocks: Actions runs queued since 22:24Z at HEAD 42b4db4; no per-OS run URLs on HEAD, no published release for formula/SHA256SUMS. Not re-attempted without a push; recorded (no budget blocker).",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:11:06+01:00"
+      "updated_at": "2026-12-07T23:25:52+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:33:06+01:00",
-          "report_id": "51818da2c84b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same CI patch task as R-030; macOS .app build evidence still pending Actions run 47880269967 replacement.",
-          "commit": "59dcf31",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T19:38:39+01:00",
           "report_id": "6cb5da6fe46c",
           "agent": "ci-patch-save",
@@ -7848,10 +7837,21 @@
           "commit": "a8f794c",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:25:52+01:00",
+          "report_id": "8b5b9d2257c4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same CI queue state as R-030; macOS launch remains --help-only + python -m mixer render. Not re-attempted without a push.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:11:06+01:00"
+      "updated_at": "2026-12-07T23:25:52+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:16:17+01:00",
-          "report_id": "53dfcbdab983",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Per r045-verification.md: bullets (b),(d) fail, (a) partly checked; full-length real-song run and failures-derived requirements still missing.",
-          "commit": "0363e90",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:19:43+01:00",
           "report_id": "d8303e26b113",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:25:52+01:00",
+          "report_id": "8b5b9d2257c4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "Builder closed both gaps: UTF-8 manifest verify (3/3 sha256 recomputed, licence_text/URL/id/reviewer evidence present) and release/listening-pack/ with measured before/after wavs (docs/real-music/verification2.md). Independent verify next.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:16:52+01:00"
+      "updated_at": "2026-12-07T23:25:52+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:16:41+01:00",
-          "report_id": "8db9c522c0be",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned narrow parser.py fix for unknown NL phrase rejection and test rerun; not yet verified.",
-          "commit": "4fbb8cc",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:19:21+01:00",
           "report_id": "21d0d08ed6ad",
@@ -8336,10 +8325,21 @@
           "commit": "a8f794c",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:25:52+01:00",
+          "report_id": "8b5b9d2257c4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "r046-walkthrough assigned: stranger persona, 9 steps, 9 screenshots, verdict.md with problems list.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:11:06+01:00"
+      "updated_at": "2026-12-07T23:25:52+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:24:08+01:00"
+  "updated_at": "2026-12-07T23:25:52+01:00"
 }
