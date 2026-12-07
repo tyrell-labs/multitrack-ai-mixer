@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T03:05:26+01:00",
-          "report_id": "7ac8b43550ae",
-          "agent": "r020-code",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Code edits attempted but not verified; branch integration incomplete",
-          "commit": "34ea7d1",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T03:08:57+01:00",
           "report_id": "00e9a17494c9",
           "agent": "r020-test",
@@ -2921,10 +2910,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:28:40+01:00",
+          "report_id": "3c8be78a2e60",
+          "agent": "fix-r020h",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Diagnosis complete: AttributeError 'dict' has no attribute 'after' from _to_result_dict returning dict instead of TargetingResult. Fix not yet applied/tested due to time cut; centroid shift not verified.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:20:18+01:00"
+      "updated_at": "2026-12-07T04:28:40+01:00"
     },
     {
       "id": "R-021",
@@ -6191,5 +6191,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T04:26:04+01:00"
+  "updated_at": "2026-12-07T04:28:40+01:00"
 }

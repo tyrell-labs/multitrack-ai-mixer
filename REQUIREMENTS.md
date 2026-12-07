@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 7dbd6134eabe: fix-r020g left tilt sweep in place but test fails before centroid check; fix-r020h diagnosing root cause in mixer/targeting.py only
+Latest evidence: in_progress by fix-r020h (build), report 3c8be78a2e60: Diagnosis complete: AttributeError 'dict' has no attribute 'after' from _to_result_dict returning dict instead of TargetingResult. Fix not yet applied/tested due to time cut; centroid shift not verified.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
