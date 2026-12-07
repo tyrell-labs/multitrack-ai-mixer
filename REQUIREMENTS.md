@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by build-r013-real (build), report aa621c0f2851, commit d47b202: Real-audio closure not completed in truncated run: read candidates/gate/loader/separate contracts but did not fetch evidence, admit items, download, or run separation. No real-audio SI-SDR produced.
+Latest evidence: in_progress by nexus (build), report 3200c80206ae, commit 610cb32: Step-1 licence-evidence verification assigned (r013-evidence, research/r013-real-evidence.md only); no manifest/download/separation yet. Synthetic pipeline already 13/13; real-song part pending genuine evidence + human-style review.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
