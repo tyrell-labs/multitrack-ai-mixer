@@ -51,8 +51,9 @@ $ python3 docs/real-music/measure.py docs/real-music/run/master.wav --json
 
 | file | integrated LUFS | true peak dBTP | in target |
 |---|---|---|---|
-| before (ungated engine) `listening-pack/before-master-ungated.wav` | −11.61 | −2.06 | LUFS **fail** |
 | after (gated BS.1770) `listening-pack/after-master-gated-bs1770.wav` | **−14.00** | **−2.07** | LUFS **pass** (±1), dBTP **pass** (≤ −1) |
+
+**WITHDRAWN (2026-12-07, see `docs/real-music/verification-f.md`):** the earlier "before (ungated engine)" row citing `listening-pack/before-master-ungated.wav` at −11.61 LUFS is withdrawn. That file was byte-identical to `listening-pack/after-master.wav` (sha256 `906ed023...cdebf`), so it was not distinct "before" evidence. The file has been removed from the pack. The −11.61 LUFS figure now rests on `after-master.wav` as re-measured in `verification-f.md`, not on a distinct before file. The gated result above (−14.00 LUFS) is unchanged.
 
 - Target −14 LUFS ±1 LU and ≤ −1 dBTP: **both met**. No limiter was needed (true peak was below the ceiling after gain).
 - `listening-pack/after-master.wav` is the earlier ungated output and is kept for comparison; `after-master-target-m16.wav` is unchanged.
@@ -61,7 +62,7 @@ $ python3 docs/real-music/measure.py docs/real-music/run/master.wav --json
 - `mixer/descriptors.py`: added `bs1770_integrated_lufs`, `k_weighting_fir`, `_biquad_ir`.
 - `mixer/engine.py`: `master_mix` gain loop uses gated BS.1770, true-peak ceiling enforced last.
 - `docs/real-music/licence-texts.txt`: appended dated licence review record (Clavier evidence NOT confirmed).
-- `docs/real-music/listening-pack/before-master-ungated.wav`, `after-master-gated-bs1770.wav`: new.
+- `docs/real-music/listening-pack/after-master-gated-bs1770.wav`: new. (`before-master-ungated.wav` was added here, then removed 2026-12-07 — see withdrawal above / `verification-f.md`.)
 - `docs/real-music/real-music-report.md`: this report.
 - `data/cache/evidence/cc0-1.0-deed.html`, `cc-by-4.0-legalcode.html`: cached licence evidence (logged in data/downloads.jsonl).
 
