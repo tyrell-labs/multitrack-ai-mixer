@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by manifest-gate-impl2 (build), report 39e679fc4066, commit 8eccc4d: Manifest and gate updated and SHAs confirmed, but licence-gate-update.md remains unwritten and R-045 was not marked verified.
+Latest evidence: in_progress by licence-note-final (build), report 4734b0befece, commit 15a396e: Positive gate exit 0 and 5 tests passed in this run, both before and after writing the note. Negative case exit 1 is from the prior agent and was not re-run, so not verified.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by cli-set-impl2 (build), report 414b398b0802: Not implemented: no edits made before step limit; locations identified in mixer/__main__.py (run_render unused gain, run_set/set parser lacking --plan/--file).
+Latest evidence: in_progress by nexus (build), report 74e1fca13555: mixer/__main__.py set persistence + run_render tracks[].gain_db fix still unimplemented after 3 timed-out attempts; reassigned as cli-set-impl3 with edit-first instruction
 

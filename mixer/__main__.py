@@ -105,6 +105,7 @@ def run_render(stems, out, sr=22050, plan_path=None, master_lufs=-14.0):
         else:
             chain=default_chain_for(label); gain=float(chain.get("gain_db",0.0))
         y,_info=apply_chain(sd.audio, sr, chain)
+        if plan: y=y*(10**(gain/20.0))  # top-level tracks[].gain_db (chain gain already applied in apply_chain)
         processed.append(y); names.append(name)
         tracks.append({"name":name,"source":Path(sd.source_path).name,"detected_label":label,"chain":validate_chain(chain),"gain_db":gain})
     bal=compute_balance(processed)
@@ -133,24 +134,27 @@ def run_render(stems, out, sr=22050, plan_path=None, master_lufs=-14.0):
     print(f"mix.wav sha256 {h1}"); print(f"master.wav sha256 {h2}")
     print(json.dumps({"mix_wav":str(outp/'mix.wav'),"master_wav":str(outp/'master.wav'),"mix_plan_json":str(outp/'mix-plan.json'),"mix_plan_md":str(outp/'mix-plan.md')},sort_keys=True))
     return 0
-def run_set(track, gain_db, sr=22050, stems=None):
-    # Applied-level check on a sine reference signal (deterministic, stdlib+numpy).
-    import math as _m
-    # Gain-only path: default_chain_for adds EQ/comp which shifts RMS by
-    # several dB (was -6.57 dB error at 440 Hz) and its limiter trims hot
-    # peaks, so "applied level" must be measured on a neutral chain.
-    # Low source level (0.1) keeps +24 dB max gain below the limiter ceiling.
-    t=np.arange(int(sr)*2)/float(sr); src=(0.1*np.sin(2*_m.pi*440.0*t))[:,None]
-    neutral=default_chain_for("drums")
-    neutral.update({"low_shelf_gain_db":0.0,"peak_gain_db":0.0,"high_shelf_gain_db":0.0,
-                    "comp_ratio":1.0,"comp_threshold_db":0.0,"gain_db":float(gain_db)})
-    chain=validate_chain(neutral)
-    y,_=apply_chain(src, sr, chain)
-    r0,r1=_rms(src),_rms(y)
-    applied=20*math.log10(r1/r0) if r0>0 and r1>0 else 0.0
-    print(f"{track}: requested {gain_db:+.2f} dB, applied {applied:+.2f} dB")
-    if abs(applied-gain_db)>0.1:
-        print(f"error: applied gain {applied:+.2f} dB differs from requested {gain_db:+.2f} dB by >0.1 dB",file=sys.stderr); return 1
+def run_set(track, gain_db, plan_path=None):
+    # Persist a gain edit into a mix-plan JSON: shifts tracks[].chain.gain_db by gain_db.
+    path=Path(plan_path) if plan_path else Path("mix-plan.json")
+    if not path.is_file():
+        which="--file" if plan_path else "--plan"
+        print(f"error: plan file not found: {path} (pass {which} FILE or run `mixer run` to create mix-plan.json)",file=sys.stderr); return 1
+    try:
+        plan=json.loads(path.read_text()); validate_mix_plan(plan)
+    except (OSError, ValueError, MixerError) as e:
+        print(f"error: cannot load plan {path}: {e}",file=sys.stderr); return 1
+    tr=next((t for t in plan["tracks"] if t["name"]==track), None)
+    if tr is None:
+        print(f"error: plan {path} has no track {track}",file=sys.stderr); return 1
+    before=float(tr["chain"]["gain_db"])
+    tr["chain"]["gain_db"]=before+float(gain_db)
+    try: validate_mix_plan(plan)
+    except Exception as e:
+        print(f"error: edit makes plan invalid: {e}",file=sys.stderr); return 1
+    path.write_text(json.dumps(plan,sort_keys=True,indent=2)+"\n")
+    print(f"{track}: requested {gain_db:+.2f} dB, chain gain {before:+.2f} -> {before+float(gain_db):+.2f} dB")
+    print(f"applied {gain_db:+.2f} dB to {track} in {path}")
     return 0
 def main(argv=None) -> int:
     p=argparse.ArgumentParser(prog="mixer",description="Phase-1 analysis core + phase2 CLI")
@@ -159,7 +163,7 @@ def main(argv=None) -> int:
     i=sub.add_parser("info",help="loader + descriptors for PATH"); i.add_argument("path")
     d=sub.add_parser("detect",help="detect_instrument for PATH"); d.add_argument("path")
     r=sub.add_parser("run",help="render mix+master+plan"); r.add_argument("--stems",required=True); r.add_argument("--out",required=True); r.add_argument("--sr",type=int,default=22050); r.add_argument("--plan",default=None); r.add_argument("--master-lufs",type=float,default=-14.0)
-    st=sub.add_parser("set",help="applied gain check"); st.add_argument("--track",required=True); st.add_argument("--gain-db",type=float,required=True)
+    st=sub.add_parser("set",help="applied gain check"); st.add_argument("--track",required=True); st.add_argument("--gain-db",type=float,required=True); st.add_argument("--plan","--file",dest="plan",default=None,help="mix-plan.json to edit (default ./mix-plan.json)")
     cp=sub.add_parser("cloud-preview",help="opt-in cloud cost preview (offline; estimate-only never uploads; without --estimate-only the mock provider is used in-process only)"); cp.add_argument("--track",required=True); cp.add_argument("--provider",default="mock",choices=["mock"]); cp.add_argument("--estimate-only",action="store_true",default=True); cp.add_argument("--send",action="store_true",help="opt-in: send to the injected mock transport (no real network)"); cp.add_argument("--consent",action="store_true",help="explicit consent, required when sending")
     rp=sub.add_parser("report",help="write a single offline interactive HTML report from a mix-plan JSON (no external URLs; open with file://)"); rp.add_argument("--plan",required=True,help="path to mix-plan.json"); rp.add_argument("--out",required=True,help="path to write the HTML report"); rp.add_argument("--title",default=None,help="optional title override")
     sv=sub.add_parser("serve",help="serve the report via stdlib http.server on localhost (127.0.0.1 only, no external deps)"); sv.add_argument("--plan",required=True,help="path to mix-plan.json"); sv.add_argument("--port",type=int,default=8000,help="TCP port to bind on 127.0.0.1"); sv.add_argument("--title",default=None,help="optional title override")
@@ -172,7 +176,7 @@ def main(argv=None) -> int:
         if args.cmd=="detect":
             label,conf=detect_instrument(Path(args.path)); print(json.dumps({"path":str(args.path),"label":label,"confidence":round(conf,6)},sort_keys=True,indent=2)); return 0
         if args.cmd=="run": return run_render(args.stems,args.out,sr=args.sr,plan_path=args.plan,master_lufs=args.master_lufs)
-        if args.cmd=="set": return run_set(args.track,args.gain_db)
+        if args.cmd=="set": return run_set(args.track,args.gain_db,plan_path=args.plan)
         if args.cmd=="cloud-preview":
             from .cloud import MockTransport, cloud_preview
             stem=load_stem(args.track)

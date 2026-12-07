@@ -7875,28 +7875,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:53:37+01:00",
-          "report_id": "2630c26a4884",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned verify-r045-final (evaluate, cheap) to re-check all 4 clauses incl. human_signoff honesty; writes only docs/real-music/verification-c.md. Prior fixes added licence_text/reviewer fields and release/ listening pack; human sign-off still expected MISSING.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T10:54:47+01:00",
-          "report_id": "600296c9ca85",
-          "agent": "verify-r045-final",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Clause a: Scott Buckley licence_text is a copy of the Kevin excerpt (FAIL); human_signoff MISSING on all 3 items. Clause b: not re-measured this session (unverified). Clause c: pack only in docs/, release/ has a pointer README (FAIL on literal reading). Clause d: one failure recorded, no derived requirement IDs found (partial). Do not claim verified.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:55:57+01:00",
           "report_id": "609ed1cc2637",
           "agent": "nexus",
@@ -8093,10 +8071,32 @@
           "commit": "8eccc4d",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:52:33+01:00",
+          "report_id": "74e1fca13555",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Gate code+manifest done by manifest-gate-impl2 (5 tests pass, positive exit 0, negative exit 1, SHAs match); only docs/real-music/licence-gate-update.md remains — assigned to licence-note-final",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T11:52:56+01:00",
+          "report_id": "4734b0befece",
+          "agent": "licence-note-final",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Positive gate exit 0 and 5 tests passed in this run, both before and after writing the note. Negative case exit 1 is from the prior agent and was not re-run, so not verified.",
+          "commit": "15a396e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:52:06+01:00"
+      "updated_at": "2026-12-07T11:52:56+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T09:51:18+01:00",
-          "report_id": "aa3e8d14e251",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Deferred until UI transport step lands",
-          "commit": "512ffa1",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:17:00+01:00",
           "report_id": "fabaa969c50b",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:52:33+01:00",
+          "report_id": "74e1fca13555",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "mixer/__main__.py set persistence + run_render tracks[].gain_db fix still unimplemented after 3 timed-out attempts; reassigned as cli-set-impl3 with edit-first instruction",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:51:34+01:00"
+      "updated_at": "2026-12-07T11:52:33+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:52:06+01:00"
+  "updated_at": "2026-12-07T11:52:56+01:00"
 }
