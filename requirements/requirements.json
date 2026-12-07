@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T11:47:08+01:00",
-          "report_id": "a47c71d79974",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Still open; browser/mockup evidence not retried this wake.",
-          "commit": "001a265",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T12:09:47+01:00",
           "report_id": "de29aa6005a3",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:59:40+01:00",
+          "report_id": "49dfcc51b909",
+          "agent": "ui-integrate",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Investigated menu/meter/waveform globals and required ids; index.html script tags/bootstrap/menu-dropdown not yet added.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:54:17+01:00"
+      "updated_at": "2026-12-07T19:59:40+01:00"
     },
     {
       "id": "R-029",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T11:27:58+01:00",
-          "report_id": "0994b5e7a5ed",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Browser UI not retried (ELDON instruction); documented limitation stands",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T11:40:24+01:00",
           "report_id": "29d1354ec6f1",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:59:40+01:00",
+          "report_id": "49dfcc51b909",
+          "agent": "ui-integrate",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Checked serve_api.py and __main__.py serve delegation; serve_api wiring to __main__.py not yet done.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:54:17+01:00"
+      "updated_at": "2026-12-07T19:59:40+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:21:04+01:00",
-          "report_id": "4153f241cd5d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CLI/state+undo/redo engine already tested (10 passed wake 195). Assigned code-only agent r043-state-keyboard to add pan/mute/solo persistence and keyboard undo/redo API; results pending, not verified.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:22:45+01:00",
           "report_id": "166359f7ccd6",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:59:40+01:00",
+          "report_id": "49dfcc51b909",
+          "agent": "ui-integrate",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Checked SessionStore/AudioEngine/attachMenu APIs; session bootstrap and open-file wiring not yet done.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:54:17+01:00"
+      "updated_at": "2026-12-07T19:59:40+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T19:54:17+01:00"
+  "updated_at": "2026-12-07T20:01:45+01:00"
 }

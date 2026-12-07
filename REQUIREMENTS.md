@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 11b90ef37557: Integration + llm.js assigned; headless evidence next wake-up
+Latest evidence: in_progress by ui-integrate (build), report 49dfcc51b909: Investigated menu/meter/waveform globals and required ids; index.html script tags/bootstrap/menu-dropdown not yet added.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 11b90ef37557: Transport wiring in integration task
+Latest evidence: in_progress by ui-integrate (build), report 49dfcc51b909: Checked serve_api.py and __main__.py serve delegation; serve_api wiring to __main__.py not yet done.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 11b90ef37557: Session/menu modules landed; integration wiring assigned
+Latest evidence: in_progress by ui-integrate (build), report 49dfcc51b909: Checked SessionStore/AudioEngine/attachMenu APIs; session bootstrap and open-file wiring not yet done.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
