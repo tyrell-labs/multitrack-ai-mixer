@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-06T18:31:38+01:00",
-          "report_id": "2bb3a2d81835",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "3/13 tests failing with diagnosed causes; sep-fix2 assigned to fix root causes and green the suite at tiny scale.",
-          "commit": "541d04c",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-06T18:38:01+01:00",
           "report_id": "099ce47ec83a",
           "agent": "nexus",
@@ -1238,10 +1227,21 @@
           "commit": "fe833cd",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T06:40:17+01:00",
+          "report_id": "e5f84ee7f0e7",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "should-priority separation pipeline remains in_progress/not verified; disclosed in REVIEW.md, not a must-have blocker",
+          "commit": "f148a8c",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T06:38:47+01:00"
+      "updated_at": "2026-12-07T06:40:17+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T06:39:51+01:00"
+  "updated_at": "2026-12-07T06:40:17+01:00"
 }

@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 9825037f2125, commit fe833cd: Known open should-priority item (separation pipeline). Not a blocker for must-have release; documented as limitation in REVIEW.md.
+Latest evidence: in_progress by nexus (build), report e5f84ee7f0e7, commit f148a8c: should-priority separation pipeline remains in_progress/not verified; disclosed in REVIEW.md, not a must-have blocker
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
