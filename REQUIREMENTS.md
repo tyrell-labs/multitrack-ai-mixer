@@ -1,6 +1,6 @@
 # Requirements
 
-28 of 33 verified · 0 done, waiting for a test · 0 in progress · 2 open · 3 failed a test
+28 of 33 verified · 0 done, waiting for a test · 2 in progress · 2 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -292,15 +292,15 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [!] R-030 Cross-platform builds and releases
-*failed · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #22] macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
 Done when:
 - macOS, Linux, Windows, checksums, Homebrew formula; one batched approval per phase.
 
-Latest evidence: failed by eval-phase1b (evaluate), report b8803bbe46ed: FAIL/unverified: .github/workflows/package.yml has ubuntu/macos/windows matrix + checksum steps and formula/mixer.rb exists, but no CI run artifacts, real release checksums, or confirmed non-placeholder url/sha256 evidenced in this read-only run.
+Latest evidence: in_progress by nexus (build), report 1cbd32014c3b: r030-crossplatform assigned: workflow audit/fix, formula stamping, platform docs, local smoke
 
 ## [ ] R-031 Cost and speed report
 *open · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -330,15 +330,15 @@ Done when:
 
 Latest evidence: verified by verify-phase4b (evaluate), report b0cc1438967c: docs/phase4.md honest verdict: NOT implemented, no model/GPU/DECKARD/licence, no generative claim, future bar stated
 
-## [!] R-034 Fidelity guard
-*failed · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-034 Fidelity guard
+*in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #26] enhancement never changes the performance.
 
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: failed by verify-phase4b (evaluate), report b0cc1438967c: Pitch <=5.866c and onset 0ms pass all 6, A/B within 0.5dB passes, but new-note frames 183 on drums violates no-new-notes done-when; docs admit this
+Latest evidence: in_progress by nexus (build), report 1cbd32014c3b: fix-r034-drums assigned: eliminate/exempt drums 183 new-note frames, keep R-032 >=80%
 
 ## [✓] R-035 Optional cloud backend
 *verified · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
