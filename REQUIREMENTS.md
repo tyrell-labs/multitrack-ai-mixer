@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report 02fae5d36490: Assigned build-r013 to wire separate_mixture() to harmonic_masks(), run pytest, and rewrite docs/separation.md from actual 2.0s@16kHz synthetic run. Licence gate still blocks real-song separation: no manifest item admitted, human evidence review pending.
+Latest evidence: in_progress by nexus (build), report dfb291f65b53: Agent build-r013 assigned to wire separate_mixture() to harmonic_masks(), fix outdated test assertions, run pytest, and rewrite docs/separation.md from actual 2.0s@16kHz seeds 0-2 numbers. All other 32 requirements remain verified unchanged; no downloads or manifest admission.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
