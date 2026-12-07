@@ -180,7 +180,7 @@ def _solve_centroid_gain(
             chains[i]["high_shelf_gain_db"] = float(g)
         proc = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, chains)]
         mix = sum(p[0] for p in proc) / len(stems)
-        mix_stem = StemData(mix, sample_rate, "mix", {})
+        mix_stem = StemData(audio=mix, sample_rate=int(sample_rate), channels=mix.shape[1] if mix.ndim == 2 else 1, source_path="mix", provenance={})
         return float(reference_descriptors(mix_stem)["spectral_centroid_hz"])
 
     # Initial centroid with current gains
@@ -324,7 +324,7 @@ def target_to_reference(
     mixed = np.zeros_like(processed[0][0], dtype=np.float64)
     for p in processed:
         mixed += p[0]
-    mixed = master_mix(mixed, sample_rate)  # normalise / shape the same as reference_descriptors expects
+    mixed, _info = master_mix(mixed, sample_rate)  # normalise / shape the same as reference_descriptors expects
     before_dict = reference_descriptors(_stem_from_audio(mixed, sample_rate))
     before_desc = _target_descriptor(before_dict)
 
@@ -396,8 +396,8 @@ def target_to_reference(
             mixed = np.zeros_like(processed[0][0], dtype=np.float64)
             for p in processed:
                 mixed += p[0]
-            mixed = master_mix(mixed, sample_rate)
-            current_desc = _target_descriptor(reference_descriptors(mixed))
+            mixed, _info = master_mix(mixed, sample_rate)
+            current_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
             step += 1
             continue  # skip the _step_size() call below
 
@@ -445,11 +445,11 @@ def target_to_reference(
         mixed = np.zeros_like(processed[0][0], dtype=np.float64)
         for p in processed:
             mixed += p[0]
-        mixed = master_mix(mixed, sample_rate)
-        current_desc = _target_descriptor(reference_descriptors(mixed))
+        mixed, _info = master_mix(mixed, sample_rate)
+        current_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
 
         if verbose:
-            print(f"    -> new descriptors: {reference_descriptors(mixed)}")
+            print(f"    -> new descriptors: {reference_descriptors(_stem_from_audio(mixed, sample_rate))}")
         step += 1
 
     after_desc = current_desc
@@ -514,8 +514,8 @@ def target_to_prompt(
     mixed = np.zeros_like(processed[0][0], dtype=np.float64)
     for p in processed:
         mixed += p[0]
-    mixed = master_mix(mixed, sample_rate)
-    current_dict = reference_descriptors(mixed)
+    mixed, _info = master_mix(mixed, sample_rate)
+    current_dict = reference_descriptors(_stem_from_audio(mixed, sample_rate))
     current_desc = _target_descriptor(current_dict)
 
     target_dict = dict(current_dict)
@@ -596,8 +596,8 @@ def target_to_prompt(
             mixed = np.zeros_like(processed[0][0], dtype=np.float64)
             for p in processed:
                 mixed += p[0]
-            mixed = master_mix(mixed, sample_rate)
-            current_desc = _target_descriptor(reference_descriptors(mixed))
+            mixed, _info = master_mix(mixed, sample_rate)
+            current_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
             step += 1
             continue  # skip the _step_size() call below
 
@@ -643,11 +643,11 @@ def target_to_prompt(
         mixed = np.zeros_like(processed[0][0], dtype=np.float64)
         for p in processed:
             mixed += p[0]
-        mixed = master_mix(mixed, sample_rate)
-        current_desc = _target_descriptor(reference_descriptors(mixed))
+        mixed, _info = master_mix(mixed, sample_rate)
+        current_desc = _target_descriptor(reference_descriptors(_stem_from_audio(mixed, sample_rate)))
 
         if verbose:
-            print(f"    -> new descriptors: {reference_descriptors(mixed)}")
+            print(f"    -> new descriptors: {reference_descriptors(_stem_from_audio(mixed, sample_rate))}")
         step += 1
 
     after_desc = current_desc
