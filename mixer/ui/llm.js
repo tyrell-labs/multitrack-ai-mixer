@@ -1,0 +1,98 @@
+"use strict";
+/* mixer/ui/llm.js — offline bilingual (EN/ES) NL parser for R-022/R-028.
+   Deterministic phrase matching only: unknown phrases are rejected, never
+   guessed. No deps, no external URLs, no DOM at load (Node-safe).
+   Maps to session.js setTrackLevel/setTrackPan (and any setTrackMute/Solo)
+   and audio.js AudioEngine setLevel/setPan/setMute/setSolo, duck-typed. */
+(function () {
+  var TRACKS = [["vocal", ["vocal", "voice", "voz", "voces"]],
+    ["drums", ["drums", "drum", "bateria", "baterias"]],
+    ["bass", ["bass", "bajo", "bajos"]],
+    ["guitar", ["guitar", "guitarra", "guitarras"]],
+    ["keys", ["keys", "key", "teclado", "teclados", "piano"]]];
+  var ACTIONS = [
+    ["unsolo", ["unsolo", "un solo", "solo off", "quitar solo", "quita el solo", "sin solo"], false],
+    ["unmute", ["unmute", "unsilence", "reactiva", "reactivar", "enciende", "encender", "activa", "activar"], false],
+    ["pan", ["pan left", "pan to the left", "pan izquierda", "panear a la izquierda", "a la izquierda", "to the left"], -0.5],
+    ["pan", ["pan right", "pan to the right", "pan derecha", "panear a la derecha", "a la derecha", "to the right"], 0.5],
+    ["mute", ["mute", "silence", "silencio", "silenciar", "silencia", "apaga", "apagar", "turn off"], true],
+    ["solo", ["solo"], true],
+    ["louder", ["louder", "more volume", "volume up", "turn up", "increase volume", "raise volume", "mas fuerte", "sube el volumen", "subir volumen", "mas volumen", "mas alto", "volumen alto"], 3],
+    ["quieter", ["quieter", "less volume", "volume down", "turn down", "lower volume", "decrease volume", "menos fuerte", "mas bajo", "menos volumen", "baja el volumen", "bajar volumen", "menos alto", "volumen bajo"], -3]];
+  function norm(s) {
+    return String(s == null ? "" : s).toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  function findTrack(t) {
+    var m = t.match(/(?:track|pista) (\d+)/); if (m) return "track-" + m[1];
+    for (var i = 0; i < TRACKS.length; i++)
+      for (var j = 0; j < TRACKS[i][1].length; j++)
+        if ((" " + t + " ").indexOf(" " + TRACKS[i][1][j] + " ") !== -1) return TRACKS[i][0];
+    return null;
+  }
+  function parseCommand(text) {
+    var t = norm(text);
+    if (!t) return { ok: false, reason: "empty command" };
+    var pad = " " + t + " ";
+    for (var i = 0; i < ACTIONS.length; i++)
+      for (var j = 0; j < ACTIONS[i][1].length; j++)
+        if (pad.indexOf(" " + ACTIONS[i][1][j] + " ") !== -1) {
+          var r = { ok: true, track: findTrack(t), action: ACTIONS[i][0], value: ACTIONS[i][2] };
+          if (ACTIONS[i][0] === "pan") r.direction = ACTIONS[i][2] < 0 ? "left" : "right";
+          return r;
+        }
+    return { ok: false, reason: "unknown command" };
+  }
+  function tracksOf(session) {
+    if (!session) return [];
+    if (Array.isArray(session.tracks)) return session.tracks;
+    if (session.state && Array.isArray(session.state.tracks)) return session.state.tracks;
+    if (typeof session.getTracks === "function") { try { return session.getTracks() || []; } catch (e) { return []; } }
+    return [];
+  }
+  function resolve(session, engine, parsed) {
+    var tr = parsed.track, tracks = tracksOf(session), idx = -1, obj = null, i;
+    if (typeof tr === "number") idx = tr;
+    else if (typeof tr === "string" && /^track-\d+$/.test(tr)) idx = Number(tr.slice(6)) - 1;
+    if (idx < 0 && typeof tr === "string")
+      for (i = 0; i < tracks.length; i++)
+        if (String(tracks[i].name || tracks[i].id || "").toLowerCase().indexOf(tr.toLowerCase()) !== -1) { idx = i; obj = tracks[i]; break; }
+    if (idx < 0 && typeof tr === "string")
+      for (i = 0; i < TRACKS.length; i++) if (TRACKS[i][0] === tr) { idx = i; break; }
+    if (idx < 0 && idx !== 0) idx = 0;
+    if (!obj && tracks[idx]) obj = tracks[idx];
+    if (!obj && engine && engine.tracks && engine.tracks[idx]) obj = engine.tracks[idx];
+    return { idx: idx, obj: obj, id: obj && obj.id != null ? obj.id : idx };
+  }
+  function call(fn, obj, session, id, val) {
+    if (typeof fn !== "function") return false;
+    try { if (fn.length >= 3) fn.call(obj, session, id, val); else fn.call(obj, id, val); return true; }
+    catch (e) { return false; }
+  }
+  function applyCommand(session, engine, parsed) {
+    if (!parsed || !parsed.ok) return { applied: false, reason: parsed && parsed.reason || "invalid command" };
+    var r = resolve(session, engine, parsed), done = false, a = parsed.action, v = parsed.value;
+    if (a === "louder" || a === "quieter") {
+      var cur = r.obj && r.obj.levelDb != null ? r.obj.levelDb : 0, nv = cur + (v || 0);
+      done = call(session && (session.setTrackLevel || session.setLevel), session, session, r.id, nv) || done;
+      done = call(engine && (engine.setTrackLevel || engine.setLevel), engine, session, r.idx, nv) || done;
+      if (!done && r.obj) { r.obj.levelDb = nv; done = true; }
+    } else if (a === "pan") {
+      var cp = r.obj && r.obj.pan != null ? r.obj.pan : (r.obj && r.obj.panVal != null ? r.obj.panVal : 0);
+      var np = Math.max(-1, Math.min(1, cp + (v || 0)));
+      done = call(session && (session.setTrackPan || session.setPan), session, session, r.id, np) || done;
+      done = call(engine && (engine.setTrackPan || engine.setPan), engine, session, r.idx, np) || done;
+      if (!done && r.obj) { r.obj.pan = np; r.obj.panVal = np; done = true; }
+    } else if (a === "mute" || a === "unmute" || a === "solo" || a === "unsolo") {
+      var b = !!v, key = (a === "mute" || a === "unmute") ? "mute" : "solo";
+      done = call(session && (session.setTrackMute || session.setMute || session.setTrackSolo || session.setSolo), session, session, r.id, b) || done;
+      done = call(engine && ((key === "mute") ? (engine.setTrackMute || engine.setMute) : (engine.setTrackSolo || engine.setSolo)), engine, session, r.idx, b) || done;
+      if (!done && r.obj) { r.obj[key] = b; done = true; }
+    } else return { applied: false, reason: "unknown action" };
+    return { applied: done, track: r.id, action: a, value: v };
+  }
+  var API = { parseCommand: parseCommand, applyCommand: applyCommand, TRACKS: TRACKS };
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+  if (typeof window !== "undefined") window.MixerLLM = API;
+})();
