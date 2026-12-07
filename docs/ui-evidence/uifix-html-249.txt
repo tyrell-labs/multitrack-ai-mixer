@@ -1,0 +1,164 @@
+uifix-html-249 — R-028 HTML structure fix (structural HTML only)
+Date: 2026-08-04
+Owned files: mixer/ui/index.html (edited), docs/ui-evidence/uifix-html-249.txt (new)
+No .js file touched. No browser run (grep-only verification, per task).
+
+Baseline (before edit, grep -c in mixer/ui/index.html):
+  track-1-det: 0  track-2-det: 0  track-3-det: 0
+  track-1-chain: 0  track-2-chain: 0  track-3-chain: 0
+  session-meta: 0  profile-line: 0  analysis-status: 0
+  btn-undo: 0  btn-redo: 0  btn-load-ref: 0
+  btn-export-plan: 0  btn-export-mix: 0  btn-export-master: 0  master-target: 0
+  (protected selectors already present, see below)
+
+Edits applied to mixer/ui/index.html (append-only + small inline additions):
+  1. Tracks 1..3: added inside first column div (after "Track N" + stem name), each on own line:
+       <div class="det" id="track-N-det">detection: —</div>
+       <div id="track-N-chain" class="chain"></div>
+  2. Header: after #session-name added
+       <span id="session-meta" class="mute"></span><span id="profile-line" class="mute"></span><span id="analysis-status" class="mute"></span>
+     #time-display initial text changed "0:00" -> "0:00 / 0:00" (id kept).
+  3. Transport: after #btn-stop added
+       <button id="btn-undo" type="button">Undo</button><button id="btn-redo" type="button">Redo</button>
+  4. NL area: added inside .nl after #nl-apply:
+       <button id="btn-load-ref" type="button">Load reference</button>
+  5. Export footer before </body>:
+       <footer>
+         <button id="btn-export-plan" type="button">Export plan</button><button id="btn-export-mix" type="button">Export mix</button><button id="btn-export-master" type="button">Export master</button>
+         <div id="export-note"></div>
+       </footer>
+  6. Added after master LUFS/TP line:
+       <div id="master-target">target: -14 LUFS, -1 dBTP</div>
+  7. Menu buttons menu-file/menu-edit/menu-view/menu-help: added
+       aria-haspopup="true" aria-expanded="false" (ids and text unchanged)
+
+After-edit grep counts (grep -c, mixer/ui/index.html) — NEW ids, all PASS (>=1):
+  track-1-det: 1 PASS
+  track-2-det: 1 PASS
+  track-3-det: 1 PASS
+  track-1-chain: 1 PASS
+  track-2-chain: 1 PASS
+  track-3-chain: 1 PASS
+  session-meta: 1 PASS
+  profile-line: 1 PASS
+  analysis-status: 1 PASS
+  btn-undo: 1 PASS
+  btn-redo: 1 PASS
+  btn-load-ref: 1 PASS  (id="btn-load-ref": 1, text "Load reference": 1)
+  btn-export-plan: 1 PASS
+  btn-export-mix: 1 PASS
+  btn-export-master: 1 PASS
+  export-note: 1 PASS  (id="export-note" div present)
+  master-target: 1 PASS
+  time-display text "0:00 / 0:00": 1 PASS
+  "detection: —": 3 PASS (one per track)
+  aria-haspopup="true": 4 PASS (all 4 menu buttons)
+  aria-expanded="false": 4 PASS (all 4 menu buttons)
+
+Protected selectors — unchanged, all PASS (>=1, counts identical to baseline where applicable):
+  btn-play: 1 PASS
+  btn-pause: 1 PASS
+  btn-stop: 1 PASS
+  ab-a: 1 PASS
+  ab-b: 1 PASS
+  nl-input: 2 PASS (HTML id + inline JS getElementById, as before)
+  nl-apply: 2 PASS (HTML id + inline JS, as before)
+  track-1-wave: 2 PASS (HTML id + inline JS, as before)
+  track-2-wave: 1 PASS
+  track-3-wave: 1 PASS
+  track-1-level: 1 PASS
+  track-2-level: 1 PASS
+  track-3-level: 1 PASS
+  track-1-pan: 1 PASS
+  track-2-pan: 1 PASS
+  track-3-pan: 1 PASS
+  track-1-mute: 1 PASS
+  track-2-mute: 1 PASS
+  track-3-mute: 1 PASS
+  track-1-solo: 1 PASS
+  track-2-solo: 1 PASS
+  track-3-solo: 1 PASS
+  class="track": 3 PASS
+  playhead: 6 PASS
+  track-list: 1 PASS
+  master-spectrum: 2 PASS (CSS + canvas, as before)
+  master-lufs: 1 PASS
+  master-tp: 1 PASS
+  master-level: 1 PASS
+  descriptors: 1 PASS
+  profile-card: 1 PASS
+  decisions: 1 PASS
+  btn-apply-all: 1 PASS
+  menu-file: 1 PASS
+  menu-edit: 1 PASS
+  menu-view: 1 PASS
+  menu-help: 1 PASS
+
+External URL check:
+  grep -E "https?://" mixer/ui/index.html -> exit 1, no lines  PASS (no http/https URLs or CDN links)
+
+Raw grep output (after edit, run 2026-08-04):
+track-1-det: 1
+track-1-chain: 1
+track-2-det: 1
+track-2-chain: 1
+track-3-det: 1
+track-3-chain: 1
+session-meta: 1
+profile-line: 1
+analysis-status: 1
+btn-undo: 1
+btn-redo: 1
+btn-load-ref: 1
+btn-export-plan: 1
+btn-export-mix: 1
+btn-export-master: 1
+export-note: 1
+master-target: 1
+btn-play: 1
+btn-pause: 1
+btn-stop: 1
+ab-a: 1
+ab-b: 1
+nl-input: 2
+nl-apply: 2
+track-1-wave: 2
+track-2-wave: 1
+track-3-wave: 1
+track-1-level: 1
+track-2-level: 1
+track-3-level: 1
+track-1-pan: 1
+track-2-pan: 1
+track-3-pan: 1
+track-1-mute: 1
+track-2-mute: 1
+track-3-mute: 1
+track-1-solo: 1
+track-2-solo: 1
+track-3-solo: 1
+master-spectrum: 2
+master-lufs: 1
+master-tp: 1
+master-level: 1
+descriptors: 1
+profile-card: 1
+decisions: 1
+btn-apply-all: 1
+track-list: 1
+menu-file: 1
+menu-edit: 1
+menu-view: 1
+menu-help: 1
+class="track": 3
+playhead: 6
+aria-haspopup=true: 4
+aria-expanded=false: 4
+time-display 0:00 / 0:00: 1
+detection: —: 3
+Load reference: 1
+btn-load-ref exact id: 1
+grep -E https?:// -> exit 1 lines: ''
+
+Diff size: mixer/ui/index.html +19/-7 lines (15857 -> 17005 bytes). No CSS layout change, no JS touched.
+Items not added: none. All 7 edit groups applied.
