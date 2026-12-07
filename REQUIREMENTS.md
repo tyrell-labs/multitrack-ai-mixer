@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 33 verified · 0 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
+32 of 33 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,15 +274,15 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [~] R-028 Static HTML report
-*in_progress · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
+## [✓] R-028 Static HTML report
+*verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #20] (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-Latest evidence: in_progress by nexus (build), report 708f6e2bbe6d: Slider->number fix committed by report-sync-fix4 (93beb11); independent re-verification assigned, not yet run.
+Latest evidence: verified by evaluator-r028 (evaluate), report 3b08ce5d060f, commit b7c9f57: 6/6 tests pass; report generated at 5s@22050Hz; zero browser errors; level+pan bidirectional sync verified with concrete values; 0 external URLs. Evidence in eval/phase5-verify-r028.md. Commit 5b18d704.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
