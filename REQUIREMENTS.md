@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 33a2e80264ad, commit ce2da70: CLI-only walkthrough split assigned; browser UI approach not repeated per ELDON bar
+Latest evidence: in_progress by usability-r046b (evaluate), report 131eaece97fc, commit b4a6b1a: CLI + static-report walkthrough only (docs/usability/verdict.md). Not verified via browser UI; that part was excluded by the split. The top-level track gain_db edit is ignored and `mixer set` does not persist, both recorded as limitations.
 
