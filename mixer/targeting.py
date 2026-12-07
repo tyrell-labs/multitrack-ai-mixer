@@ -157,120 +157,72 @@ def _solve_centroid_gain(
     current_centroid_hz: float,
     verbose: bool = False,
 ) -> List[Dict[str, float]]:
-    """Closed-loop solver for spectral centroid targeting via high_shelf_gain_db.
+    """Deterministic 1-D spectral-tilt sweep for R-020 centroid targeting.
 
-    Iteratively applies high_shelf_gain_db to all tracks, measuring the resulting
-    mix centroid, until |centroid - target| < 20 Hz or safe-range max / iteration cap.
+    One lever s in [-1, 1] moves three bands together (per track):
+      high_shelf_gain_db += -12 * s
+      low_shelf_gain_db  += +8 * s
+      peak_gain_db       += -6 * s
+    Empirical signs (5 s / 22050 Hz, seed 42): brightening needs high_shelf
+    NEGATIVE, low_shelf POSITIVE and peak NEGATIVE, so s > 0 is brighter.
+    Coarse grid s in {-1, -0.5, 0, 0.5, 1}, then one refinement at +/-0.25
+    around the best coarse point (at most 7 renders). Keeps the s whose
+    centroid is closest to the target. All values are clamped to CHAIN_RANGES.
 
-    Returns list of per-track gain adjustments (dB) to add to initial_chains.
+    Returns, per track, the ABSOLUTE values of the three gains to write into
+    that track's chain.
     """
     from mixer.engine import CHAIN_RANGES
     from mixer.descriptors import reference_descriptors
     from mixer.engine import apply_chain, StemData
 
-    max_gain = CHAIN_RANGES["high_shelf_gain_db"][1]  # 12.0 dB
-    min_gain = CHAIN_RANGES["high_shelf_gain_db"][0]  # -12.0 dB
+    keys = ("high_shelf_gain_db", "low_shelf_gain_db", "peak_gain_db")
+    coeff = {"high_shelf_gain_db": -12.0, "low_shelf_gain_db": 8.0, "peak_gain_db": -6.0}
 
-    # Starting gains (current high_shelf_gain_db from initial_chains)
-    gains = [float(c.get("high_shelf_gain_db", 0.0)) for c in initial_chains]
+    def clamp(key: str, v: float) -> float:
+        lo, hi = CHAIN_RANGES[key]
+        return float(max(lo, min(hi, v)))
 
-    def render_and_measure(chain_gains: List[float]) -> float:
-        chains = [dict(c) for c in initial_chains]
-        for i, g in enumerate(chain_gains):
-            chains[i]["high_shelf_gain_db"] = float(g)
-        proc = [apply_chain(s.audio, sample_rate, c) for s, c in zip(stems, chains)]
+    def gains_for(chain: Dict[str, Any], s: float) -> Dict[str, float]:
+        return {k: clamp(k, float(chain.get(k, 0.0)) + coeff[k] * s) for k in keys}
+
+    def chains_for(s: float) -> List[Dict[str, Any]]:
+        out = []
+        for c in initial_chains:
+            cc = dict(c)
+            cc.update(gains_for(c, s))
+            out.append(cc)
+        return out
+
+    cache: Dict[float, float] = {}
+
+    def centroid_at(s: float) -> float:
+        s = round(float(s), 6)
+        if s in cache:
+            return cache[s]
+        chains = chains_for(s)
+        proc = [apply_chain(st.audio, sample_rate, c) for st, c in zip(stems, chains)]
         mix = sum(p[0] for p in proc) / len(stems)
-        mix_stem = StemData(audio=mix, sample_rate=int(sample_rate), channels=mix.shape[1] if mix.ndim == 2 else 1, source_path="mix", provenance={})
-        return float(reference_descriptors(mix_stem)["spectral_centroid_hz"])
-
-    # Initial centroid with current gains
-    centroid = render_and_measure(gains)
-    if verbose:
-        print(f"  [centroid solver] start: centroid={centroid:.1f} Hz, target={target_centroid_hz:.1f} Hz, gains={gains}")
-
-    # Determine direction: we need to move centroid toward target
-    # Negative high_shelf_gain_db INCREASES centroid for this fixture
-    # (positive gain decreases it). We'll search empirically.
-    best_gains = gains[:]
-    best_err = abs(centroid - target_centroid_hz)
-    step_db = 0.5  # small step for fine search
-    max_iters = 30
-    tol_hz = 20.0
-
-    # First, find which direction helps by testing a small step
-    test_gains_pos = [g + step_db for g in gains]
-    test_gains_neg = [g - step_db for g in gains]
-    centroid_pos = render_and_measure(test_gains_pos)
-    centroid_neg = render_and_measure(test_gains_neg)
-
-    # Choose direction that reduces error
-    err_pos = abs(centroid_pos - target_centroid_hz)
-    err_neg = abs(centroid_neg - target_centroid_hz)
-
-    if err_pos < err_neg:
-        direction = +1  # positive gain moves toward target
-    else:
-        direction = -1  # negative gain moves toward target
-
-    if verbose:
-        print(f"  [centroid solver] direction={direction}, err_pos={err_pos:.1f}, err_neg={err_neg:.1f}")
-
-    # Iterative search in chosen direction
-    for it in range(max_iters):
-        centroid = render_and_measure(gains)
-        err = abs(centroid - target_centroid_hz)
+        mix_stem = StemData(audio=mix, sample_rate=int(sample_rate),
+                            channels=mix.shape[1] if mix.ndim == 2 else 1,
+                            source_path="mix", provenance={})
+        cache[s] = float(reference_descriptors(mix_stem)["spectral_centroid_hz"])
         if verbose:
-            print(f"  [centroid solver] iter {it}: centroid={centroid:.1f} Hz, err={err:.1f} Hz, gains={gains}")
+            print(f"  [centroid sweep] s={s:+.3f} centroid={cache[s]:.1f} Hz")
+        return cache[s]
 
-        if err < tol_hz:
-            if verbose:
-                print(f"  [centroid solver] converged in {it} iters")
-            break
-
-        if err < best_err:
-            best_err = err
-            best_gains = gains[:]
-
-        # Take a step in the working direction
-        # Use adaptive step size: larger when far, smaller when close
-        if err > 200:
-            step = 2.0
-        elif err > 50:
-            step = 1.0
-        else:
-            step = 0.5
-
-        # Apply step
-        new_gains = [g + direction * step for g in gains]
-
-        # Clamp to safe range
-        new_gains = [max(min_gain, min(max_gain, g)) for g in new_gains]
-
-        # Check if we're stuck (all gains at limits or no change)
-        if all(abs(n - g) < 1e-6 for n, g in zip(new_gains, gains)):
-            if verbose:
-                print(f"  [centroid solver] stuck at limits, stopping")
-            break
-
-        gains = new_gains
-
-    # Use best found gains
-    if best_err < err:
-        gains = best_gains
-        if verbose:
-            print(f"  [centroid solver] using best gains with err={best_err:.1f} Hz")
-
-    # Compute deltas from initial
-    deltas = [g - initial_chains[i].get("high_shelf_gain_db", 0.0) for i, g in enumerate(gains)]
+    coarse = [-1.0, -0.5, 0.0, 0.5, 1.0]
+    best = min(coarse, key=lambda s: (abs(centroid_at(s) - target_centroid_hz), abs(s)))
+    for cand in (best - 0.25, best + 0.25):
+        if -1.0 <= cand <= 1.0:
+            centroid_at(cand)
+    best = min(cache, key=lambda s: (abs(cache[s] - target_centroid_hz), abs(s)))
     if verbose:
-        print(f"  [centroid solver] final gains={gains}, deltas={deltas}")
+        print(f"  [centroid solver] start={current_centroid_hz:.1f} Hz, "
+              f"target={target_centroid_hz:.1f} Hz, best s={best:+.3f} "
+              f"-> {cache[best]:.1f} Hz ({len(cache)} renders)")
+    return [gains_for(c, best) for c in initial_chains]
 
-    return deltas
-
-
-# ---------------------------------------------------------------------------
-# Core targeting: reference track
-# ---------------------------------------------------------------------------
 
 def _to_result_dict(steps, converged, before, after, adjustments, chains, initial_chains):
     chains_copy=[dict(c) for c in chains]
@@ -374,12 +326,13 @@ def target_to_reference(
                 current_desc.spectral_centroid_hz,
                 verbose=verbose,
             )
-            for track_idx, delta_db in enumerate(deltas):
-                if abs(delta_db) < 1e-6:
+            for track_idx, gains in enumerate(deltas):
+                hs_delta = gains["high_shelf_gain_db"] - float(
+                    current_chains[track_idx].get("high_shelf_gain_db", 0.0))
+                if all(abs(gains[k] - float(current_chains[track_idx].get(k, 0.0))) < 1e-6
+                       for k in gains):
                     continue
-                current_chains[track_idx]["high_shelf_gain_db"] = (
-                    current_chains[track_idx].get("high_shelf_gain_db", 0.0) + delta_db
-                )
+                current_chains[track_idx].update(gains)
                 before_val = current_desc.spectral_centroid_hz
                 adjustments.append(
                     Adjustment(
@@ -388,7 +341,7 @@ def target_to_reference(
                         descriptor="spectral_centroid_hz",
                         before=before_val,
                         after=before_val,  # centroid is a mix-level descriptor; per-track after is approximate
-                        adjustment_db=delta_db,
+                        adjustment_db=hs_delta,
                     )
                 )
             # Recompute current descriptors with updated chains
@@ -574,12 +527,13 @@ def target_to_prompt(
                 current_desc.spectral_centroid_hz,
                 verbose=verbose,
             )
-            for track_idx, delta_db in enumerate(deltas):
-                if abs(delta_db) < 1e-6:
+            for track_idx, gains in enumerate(deltas):
+                hs_delta = gains["high_shelf_gain_db"] - float(
+                    current_chains[track_idx].get("high_shelf_gain_db", 0.0))
+                if all(abs(gains[k] - float(current_chains[track_idx].get(k, 0.0))) < 1e-6
+                       for k in gains):
                     continue
-                current_chains[track_idx]["high_shelf_gain_db"] = (
-                    current_chains[track_idx].get("high_shelf_gain_db", 0.0) + delta_db
-                )
+                current_chains[track_idx].update(gains)
                 before_val = current_desc.spectral_centroid_hz
                 adjustments.append(
                     Adjustment(
@@ -588,7 +542,7 @@ def target_to_prompt(
                         descriptor="spectral_centroid_hz",
                         before=before_val,
                         after=before_val,  # centroid is a mix-level descriptor; per-track after is approximate
-                        adjustment_db=delta_db,
+                        adjustment_db=hs_delta,
                     )
                 )
             # Recompute current descriptors with updated chains
