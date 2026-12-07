@@ -4511,10 +4511,21 @@
           "commit": "17f3899",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T09:51:18+01:00",
+          "report_id": "aa3e8d14e251",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned ui-transport (step 1: Play/Pause/Stop, waveform+playhead, level/pan/mute/solo, A/B, meters, evidence screenshots/checklist) at 2 stems 10s 16kHz",
+          "commit": "512ffa1",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T09:45:41+01:00"
+      "updated_at": "2026-12-07T09:51:18+01:00"
     },
     {
       "id": "R-029",
@@ -4639,28 +4650,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T18:41:54+01:00",
-          "report_id": "13ae2afab927",
-          "agent": "probe-p2",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Wheel+smoke exit 0 captured, doc not written",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-06T18:44:22+01:00",
-          "report_id": "1839f8b34b25",
-          "agent": "nexus",
-          "role": "build",
-          "status": "done",
-          "note": "Linux-only wheel evidence per close-eval doc; macOS/Windows not measured, no release claimed.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T04:07:04+01:00",
           "report_id": "0b0f0c33376b",
@@ -4858,10 +4847,32 @@
           "commit": "e9290d9",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T09:51:18+01:00",
+          "report_id": "aa3e8d14e251",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned real-music licence/gate part; macOS Actions/Homebrew part deferred to next step after manifest passes",
+          "commit": "512ffa1",
+          "attachment": null,
+          "version": 2
+        },
+        {
+          "at": "2026-12-07T09:56:29+01:00",
+          "report_id": "9a18733f0766",
+          "agent": "real-music",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Only mixer --help verified. No real-song render to mix.wav/master.wav, no LUFS/dBTP numbers, no listening pack.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T09:50:15+01:00"
+      "updated_at": "2026-12-07T09:56:29+01:00"
     },
     {
       "id": "R-031",
@@ -7139,10 +7150,21 @@
           "commit": "17f3899",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T09:51:18+01:00",
+          "report_id": "aa3e8d14e251",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned ui-transport with headless Playwright tests: clock advance, solo measured in signal, level within 0.1dB",
+          "commit": "512ffa1",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T09:45:41+01:00"
+      "updated_at": "2026-12-07T09:51:18+01:00"
     },
     {
       "id": "R-043",
@@ -7185,10 +7207,21 @@
           "commit": "17f3899",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T09:51:18+01:00",
+          "report_id": "aa3e8d14e251",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Deferred to step 2 after transport works; noted as pending in ui-transport task",
+          "commit": "512ffa1",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T09:45:41+01:00"
+      "updated_at": "2026-12-07T09:51:18+01:00"
     },
     {
       "id": "R-044",
@@ -7243,10 +7276,21 @@
           "commit": "e9290d9",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T09:51:18+01:00",
+          "report_id": "aa3e8d14e251",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Deferred to next step after real-music manifest passes to avoid file conflicts in parallel run",
+          "commit": "512ffa1",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T09:50:15+01:00"
+      "updated_at": "2026-12-07T09:51:18+01:00"
     },
     {
       "id": "R-045",
@@ -7301,10 +7345,32 @@
           "commit": "e9290d9",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T09:51:18+01:00",
+          "report_id": "aa3e8d14e251",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned real-music: add Clavier CC0 to manifest (3 items with verbatim licence/URL/sha256/reviewer), run gate, mixer run on full 60.7s CC0 song to -14 LUFS/-1dBTP, listening pack",
+          "commit": "512ffa1",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T09:56:29+01:00",
+          "report_id": "9a18733f0766",
+          "agent": "real-music",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Licence part not completed: manifest still 2 items, Clavier not added, gate passes on old manifest only. No mixer run, no measurements.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T09:50:15+01:00"
+      "updated_at": "2026-12-07T09:56:29+01:00"
     },
     {
       "id": "R-046",
@@ -7346,10 +7412,21 @@
           "commit": "17f3899",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T09:51:18+01:00",
+          "report_id": "aa3e8d14e251",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Deferred until UI transport step lands",
+          "commit": "512ffa1",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T09:45:41+01:00"
+      "updated_at": "2026-12-07T09:51:18+01:00"
     }
   ],
   "inputs": [
@@ -7415,5 +7492,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T09:50:43+01:00"
+  "updated_at": "2026-12-07T09:56:29+01:00"
 }
