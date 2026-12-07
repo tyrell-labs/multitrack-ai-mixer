@@ -40,4 +40,18 @@
 ## 2026-12-07 — Phase 4 closeout (R-032–R-035)
 - (a) `docs/phase4.md` R-032/R-034 tables corrected to the verbatim output of `python3 -m pytest tests/test_enhance.py -v -s` (5 s/stem at 22050 Hz, synth seed 42, degradation seed 99, exactly as in `tests/test_enhance.py`); the previous invented table (drums SNR 16.30→16.42, dist 0.9569→0.9507, and guard drums 1.343 cents / 0 new-note frames) was deleted. Actual verbatim run: drums SNR 1.114→0.704 dB, dist 0.9232→1.0586 (both worsened; bass/keys/pad/guitar-lead/bvox both-improved = 5/6 = 83.3%, meets R-032 >=80%); guard pitch/onset pass on all 6 (max 5.866 cents, 0.000 ms) but drums has 183 new-note frames, not 0. R-033 NOT-implemented verdict and R-035 mock section kept, numbers updated; combined 9-test run green.
 - (b) `_GATE_MIN = 0.05` confirmed in `mixer/enhance.py` (quiet-frame broadband gate minimum gain).
-- (c) Root scratch/diagnostic files deleted (+ `test_r020.py.bak`): diag_guard2.py, diag_pad.py, diag_r020.py, diag_r040.py, diag_step1.py, diag_step1b.py, diag_step1c.py, diagnostic.py, eval_r040.py, probe1.py, probe2.py, probe_verify.py, r040_search.py, sweep2.py, sweep_enhance.py, test_import.py, test_r020.py. Verified nothing under `mixer/`, `tests/`, `pyproject.toml` or `.github/` imports/references them (only a prose comment mentioning the historical `test_r020.py` in `mixer/targeting.py:114` remains).
+- (c) Root scratch/diagnostic files deleted (+ `test_r020.py.bak`): diag_guard2.py, diag_pad.py, diag_r020.py, diag_r040.py, diag_step1.py, diag_step1b.py, diag_step1c.py, diagnostic.py, eval_r040.py, probe1.py, probe2.py, probe_verify.py, r040_search.py, sweep2.py, sweep_enhance.py, test_import.py, test_r020.py. Verified nothing under `mixer/`, `tests/`, `pyproject.toml` or `.github/` imports/references them (only a prose comment mentioning the historical `test_r020.py` in `mixer/targeting.py` remains).
+
+## 2026-12-07 — Release v0.1.0 (phase 5) despite R-013 failed
+- Decision: release v0.1.0 for phase 5 even though R-013 is failed. R-013 is
+  should-priority (phase 1), so it is non-blocking: all 24 must-haves are
+  verified (32 of 33 requirements overall verified, 1 failed — R-013).
+- Reason: the blocking gate for R-013's real-song part is a human
+  licence-review gate — a human must open `evidence_url`, confirm the
+  licence applies to that exact file, and only then set
+  `evidence_reviewed=true` — which an agent cannot perform and must not
+  fake. `data/manifest.json` therefore remains empty (`"items": []`) and
+  no audio was downloaded.
+- Reversal: a human admits a candidate via the checklist in
+  `research/r013-candidates.md` (candidate 2, "Stay The Course" by Kevin
+  MacLeod, CC-BY-4.0), then separation is re-run on the real song.

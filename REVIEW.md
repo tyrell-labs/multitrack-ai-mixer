@@ -5,12 +5,15 @@ Phase-5 status, with a summary of all verified requirements R-009..R-041
 
 ## Status
 
-- **32 of 33 requirements verified; 1 in_progress.** The header line of
-  `REQUIREMENTS.md` (first ~30 lines) reads "32 of 33 verified · 0 done,
-  waiting for a test · 1 in progress", matching the counts below.
-- **Budget spent: $7.68 of $38.00.**
-- **Open item:** R-013 (should priority, phase 1 separation pipeline) is
-  in_progress. It does not block the must-have release.
+- **32 of 33 requirements verified; 1 failed (R-013, should priority).** The
+  header line of `REQUIREMENTS.md` reads "32 of 33 verified · 0 done,
+  waiting for a test · 0 in progress · 0 open · 1 failed a test", matching
+  the counts below.
+- **Budget spent: $7.97 of $38.00.**
+- **Open item:** R-013 (should priority, phase 1 separation pipeline) has
+  failed its test. It is non-blocking: **all 24 must-haves are verified, so
+  release v0.1.0 (phase 5) is allowed with R-013 disclosed as a limitation**
+  (see Honest limitations).
 - **Verified must-haves (24):** R-009, R-010, R-011, R-012, R-014, R-015,
   R-016, R-017, R-018, R-019, R-021, R-022, R-023, R-024, R-026, R-027,
   R-030, R-032, R-034, R-036, R-037, R-038, R-039, R-041.
@@ -25,7 +28,7 @@ Phase-5 status, with a summary of all verified requirements R-009..R-041
 - R-010 [must] Licence gate — only clearly licensed material is accepted.
 - R-011 [must] Acquisition — licensed test/training material is acquired and recorded.
 
-### Phase 1 — synthetic data, stem analysis (R-013 separation still open)
+### Phase 1 — synthetic data, stem analysis (R-013 real-song part not done)
 
 - R-012 [must] Synth generator — synthetic test material can be generated locally.
 - R-014 [must] Stem loader — stems can be loaded for analysis.
@@ -73,8 +76,24 @@ Phase-5 status, with a summary of all verified requirements R-009..R-041
 
 ## Honest limitations
 
-1. **R-013 separation pipeline not delivered.** It remains in_progress
-   (should priority, phase 1) and does not block the must-have release.
+1. **R-013 separation pipeline — synthetic part works, real-song part not
+   done (failed, should priority, phase 1; non-blocking).** The synthetic
+   separation pipeline works: 13/13 tests in `tests/test_separate.py` pass
+   per independent evaluation, as documented in `docs/separation.md`
+   (synthetic labelled mixtures, 2.0 s @ 16 kHz, mean +3.89 dB over the
+   mixture baseline; absolute quality is weak and drums regress — see that
+   document). The real-song part is NOT done because `data/manifest.json`
+   is still empty (`"items": []`): no real licensed song has been admitted.
+   Admission requires `evidence_reviewed=true`, which requires a human to
+   open `evidence_url` and confirm the licence applies to that exact file —
+   agents must not fake it. Way to close R-013: a human follows the
+   checklist in `research/r013-candidates.md` for candidate 2, "Stay The
+   Course" by Kevin MacLeod, CC-BY-4.0 (open `evidence_url`, confirm the
+   licence and attribution, then download via `data/acquire.py`, compute
+   the real sha256, set `evidence_reviewed=true`, add the item to
+   `data/manifest.json`, and re-run `tools/manifest_gate.py`), and then
+   separation is re-run on the real song. **No audio was downloaded** in
+   the research behind this disclosure.
 2. **R-030 cross-platform is verified as local-only.** There is no native
    macOS/Windows CI or release upload. A Homebrew formula is present, and
    the gaps are documented in `eval/phase5-verify.md`.
@@ -98,7 +117,4 @@ full install and Logic-export steps.
 
 ## Repository note
 
-This file was written to `REVIEW.md` only. No git/commit tool was
-available in this writing environment, so it has **not** been committed
-and no commit hash can be reported. Commit it with:
-`git add REVIEW.md && git commit`.
+This file is part of the repository.
