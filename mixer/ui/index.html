@@ -104,30 +104,130 @@ document.addEventListener("DOMContentLoaded", function () {
   try {
     if (typeof AudioEngine === "function") engine = new AudioEngine();
   } catch (e) { engine = null; }
+  /* session.js exports window.Session (root.Session) with createSession
+     factory (and SessionStore alias). Call it so window.__session is real. */
   try {
-    if (window.Session) session = new window.Session();
-  } catch (e) { session = null; }
+    var S = window.Session;
+    if (S && typeof S.createSession === "function") session = S.createSession();
+    else if (S && typeof S.SessionStore === "function") session = S.SessionStore();
+    else if (typeof window.SessionStore === "function") session = new window.SessionStore();
+  } catch (e) { console.warn("createSession failed", e); session = null; }
+  try { window.__session = session; } catch (e) { console.warn("__session assign failed", e); }
   if (typeof attachMenu === "function") {
     try { attachMenu(engine, session); } catch (e) { console.warn("attachMenu failed", e); }
+  }
+  function nlStatusEl() {
+    try {
+      var el = document.getElementById("nl-status") || document.getElementById("nl-result") || document.getElementById("nl-output");
+      if (el) return el;
+      el = document.createElement("div");
+      el.id = "nl-status";
+      el.setAttribute("class", "mute");
+      var host = (document.querySelector && document.querySelector(".nl")) || document.body;
+      if (host && host.parentNode) host.parentNode.insertBefore(el, host.nextSibling);
+      else if (host) host.appendChild(el);
+      return el;
+    } catch (e) { console.warn("nl status element failed", e); return null; }
+  }
+  function showNl(msg) {
+    try { var el = nlStatusEl(); if (el) el.textContent = String(msg); } catch (e) { console.warn("nl status show failed", e); }
+    try { console.info("NL", msg); } catch (e) {}
+  }
+  function fallbackApply(sess, parsed) {
+    /* Duck-typed fallback when MixerLLM.applyCommand is absent. session.js
+       exposes Session.setTrackLevel(store,id,db)/setTrackPan(store,id,pan)
+       (no setMute/setSolo), so try method form, Session static form, then
+       direct track mutation -- never throw. */
+    if (!parsed || !parsed.ok) return { applied: false, reason: (parsed && parsed.reason) || "invalid command" };
+    var tracks = [];
+    try {
+      if (sess && Array.isArray(sess.tracks)) tracks = sess.tracks;
+      else if (sess && sess.state && Array.isArray(sess.state.tracks)) tracks = sess.state.tracks;
+      else if (window.Session && typeof window.Session.getTracks === "function") tracks = window.Session.getTracks(sess) || [];
+    } catch (e) { console.warn("NL fallback tracks failed", e); }
+    var idx = 0, obj = tracks[0] || null, id = obj && obj.id != null ? obj.id : 0;
+    try {
+      var tr = parsed.track;
+      if (typeof tr === "number") idx = tr;
+      else if (typeof tr === "string" && /^track-\d+$/.test(tr)) idx = Number(tr.slice(6)) - 1;
+      else if (typeof tr === "string") {
+        for (var i = 0; i < tracks.length; i++) {
+          if (String(tracks[i].name || tracks[i].id || "").toLowerCase().indexOf(tr.toLowerCase()) !== -1) { idx = i; break; }
+        }
+      }
+      if (idx < 0) idx = 0;
+      if (tracks[idx]) { obj = tracks[idx]; id = obj.id != null ? obj.id : idx; }
+    } catch (e) { console.warn("NL fallback resolve failed", e); }
+    function callAny(names, val) {
+      for (var n = 0; n < names.length; n++) {
+        var name = names[n];
+        try { if (sess && typeof sess[name] === "function") { sess[name](id, val); return true; } } catch (e) { console.warn("NL fallback " + name + " failed", e); }
+        try { if (window.Session && typeof window.Session[name] === "function") { window.Session[name](sess, id, val); return true; } } catch (e) { console.warn("NL fallback Session." + name + " failed", e); }
+      }
+      return false;
+    }
+    var done = false, a = parsed.action, v = parsed.value;
+    try {
+      if (a === "louder" || a === "quieter") {
+        var nv = (obj && obj.levelDb != null ? obj.levelDb : 0) + (v || 0);
+        done = callAny(["setTrackLevel", "setLevel"], nv) || done;
+        if (!done && obj) { obj.levelDb = nv; done = true; }
+      } else if (a === "pan") {
+        var np = Math.max(-1, Math.min(1, (obj && obj.pan != null ? obj.pan : 0) + (v || 0)));
+        done = callAny(["setTrackPan", "setPan"], np) || done;
+        if (!done && obj) { obj.pan = np; done = true; }
+      } else if (a === "mute" || a === "unmute" || a === "solo" || a === "unsolo") {
+        var b = !!v, key = (a === "mute" || a === "unmute") ? "mute" : "solo";
+        var names = key === "mute" ? ["setTrackMute", "setMute"] : ["setTrackSolo", "setSolo"];
+        done = callAny(names, b) || done;
+        if (!done && obj) { obj[key] = b; done = true; }
+      } else return { applied: false, reason: "unknown action" };
+    } catch (e) { console.warn("NL fallback apply failed", e); return { applied: false, reason: (e && e.message) || "apply failed" }; }
+    return { applied: done, track: id, action: a, value: v };
   }
   var applyBtn = document.getElementById("nl-apply");
   var input = document.getElementById("nl-input");
   if (applyBtn) {
     applyBtn.addEventListener("click", function () {
-      var text = input ? input.value.trim() : "";
+      var text = "";
+      try { text = input ? input.value.trim() : ""; } catch (e) { console.warn("NL input read failed", e); }
       if (!text) return;
-      var llm = window.MixerLLM;
+      var llm = null;
+      try { llm = window.MixerLLM; } catch (e) { console.warn("NL global read failed", e); }
       if (!llm || typeof llm.parseCommand !== "function") {
         console.info("NL unavailable");
-        if (input) input.placeholder = "NL unavailable";
+        showNl("NL unavailable");
+        try { if (input) input.placeholder = "NL unavailable"; } catch (e) {}
         return;
       }
+      var parsed = null;
       try {
-        var result = llm.parseCommand(text);
-        console.info("NL parsed", result);
+        parsed = llm.parseCommand(text);
+        console.info("NL parsed", parsed);
       } catch (e) {
         console.warn("NL parse failed", e);
+        showNl("NL parse failed: " + ((e && e.message) || e));
+        return;
       }
+      if (!parsed || !parsed.ok) { showNl("NL: " + ((parsed && parsed.reason) || "invalid command")); return; }
+      var applied = null;
+      try {
+        if (typeof llm.applyCommand === "function") {
+          applied = llm.applyCommand.length >= 3
+            ? llm.applyCommand(session, engine, parsed)
+            : llm.applyCommand(session, parsed);
+        } else {
+          applied = fallbackApply(session, parsed);
+        }
+      } catch (e) {
+        console.warn("NL apply failed", e);
+        try { applied = fallbackApply(session, parsed); }
+        catch (e2) { console.warn("NL fallback failed", e2); applied = { applied: false, reason: (e2 && e2.message) || (e && e.message) || "apply failed" }; }
+      }
+      try {
+        if (applied && applied.applied) showNl("Applied: " + parsed.action + " on " + (applied.track != null ? applied.track : (parsed.track || "track")));
+        else showNl("Not applied: " + ((applied && applied.reason) || "no change"));
+      } catch (e) { console.warn("NL result show failed", e); }
     });
   }
 });
