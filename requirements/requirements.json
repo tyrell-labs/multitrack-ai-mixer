@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:18:57+01:00",
-          "report_id": "6df9f9dec28e",
-          "agent": "doc-limit",
-          "role": "build",
-          "status": "in_progress",
-          "note": "NOT verified/completed: limitation documented in docs/ui-limitation.md; interactive Web Audio graph, waveform/playhead, signal-measured solo and screenshot evidence still missing; README pointer not yet appended",
-          "commit": "9a96391",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T10:20:28+01:00",
           "report_id": "c2ca921d11ea",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "0363e90",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T12:16:41+01:00",
+          "report_id": "8db9c522c0be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned first interactive UI build matching mockup with screenshot/checklist evidence; not yet verified.",
+          "commit": "4fbb8cc",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T12:16:17+01:00"
+      "updated_at": "2026-12-07T12:16:41+01:00"
     },
     {
       "id": "R-029",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:20:28+01:00",
-          "report_id": "c2ca921d11ea",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Wake 182 player task no-oped; no mixer/ui/player.html exists yet; standalone smoke transport remains queued for next wake-up.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:21:24+01:00",
           "report_id": "339c4aaacf13",
           "agent": "readme-link",
@@ -7359,10 +7348,21 @@
           "commit": "0363e90",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:16:41+01:00",
+          "report_id": "8db9c522c0be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned transport/playhead/meters/solo/A-B implementation with scripted headless-browser checks; not yet verified.",
+          "commit": "4fbb8cc",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T12:16:17+01:00"
+      "updated_at": "2026-12-07T12:16:41+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:33:02+01:00",
-          "report_id": "bbf6d06517df",
-          "agent": "state-r043",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Partial: CLI/state-layer tests written (tests/test_state_r043.py) but one test fails (likely mono/stereo WAV channel assumption, unconfirmed) and docs/state-evidence.md is not written. Missing in code: edit save/reopen API, redo, pan in plan. GUI shortcuts out of scope. Not verified.",
-          "commit": "4de0992",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:34:49+01:00",
           "report_id": "1a625fb7860f",
@@ -7603,10 +7592,21 @@
           "commit": "0363e90",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:16:41+01:00",
+          "report_id": "8db9c522c0be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned Open/Save/Reopen/Export and Undo/Redo wiring in the same UI build; not yet verified.",
+          "commit": "4fbb8cc",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T12:16:17+01:00"
+      "updated_at": "2026-12-07T12:16:41+01:00"
     },
     {
       "id": "R-044",
@@ -8118,17 +8118,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:34:49+01:00",
-          "report_id": "1a625fb7860f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CLI-only walkthrough + verdict.md + captures completed by usability-r046b (honest CLI-scope, no browser UI). Problems listed (set-live-mix gap DELTA explained; new requirement suggestions). Full R-046 (interactive UI stranger test) still open.",
-          "commit": "cb30b34",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:37:55+01:00",
           "report_id": "c9f069c0cf43",
           "agent": "nexus",
@@ -8336,10 +8325,21 @@
           "commit": "0363e90",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:16:41+01:00",
+          "report_id": "8db9c522c0be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Assigned narrow parser.py fix for unknown NL phrase rejection and test rerun; not yet verified.",
+          "commit": "4fbb8cc",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T12:16:17+01:00"
+      "updated_at": "2026-12-07T12:16:41+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T12:16:17+01:00"
+  "updated_at": "2026-12-07T12:16:41+01:00"
 }

@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: Confirmed mixer/ui/ empty; interactive UI still unbuilt, no evidence.
+Latest evidence: in_progress by nexus (build), report 8db9c522c0be, commit 4fbb8cc: Assigned first interactive UI build matching mockup with screenshot/checklist evidence; not yet verified.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: No transport UI built; tests/test_ui_transport.py absent.
+Latest evidence: in_progress by nexus (build), report 8db9c522c0be, commit 4fbb8cc: Assigned transport/playhead/meters/solo/A-B implementation with scripted headless-browser checks; not yet verified.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: Open/save/reopen/export UI flow still unbuilt.
+Latest evidence: in_progress by nexus (build), report 8db9c522c0be, commit 4fbb8cc: Assigned Open/Save/Reopen/Export and Undo/Redo wiring in the same UI build; not yet verified.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: 4 failing tests remain per .pytest_cache lastfailed; cli-set-finalize made no changes; edits-undo-fix blocked after 4 attempts.
+Latest evidence: in_progress by nexus (build), report 8db9c522c0be, commit 4fbb8cc: Assigned narrow parser.py fix for unknown NL phrase rejection and test rerun; not yet verified.
 
