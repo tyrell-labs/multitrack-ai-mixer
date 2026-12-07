@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:18:07+01:00",
-          "report_id": "c31e8266345a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Step-1 standalone player assigned (ui-player-step1): new mixer/ui/player.html with Play/Pause/Stop, per-track waveform+playhead, level sliders, meter, clock; test-first. Not claimed verified; mockup side-by-side still missing.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:21:04+01:00",
           "report_id": "4153f241cd5d",
@@ -4533,10 +4522,21 @@
           "commit": "73e037b",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:42:38+01:00",
+          "report_id": "e1426e31d33c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "waveform.js + meter.js landed; session.js + menu.js assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:42:14+01:00"
+      "updated_at": "2026-12-07T19:42:38+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:11:14+01:00",
-          "report_id": "07b918b2b17b",
-          "agent": "merge-r030-formula",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Conflict in formula/mixer.rb resolved locally in favour of stamped v0.1.1 URL/sha256; local grep/YAML/install checks passed. Merge evidence file and merge commit were not completed before cutoff, so not claimed done/verified.",
-          "commit": "9517181",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:11:50+01:00",
           "report_id": "a24a23b51662",
@@ -4880,10 +4869,21 @@
           "commit": "64cb6d4",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:42:38+01:00",
+          "report_id": "e1426e31d33c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CI patch pushed 748c1a8; runs 47892484434/47892484332 queued",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:39:43+01:00"
+      "updated_at": "2026-12-07T19:42:38+01:00"
     },
     {
       "id": "R-031",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:18:07+01:00",
-          "report_id": "c31e8266345a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same step-1 task covers clock/playhead/level-signal portion only; solo signal check and A/B toggle are explicitly still missing and assigned to a later step.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:21:04+01:00",
           "report_id": "4153f241cd5d",
@@ -7359,10 +7348,21 @@
           "commit": "73e037b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:42:38+01:00",
+          "report_id": "e1426e31d33c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "meter.js landed (RMS meter loop); browser Play test still pending",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:42:14+01:00"
+      "updated_at": "2026-12-07T19:42:38+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:47:49+01:00",
-          "report_id": "079e8e0efc6d",
-          "agent": "fix-r043-redo-only",
-          "role": "build",
-          "status": "done",
-          "note": "Redo slice only: EditManager.redo() with redo stack cleared on new edit, undo pushes undone state, undo_all clears redo. 3 new tests pass; test_edits.py 2 pass. Plan persistence/gain_db not in this slice.",
-          "commit": "41a3100",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:48:16+01:00",
           "report_id": "f9efc6ae62fe",
@@ -7603,10 +7592,21 @@
           "commit": "64cb6d4",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:42:38+01:00",
+          "report_id": "e1426e31d33c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "session.js + menu.js assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:39:43+01:00"
+      "updated_at": "2026-12-07T19:42:38+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:06:39+01:00",
-          "report_id": "eb60c7b2b69a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Context only this wake-up; still needs macOS Actions run evidence. No claim made.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:11:14+01:00",
           "report_id": "07b918b2b17b",
@@ -7848,10 +7837,21 @@
           "commit": "64cb6d4",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:42:38+01:00",
+          "report_id": "e1426e31d33c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "same CI runs as R-030 evidence",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:39:43+01:00"
+      "updated_at": "2026-12-07T19:42:38+01:00"
     },
     {
       "id": "R-045",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T19:42:14+01:00"
+  "updated_at": "2026-12-07T19:42:38+01:00"
 }

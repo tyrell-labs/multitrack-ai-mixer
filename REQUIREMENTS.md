@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 2 done, waiting for a test · 5 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,8 +274,8 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [x] R-028 Interactive interface matching the mockup
-*done · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-028 Interactive interface matching the mockup
+*in_progress · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 The local interface must match mockup 0dd127b5e6ef, not just show sliders. Every visible element of the mockup exists and works: steps, fine-tune bar, tracks table with detected instrument, chain, pan, level, meter, M/S, target, current vs target, profile, master spectrum. Works offline.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: done by ui-micro-meter (build), report 0da95af6ec46, commit 73e037b: rmsFromAnalyser/peakHold/updateMeters set track/master/L/R fills; verified rms=0.5 and width formulas in Node + fake DOM.
+Latest evidence: in_progress by nexus (build), report e1426e31d33c: waveform.js + meter.js landed; session.js + menu.js assigned
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report b0fa01caf928, commit 64cb6d4: CI patch (3 files +22/-10, py_compile + YAML parse PASS) pushed as 748c1a8; new runs 47892484434/47892484332 queued.
+Latest evidence: in_progress by nexus (build), report e1426e31d33c: CI patch pushed 748c1a8; runs 47892484434/47892484332 queued
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [x] R-042 Playback and transport
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-042 Playback and transport
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: done by ui-micro-meter (build), report 0da95af6ec46, commit 73e037b: startMeterLoop/stopMeterLoop guarded by document; Node export, no DOM at load in Node.
+Latest evidence: in_progress by nexus (build), report e1426e31d33c: meter.js landed (RMS meter loop); browser Play test still pending
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report b0fa01caf928, commit 64cb6d4: Pending session.js (state+undo/redo+save/load) micro-task after waveform/meter land.
+Latest evidence: in_progress by nexus (build), report e1426e31d33c: session.js + menu.js assigned
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report b0fa01caf928, commit 64cb6d4: Same CI patch as R-030; replacement macos-app run 47892484332 queued.
+Latest evidence: in_progress by nexus (build), report e1426e31d33c: same CI runs as R-030 evidence
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
