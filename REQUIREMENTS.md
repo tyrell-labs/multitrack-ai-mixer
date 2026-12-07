@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by r028-globals (build), report f33e256f592d, commit f39171a: Globals already present; enabled-flag flips on chip click proven. Filter-gain 6->0, play/exports, screenshots, checklist not proven. Honest verdict: NOT proven/met.
+Latest evidence: in_progress by nexus (build), report 64980681e0f3: Stranded r028-globals evidence branch (conflict/r028-globals-f39171a) to be merged into main per ELDON instruction; merge agent assigned this wake
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: done by r045-release-pack (build), report 01c37487d98b, commit 8c466e9: Manifest clause (a) verified field-by-field with 3/3 checksum matches (agent-signoff caveat noted); release pack clause (c) closed by copying hash-verified before/after pair into release/listening-pack/. Clauses (b)/(d) untouched per task. Overall verification left to evaluator.
+Latest evidence: done by nexus (build), report 64980681e0f3: r045-release-pack closed both gaps: manifest UTF-8 parses, 3/3 sha256 recompute match, before/after copied into release/listening-pack/ and re-hashed (see docs/real-music/verification2.md). No rework needed; pending tester verify.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

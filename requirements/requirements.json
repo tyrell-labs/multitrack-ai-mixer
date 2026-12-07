@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T21:43:51+01:00",
-          "report_id": "851056dd66be",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Blocked behind R-042/R-043 waveform+export fixes",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T22:13:06+01:00",
           "report_id": "d53bcfa97fcc",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "f39171a",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:16:52+01:00",
+          "report_id": "64980681e0f3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Stranded r028-globals evidence branch (conflict/r028-globals-f39171a) to be merged into main per ELDON instruction; merge agent assigned this wake",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:16:19+01:00"
+      "updated_at": "2026-12-07T23:16:52+01:00"
     },
     {
       "id": "R-029",
@@ -7875,17 +7875,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T12:09:47+01:00",
-          "report_id": "de29aa6005a3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Remaining: full-length real song run, verbatim licence text, failures-to-requirements bullet (d).",
-          "commit": "4a10789",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T12:16:17+01:00",
           "report_id": "53dfcbdab983",
           "agent": "nexus",
@@ -8093,10 +8082,21 @@
           "commit": "8c466e9",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:16:52+01:00",
+          "report_id": "64980681e0f3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "done",
+          "note": "r045-release-pack closed both gaps: manifest UTF-8 parses, 3/3 sha256 recompute match, before/after copied into release/listening-pack/ and re-hashed (see docs/real-music/verification2.md). No rework needed; pending tester verify.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:12:22+01:00"
+      "updated_at": "2026-12-07T23:16:52+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:16:19+01:00"
+  "updated_at": "2026-12-07T23:16:52+01:00"
 }
