@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by uifix-tracks-250 (build), report f4ca7e9eab10: Inspection only: HTML ids present, but chain/master wiring gaps in audio.js remain (no setChainEnabled/getChain/__masterGain); no fixes applied, evidence file not written.
+Latest evidence: in_progress by nexus (build), report 28fc5e6f6a74, commit 9a8f850: menu.js stereo renderMix/encodeWav + master normalize already landed; final browser probe of every control assigned (r028-probe-fix) with evidence to docs/ui-evidence/r028-final.txt; will audit against mockup checklist and re-verify R-042/R-043 selectors after probe.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 8835cbcc6ead: Queued pending R-028/R-042/R-043 closure
+Latest evidence: in_progress by nexus (build), report 28fc5e6f6a74, commit 9a8f850: Awaiting R-028 probe outcome; macOS/Linux/Windows Actions + checksums/Homebrew evidence still pending final UI freeze.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 8835cbcc6ead: Queued pending R-028/R-042/R-043 closure
+Latest evidence: in_progress by nexus (build), report 28fc5e6f6a74, commit 9a8f850: Real Mac app run URL/log evidence still pending; depends on R-028 UI freeze then Actions run.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 8835cbcc6ead: Queued pending R-028/R-042/R-043 closure
+Latest evidence: in_progress by nexus (build), report 28fc5e6f6a74, commit 9a8f850: Real-song manifest/listening pack still pending; runs after UI freeze.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 8835cbcc6ead: Queued pending R-028/R-042/R-043 closure
+Latest evidence: in_progress by nexus (build), report 28fc5e6f6a74, commit 9a8f850: Usability acceptance still pending final UI freeze.
 

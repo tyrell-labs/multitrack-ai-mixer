@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:33:16+01:00",
-          "report_id": "200da0f1da07",
-          "agent": "fix-wave",
-          "role": "build",
-          "status": "done",
-          "note": "Playhead div added and updated per animation frame from AudioEngine.position()/buffer.duration; syntax-checked, not browser-tested.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T20:33:22+01:00",
           "report_id": "3dd693b8274e",
           "agent": "fix-audio",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:59:36+01:00",
+          "report_id": "28fc5e6f6a74",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "menu.js stereo renderMix/encodeWav + master normalize already landed; final browser probe of every control assigned (r028-probe-fix) with evidence to docs/ui-evidence/r028-final.txt; will audit against mockup checklist and re-verify R-042/R-043 selectors after probe.",
+          "commit": "9a8f850",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:58:21+01:00"
+      "updated_at": "2026-12-07T22:59:36+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:16:17+01:00",
-          "report_id": "53dfcbdab983",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not re-attempted this wake; no new CI evidence collected.",
-          "commit": "0363e90",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T12:19:43+01:00",
           "report_id": "d8303e26b113",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:59:36+01:00",
+          "report_id": "28fc5e6f6a74",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Awaiting R-028 probe outcome; macOS/Linux/Windows Actions + checksums/Homebrew evidence still pending final UI freeze.",
+          "commit": "9a8f850",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:28:12+01:00"
+      "updated_at": "2026-12-07T22:59:36+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T12:19:43+01:00",
-          "report_id": "d8303e26b113",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not started; needs the Mac app and Actions evidence.",
-          "commit": "e7b0ae7",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T18:54:47+01:00",
           "report_id": "856b9ee2710b",
           "agent": "nexus",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:59:36+01:00",
+          "report_id": "28fc5e6f6a74",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Real Mac app run URL/log evidence still pending; depends on R-028 UI freeze then Actions run.",
+          "commit": "9a8f850",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:28:12+01:00"
+      "updated_at": "2026-12-07T22:59:36+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:52:56+01:00",
-          "report_id": "4734b0befece",
-          "agent": "licence-note-final",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Positive gate exit 0 and 5 tests passed in this run, both before and after writing the note. Negative case exit 1 is from the prior agent and was not re-run, so not verified.",
-          "commit": "15a396e",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:57:29+01:00",
           "report_id": "e7b1bd758cee",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:59:36+01:00",
+          "report_id": "28fc5e6f6a74",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Real-song manifest/listening pack still pending; runs after UI freeze.",
+          "commit": "9a8f850",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:28:12+01:00"
+      "updated_at": "2026-12-07T22:59:36+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:14:18+01:00",
-          "report_id": "88826b631551",
-          "agent": "cli-set-finalize",
-          "role": "build",
-          "status": "in_progress",
-          "note": "test_a still fails: mix RMS ratio -0.02 dB, expected < -0.5 dB; bus ceiling masks the -3 dB drums edit. Not fixed.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:16:17+01:00",
           "report_id": "53dfcbdab983",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:59:36+01:00",
+          "report_id": "28fc5e6f6a74",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Usability acceptance still pending final UI freeze.",
+          "commit": "9a8f850",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:28:12+01:00"
+      "updated_at": "2026-12-07T22:59:36+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:58:21+01:00"
+  "updated_at": "2026-12-07T22:59:36+01:00"
 }
