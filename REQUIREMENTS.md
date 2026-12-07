@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report cc5e8997ed04: Micro-task 1 for mockup-matched index.html assigned
+Latest evidence: in_progress by ui-micro-html (build), report 531f930c71ef, commit a40229e: Static HTML skeleton written; layout only partly matches the mockup because its body was truncated during reading. Not browser-tested.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report cc5e8997ed04: Pending UI micro-tasks
+Latest evidence: in_progress by ui-micro-html (build), report 531f930c71ef, commit a40229e: Menu bar and transport ids present in the markup; behaviour belongs to menu.js and audio.js in later tasks.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report cc5e8997ed04: Pending UI micro-tasks
+Latest evidence: in_progress by ui-micro-html (build), report 531f930c71ef, commit a40229e: Track-row and master-meter structure and nl-input present; populated by session.js and meter.js later.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

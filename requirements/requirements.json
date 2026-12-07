@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:28:49+01:00",
-          "report_id": "33a2e80264ad",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Documented limitation stands (docs/ui-limitation.md); not re-attempted this wake",
-          "commit": "ce2da70",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T10:34:49+01:00",
           "report_id": "1a625fb7860f",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:17:47+01:00",
+          "report_id": "531f930c71ef",
+          "agent": "ui-micro-html",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Static HTML skeleton written; layout only partly matches the mockup because its body was truncated during reading. Not browser-tested.",
+          "commit": "a40229e",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T19:17:30+01:00"
+      "updated_at": "2026-12-07T19:17:47+01:00"
     },
     {
       "id": "R-029",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:34:49+01:00",
-          "report_id": "1a625fb7860f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Still open. ELDON bar on repeating the failed standalone-player/browser approach respected; no report.py/mixer/ui/ work assigned.",
-          "commit": "cb30b34",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:37:55+01:00",
           "report_id": "c9f069c0cf43",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:17:47+01:00",
+          "report_id": "531f930c71ef",
+          "agent": "ui-micro-html",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Menu bar and transport ids present in the markup; behaviour belongs to menu.js and audio.js in later tasks.",
+          "commit": "a40229e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:17:30+01:00"
+      "updated_at": "2026-12-07T19:17:47+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:39:56+01:00",
-          "report_id": "375cd8c4da4d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Real EditManager.redo() + mixer set persistence assigned to build agent fix-r043-redo; test_state_r043.py currently 7 passed at 2s/22050Hz CLI/state layer only (no GUI/shortcuts), no redo existed before this task.",
-          "commit": "33fad7c",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:44:36+01:00",
           "report_id": "d05393c31687",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:17:47+01:00",
+          "report_id": "531f930c71ef",
+          "agent": "ui-micro-html",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Track-row and master-meter structure and nl-input present; populated by session.js and meter.js later.",
+          "commit": "a40229e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T19:17:30+01:00"
+      "updated_at": "2026-12-07T19:17:47+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T19:17:30+01:00"
+  "updated_at": "2026-12-07T19:17:47+01:00"
 }
