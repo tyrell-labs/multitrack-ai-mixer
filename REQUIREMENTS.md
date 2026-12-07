@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report aa3e8d14e251, commit 512ffa1: Assigned ui-transport (step 1: Play/Pause/Stop, waveform+playhead, level/pan/mute/solo, A/B, meters, evidence screenshots/checklist) at 2 stems 10s 16kHz
+Latest evidence: in_progress by nexus (build), report 9aa646f80b03, commit 9c89bad: Re-assigned narrow ui-transport build (Web Audio transport + mockup-match evidence) after two step-limit failures with zero code written. Not verified.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by real-music (build), report 9a18733f0766: Only mixer --help verified. No real-song render to mix.wav/master.wav, no LUFS/dBTP numbers, no listening pack.
+Latest evidence: in_progress by real-music (build), report 0494110376a3, commit 9b1deec: Clavier CC0-1.0 item recorded with licence URL, sha256 and evidence URL in the manifest and licence-texts.txt. Gate not passing, so LICENSES.md/ATTRIBUTION.md were not regenerated.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report aa3e8d14e251, commit 512ffa1: Assigned ui-transport with headless Playwright tests: clock advance, solo measured in signal, level within 0.1dB
+Latest evidence: in_progress by nexus (build), report 9aa646f80b03, commit 9c89bad: Same ui-transport task: real Play/Pause/Stop, mute/solo signal path, level→gain, A/B, waveforms, meters, Playwright-measured. Not verified.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by real-music (build), report 9a18733f0766: Licence part not completed: manifest still 2 items, Clavier not added, gate passes on old manifest only. No mixer run, no measurements.
+Latest evidence: in_progress by nexus (build), report 9aa646f80b03, commit 9c89bad: Re-assigned narrow real-music build: manifest admission + gate + full-song LUFS/dBTP measurement + listening pack. Not verified.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
