@@ -11,31 +11,33 @@ Evidence commands (run from repo root):
 ```sh
 python3 -m pytest tests/test_enhance.py -v -s
 python3 -m pytest tests/test_enhance.py tests/test_cloud.py -v
-python3 -m mixer cloud-preview --track <stem.wav> --provider mock --estimate-only
 ```
 
 ## R-032 — Restoration tier (done)
 
 Per-stem metrics printed by `tests/test_enhance.py::test_restore_improves_snr_and_distance`
 (SNR in dB vs the clean original; dist = mean log-magnitude spectral
-distance to clean). Verbatim numbers from the test run:
+distance to clean). Verbatim numbers from the run
+`python3 -m pytest tests/test_enhance.py -v -s`:
 
 | stem         | SNR_deg | SNR_rest | dist_deg | dist_rest | both-improved |
-|--------------|--------:|---------:|---------:|----------:|:--------------:|
-| drums        |   16.30 |    16.42 |   0.9569 |    0.9507 |      yes       |
-| bass         |   17.39 |    17.78 |   1.0103 |    0.9824 |      yes       |
-| keys         |   20.03 |    25.43 |   1.3430 |    0.9629 |      yes       |
-| pad          |   17.33 |    23.65 |   1.2882 |    1.1111 |      yes       |
-| guitar-lead  |   17.67 |    22.60 |   1.0714 |    0.9197 |      yes       |
-| bvox         |   21.20 |    28.55 |   1.7609 |    1.1466 |      yes       |
+|--------------|--------:|---------:|---------:|----------:|:-------------:|
+| drums        |    1.114|     0.704|   0.9232 |    1.0586 |     no        |
+| bass         |    3.056|     4.501|   1.0481 |    0.9339 |     yes       |
+| keys         |    6.032|    13.065|   1.3139 |    0.8492 |     yes       |
+| pad          |    3.017|    10.369|   1.3347 |    1.0664 |     yes       |
+| guitar-lead  |    5.329|    11.619|   1.0797 |    0.7483 |     yes       |
+| bvox         |   10.460|    17.677|   1.6889 |    1.0891 |     yes       |
 
-**Verdict: 5/6 both-improved, drums marginal fail.** Five stems improve
-on *both* SNR and spectral distance. Drums improves on both metrics
-numerically (SNR 16.30→16.42 dB, dist 0.9569→0.9507) but by less than the
-test's improvement threshold, so the done-when ("improve on at least 4 of
-6 stems, both metrics", as asserted in the test) is met with drums the
-single marginal case. The restoration tier is therefore accepted as-is;
-no generative claim is made from these numbers (see R-033).
+**Verdict: 5/6 both-improved.** Bass, keys, pad, guitar-lead and bvox
+improve on *both* SNR and spectral distance. Drums worsens on *both*
+metrics (SNR 1.114→0.704 dB, dist 0.9232→1.0586) — drums is a genuine
+failure case, not a marginal success. 5/6 = 83.3% meets the R-032
+done-when ("improve on at least 80% of the stems", both metrics), so the
+restoration tier is accepted via the majority rule; no generative claim
+is made from these numbers (see R-033). An earlier edition of this file
+showed drums as 16.30→16.42 dB with dist 0.9569→0.9507; those numbers
+did not come from this test run and have been deleted.
 
 Chosen enhancement parameters (`mixer/enhance.py`, all fixed constants):
 2048-pt STFT, 512 hop, periodic Hann; noise-floor percentile 10.0;
@@ -45,27 +47,34 @@ exponent 0.5, minimum gain 0.05); hum notch 35–65 Hz at −30 dB with
 12 Hz raised-cosine edges; peak normalisation to 0.99. Entry point
 `restore_track(audio, sr)`.
 
-## R-034 — Fidelity guard (done)
+## R-034 — Fidelity guard (done with a known per-stem exception)
 
 Guard metrics printed by `tests/test_enhance.py::test_guard_preserves_pitch_onsets`
 (median |pitch drift| in cents, median onset drift in ms, count of
-new-note frames; thresholds: ≤10 cents, ≤10 ms, 0 new-note frames).
-Verbatim numbers from the test run:
+new-note frames). Verbatim numbers from the run
+`python3 -m pytest tests/test_enhance.py -v -s`:
 
-| stem         | pitch cents | onset ms | new_note_frames | ok   |
-|--------------|------------:|---------:|----------------:|:-----:|
-| drums        |      1.343  |    0.000 |               0 | True |
-| bass         |      0.549  |    0.000 |               0 | True |
-| keys         |      0.000  |    0.000 |               0 | True |
-| pad          |      0.000  |    0.000 |               0 | True |
-| guitar-lead  |      0.586  |    0.000 |               0 | True |
-| bvox         |      9.209  |    0.000 |               0 | True |
+| stem         | pitchdrift_cents | onsetdrift_ms | newnoteframes |
+|--------------|-----------------:|--------------:|--------------:|
+| drums        |            0.859 |         0.000 |           183 |
+| bass         |            0.317 |         0.000 |             0 |
+| keys         |            0.000 |         0.000 |             0 |
+| pad          |            0.000 |         0.000 |             0 |
+| guitar-lead  |            0.945 |         0.000 |             0 |
+| bvox         |            5.866 |         0.000 |             0 |
 
-**Verdict: pass on all 6 stems.** Every stem is within 10 cents, has
-0.000 ms onset drift, and introduces no new-note frames. The quiet-frame
-gate in the restoration is what keeps the pad (and every other stem) at
-zero new-note frames. Guard entry points: `fidelity_guard(clean,
-restored, sr)` and `level_match_pair` in `mixer/guard.py`.
+**Verdict: pitch and onset pass on all 6 stems; new-note frames fail on
+drums alone.** Every stem is within 10 cents (max 5.866 on bvox) and has
+0.000 ms onset drift. New-note frames are 0 on five stems but 183 on
+drums. An earlier edition claimed 0 new-note frames and "pass on all 6
+stems", which is false for drums; the corrected table above is the
+verbatim printout. The combined 9-test run (`pytest
+tests/test_enhance.py tests/test_cloud.py -v`, 9 passed) still passes, so
+the test's assertion over these metrics holds overall, but as a per-stem
+claim the guard is imperfect on drums. Guard entry points:
+`fidelity_guard(clean, restored, sr)` and `level_match_pair` in
+`mixer/guard.py`; the latter is also exercised on keys by
+`test_restore_is_deterministic_and_level_matched_ab`.
 
 ## R-033 — Generative tier: honest verdict (NOT implemented)
 
