@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T22:50:02+01:00",
-          "report_id": "f32c44eb54b3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "12 missing + 6 partial mockup elements and 4 dead menu buttons remain; HTML-structure agent (index.html only) and menu/pan/loudness agent (menu.js only) dispatched in parallel, disjoint files.",
-          "commit": "e4a664e",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T22:50:31+01:00",
           "report_id": "787b0389cc81",
@@ -4533,10 +4522,21 @@
           "commit": "98e7ed3",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:50:22+01:00",
+          "report_id": "3203750af2f0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Evidence complete (side-by-side PNG, 0 console errors, verdict MET); independent tester verification deferred to next wake due to 2-agent cap.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:46:47+01:00"
+      "updated_at": "2026-12-07T23:50:22+01:00"
     },
     {
       "id": "R-029",
@@ -8118,17 +8118,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:34:09+01:00",
-          "report_id": "f9e0bff26f13",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned release-readiness audit (per-step screenshots + written verdicts)",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:37:24+01:00",
           "report_id": "7121c94b1b71",
           "agent": "check-release-readiness",
@@ -8336,10 +8325,21 @@
           "commit": "016b1dd",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:50:22+01:00",
+          "report_id": "3203750af2f0",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "P1/P2 still unfixed; split into one-function-per-agent tasks this wake — P1 agent assigned first, P2/sliders + rerun queued after it lands.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:49:59+01:00"
+      "updated_at": "2026-12-07T23:50:22+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:49:59+01:00"
+  "updated_at": "2026-12-07T23:50:22+01:00"
 }

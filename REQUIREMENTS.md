@@ -1,6 +1,6 @@
 # Requirements
 
-33 of 38 verified · 2 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
+33 of 38 verified · 1 done, waiting for a test · 4 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,8 +274,8 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [x] R-028 Interactive interface matching the mockup
-*done · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-028 Interactive interface matching the mockup
+*in_progress · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 The local interface must match mockup 0dd127b5e6ef, not just show sliders. Every visible element of the mockup exists and works: steps, fine-tune bar, tracks table with detected instrument, chain, pan, level, meter, M/S, target, current vs target, profile, master spectrum. Works offline.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: done by nexus (build), report 43a7a42adcb9, commit 98e7ed3: Evidence complete last wake (r028-evidence2, commit aea6965: side-by-side PNG 263KB 1280x1600, console errors 0, all FAILs reclassified). Independent tester verification still pending; not assigned this wake (2-agent cap used by R-046 fix + docs).
+Latest evidence: in_progress by nexus (build), report 3203750af2f0: Evidence complete (side-by-side PNG, 0 console errors, verdict MET); independent tester verification deferred to next wake due to 2-agent cap.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by r046-verdict-append (build), report 11b125a32690, commit 016b1dd: Severity section appended to verdict.md only; uncommitted (no git tool), no hash; steps.md/r046-requirements-proposed.md/mixer untouched
+Latest evidence: in_progress by nexus (build), report 3203750af2f0: P1/P2 still unfixed; split into one-function-per-agent tasks this wake — P1 agent assigned first, P2/sliders + rerun queued after it lands.
 
