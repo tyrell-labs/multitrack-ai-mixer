@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report dfb291f65b53: Agent build-r013 assigned to wire separate_mixture() to harmonic_masks(), fix outdated test assertions, run pytest, and rewrite docs/separation.md from actual 2.0s@16kHz seeds 0-2 numbers. All other 32 requirements remain verified unchanged; no downloads or manifest admission.
+Latest evidence: in_progress by build-r013 (build), report c81f547956f7, commit 2352ee7: Wiring present but broken (3-D mask multiplication at separate_mixture:461); pytest 7 failed/6 passed; fix index as spec*masks[i] (or transpose), fix outdated sigma assertion, re-check geometric-centres test under sigma=1.0, then regenerate docs numbers — not done in this run
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
