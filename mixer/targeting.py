@@ -104,13 +104,53 @@ class Adjustment:
 
 @dataclass(frozen=True)
 class TargetingResult:
-    """Outcome of a targeting run."""
+    """Outcome of a targeting run.
+
+    Carries both the original ``TargetDescriptor`` before/after (so the
+    annotated attribute access ``result.before.spectral_centroid_hz`` works,
+    as tests/test_targeting.py expects) and, for legacy dict-style callers,
+    the updated ``chains`` plus a ``chains_updated`` flag and ``__getitem__``
+    support for ``result["chains"]`` / ``result["chains_updated"]`` /
+    ``result["result"]`` (the shape test_r020.py relied on via the old dict).
+    """
 
     steps: int
     converged: bool
     before: TargetDescriptor
     after: TargetDescriptor
     adjustments: List[Adjustment] = field(default_factory=list)
+    chains: List[Dict[str, Any]] = field(default_factory=list)
+
+    @property
+    def chains_updated(self) -> bool:
+        """True when targeting changed any chain (adjustments or chains differ)."""
+        return bool(self.adjustments) or bool(getattr(self, "_chains_changed", False))
+
+    def __getitem__(self, key):
+        """Legacy dict-style access (e.g. result["chains"], result["result"])."""
+        if key == "chains":
+            return self.chains
+        if key == "chains_updated":
+            return self.chains_updated
+        if key == "result":
+            return self
+        if key in ("steps", "converged", "before", "after", "adjustments"):
+            return getattr(self, key)
+        raise KeyError(key)
+
+    def __contains__(self, key):
+        return key in ("chains", "chains_updated", "result", "steps",
+                       "converged", "before", "after", "adjustments")
+
+    def get(self, key, default=None):
+        try:
+            return self[key]
+        except KeyError:
+            return default
+
+    def keys(self):
+        return ["chains", "chains_updated", "result", "steps", "converged",
+                "before", "after", "adjustments"]
 
 
 # ---------------------------------------------------------------------------
@@ -225,8 +265,35 @@ def _solve_centroid_gain(
 
 
 def _to_result_dict(steps, converged, before, after, adjustments, chains, initial_chains):
-    chains_copy=[dict(c) for c in chains]
-    return {"chains":chains_copy,"chains_updated":bool(adjustments) or chains_copy!=[dict(c) for c in initial_chains],"converged":bool(converged),"steps":int(steps),"adjustments":list(adjustments),"before":before,"after":after,"result":TargetingResult(steps=int(steps),converged=bool(converged),before=before,after=after,adjustments=list(adjustments))}
+    """Build the TargetingResult returned by both targeting entry points.
+
+    Preserves the legacy dict-style keys via TargetingResult.__getitem__
+    (``["chains"]``, ``["chains_updated"]``, ``["result"]``) while honouring
+    the annotated return type so attribute access (``.before/.after/.steps/
+    .converged/.adjustments/.chains``) works.  ``chains_updated`` is True
+    when there were adjustments or the chains differ from the initial ones.
+    """
+    chains_copy = [dict(c) for c in chains]
+    changed = bool(adjustments) or chains_copy != [dict(c) for c in initial_chains]
+    result = TargetingResult(
+        steps=int(steps),
+        converged=bool(converged),
+        before=before,
+        after=after,
+        adjustments=list(adjustments),
+        chains=chains_copy,
+    )
+    if changed and not result.adjustments:
+        # chains moved without an Adjustment record (defensive; solver path
+        # normally records adjustments) — chains_updated property is
+        # adjustments-based, so expose the computed flag via a wrapper attr.
+        object.__setattr__(result, "_chains_changed", True)
+    return result
+
+
+# Back-compat alias used by any external import.
+def _to_result(*args, **kwargs):
+    return _to_result_dict(*args, **kwargs)
 
 def target_to_reference(
     stems: List[object],           # StemData objects (audio, sample_rate, channels)
