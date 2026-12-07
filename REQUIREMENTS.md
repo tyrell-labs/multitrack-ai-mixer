@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report e5e5995a0e63, commit 51a8ed4: macapp-r044 assigned: make_app.py + macos workflow + evidence doc, local structure test only, CI not yet run
+Latest evidence: in_progress by macapp-r044 (build), report a4d50a9468ba, commit 1d8844e: Builder share done: tools/make_app.py + .github/workflows/macos-app.yml + docs/macapp-evidence.md written; local Linux structure test PASS (plist/zip/modes/launcher --help). CI job not yet run (no run URL), macOS never opened/ran — not verified per instructions.
 
 ## [x] R-045 Real music from the internet
 *done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
