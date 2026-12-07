@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 0b0f0c33376b, commit e3072e1: Last measured centroid shift 32.5 Hz vs 100 Hz required; fix-r020f pending.
+Latest evidence: in_progress by fix-r020f (build), report 78a2a277c3da: NOT fixed: no repo edit. Base 1251.42 Hz, target ~1944.0 Hz. Levers (abs, all stems): hs -12:+464.8/+12:-369.7 Hz; ls -12:-251.9/+12:+82.4 Hz; peak -12:+115.0/+12:-102.4 Hz. Tilt hs-12+ls+12->1922.9 Hz (+671) proves grid can pass 100 Hz bar, but not implemented. HEAD still high_shelf hill-climb; pytest not rerun; diff empty.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*

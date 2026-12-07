@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T02:41:07+01:00",
-          "report_id": "0176de4eaa8a",
-          "agent": "fix-r020",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Root cause confirmed by reading the code: target_to_reference() has no spectral_centroid_hz branch, so line 391/652 `step_dbs = _step_size(delta_dict[target_kind], kind=target_kind)` clamps to +/-2 dB. _solve_centroid_gain() exists at lines 152-263 and returns per-track high_shelf_gain_db deltas. Test fixture bug also confirmed: reference_descriptors() (mixer/descriptors.py:51) accepts only str/Path/StemData, but tests/test_targeting.py lines 43 and 49 pass numpy arrays. NO EDITS WERE MADE - ran out of steps while reading the files.",
-          "commit": "cf71395",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T02:55:43+01:00",
           "report_id": "128c8f0db72d",
           "agent": "nexus",
@@ -2921,10 +2910,21 @@
           "commit": "e3072e1",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:13:13+01:00",
+          "report_id": "78a2a277c3da",
+          "agent": "fix-r020f",
+          "role": "build",
+          "status": "in_progress",
+          "note": "NOT fixed: no repo edit. Base 1251.42 Hz, target ~1944.0 Hz. Levers (abs, all stems): hs -12:+464.8/+12:-369.7 Hz; ls -12:-251.9/+12:+82.4 Hz; peak -12:+115.0/+12:-102.4 Hz. Tilt hs-12+ls+12->1922.9 Hz (+671) proves grid can pass 100 Hz bar, but not implemented. HEAD still high_shelf hill-climb; pytest not rerun; diff empty.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:07:04+01:00"
+      "updated_at": "2026-12-07T04:13:13+01:00"
     },
     {
       "id": "R-021",
@@ -6103,5 +6103,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T04:09:14+01:00"
+  "updated_at": "2026-12-07T04:13:13+01:00"
 }
