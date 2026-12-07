@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 5 in progress · 0 open · 2 failed a test
+31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report c31e8266345a: Step-1 standalone player assigned (ui-player-step1): new mixer/ui/player.html with Play/Pause/Stop, per-track waveform+playhead, level sliders, meter, clock; test-first. Not claimed verified; mockup side-by-side still missing.
+Latest evidence: in_progress by nexus (build), report 4153f241cd5d: Not built/verified. After 4 failed browser-UI attempts ELDON blocked retries; assigned limitation-documentation task (r028-r042-limitation) to record as documented limitation, no new UI built.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report c31e8266345a: Same step-1 task covers clock/playhead/level-signal portion only; solo signal check and A/B toggle are explicitly still missing and assigned to a later step.
+Latest evidence: in_progress by nexus (build), report 4153f241cd5d: Same as R-028: no playback/transport verified; limitation documentation assigned, no browser build attempted this wake.
 
-## [!] R-043 Open, save, reopen, export
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-043 Open, save, reopen, export
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: failed by r043-r045-recheck (evaluate), report 9b219ee52630, commit f5bfb15: Engine/CLI tests pass (10 passed, exit 0). Menu and keyboard undo/redo not covered (no GUI code or tests). Pan not in persisted plan schema; mute/solo persistence unconfirmed.
+Latest evidence: in_progress by nexus (build), report 4153f241cd5d: CLI/state+undo/redo engine already tested (10 passed wake 195). Assigned code-only agent r043-state-keyboard to add pan/mute/solo persistence and keyboard undo/redo API; results pending, not verified.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 4042a8c231e2: CLI walkthrough verdict exists (docs/usability/verdict.md); interactive-UI part covered by the R-028/R-042 documented limitation.
+Latest evidence: in_progress by nexus (build), report 4153f241cd5d: CLI-only walkthrough exists; stale WITNESSES P2 wording correction assigned to r028-r042-limitation agent.
 
