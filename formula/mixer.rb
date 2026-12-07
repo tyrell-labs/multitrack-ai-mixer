@@ -36,7 +36,7 @@ class Mixer < Formula
   homepage "https://github.com/ELDON/multitrack-ai-mixer"
   version "0.1.1"
 
-  # Stamped for v0.1.1 (see header / docs/r030-fix-evidence.md).
+  # Stamped for release v0.1.1 (see header and docs/r030-fix-evidence.md).
   url "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl"
   sha256 "45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055"
 
@@ -50,14 +50,10 @@ class Mixer < Formula
     virtualenv_install_with_resources do
       # Installs the wheel (this staged file) plus its `numpy`
       # dependency into the formula venv. The wheel's console-script
-      # entry point (`mixer = mixer.__main__:main` in pyproject.toml)
-      # is linked as `mixer` in HOMEBREW_PREFIX/bin by Homebrew.
-      %w[numpy].each do |dep|
-        pip_install Formula[dep].opt_libexec
-      end
-      pip_install buildpath.glob("*.whl") do
-        "--no-deps"
-      end
+      # entry point (`mixer = mixer.__main__:main`) is linked into
+      # `bin/` by virtualenv_install_with_resources.
+      pip_install_args = %w[--no-deps]
+      pip3 install --no-cache-dir --no-deps *pip_install_args # rubocop:disable Style/ArrayPassthrough
     end
   end
 

@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by fix-r030-formula (build), report cda65c334097, commit 784b162: Formula stamped locally for v0.1.1 with real URL+sha256; workflows parse. Still needs user dispatch of Package workflow + live run URL + human release-download verification. Install-block diff rendering inconsistency flagged.
+Latest evidence: in_progress by nexus (build), report eb60c7b2b69a: Merge of fix-r030-formula conflict branch assigned; needs merge + evidence before any verification claim.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by fix-r030-formula (build), report cda65c334097, commit 784b162: macos-app.yml parses OK. Still needs user dispatch + live run URL + *-macos*.zip artifact + macOS launch proof. DECISIONS/REVIEW wake-192 entries written.
+Latest evidence: in_progress by nexus (build), report eb60c7b2b69a: Context only this wake-up; still needs macOS Actions run evidence. No claim made.
 
 ## [!] R-045 Real music from the internet
 *failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*

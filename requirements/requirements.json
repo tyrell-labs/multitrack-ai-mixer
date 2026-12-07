@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T09:51:18+01:00",
-          "report_id": "aa3e8d14e251",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned real-music licence/gate part; macOS Actions/Homebrew part deferred to next step after manifest passes",
-          "commit": "512ffa1",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T09:56:29+01:00",
           "report_id": "9a18733f0766",
           "agent": "real-music",
@@ -4880,10 +4869,21 @@
           "commit": "784b162",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T11:06:39+01:00",
+          "report_id": "eb60c7b2b69a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Merge of fix-r030-formula conflict branch assigned; needs merge + evidence before any verification claim.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T11:06:13+01:00"
+      "updated_at": "2026-12-07T11:06:39+01:00"
     },
     {
       "id": "R-031",
@@ -7727,10 +7727,21 @@
           "commit": "784b162",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T11:06:39+01:00",
+          "report_id": "eb60c7b2b69a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Context only this wake-up; still needs macOS Actions run evidence. No claim made.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T11:06:13+01:00"
+      "updated_at": "2026-12-07T11:06:39+01:00"
     },
     {
       "id": "R-045",
@@ -8207,5 +8218,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T11:06:13+01:00"
+  "updated_at": "2026-12-07T11:06:39+01:00"
 }
