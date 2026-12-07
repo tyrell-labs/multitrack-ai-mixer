@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 0921750dc085, commit 7c58a2d: Clauses (a)-(c) verified; only clause (d) fails. Requirement-change JSON task assigned to file the derived requirement without editing REQUIREMENTS.md.
+Latest evidence: in_progress by req-change-r045 (build), report ad8c17af981b: Filing only: clause (d) still fails on real audio (ungated -11.61 LUFS vs -14 +/-1); R-047 created to track closing it in shipped path. REQUIREMENTS.md not edited.
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

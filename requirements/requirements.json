@@ -7875,17 +7875,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:16:14+01:00",
-          "report_id": "880b42e4e00f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Manifest 3 items agent-signoff; listening pack not in release",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T20:34:09+01:00",
           "report_id": "f9e0bff26f13",
           "agent": "nexus",
@@ -8093,10 +8082,21 @@
           "commit": "7c58a2d",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:31:40+01:00",
+          "report_id": "ad8c17af981b",
+          "agent": "req-change-r045",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Filing only: clause (d) still fails on real audio (ungated -11.61 LUFS vs -14 +/-1); R-047 created to track closing it in shipped path. REQUIREMENTS.md not edited.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:27:16+01:00"
+      "updated_at": "2026-12-08T00:31:40+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:27:16+01:00"
+  "updated_at": "2026-12-08T00:31:40+01:00"
 }
