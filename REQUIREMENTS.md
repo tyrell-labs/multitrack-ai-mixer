@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report a24a23b51662, commit b13cbf7: fix-r045-pack assigned: README hash table correction + duplicate-file resolution; human_signoff still the blocker
+Latest evidence: in_progress by fix-r045-pack (build), report a054af20dd79, commit 89c764e: Partial fix only: corrected release-pointer README hashes, removed byte-identical before-master-ungated.wav and withdrew its -11.61 LUFS 'before' claim, dropped absent noclip row, wrote verification-f.md. Human sign-off still MISSING (data/manifest.json untouched, human-only) — R-045 NOT verified.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
