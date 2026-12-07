@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report 9aa646f80b03, commit 9c89bad: Re-assigned narrow ui-transport build (Web Audio transport + mockup-match evidence) after two step-limit failures with zero code written. Not verified.
+Latest evidence: in_progress by nexus (build), report f2657a8a4850: Inspection only; no new transport/UI evidence produced.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 9aa646f80b03, commit 9c89bad: Same ui-transport task: real Play/Pause/Stop, mute/solo signal path, level→gain, A/B, waveforms, meters, Playwright-measured. Not verified.
+Latest evidence: in_progress by nexus (build), report f2657a8a4850: Inspection only; no Web Audio transport or signal-based playback test added.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 9aa646f80b03, commit 9c89bad: Re-assigned narrow real-music build: manifest admission + gate + full-song LUFS/dBTP measurement + listening pack. Not verified.
+Latest evidence: in_progress by nexus (build), report f2657a8a4850: Prior work exists, but manifest gate fails on unreviewed evidence and full-song master misses the loudness target.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
