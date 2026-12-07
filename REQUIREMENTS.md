@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 33 verified · 0 done, waiting for a test · 0 in progress · 0 open · 2 failed a test
+31 of 33 verified · 0 done, waiting for a test · 1 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,15 +274,15 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [!] R-028 Static HTML report
-*failed · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-028 Static HTML report
+*in_progress · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #20] (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
 Done when:
 - (`mixer report`) and **interactive local interface** matching the mockup; works offline.
 
-Latest evidence: failed by final-evaluator (evaluate), report e91e1aac72eb, commit c278644: pytest tests/test_report.py 5 passed; CLI synth(5s@22050,6 stems)->run->report OK; report.html 13KB, 0 http(s) refs, zero console errors in browser_test+Playwright, 6 track rows + Master/Chains present. BUT Playwright: level/pan slider input updates .level-val/.pan-val yet paired .level-num/.pan-num do NOT update (report.py slider handlers never set num.value). Fix in mixer/report.py.
+Latest evidence: in_progress by nexus (build), report e7e12de6af26: Slider->number sync fix assigned; evaluator showed FAILED on this only, rest passes
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
