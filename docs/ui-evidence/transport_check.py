@@ -1,13 +1,17 @@
 """R-042 transport check (TRANSPORT-TEST). Python Playwright, headless Chromium.
-Serve /work with: python3 -m http.server 8781 --bind 127.0.0.1 (run from /work).
+Serve /work with: python3 -m http.server 8782 --bind 127.0.0.1 (run from /work).
 Measures from the Web Audio graph (AnalyserNode RMS, dBFS), not from button state.
-Signals: synthetic 8 s sine buffers injected via AudioEngine.setTrackBuffer (no
-page code loads audio). Engine track 0 = page Track 1 (DOM controls); engine
-tracks 1 and 2 have no DOM row, so they are injected for the solo test only."""
+Signals: synthetic 8 s sine buffers injected via AudioEngine.setTrackBuffer /
+AudioEngine.setTrackBufferB (no page code loads audio). Engine track 0 = page
+Track 1 (DOM controls); engine tracks 1 and 2 have no DOM row, so they are
+injected for the solo test only. Check 3 loads a distinct B buffer
+(different frequency, same peak/RMS as A) via setTrackBufferB before Play so
+the A/B loudness comparison is meaningful. Check 4 additionally asserts
+playhead motion (.playhead left % sampled twice while playing)."""
 import json, math, os, sys
 from playwright.sync_api import sync_playwright
 
-BASE = "http://127.0.0.1:8781"
+BASE = "http://127.0.0.1:8782"
 OUT_TXT = "docs/ui-evidence/transport-check.txt"
 OUT_PNG = "docs/ui-evidence/transport-check.png"
 RESULTS = {}
@@ -23,6 +27,21 @@ async () => {
     AudioEngine.setTrackBuffer(i, b);
   });
   return {state: ctx.state, sampleRate: sr};
+}
+"""
+
+INJECT_B = """
+async () => {
+  const ctx = AudioEngine.ensureCtx();
+  if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) {} }
+  // Distinct B buffer: different frequency (880 Hz vs A's 440 Hz), SAME peak
+  // amplitude (0.5) and hence same RMS, so <=0.5 LU tests the switch.
+  const sr = ctx.sampleRate, dur = 8;
+  const buf = ctx.createBuffer(1, Math.floor(sr * dur), sr);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) ch[i] = 0.5 * Math.sin(2 * Math.PI * 880 * (i / sr));
+  await AudioEngine.setTrackBufferB(0, buf);
+  return { peak: 0.5, freqHz: 880, duration: buf.duration };
 }
 """
 
@@ -101,7 +120,9 @@ def main():
                              "rule": "|measured - requested| <= 0.1 dB"}
 
         # (3) A/B toggle: two versions must have loudness within 0.5 LU.
-        #     Only one version is loaded (no B buffer exists in the page), so measure A and B as-is.
+        #     Load a distinct B buffer before Play (different frequency,
+        #     same peak/RMS as A) so the comparison is meaningful.
+        b_info = page.evaluate(INJECT_B)
         set_slider(page, "#track-1-level", 80); page.wait_for_timeout(200)
         page.click("#ab-a"); page.wait_for_timeout(200)
         a_rms = sample(page, "master", n=4)
@@ -111,7 +132,8 @@ def main():
         RESULTS["check3"] = {"pass": abs(diff) <= 0.5 and b_rms > 0,
                              "A_rms_db": round(db(a_rms),2), "B_rms_db": round(db(b_rms),2),
                              "diff_db_approx_LU": round(diff,2),
-                             "note": "RMS proxy for loudness (no K-weighting/gating). B gain is hard-coded 0 in audio.js ('stub, no B buffer yet')."}
+                             "b_buffer": b_info,
+                             "note": "RMS proxy for loudness (no K-weighting/gating). B loaded via AudioEngine.setTrackBufferB with the same peak/RMS as A (different frequency)."}
         page.click("#ab-a"); page.wait_for_timeout(100)
 
         # (4) Every track has a drawn waveform canvas; playhead moves over it.
@@ -129,9 +151,26 @@ def main():
                   playhead: !!document.querySelector('.playhead, [data-playhead], #playhead'),
                   attachWaveformCalls: typeof window.attachWaveform};
         }""")
+        # Playhead motion: sample .playhead left (%) twice while playing.
+        def ph_left():
+            return page.evaluate("""() => {
+              const e = document.querySelector('.playhead');
+              if (!e) return null;
+              return { pct: parseFloat(getComputedStyle(e).left), rectLeft: e.getBoundingClientRect().left };
+            }""")
+        ph0 = ph_left()
+        page.wait_for_timeout(2000)
+        ph1 = ph_left()
+        delta = (ph1["pct"] - ph0["pct"]) if (ph0 and ph1) else None
         ok_canvas = wave["tracks"] > 0 and all(x["canvas"] and x["inkPixels"] > 0 for x in wave["perTrack"])
-        RESULTS["check4"] = {"pass": bool(ok_canvas and wave["playhead"]), "dom": wave,
-                             "note": "attachWaveform is never called by index.html, so no canvas is drawn and no playhead element exists"}
+        ok_ph = bool(wave["playhead"] and ph0 and ph1 and delta is not None and delta > 0.5)
+        RESULTS["check4"] = {"pass": bool(ok_canvas and ok_ph), "dom": wave,
+                             "playhead_motion": {"t0_left_pct": ph0["pct"] if ph0 else None,
+                                                 "t1_left_pct": ph1["pct"] if ph1 else None,
+                                                 "delta_pct": round(delta, 3) if delta is not None else None,
+                                                 "t0_rect_left_px": ph0["rectLeft"] if ph0 else None,
+                                                 "t1_rect_left_px": ph1["rectLeft"] if ph1 else None},
+                             "note": "Ink-pixel canvas check plus playhead motion: .playhead left % sampled twice while playing (must increase)."}
 
         page.screenshot(path=OUT_PNG)
         RESULTS["console_errors"] = errors
