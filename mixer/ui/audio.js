@@ -163,8 +163,16 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
   on("btn-stop", "click", () => AudioEngine.stop());
   on("ab-a", "click", () => AudioEngine.setAB("A"));
   on("ab-b", "click", () => AudioEngine.setAB("B"));
-  on("track-1-level", "input", e => AudioEngine.setLevel(0, (Number(e.target.value) - 100) / 5));
-  on("track-1-pan", "input", e => AudioEngine.setPan(0, Number(e.target.value) / 100));
+  on("track-1-level", "input", e => {
+    const db = (Number(e.target.value) - 100) / 5;
+    AudioEngine.setLevel(0, db);
+    if (typeof window !== "undefined" && window.__session && window.Session) try { window.Session.setTrackLevel(0, db); } catch (err) {}
+  });
+  on("track-1-pan", "input", e => {
+    const pan = Number(e.target.value) / 100;
+    AudioEngine.setPan(0, pan);
+    if (typeof window !== "undefined" && window.__session && window.Session) try { window.Session.setTrackPan(0, pan); } catch (err) {}
+  });
   on("track-1-mute", "click", () => { const t = AudioEngine._track(0); AudioEngine.setMute(0, !t.mute); });
   on("track-1-solo", "click", () => { const t = AudioEngine._track(0); AudioEngine.setSolo(0, !t.solo); });
   async function loadAudioFile(file) {
