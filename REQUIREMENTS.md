@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by r028-final-fix (build), report 7ad85a7bbc16, commit 99e6c19: Favicon fix verified (0 console errors); chain filter implemented in AudioEngine but chip toggle FAIL (no window.getChain) — see r028-final.txt. Not claimed verified.
+Latest evidence: in_progress by nexus (build), report 46288ac4240f, commit 6e169fe: r028-finish-fix: expose setChainEnabled/getChain globals, re-probe chain toggle, screenshots + mockup checklist
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 28fc5e6f6a74, commit 9a8f850: Awaiting R-028 probe outcome; macOS/Linux/Windows Actions + checksums/Homebrew evidence still pending final UI freeze.
+Latest evidence: in_progress by ci-evidence-253 (build), report b3763fd4bd9c, commit 5a2f564: Inspection only; evidence file records formula real URL+sha256 but no published release, no per-OS runs, wheel hash conflict
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 28fc5e6f6a74, commit 9a8f850: Real Mac app run URL/log evidence still pending; depends on R-028 UI freeze then Actions run.
+Latest evidence: in_progress by ci-evidence-253 (build), report b3763fd4bd9c, commit 5a2f564: Inspection only; evidence file records green macos-app run 47796727593 and *-macos*.zip with .app and recorded install_check pass, but headless-only launch and no log excerpt
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

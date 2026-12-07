@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T21:01:52+01:00",
-          "report_id": "cbc64cdbcbc8",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "blocked on R-042/R-043 transport + open/save behaviour",
-          "commit": "5df5a33",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T21:07:19+01:00",
           "report_id": "7b33f94a6260",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "99e6c19",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:04:14+01:00",
+          "report_id": "46288ac4240f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "r028-finish-fix: expose setChainEnabled/getChain globals, re-probe chain toggle, screenshots + mockup checklist",
+          "commit": "6e169fe",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:03:44+01:00"
+      "updated_at": "2026-12-07T23:04:14+01:00"
     },
     {
       "id": "R-029",
@@ -4661,28 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:19:43+01:00",
-          "report_id": "d8303e26b113",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Packaging re-check pending; Homebrew and checksums not re-verified this wake.",
-          "commit": "e7b0ae7",
-          "attachment": null,
-          "version": 2
-        },
-        {
-          "at": "2026-12-07T18:54:47+01:00",
-          "report_id": "856b9ee2710b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "done",
-          "note": "Billing blocker recorded as ONE blocker in DECISIONS.md; green run 47796727593 stands as evidence.",
-          "commit": "785ae52",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T19:17:30+01:00",
           "report_id": "cc5e8997ed04",
@@ -4880,10 +4858,32 @@
           "commit": "9a8f850",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:04:14+01:00",
+          "report_id": "46288ac4240f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "ci-evidence-253: audit CI runs, checksums, Homebrew formula evidence",
+          "commit": "6e169fe",
+          "attachment": null,
+          "version": 2
+        },
+        {
+          "at": "2026-12-07T23:08:51+01:00",
+          "report_id": "b3763fd4bd9c",
+          "agent": "ci-evidence-253",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Inspection only; evidence file records formula real URL+sha256 but no published release, no per-OS runs, wheel hash conflict",
+          "commit": "5a2f564",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:59:36+01:00"
+      "updated_at": "2026-12-07T23:08:51+01:00"
     },
     {
       "id": "R-031",
@@ -7630,28 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T18:54:47+01:00",
-          "report_id": "856b9ee2710b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "done",
-          "note": "Same billing blocker as R-030; no new macOS run possible until user fixes billing.",
-          "commit": "785ae52",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T19:17:30+01:00",
-          "report_id": "cc5e8997ed04",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Awaiting new green macOS run; CI-fix assigned",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T19:32:15+01:00",
           "report_id": "715fa6f5e41f",
           "agent": "ci-fix-mac",
@@ -7848,10 +7826,32 @@
           "commit": "9a8f850",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:04:14+01:00",
+          "report_id": "46288ac4240f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "ci-evidence-253: audit macOS .app CI build/launch evidence, *-macos*.zip asset, install_check.sh",
+          "commit": "6e169fe",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T23:08:51+01:00",
+          "report_id": "b3763fd4bd9c",
+          "agent": "ci-evidence-253",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Inspection only; evidence file records green macos-app run 47796727593 and *-macos*.zip with .app and recorded install_check pass, but headless-only launch and no log excerpt",
+          "commit": "5a2f564",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:59:36+01:00"
+      "updated_at": "2026-12-07T23:08:51+01:00"
     },
     {
       "id": "R-045",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:03:44+01:00"
+  "updated_at": "2026-12-07T23:08:51+01:00"
 }
