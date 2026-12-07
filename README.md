@@ -63,7 +63,7 @@ shasum -a 256 -c dist/mixer-0.1.0-py3-none-any.whl.sha256  # macOS
 
 1. In Logic Pro, open your session. Mute/solo so each track you want is a clean stem (no bus bleed if possible), and make sure all tracks start at the same bar/position.
 2. Export stems: **File → Export → All Tracks as Audio Files** (or alternatively **File → Bounce → Project / All Tracks** for a bounce per track, depending on your Logic version).
-3. In the export dialog choose **48 kHz / 24-bit WAV** (the sample rate/bit depth matters less than alignment—keep every stem identical settings). Keep start position aligned so all stems share the same zero point; do not trim or normalise.
+3. In the export dialog choose **WAV at 44.1 kHz or 48 kHz** (the sample rate/bit depth matters less than alignment—keep every stem identical settings). Keep start position aligned so all stems share the same zero point; do not trim or normalise.
 4. Copy the exported WAV files into a `stems/` folder. Each file should be one track, named after the track (e.g. `drums.wav`, `bass.wav`).
 5. From this repo's root, generate the plan/mix (flags verified against `python -m mixer run --help`: `--stems`, `--out`, optional `--sr`, `--plan`, `--master-lufs`):
    ```sh
@@ -73,7 +73,7 @@ shasum -a 256 -c dist/mixer-0.1.0-py3-none-any.whl.sha256  # macOS
    ```
    This produces `out/mix-plan.json` and `out/mix-plan.md` (plus `mix.wav`/`master.wav`).
 6. Recreate the plan in Logic: open `out/mix-plan.md`, and on each track add the listed **stock Logic plugins in the order shown**, copying the settings/values given. Adjust by ear afterwards—nothing is destructive, the originals stay in `stems/`.
-7. To see a per-run cost/speed summary, run `python -m mixer --help` for the current subcommands (see also `mixer/report.py` if present in your checkout) and see "Cost and speed" below.
+7. For a per-run HTML report, run `python -m mixer report --plan out/mix-plan.json --out out/report.html` (see `python -m mixer report --help`) and open `out/report.html`. For measured cost/speed, see "Cost and speed" below.
 
 ## Cost and speed
 
