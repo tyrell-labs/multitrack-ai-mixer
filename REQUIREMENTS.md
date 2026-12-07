@@ -1,6 +1,6 @@
 # Requirements
 
-32 of 33 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
+32 of 33 verified · 0 done, waiting for a test · 0 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -124,15 +124,15 @@ Done when:
 
 Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: test_synth passed in combined run; determinism byte-identical test and labels/manifest schema test present and passing.
 
-## [~] R-013 Separation pipeline
-*in_progress · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
+## [!] R-013 Separation pipeline
+*failed · should · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #5] for free-licence songs, tagged "separated", with quality numbers.
 
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report ec0be4397f0e: Independent evaluation assigned (r013-evaluator): reconcile 11+2 vs 13-passed pytest discrepancy, verify docs numbers match a re-run at 2.0s@16kHz seeds 0-2, confirm licence gate still empty/synthetic-only. No files edited, no downloads in this wake-up.
+Latest evidence: failed by r013-evaluator (evaluate), report f35532e0d164: 13/13 pytest and docs numbers exactly reproduced (mean -4.60 vs -8.49dB, +3.89, 2.0s@16kHz seeds 0-2) + tagged separated OK, but free-licence-song part unmet: manifest items=[], no real song separated, human licence review still required. Strict done-when fails.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*
