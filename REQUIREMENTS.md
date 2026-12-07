@@ -318,7 +318,7 @@ Done when:
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: in_progress by nexus (build), report 25f89fa4ec27: Restore3 Wiener enhance stranded on conflict branch; merge-restore3b assigned to port, test to >=80% both-metric, commit.
+Latest evidence: in_progress by nexus (build), report 959a553237fb: phase4-finalize assigned to run tests/test_enhance.py green at 5s/22050Hz seed42 and write docs/phase4.md with real per-stem metrics; Wiener restore already on disk
 
 ## [~] R-033 Enhancement, generative tier (research)
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -328,7 +328,7 @@ Latest evidence: in_progress by nexus (build), report 25f89fa4ec27: Restore3 Wie
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by nexus (build), report 25f89fa4ec27: docs/phase4.md verdict task assigned (generative tier unmeasured, no GPU/DECKARD evidence).
+Latest evidence: in_progress by nexus (build), report 959a553237fb: agent tasked to write honest verdict (generative tier not implemented/measured) in docs/phase4.md
 
 ## [~] R-034 Fidelity guard
 *in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,7 +338,7 @@ Latest evidence: in_progress by nexus (build), report 25f89fa4ec27: docs/phase4.
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by nexus (build), report 25f89fa4ec27: Drums pitch -125c fix assigned in guard.py (min jointly-voiced fraction / higher confidence), thresholds unchanged.
+Latest evidence: in_progress by nexus (build), report 959a553237fb: guard with >=10% joint-voicing rule already on disk; agent to confirm tests/test_enhance.py R-034 assertions pass unmodified
 
 ## [~] R-035 Optional cloud backend
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -348,7 +348,7 @@ Latest evidence: in_progress by nexus (build), report 25f89fa4ec27: Drums pitch 
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by nexus (build), report 25f89fa4ec27: docs/phase4.md verdict task assigned (cloud backend not built; local-only network property to document).
+Latest evidence: in_progress by nexus (build), report 959a553237fb: agent tasked to write honest verdict (cloud backend not built; no network in code) in docs/phase4.md
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*

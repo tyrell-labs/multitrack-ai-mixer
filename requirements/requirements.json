@@ -4811,10 +4811,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:52:15+01:00",
+          "report_id": "959a553237fb",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "phase4-finalize assigned to run tests/test_enhance.py green at 5s/22050Hz seed42 and write docs/phase4.md with real per-stem metrics; Wiener restore already on disk",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:47:10+01:00"
+      "updated_at": "2026-12-07T04:52:15+01:00"
     },
     {
       "id": "R-033",
@@ -4932,10 +4943,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:52:15+01:00",
+          "report_id": "959a553237fb",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "agent tasked to write honest verdict (generative tier not implemented/measured) in docs/phase4.md",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:47:10+01:00"
+      "updated_at": "2026-12-07T04:52:15+01:00"
     },
     {
       "id": "R-034",
@@ -5075,10 +5097,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:52:15+01:00",
+          "report_id": "959a553237fb",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "guard with >=10% joint-voicing rule already on disk; agent to confirm tests/test_enhance.py R-034 assertions pass unmodified",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:47:10+01:00"
+      "updated_at": "2026-12-07T04:52:15+01:00"
     },
     {
       "id": "R-035",
@@ -5196,10 +5229,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:52:15+01:00",
+          "report_id": "959a553237fb",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "agent tasked to write honest verdict (cloud backend not built; no network in code) in docs/phase4.md",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:47:10+01:00"
+      "updated_at": "2026-12-07T04:52:15+01:00"
     },
     {
       "id": "R-036",
@@ -6433,5 +6477,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T04:47:10+01:00"
+  "updated_at": "2026-12-07T04:52:15+01:00"
 }
