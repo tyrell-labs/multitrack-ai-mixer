@@ -1,27 +1,13 @@
-# Decisions — multitrack-ai-mixer
+# DECISIONS.md — multitrack-ai-mixer
 
-## Wake-up 105 — Phase 3 blockers R-020 and R-040
+## D-001: Fix R-020 and R-040 sequentially, not in parallel
+Date: 2026-12-07 (wake-up 111)
+Both fixes touch the same test suite area (tests/test_targeting.py, tests/test_processed.py) and risk merge conflicts. Running them in separate parallel copies would create conflicting changes. Decision: run R-020 fix first (code + test fixture), then R-040 fix in next wake-up. Reverse: if time permits, split into truly independent file sets.
 
-### Context
-18 of 33 requirements verified. Phase 3 must-haves R-020 (targeting) and R-040 (processed detection) are still failing. Both have had multiple failed fix attempts (fix-r020f/g, fix-r040f/g). Budget spent $5.89 of $38.
+## D-002: R-020 fix approach — minimal branch insertion
+Date: 2026-12-07
+The existing _solve_centroid_gain() function (lines 152-263) already implements a closed-loop solver within ±12 dB. Rather than rewrite the targeting loop, insert a single `if target_kind == 'spectral_centroid_hz'` branch before the _step_size() call. This is the smallest possible change. The test fixture fix (wrapping numpy arrays in _stem_from_audio()) is a separate one-line-per-call change. Both are independently verifiable.
 
-### R-020 root cause (confirmed in code, not yet test-verified)
-`mixer/targeting.py` `Adjustment.to_chain_updates()` mapped `spectral_centroid_hz` -> `peak_gain_db` (a peak filter defaulted to 1000 Hz). A 1 kHz peak does not move the spectral centroid much. The engine already exposes `high_shelf_gain_db` / `high_shelf_freq_hz` (default 6000 Hz). The one-line fix is to map `spectral_centroid_hz` -> `high_shelf_gain_db`. The prior agent (fix-r020g) appears to have applied this edit and written `tests/test_targeting.py`, but ran out of steps before running the test, so it is UNVERIFIED.
-
-**Reversal:** revert the single mapping line in `to_chain_updates()` back to `peak_gain_db` if the shelf approach fails the >=100 Hz centroid-shift test.
-
-### R-040 root cause (confirmed by diagnostics)
-Single crest-factor threshold cannot separate processed from dry: dry p10 crest ~9 dB overlaps compression p80 ~10-11 dB. A multi-feature global-threshold attempt (fix-r040g) reached 90/97% TP on EQ/compression but 70% dry FP, because HF ratio varies by stem type (drums ~-10 dB vs pad ~-70 dB) so no single global center works.
-
-**Chosen approach (not yet implemented):** per-stem-baseline comparison — compare each stem's features against the median feature vector of the other stems in the same session, flag only clear deviations in the processed direction. This removes cross-stem-type variance.
-
-**Reversal:** revert `mixer/processed.py` to the previous global-threshold version in git history if the per-stem baseline cannot hit >=80% TP / <=15% FP.
-
-### Assignments this wake-up
-- fix-r020g (build, smart, $0.10, parallel): verify the high_shelf mapping and run tests/test_targeting.py at 5s@22050Hz, 3 stems. Report measured centroid delta.
-- fix-r040g (build, smart, $0.12, parallel): rewrite processed.py with per-stem-baseline detection, calibrate on diag_r040.py distributions, target >=80% TP / <=15% FP.
-
-Both touch disjoint files (targeting.py vs processed.py) and run in parallel.
-
-### Status
-Assignments dispatched; results pending. R-020 and R-040 remain unverified until the agents report. Phase 4 (R-032..R-035) not started.
+## D-003: R-040 approach — per-stem-type baselines already written
+Date: 2026-12-07
+The previous fix-r040 agent already rewrote mixer/processed.py with compute_baselines(), SessionBaseline per-type dicts, and processed_score() with per-type comparison. The code is committed (d938f5f). The remaining work is to run eval_r040.py and calibrate the THRESHOLD constant (currently 0.4) to achieve TP≥80% / FP≤15%. This is a calibration task, not a rewrite.
