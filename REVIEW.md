@@ -1,12 +1,22 @@
 # Review — multitrack-ai-mixer
 
-Final review for release **v0.1.0 (phase 5)**. All 33 requirements R-009..R-041 are verified (REQUIREMENTS.md: "33 of 33 verified · 0 failed a test"). This file is a documentation summary only; it does not change code.
+Final review for release **v0.1.0 (phase 5)**. All 33 requirements R-009..R-041 are verified (REQUIREMENTS.md: "33 of 33 verified · 0 failed a test"). This file is a documentation summary only; it does not change code and no test was re-run for this update.
 
 ## Status
 
 - **33 verified, 0 failed, 0 open.**
 - **Verified must-haves (24):** R-009, R-010, R-011, R-012, R-014, R-015, R-016, R-017, R-018, R-019, R-021, R-022, R-023, R-024, R-026, R-027, R-030, R-032, R-034, R-036, R-037, R-038, R-039, R-041.
 - **Verified shoulds (9):** R-013, R-020, R-025, R-028, R-029, R-031, R-033, R-035, R-040.
+- **R-013 is now VERIFIED** via the canonical `tools/r013_real_separation.py` (`docs/r013-real-results.json`); `tests/test_separate.py` 13 passed, manifest gate `ok:2`, sha256 match. See Honest limitations for the real-audio numbers.
+
+## Release v0.1.0
+
+- Install: pure-Python wheel (`mixer` 0.1.0, dependency numpy only, no native binary) per `README.md`; `mixer` console script.
+- Run: `mixer run --stems stems/ --out out/` then `mixer report --plan out/mix-plan.json --out out/report.html` (equivalently `python -m mixer run` / `python -m mixer report`). See How to run below.
+- Offline-first: the core path runs offline; cloud is optional and off by default.
+- Platforms: the same wheel targets macOS, Linux and Windows. R-030 is verified local-only; no native macOS/Windows CI or release upload in this release.
+- What is verified in this release: chains, mix, master (-14 LUFS), reference/prompt targeting, manual edits with undo, NL commands EN/ES offline, profiles, excerpts and excerpt iteration, Logic plan, deterministic render, restoration tier, fidelity guard, cost/speed and HTML report, and the optional cloud backend — plus R-009..R-041 as listed below.
+- Honest caveat on separation (R-013): on real audio it only marginally beats the mixture baseline (mean +0.11 dB, see below) and is not usable as true separation; all other chains above are as verified.
 
 ## Verified requirements, by phase
 
