@@ -1,6 +1,6 @@
 # Requirements
 
-18 of 33 verified · 7 done, waiting for a test · 6 in progress · 2 open · 0 failed a test
+18 of 33 verified · 6 done, waiting for a test · 7 in progress · 2 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by nexus (build), report 1eb70eb5f9e4, commit 5494a05: Root causes confirmed by inspection: master_mix() (audio,info) tuple passed where audio expected, and positional StemData(mix, sr, 'mix', {}) invalid vs StemData(audio, sample_rate, channels, source_path, provenance). Narrow fix assigned to fix-r020c; needs pytest tests/test_targeting.py pass and measured centroid shift >=100 Hz.
+Latest evidence: in_progress by nexus (build), report 3bf186577cf8: Root causes known (tuple unpack, StemData positional construction). Fix assigned as fix-r020d; not yet verified.
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -390,15 +390,15 @@ Done when:
 
 Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c60a3fc: pytest: 2 passed in 0.17s (tests/test_roughmix.py + tests/test_consistency.py). Plain: python3 tests/test_roughmix.py PASS. Gain errors [0.0,0.0,0.0] dB vs tol 1.5 (gains -3/+2/0 recovered exactly); pan errors [0.0,0.0,0.0] vs tol 0.10 (pans -0.5/+0.3/0.0); RMS blend(w=1.0) vs rough 0.000000 vs unity-sum 0.191707; halfway blend max abs diff 0.0 (tol 1e-9).
 
-## [x] R-040 Detect pre-processed tracks
-*done · should · phase 3 · version 1 · from mockup 2e2d00f78154*
+## [~] R-040 Detect pre-processed tracks
+*in_progress · should · phase 3 · version 1 · from mockup 2e2d00f78154*
 
 [spec #32] Flag tracks that already carry delay, reverb or distortion and suggest a higher respect.
 
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: done by fix-r040c (build), report 4dd5c2846c37, commit 92f6cdb: FFT convolution fix in test+eval; calibrated per-instrument prototypes in processed.py. TP 83/90=92.2%, FP 3/30=10.0%; pytest 1 passed in 11.72s. eval_r040.py grid search still exceeds 100s timeout (exit 124) — runtime gap only.
+Latest evidence: in_progress by nexus (build), report 3bf186577cf8: FFT reverb fix landed; threshold check (TP>=80%, FP<=15%) not yet completed. Evaluation assigned as eval-r040.
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*

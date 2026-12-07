@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T01:56:15+01:00",
-          "report_id": "1b6181c348da",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Delegated to fix-r020; closed-loop shelf gain search to replace ±2 dB clamp; test at 5s@22050Hz",
-          "commit": "ae11732",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T02:17:48+01:00",
           "report_id": "a32155085ca3",
           "agent": "nexus",
@@ -2921,10 +2910,21 @@
           "commit": "5494a05",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T03:48:03+01:00",
+          "report_id": "3bf186577cf8",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Root causes known (tuple unpack, StemData positional construction). Fix assigned as fix-r020d; not yet verified.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T03:32:31+01:00"
+      "updated_at": "2026-12-07T03:48:03+01:00"
     },
     {
       "id": "R-021",
@@ -5694,7 +5694,7 @@
       ],
       "priority": "should",
       "phase": 3,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -5703,17 +5703,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T01:46:02+01:00",
-          "report_id": "42ab4712116b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Per-stem-baseline rewrite assigned to fix-r040g; global thresholds failed (70% dry FP)",
-          "commit": "4a02ef9",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T01:54:45+01:00",
           "report_id": "4975d0b5a72f",
@@ -5922,10 +5911,21 @@
           "commit": "92f6cdb",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T03:48:03+01:00",
+          "report_id": "3bf186577cf8",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "FFT reverb fix landed; threshold check (TP>=80%, FP<=15%) not yet completed. Evaluation assigned as eval-r040.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T03:47:45+01:00"
+      "updated_at": "2026-12-07T03:48:03+01:00"
     },
     {
       "id": "R-041",
@@ -6081,5 +6081,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T03:47:45+01:00"
+  "updated_at": "2026-12-07T03:48:03+01:00"
 }
