@@ -134,7 +134,13 @@ def _resolve_payload(app_dir: Path, wheel: str | None) -> Path:
     if wheel:
         wheel_path = Path(wheel)
         if not wheel_path.exists():
-            raise SystemExit(f"--wheel {wheel}: not found")
+            # Accept an unexpanded glob (quoted "dist/*.whl") as well as a
+            # shell-expanded single path: expand relative to cwd, else dist/.
+            candidates = sorted(Path(".").glob(wheel)) or sorted(Path("dist").glob("*.whl"))
+            if candidates:
+                wheel_path = candidates[0]
+            else:
+                raise SystemExit(f"--wheel {wheel}: not found")
         with zipfile.ZipFile(wheel_path) as z:
             keep = [n for n in z.namelist()
                     if n.startswith("mixer/") or n.endswith(".dist-info/METADATA")]
@@ -193,7 +199,9 @@ def main(argv: list[str] | None = None) -> int:
     (app_dir / "Contents" / "Resources" / "README.txt").write_text(
         _readme(app_name, version), encoding="utf-8")
 
-    zip_path = Path(args.out) / f"{app_name}-macos.zip"
+    # Default zip name must match the workflow artifact path
+    # (dist/MultitrackAIMixer-macos.zip); custom --app-name gets its own.
+    zip_path = Path(args.out) / (ZIP_NAME if app_name == APP_DIR_NAME[:-4] else f"{app_name}-macos.zip")
     _write_zip(app_dir, zip_path)
     print(f"sha256: {hashlib.sha256(zip_path.read_bytes()).hexdigest()}  {zip_path.name}")
     print(f"app: {app_dir}")

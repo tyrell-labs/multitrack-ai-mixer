@@ -25,23 +25,23 @@ jobs:
 
       - name: Build wheel
         run: |
-          python3 -m pip install --upgrade pip build
-          python3 -m build --wheel --outdir dist
+          python -m pip install --upgrade pip build
+          python -m build --wheel --outdir dist
 
       - name: Install mixer (deps only)
         run: |
-          python3 -m pip install numpy
-          python3 -m pip install --no-deps dist/*.whl
+          python -m pip install numpy
+          python -m pip install --no-deps $(ls dist/*.whl | head -n 1)
 
       - name: Build MultitrackAIMixer.app bundle + zip
         run: |
-          python3 tools/make_app.py --out dist --wheel dist/*.whl
+          python tools/make_app.py --out dist --wheel "$(ls dist/*.whl | head -n 1)"
           ls -R dist/MultitrackAIMixer.app
           unzip -l dist/MultitrackAIMixer-macos.zip | head -30
 
       - name: Fixture session (synth)
         run: |
-          python3 -m mixer synth --out fixture --seed 0
+          python -m mixer synth --out fixture --seed 0
 
       - name: Launch bundle headless (CI-safe --help path)
         run: |
@@ -49,7 +49,7 @@ jobs:
 
       - name: Render tiny fixture + report (via bundle launcher)
         run: |
-          python3 -m mixer run --stems fixture --out fixture_out --sr 16000
+          python -m mixer run --stems fixture --out fixture_out --sr 16000
           cat > fixture_plan.json <<'JSON'
           {"track": "master", "song": "fixture"}
           JSON
