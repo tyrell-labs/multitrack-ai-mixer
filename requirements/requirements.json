@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "verified",
       "version": 2,
       "sources": [
         {
@@ -4314,28 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T23:04:14+01:00",
-          "report_id": "46288ac4240f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "r028-finish-fix: expose setChainEnabled/getChain globals, re-probe chain toggle, screenshots + mockup checklist",
-          "commit": "6e169fe",
-          "attachment": null,
-          "version": 2
-        },
-        {
-          "at": "2026-12-07T23:11:06+01:00",
-          "report_id": "c1e21b5061ba",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "One genuine gap left: window.setChainEnabled/getChain not exposed (last builder stalled 42 steps, no files). Assigned r028-globals to expose globals, re-probe at 1x3s/16kHz 1280x800, and write r028-final2.txt + app/mockup/side-by-side screenshots.",
-          "commit": "a8f794c",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T23:16:19+01:00",
           "report_id": "f33e256f592d",
@@ -4533,10 +4511,32 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T00:08:06+01:00",
+          "report_id": "f982ae5724b4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-verification assigned (rerun-slider-verify) on commit adf7f5a; not yet verified until measured numbers are in.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
+        },
+        {
+          "at": "2026-12-08T00:08:59+01:00",
+          "report_id": "b8462f0c565f",
+          "agent": "rerun-slider-verify",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "Load/play/sliders/A-B/export exercised in live Chromium; slider values, undo and A/B all matched session state exactly; 0 console/page errors.",
+          "commit": null,
+          "attachment": "multitrack-ai-mixer/b8462f0c565f-06-slider.png",
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T00:07:20+01:00"
+      "updated_at": "2026-12-08T00:08:59+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:02:10+01:00",
-          "report_id": "a015e8d945b3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI evidence pending",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T20:09:52+01:00",
           "report_id": "96ee673fbfa0",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T00:08:06+01:00",
+          "report_id": "f982ae5724b4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CI re-check assigned (ci-recheck); newest runs still queued on 0cc52c5 at wake start.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T00:07:20+01:00"
+      "updated_at": "2026-12-08T00:08:06+01:00"
     },
     {
       "id": "R-031",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -7140,28 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:49:48+01:00",
-          "report_id": "248e7239db04",
-          "agent": "r042-eval-2",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Waveform clause FAIL: committed check4 shows DOM tracks=1 inkPixels 9120 track-1 only; tracks 2-3 waveforms never asserted; index.html/waveform.js only handle track 1. Other 4 clauses PASS on committed evidence. Missing evidence named in verdict lines 42-46.",
-          "commit": "631a1a4",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T21:50:09+01:00",
-          "report_id": "591213b21e81",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "4/5 clauses PASS on committed evidence (play/clock, solo measured, level within 0.1 dB, A/B within 0.5 LU). Waveform clause FAIL: only track 1 drawn (check4 DOM tracks=1). wavefix dispatched to draw every track's waveform + playhead.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:59:37+01:00",
           "report_id": "94253847290f",
@@ -7359,10 +7337,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:08:06+01:00",
+          "report_id": "f982ae5724b4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Slider→session re-check assigned within the same Playwright task.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-08T00:08:59+01:00",
+          "report_id": "b8462f0c565f",
+          "agent": "rerun-slider-verify",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "Export Mix produced a real mix.wav download and a visible toast 'Exported mix.wav' in #toast (previously silent).",
+          "commit": null,
+          "attachment": "multitrack-ai-mixer/b8462f0c565f-06-slider.png",
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:07:20+01:00"
+      "updated_at": "2026-12-08T00:08:59+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -7384,28 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:38:07+01:00",
-          "report_id": "a834231f35b4",
-          "agent": "nexus",
-          "role": "build",
-          "status": "done",
-          "note": "menu.js undo/redo+export fix landed prior wake (undo_steps_back=True, downloads mix-plan.json/master.wav/mix.wav, hash PASS). Needs re-verify by evaluate agent after R-042.",
-          "commit": "98e59ad",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T21:39:02+01:00",
-          "report_id": "fc952198c20a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "done",
-          "note": "Menu fix landed earlier; fresh re-verification run dispatched for undo/redo booleans + export filenames + hash. Not yet re-confirmed.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:39:22+01:00",
           "report_id": "911df7617852",
@@ -7603,10 +7581,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:08:06+01:00",
+          "report_id": "f982ae5724b4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Export toast + undo revert re-check assigned within the same Playwright task.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-08T00:08:59+01:00",
+          "report_id": "b8462f0c565f",
+          "agent": "rerun-slider-verify",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "A/B buttons toggle session.master.ab and AudioEngine._ab together (A→B→A verified).",
+          "commit": null,
+          "attachment": "multitrack-ai-mixer/b8462f0c565f-06-slider.png",
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:07:20+01:00"
+      "updated_at": "2026-12-08T00:08:59+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:09:52+01:00",
-          "report_id": "96ee673fbfa0",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "macos-app workflow queued",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:16:14+01:00",
           "report_id": "880b42e4e00f",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:08:06+01:00",
+          "report_id": "f982ae5724b4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same CI re-check; no adf7f5a run evidence yet.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:07:20+01:00"
+      "updated_at": "2026-12-08T00:08:06+01:00"
     },
     {
       "id": "R-045",
@@ -8108,7 +8108,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "verified",
       "version": 1,
       "sources": [
         {
@@ -8117,28 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T23:40:23+01:00",
-          "report_id": "c8bd20d12889",
-          "agent": "r046-steps",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Prior walkthrough audited; verdict lacks severity/BLOCKING labels, steps.md and r046-requirements-proposed.md not yet written, solo step missing — done-when not met. Not verified.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T23:41:40+01:00",
-          "report_id": "cf0a36f72c61",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Stranger walkthrough committed (verdict.md + 9 step screenshots + captures) but steps.md/problems-with-severity/requirements-proposed missing and the two BLOCKING defects (no audio-load path, sliders don't write session/undo) unfixed. r046-docs (writing, cheap) writes steps.md + severity + requirements-proposed; ui-load-fix (build, smart) fixes P1/P2 in mixer/ui/ and re-tests in headless Chromium (load→Play→solo→slider→undo).",
-          "commit": "4039722",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T23:44:39+01:00",
           "report_id": "5d4c23f49e23",
@@ -8336,10 +8314,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:08:06+01:00",
+          "report_id": "f982ae5724b4",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Driven by same re-verification; defects fixed in adf7f5a but unproven.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-08T00:08:59+01:00",
+          "report_id": "b8462f0c565f",
+          "agent": "rerun-slider-verify",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "adf7f5a fixes confirmed live: sliders target real track id, A/B syncs session, export toast appears; report at docs/usability/rerun-slider.md with screenshot 06-slider.png.",
+          "commit": null,
+          "attachment": "multitrack-ai-mixer/b8462f0c565f-06-slider.png",
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:07:20+01:00"
+      "updated_at": "2026-12-08T00:08:59+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:07:20+01:00"
+  "updated_at": "2026-12-08T00:08:59+01:00"
 }
