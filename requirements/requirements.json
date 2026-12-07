@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:09:52+01:00",
-          "report_id": "96ee673fbfa0",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "UI wired with menu/llm/session; browser smoke pending",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T20:11:15+01:00",
           "report_id": "19d90b12ef80",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:25:02+01:00",
+          "report_id": "ef5dc51aff67",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Mockup-gap audit re-dispatched (audit-r028-246) with write-first instruction after prior audit expired with no files",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:23:14+01:00"
+      "updated_at": "2026-12-07T22:25:02+01:00"
     },
     {
       "id": "R-029",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:17:15+01:00",
-          "report_id": "bd21576f3de5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Split into 2 micro-tasks after 4 failed big-task attempts; integration run pending",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:38:07+01:00",
           "report_id": "a834231f35b4",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:25:02+01:00",
+          "report_id": "ef5dc51aff67",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Fresh re-verification dispatched (eval-r042-r043-246) after prior eval timed out; waveform rewrite on disk unproven on playhead motion",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:24:29+01:00"
+      "updated_at": "2026-12-07T22:25:02+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:57:16+01:00",
-          "report_id": "f8b3f56d9c75",
-          "agent": "fix-r043-undo-export",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Stale-closure fix applied in menu.js (dynamic window.__session); harness assertion fix, export DOM, CLI parity and re-run NOT done (timeout). Previous measured state stands: open/save/reopen PASS, undo FAIL, export FAIL. Not verified.",
-          "commit": "5a4a3ae",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:00:08+01:00",
           "report_id": "a6e773208b11",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:25:02+01:00",
+          "report_id": "ef5dc51aff67",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Fresh re-verification dispatched; render path already correct per prior wavfix, awaiting independent CLI-vs-export numbers",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:24:29+01:00"
+      "updated_at": "2026-12-07T22:25:02+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:24:29+01:00"
+  "updated_at": "2026-12-07T22:25:02+01:00"
 }
