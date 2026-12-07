@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T20:04:19+01:00",
-          "report_id": "60b62e9d214a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "index.html wired, bootstrap session/NL fixes assigned; browser side-by-side evidence still pending.",
-          "commit": "8e626e3",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T20:09:10+01:00",
           "report_id": "3d91e2bf2963",
           "agent": "llm-pan-fix",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T22:22:43+01:00",
+          "report_id": "b1e0f797d87d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Mockup-gap audit dispatched (audit-r028-245): authoritative mockup, present/missing checklist, same-viewport side-by-side screenshots, dead-control/external-URL/console counts. No code edits.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T22:13:06+01:00"
+      "updated_at": "2026-12-07T22:22:43+01:00"
     },
     {
       "id": "R-029",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:07:19+01:00",
-          "report_id": "7b33f94a6260",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "check1/2 PASS, check3/4 FAIL per transport-check.txt; live-probe + fix dispatched, not re-verified",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:09:23+01:00",
           "report_id": "ecce571ad159",
@@ -7359,10 +7348,21 @@
           "commit": "391c73b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:22:43+01:00",
+          "report_id": "b1e0f797d87d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-evaluation dispatched (eval-r042-r043-245) to re-run transport checks unchanged and quote fresh per-track ink/playhead/A-B numbers; prior check4 pass not trusted without re-run.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:21:28+01:00"
+      "updated_at": "2026-12-07T22:22:43+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:51:08+01:00",
-          "report_id": "928f64bc282f",
-          "agent": "run-r043",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Measured: open PASS, 3 changes + save/reload/reopen identical PASS (hash 7721553f...), undo via menu FAIL (undo_steps_back=False), undo via keyboard FAIL, redo PASS (may be vacuous), export FAIL (no download; #menu-export-* and #btn-export-*/#btn-save-plan ids absent from index.html), console_error_count 0. Undo failure may be a harness mismatch (menu.js holds the pre-reload session object). Full-size CLI comparison not run.",
-          "commit": "90e40d9",
-          "attachment": "multitrack-ai-mixer/928f64bc282f-open-save-browser.png",
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:52:34+01:00",
           "report_id": "511627c5a145",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T22:22:43+01:00",
+          "report_id": "b1e0f797d87d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-evaluation dispatched in same task: re-run open-save-browser.py unchanged plus tiny 2-track CLI-vs-export sha256 comparison; prior PARTIAL verdict needs fresh evidence.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:13:06+01:00"
+      "updated_at": "2026-12-07T22:22:43+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T22:21:28+01:00"
+  "updated_at": "2026-12-07T22:22:43+01:00"
 }
