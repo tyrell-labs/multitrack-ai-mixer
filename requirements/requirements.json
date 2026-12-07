@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T23:03:44+01:00",
-          "report_id": "7ad85a7bbc16",
-          "agent": "r028-final-fix",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Favicon fix verified (0 console errors); chain filter implemented in AudioEngine but chip toggle FAIL (no window.getChain) — see r028-final.txt. Not claimed verified.",
-          "commit": "99e6c19",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T23:04:14+01:00",
           "report_id": "46288ac4240f",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T00:07:20+01:00",
+          "report_id": "31d32f80fc3c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Slider fix adf7f5a landed but Playwright re-run proving mockup checklist, no dead controls, zero console/external errors not executed this wake.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T00:02:02+01:00"
+      "updated_at": "2026-12-08T00:07:20+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:42:38+01:00",
-          "report_id": "e1426e31d33c",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI patch pushed 748c1a8; runs 47892484434/47892484332 queued",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T20:02:10+01:00",
           "report_id": "a015e8d945b3",
@@ -4880,10 +4869,21 @@
           "commit": "ae23011",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T00:07:20+01:00",
+          "report_id": "31d32f80fc3c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CI snapshot 2026-12-08T00:02:40 shows Package 47938902268 queued on 0cc52c5; no new green evidence or published checksums yet.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:59:35+01:00"
+      "updated_at": "2026-12-08T00:07:20+01:00"
     },
     {
       "id": "R-031",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:43:51+01:00",
-          "report_id": "851056dd66be",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Per-track waveform evidence verdict dispatched (r042-eval-2); transport checks 1-4 otherwise PASS per evaluator",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:49:48+01:00",
           "report_id": "248e7239db04",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:07:20+01:00",
+          "report_id": "31d32f80fc3c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Load+play previously PASS; slider-to-session measured-output retest after adf7f5a not yet run.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:04:56+01:00"
+      "updated_at": "2026-12-08T00:07:20+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:16:25+01:00",
-          "report_id": "b4b0a3369c64",
-          "agent": "fix-r043-final3",
-          "role": "build",
-          "status": "done",
-          "note": "Undo/redo via menu and Ctrl+Z/Ctrl+Shift+Z both return True in the harness run; exports download mix-plan.json, master.wav and mix.wav. WAV bytes not independently validated; PNG not visually checked.",
-          "commit": "eda9543",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:38:07+01:00",
           "report_id": "a834231f35b4",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:07:20+01:00",
+          "report_id": "31d32f80fc3c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Export toast fix landed in menu.js but export retest after fix not run.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:04:56+01:00"
+      "updated_at": "2026-12-08T00:07:20+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:02:10+01:00",
-          "report_id": "a015e8d945b3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Mac app CI pending",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:09:52+01:00",
           "report_id": "96ee673fbfa0",
@@ -7848,10 +7837,21 @@
           "commit": "ae23011",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:07:20+01:00",
+          "report_id": "31d32f80fc3c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "macos-app 47938902254 queued on 0cc52c5; no new *-macos*.zip from newest runs, install_check not re-run on new asset.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:59:35+01:00"
+      "updated_at": "2026-12-08T00:07:20+01:00"
     },
     {
       "id": "R-045",
@@ -8108,7 +8108,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T23:33:59+01:00",
-          "report_id": "8dea9f95a9a7",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Walkthrough committed (verdict.md + captures 00-08) but run ended without finish(). r046-steps assigned to add steps.md, problems list (blocking problems proposed as new requirements, fixed items re-run) and confirm done-when.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T23:40:23+01:00",
           "report_id": "c8bd20d12889",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:07:20+01:00",
+          "report_id": "31d32f80fc3c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Prior rerun found slider/A-B/toast defects; fixes landed but re-run plus updated verdict screenshots not completed.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T00:04:56+01:00"
+      "updated_at": "2026-12-08T00:07:20+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T00:04:56+01:00"
+  "updated_at": "2026-12-08T00:07:20+01:00"
 }
