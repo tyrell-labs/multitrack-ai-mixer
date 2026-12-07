@@ -5,4 +5,6 @@ open/load via Session.loadSession(createSession fixture): PASS
 Undo/Redo via menu: {'undo_steps_back': True, 'redo_steps_forward': True}
 Undo/Redo via keyboard Ctrl+Z/Ctrl+Shift+Z: {'undo_steps_back': True, 'redo_steps_forward': True}
 Export downloads: ['mix-plan.json', 'master.wav', 'mix.wav'] state_hash=b79619ff6763888ad2e991bb88ed1e1b4d06208768322390d0f3a749fc98da7b (see .py header: UI export is session-JSON only; no WAV to compare vs CLI hashes in open-save-reopen-check.txt)
+Export saved bytes (R-247 actual download bytes): {'mix-plan.json': {'path': 'docs/ui-evidence/ui-mix-plan.json', 'bytes': 280, 'sha256': 'f1afde6b0fcb2bf13891ffa47a500c7ab01d64b0ad934d6131b104377eb57e09'}, 'master.wav': {'path': 'docs/ui-evidence/ui-master.wav', 'bytes': 88244, 'sha256': '3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615'}, 'mix.wav': {'path': 'docs/ui-evidence/ui-mix.wav', 'bytes': 88244, 'sha256': '3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615'}}
+UI WAV sha256: mix.wav=3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615 master.wav=3fa20276d8a4131431490ed129d0b05fafa4e9c82d4339b5cf635512103d6615 mix-plan.json=f1afde6b0fcb2bf13891ffa47a500c7ab01d64b0ad934d6131b104377eb57e09
 console_error_count: 0 errors=[]

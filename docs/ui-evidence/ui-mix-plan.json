@@ -1,0 +1,1 @@
+{"version":1,"name":"fixture-2trk","tracks":[{"id":"track-1","name":"Voc","levelDb":-12,"pan":0,"mute":false,"solo":false},{"id":"track-2","name":"Gtr","levelDb":0,"pan":0.4,"mute":true,"solo":false}],"master":{"levelDb":0,"pan":0,"ab":"A","fineTune":{}},"ui":{"selection":"Voc"}}
