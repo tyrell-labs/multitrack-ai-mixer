@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4314,17 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:23:37+01:00",
-          "report_id": "e5e5995a0e63",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "v2 mockup-match still blocked; documented limitation in docs/ui-limitation.md + README; monolithic report.py approach barred by ELDON",
-          "commit": "51a8ed4",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T10:28:49+01:00",
           "report_id": "33a2e80264ad",
@@ -4533,10 +4522,21 @@
           "commit": "785ae52",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:17:30+01:00",
+          "report_id": "cc5e8997ed04",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Micro-task 1 for mockup-matched index.html assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T18:54:47+01:00"
+      "updated_at": "2026-12-07T19:17:30+01:00"
     },
     {
       "id": "R-029",
@@ -4648,7 +4648,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:53:37+01:00",
-          "report_id": "2630c26a4884",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned audit-r030-r044 (evaluate, cheap, parallel, owns only docs/ci-evidence-r030-r044.md) to list exact CI/checksum/Homebrew gaps. No CI/browser runs triggered.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T10:54:38+01:00",
           "report_id": "8b4cfbcd953c",
@@ -4880,10 +4869,21 @@
           "commit": "785ae52",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T19:17:30+01:00",
+          "report_id": "cc5e8997ed04",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CI fix for failed Package/macos-app runs assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T18:54:47+01:00"
+      "updated_at": "2026-12-07T19:17:30+01:00"
     },
     {
       "id": "R-031",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:28:49+01:00",
-          "report_id": "33a2e80264ad",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Documented limitation stands; not re-attempted this wake",
-          "commit": "ce2da70",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:34:49+01:00",
           "report_id": "1a625fb7860f",
@@ -7359,10 +7348,21 @@
           "commit": "785ae52",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:17:30+01:00",
+          "report_id": "cc5e8997ed04",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Pending UI micro-tasks",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T18:54:47+01:00"
+      "updated_at": "2026-12-07T19:17:30+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:37:55+01:00",
-          "report_id": "c9f069c0cf43",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CLI/state layer only: 7 tests pass (open/save plan byte-identical re-render, 3 changes round-trip, export validates, undo). GUI menu/keyboard shortcuts/real redo not implemented; docs/state-evidence.md states scope honestly.",
-          "commit": "8f7e68f",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:39:56+01:00",
           "report_id": "375cd8c4da4d",
@@ -7603,10 +7592,21 @@
           "commit": "785ae52",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:17:30+01:00",
+          "report_id": "cc5e8997ed04",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Pending UI micro-tasks",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T18:54:47+01:00"
+      "updated_at": "2026-12-07T19:17:30+01:00"
     },
     {
       "id": "R-044",
@@ -7620,7 +7620,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:48:16+01:00",
-          "report_id": "f9efc6ae62fe",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Deferred: requires macOS Actions build/run evidence; no assignment this wake-up.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:53:37+01:00",
           "report_id": "2630c26a4884",
@@ -7848,10 +7837,21 @@
           "commit": "785ae52",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:17:30+01:00",
+          "report_id": "cc5e8997ed04",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Awaiting new green macOS run; CI-fix assigned",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T18:54:47+01:00"
+      "updated_at": "2026-12-07T19:17:30+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:18:07+01:00",
-          "report_id": "c31e8266345a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same re-check task confirms wake-194 pack fixes on disk (4 WAVs, hashes, WITHDRAWN note, gate exit 0) and records remaining human_signoff blocker; not claimed verified.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:19:09+01:00",
           "report_id": "9b219ee52630",
@@ -8093,10 +8082,21 @@
           "commit": "785ae52",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:17:30+01:00",
+          "report_id": "cc5e8997ed04",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Unchanged this wake",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T18:54:47+01:00"
+      "updated_at": "2026-12-07T19:17:30+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:01:24+01:00",
-          "report_id": "4042a8c231e2",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CLI walkthrough verdict exists (docs/usability/verdict.md); interactive-UI part covered by the R-028/R-042 documented limitation.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:21:04+01:00",
           "report_id": "4153f241cd5d",
@@ -8336,10 +8325,21 @@
           "commit": "785ae52",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T19:17:30+01:00",
+          "report_id": "cc5e8997ed04",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Unchanged this wake",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T18:54:47+01:00"
+      "updated_at": "2026-12-07T19:17:30+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T18:54:47+01:00"
+  "updated_at": "2026-12-07T19:17:30+01:00"
 }

@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 5 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -274,8 +274,8 @@ Done when:
 
 Latest evidence: verified by evaluator-cli (evaluate), report 3a0d3bb25e70: double-run sha256 identical: mix.wav 444506316c74734c763dfa75995ffa389c5283c5e4c6de5813418af1a6494586 both runs; master.wav e548a932bb75cdbdc2a14dbc4477c5d240a6eced30572b8715130b3b4bc68b66 both runs; verified via run stdout and sha256sum
 
-## [x] R-028 Interactive interface matching the mockup
-*done · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-028 Interactive interface matching the mockup
+*in_progress · must · phase 5 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 The local interface must match mockup 0dd127b5e6ef, not just show sliders. Every visible element of the mockup exists and works: steps, fine-tune bar, tracks table with detected instrument, chain, pan, level, meter, M/S, target, current vs target, profile, master spectrum. Works offline.
 
@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: done by nexus (build), report 856b9ee2710b, commit 785ae52: Micro-task 1 (mixer/ui/index.html) assigned, runs after finish; rest of split queued per DECISIONS.md wake-210.
+Latest evidence: in_progress by nexus (build), report cc5e8997ed04: Micro-task 1 for mockup-matched index.html assigned
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [x] R-030 Cross-platform builds and releases
-*done · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: done by nexus (build), report 856b9ee2710b, commit 785ae52: Billing blocker recorded as ONE blocker in DECISIONS.md; green run 47796727593 stands as evidence.
+Latest evidence: in_progress by nexus (build), report cc5e8997ed04: CI fix for failed Package/macos-app runs assigned
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [x] R-042 Playback and transport
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-042 Playback and transport
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: done by nexus (build), report 856b9ee2710b, commit 785ae52: Queued in micro-task split (audio.js, waveform.js, meter.js); not yet assigned this wake.
+Latest evidence: in_progress by nexus (build), report cc5e8997ed04: Pending UI micro-tasks
 
-## [x] R-043 Open, save, reopen, export
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-043 Open, save, reopen, export
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,10 +442,10 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: done by nexus (build), report 856b9ee2710b, commit 785ae52: Queued in micro-task split (session.js, menu.js, serve_api.py); not yet assigned this wake.
+Latest evidence: in_progress by nexus (build), report cc5e8997ed04: Pending UI micro-tasks
 
-## [x] R-044 Real Mac app, built and tested on a Mac
-*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-044 Real Mac app, built and tested on a Mac
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A double-clickable macOS app (Apple silicon and Intel if possible) that starts the interface in its own window, with no Terminal and no Python install. Built by a GitHub Actions macOS runner (the server is Linux and cannot build it), then launched and smoke-tested on that runner. Ship it as a zip containing the .app as a release asset. It may be unsigned: the one-line install command that ELDON generates removes the quarantine flag. Do not claim it works unless the Actions run really did it; record the run URL and log as evidence. A Linux build and a Windows build follow the same pattern.
 
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: done by nexus (build), report 856b9ee2710b, commit 785ae52: Same billing blocker as R-030; no new macOS run possible until user fixes billing.
+Latest evidence: in_progress by nexus (build), report cc5e8997ed04: Awaiting new green macOS run; CI-fix assigned
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 856b9ee2710b, commit 785ae52: No work this wake; remaining items still pending (full-length run, verbatim licence, failures-to-requirements).
+Latest evidence: in_progress by nexus (build), report cc5e8997ed04: Unchanged this wake
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 856b9ee2710b, commit 785ae52: No work this wake (time limit); stranger acceptance still open.
+Latest evidence: in_progress by nexus (build), report cc5e8997ed04: Unchanged this wake
 
