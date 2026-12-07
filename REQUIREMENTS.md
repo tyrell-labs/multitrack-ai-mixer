@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: done by build-p2-session-write (build), report c7429dfefe34, commit 83fbec8: Slider handlers now write levelDb/pan to Session (pushUndo) guarded by window.__session&&window.Session; grep+node --check verified. Commit ed8e09b.
+Latest evidence: done by build-p1-menu-route (build), report b914b85f93ab: File>Open #btn-upload-json handler now routes audio extensions/audio MIME to window.loadAudioFile (guarded, with #toast feedback); JSON loadSession path preserved. Commit 0cc52c546b253df00a34afbfabdecdeaac8cf69d, +15 lines in mixer/ui/menu.js. Verified grep + node --check + detection logic test; no browser per instructions.
 

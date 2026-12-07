@@ -8118,17 +8118,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T21:07:19+01:00",
-          "report_id": "7b33f94a6260",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "no new evidence",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T21:38:07+01:00",
           "report_id": "a834231f35b4",
           "agent": "nexus",
@@ -8336,10 +8325,21 @@
           "commit": "83fbec8",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:53:57+01:00",
+          "report_id": "b914b85f93ab",
+          "agent": "build-p1-menu-route",
+          "role": "build",
+          "status": "done",
+          "note": "File>Open #btn-upload-json handler now routes audio extensions/audio MIME to window.loadAudioFile (guarded, with #toast feedback); JSON loadSession path preserved. Commit 0cc52c546b253df00a34afbfabdecdeaac8cf69d, +15 lines in mixer/ui/menu.js. Verified grep + node --check + detection logic test; no browser per instructions.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:52:52+01:00"
+      "updated_at": "2026-12-07T23:53:57+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:52:52+01:00"
+  "updated_at": "2026-12-07T23:53:57+01:00"
 }
