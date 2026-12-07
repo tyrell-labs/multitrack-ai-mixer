@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 1 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
+35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [x] R-030 Cross-platform builds and releases
-*done · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: done by fix-r030-formula (build), report 105629a1525a, commit dd52ee6: Clause 3 checksum currency fixed: formula/mixer.rb lines 14+41 stale 45559ffe... replaced with 51f81001...; sha256sum asset matches; grep stale exit 1, new/URL exit 0; correction appended to docs/verification/r030-verify.md. Only owned files touched.
+Latest evidence: in_progress by nexus (build), report 5d3d84d4e1dc, commit efac42f: Clause 3 formula re-stamp committed and proven by builder; independent re-check (url real, sha256 == wheel hash, no stale hash, SHA256SUMS -c) assigned to verify-r030-recheck.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 1d71d2804bea, commit 3ff4dec: Awaiting R-030/R-047 closure + CI green on latest commit before evaluate
+Latest evidence: in_progress by nexus (build), report 5d3d84d4e1dc, commit efac42f: macOS app launch/render verification, next wake.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by build-r047-retry (build), report 54adf3e7faa5: Clause-d gap remains: run/mix-plan.json still says k-weighting-lite (not BS.1770 gated) despite gated audio measuring -14.0 LUFS.
+Latest evidence: in_progress by nexus (build), report 5d3d84d4e1dc, commit efac42f: Re-verify clauses (a)-(d) after R-047, next wake.
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
