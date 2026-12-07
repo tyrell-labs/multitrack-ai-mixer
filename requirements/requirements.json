@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:33:16+01:00",
-          "report_id": "200da0f1da07",
-          "agent": "fix-wave",
-          "role": "build",
-          "status": "done",
-          "note": "Waveform for track 1 attached via window.attachWaveform in index.html; syntax-checked, not browser-tested.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:33:22+01:00",
           "report_id": "3dd693b8274e",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:42:27+01:00",
+          "report_id": "875f9ad0dbe4",
+          "agent": "r042-r043-eval",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "4/5 clauses pass with quoted numbers; every-track waveform gap (check4 shows 1 track)",
+          "commit": "f46e091",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:41:45+01:00"
+      "updated_at": "2026-12-07T21:42:27+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "verified",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T20:05:22+01:00",
-          "report_id": "a2f91f6e24b6",
-          "agent": "session-bootstrap",
-          "role": "build",
-          "status": "done",
-          "note": "NL apply calls MixerLLM.applyCommand or guarded fallback and shows result in nl-status; grep verified",
-          "commit": "dbbcd8c",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:09:52+01:00",
           "report_id": "96ee673fbfa0",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": "multitrack-ai-mixer/911df7617852-open-save-browser.png",
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:42:27+01:00",
+          "report_id": "875f9ad0dbe4",
+          "agent": "r042-r043-eval",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "save/reopen and undo/redo pass; export clause fails - session-JSON only, no WAV vs CLI hash comparison",
+          "commit": "f46e091",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:39:22+01:00"
+      "updated_at": "2026-12-07T21:42:27+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T21:41:45+01:00"
+  "updated_at": "2026-12-07T21:42:27+01:00"
 }

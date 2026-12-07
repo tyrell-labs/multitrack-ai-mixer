@@ -1,6 +1,6 @@
 # Requirements
 
-32 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 5 in progress · 0 open · 2 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [~] R-042 Playback and transport
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-042 Playback and transport
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report dcf573b2ae65: transport-check.txt regenerated: checks 1-4 PASS, awaiting independent evaluator verdict on every-track waveform clause
+Latest evidence: failed by r042-r043-eval (evaluate), report 875f9ad0dbe4, commit f46e091: 4/5 clauses pass with quoted numbers; every-track waveform gap (check4 shows 1 track)
 
-## [✓] R-043 Open, save, reopen, export
-*verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-043 Open, save, reopen, export
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: verified by r043-verify (evaluate), report 911df7617852: Fresh run this session: open/load PASS; save/reopen hash identical PASS; undo/redo via menu true/true; via keyboard true/true; downloads mix-plan.json, master.wav, mix.wav; console_error_count 0; overall PASS. Small synthetic scale only.
+Latest evidence: failed by r042-r043-eval (evaluate), report 875f9ad0dbe4, commit f46e091: save/reopen and undo/redo pass; export clause fails - session-JSON only, no WAV vs CLI hash comparison
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
