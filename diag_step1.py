@@ -1,4 +1,3 @@
-"""Step 1: compute frame-level dynamic range and crest factor for dry and compression stems."""
 import numpy as np
 import tempfile
 import os
@@ -11,92 +10,113 @@ from mixer.synth import generate_session
 SR = 22050
 DURATION = 5.0
 SEEDS = [42, 7, 1, 2, 3]
+INSTRUMENTS = ["drums", "bass", "keys", "pad", "guitar-lead", "bvox"]
 _HOP = 2048
 
 
+def apply_eq(audio):
+    x = np.asarray(audio, dtype=np.float64)
+    mono = np.mean(x, axis=1) if x.ndim == 2 else x
+    spec = np.fft.rfft(mono)
+    freqs = np.fft.rfftfreq(len(mono), 1.0 / SR)
+    tilt_gain = np.power(10, 0.002 * (freqs - 1000) / 200.0)
+    tilt_gain[freqs < 80] = 0.3
+    bump = np.exp(-0.5 * ((freqs - 3200) / 300) ** 2) * 5.0
+    spec = spec * tilt_gain * (1.0 + bump)
+    y = np.fft.irfft(spec, n=len(mono))
+    y = y / (np.max(np.abs(y)) + 1e-12) * 0.8
+    if x.ndim == 2:
+        y = np.stack([y, y], axis=1)
+    return y
+
+
+def apply_reverb(audio):
+    x = np.asarray(audio, dtype=np.float64)
+    mono = np.mean(x, axis=1) if x.ndim == 2 else x
+    ir_len = int(0.6 * SR)
+    t = np.arange(ir_len) / SR
+    rng = np.random.RandomState(0)
+    ir = rng.randn(ir_len) * np.exp(-3.0 * t)
+    ir = ir / (np.sqrt(np.sum(ir ** 2)) + 1e-12)
+    y = np.convolve(mono, ir)[:len(mono)]
+    y = y / (np.max(np.abs(y)) + 1e-12) * 0.8
+    if x.ndim == 2:
+        y = np.stack([y, y], axis=1)
+    return y
+
+
 def apply_compression(audio):
-    """Compression: tanh soft-clip (drive 3.5) + makeup gain to 0.9 peak."""
-    x = np.tanh(3.5 * np.asarray(audio, dtype=np.float64))
-    m = np.max(np.abs(x))
-    return x / m * 0.9 if m > 0 else x
+    x = np.asarray(audio, dtype=np.float64)
+    mono = np.mean(x, axis=1) if x.ndim == 2 else x
+    y = np.tanh(3.5 * mono)
+    m = np.max(np.abs(y))
+    y = y / m * 0.9 if m > 0 else y
+    if x.ndim == 2:
+        y = np.stack([y, y], axis=1)
+    return y
 
 
-def _frame_rms(mono: np.ndarray) -> np.ndarray:
-    """Compute frame-level RMS values."""
-    lvl = np.sqrt(np.convolve(mono * mono, np.ones(_HOP) / _HOP, mode="same")[::_HOP])
-    return lvl[::2]  # coarser grid
+def spectral_features(mono):
+    peak = float(np.max(np.abs(mono)))
+    rm = float(np.sqrt(np.mean(mono ** 2))) + 1e-12
+    crest = peak / rm
+    frame_len = 2048
+    n_frames = len(mono) // frame_len
+    if n_frames == 0:
+        floor = 0.0
+    else:
+        frame_rms = np.sqrt(np.mean(mono[:n_frames * frame_len].reshape(n_frames, frame_len) ** 2, axis=1))
+        floor = float(np.percentile(frame_rms, 10)) / peak if peak > 0 else 0.0
+    spec = np.abs(np.fft.rfft(mono * np.hanning(len(mono)))) ** 2
+    freqs = np.fft.rfftfreq(len(mono), 1.0 / SR)
+    e3k = float(np.sum(spec[(freqs >= 3000) & (freqs <= 3400)]))
+    e2k = float(np.sum(spec[(freqs >= 2000) & (freqs <= 3000)]))
+    e5k = float(np.sum(spec[(freqs >= 5000) & (freqs <= 6000)]))
+    bump = e3k / (e2k + e5k + 1e-12)
+    e_hf = float(np.sum(spec[(freqs >= 5000) & (freqs <= SR / 2)]))
+    e_lf = float(np.sum(spec[(freqs >= 40) & (freqs <= 1000)]))
+    tilt = e_hf / (e_lf + 1e-12)
+    return crest, tilt, bump, floor
 
 
-def _dynamic_range_db(rms: np.ndarray) -> float:
-    """90th - 10th percentile of frame RMS in dB."""
-    if rms.size < 4:
-        return 0.0
-    p90 = np.percentile(rms, 90)
-    p10 = np.percentile(rms, 10)
-    if p10 <= 1e-20:
-        return 100.0
-    return 20.0 * np.log10(p90 / p10)
+def collect_session(seed):
+    meta = generate_session(seed + 1, sr=SR, duration=DURATION)
+    feats = {"dry": [], "eq": [], "reverb": [], "comp": []}
+    for stem_info in meta["stems"]:
+        fname = stem_info["filename"]
+        audio = load_stem(os.path.join(tmp_dir, fname), target_sr=SR).audio
+        mono = audio.mean(axis=1) if audio.ndim == 2 else audio
+        c, t, b, f = spectral_features(mono)
+        feats["dry"].append((c, t, b, f))
+        proc = apply_eq(audio)
+        mono2 = proc.mean(axis=1) if proc.ndim == 2 else proc
+        c, t, b, f = spectral_features(mono2)
+        feats["eq"].append((c, t, b, f))
+        proc = apply_reverb(audio)
+        mono3 = proc.mean(axis=1) if proc.ndim == 2 else proc
+        c, t, b, f = spectral_features(mono3)
+        feats["reverb"].append((c, t, b, f))
+        proc = apply_compression(audio)
+        mono4 = proc.mean(axis=1) if proc.ndim == 2 else proc
+        c, t, b, f = spectral_features(mono4)
+        feats["comp"].append((c, t, b, f))
+    return feats
 
 
-def _crest_factor(mono: np.ndarray, rms: np.ndarray) -> float:
-    """Peak / RMS (mean of frame RMS)."""
-    peak = np.max(np.abs(mono))
-    mean_rms = np.mean(rms)
-    if mean_rms <= 1e-20:
-        return 100.0
-    return peak / mean_rms
-
-
-def _collect_dry_compression():
-    results = {}
-    with tempfile.TemporaryDirectory() as tmp:
-        for seed in SEEDS:
-            meta = generate_session(seed, tmp, sr=SR, duration=DURATION)
-            for stem in meta["stems"]:
-                audio = load_stem(os.path.join(tmp, stem["filename"]), target_sr=SR).audio
-                mono = audio.mean(axis=1) if audio.ndim == 2 else audio
-                results.setdefault("dry", []).append(mono)
-                results.setdefault("compression", []).append(apply_compression(audio).mean(axis=1))
-    return results
-
-
-def _percentiles(values):
-    """Return percentiles of a list of values."""
-    if not values:
-        return {}
-    arr = np.array(values)
-    return {
-        'min': np.min(arr),
-        'p5': np.percentile(arr, 5),
-        'p25': np.percentile(arr, 25),
-        'p50': np.percentile(arr, 50),
-        'p75': np.percentile(arr, 75),
-        'p95': np.percentile(arr, 95),
-        'max': np.max(arr),
-    }
-
-
-def main():
-    data = _collect_dry_compression()
-
-    for kind in ["dry", "compression"]:
-        dr_vals = []
-        cf_vals = []
-        peaks = []
-        for mono in data[kind]:
-            rms = _frame_rms(mono)
-            dr = _dynamic_range_db(rms)
-            cf = _crest_factor(mono, rms)
-            peak = np.max(np.abs(mono))
-            dr_vals.append(dr)
-            cf_vals.append(cf)
-            peaks.append(peak)
-
-        print(f"\n=== {kind.upper()} ===")
-        print(f"Peak: {_percentiles(peaks)}")
-        print(f"Dynamic Range (90th-10th pctl, dB): {_percentiles(dr_vals)}")
-        print(f"Crest Factor (peak/mean_rms): {_percentiles(cf_vals)}")
-
-
-if __name__ == "__main__":
-    main()
+with tempfile.TemporaryDirectory() as tmp_dir:
+    all_feats = {}
+    for seed in SEEDS:
+        feats = collect_session(seed)
+        for cond in ["dry", "eq", "reverb", "comp"]:
+            all_feats.setdefault(cond, []).extend(feats[cond])
+    feat_names = ["crest", "tilt", "bump32", "floor"]
+    for cond in ["dry", "eq", "reverb", "comp"]:
+        arr = np.array(all_feats[cond])
+        print(f"\n=== {cond.upper()} ===")
+        for j, name in enumerate(feat_names):
+            col = arr[:, j]
+            p10 = float(np.percentile(col, 10))
+            p50 = float(np.percentile(col, 50))
+            p90 = float(np.percentile(col, 90))
+            print(f"  {name:>8}: p10={p10: 8.4f} p50={p50: 8.4f} p90={p90: 8.4f}")
+        print(f"  n={len(arr)}")
