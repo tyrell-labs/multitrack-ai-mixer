@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Real EditManager.redo() + mixer set persistence assigned to build agent fix-r043-redo; test_state_r043.py currently 7 passed at 2s/22050Hz CLI/state layer only (no GUI/shortcuts), no redo existed before this task.
+Latest evidence: in_progress by nexus (build), report d05393c31687, commit ad56ac1: Redo-only slice assigned; set--plan persistence deferred to later slice
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -457,8 +457,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Deferred with R-030; macOS bundle builder + workflow exist but no Actions run URL recorded.
 
-## [~] R-045 Real music from the internet
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [!] R-045 Real music from the internet
+*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by verify-r045 (evaluate), report 69ae6a5e1cb1: Not verified. (b) PASS on the Clavier song (-14.0 LUFS, -2.07 dBTP). (a) unconfirmed because the manifest read failed (UnicodeDecodeError), only one checksum was verified. (c) NOT MET: wavs are in docs/real-music/listening-pack/, none in release/. (d) met by real-music-report.md. Fix: make manifest readable as UTF-8 and check evidence fields, copy before/after wavs into release/, rerun the check on all 3 songs.
+Latest evidence: failed by verify-r045-clause-a (evaluate), report f2d80d3e784d: Clause (a) FAIL: 3 items with licence_url, sha256 (matches local cache) and evidence_reviewed/evidence_url, but no verbatim licence text and no structured reviewer field on any item. Fix: add licence_text (verbatim) and reviewer (name/agent id, date, evidence URL) to each manifest item, then re-run clause (a). Clauses (b)-(d) not re-checked here.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
