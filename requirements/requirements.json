@@ -4301,7 +4301,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -4314,28 +4314,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:42:38+01:00",
-          "report_id": "e1426e31d33c",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "waveform.js + meter.js landed; session.js + menu.js assigned",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
-          "at": "2026-12-07T19:45:33+01:00",
-          "report_id": "a2f957894f0a",
-          "agent": "ui-micro-menu",
-          "role": "build",
-          "status": "done",
-          "note": "Menu bar matching mockup/index.html ids (menu-file/menu-edit/menu-view/menu-help buttons + div#menu-dropdown which it populates; existing btn-upload-json/btn-save-plan/btn-export-master/btn-export-mix buttons are wired to the same Open/Save/Export-Master/Export-Mix actions). File: Open/Save/Export Master/Export Mix/Export Plan; Edit: Undo/Redo; Help: shortcuts note. Export-Plan triggers session.save() + Blob download (guarded, no-op in Node).",
-          "commit": "2248c61",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T19:47:48+01:00",
           "report_id": "16502ea60255",
@@ -4533,10 +4511,32 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:33:00+01:00",
+          "report_id": "19557a109ebd",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same fixes support interactive UI checklist; awaiting retest",
+          "commit": "b5c0166",
+          "attachment": null,
+          "version": 2
+        },
+        {
+          "at": "2026-12-07T20:33:16+01:00",
+          "report_id": "200da0f1da07",
+          "agent": "fix-wave",
+          "role": "build",
+          "status": "done",
+          "note": "Playhead div added and updated per animation frame from AudioEngine.position()/buffer.duration; syntax-checked, not browser-tested.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:32:24+01:00"
+      "updated_at": "2026-12-07T20:33:16+01:00"
     },
     {
       "id": "R-029",
@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7140,28 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:39:43+01:00",
-          "report_id": "b0fa01caf928",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "audio.js (133 lines, audible/solo test PASS) in; waveform.js and meter.js assigned.",
-          "commit": "64cb6d4",
-          "attachment": null,
-          "version": 1
-        },
-        {
-          "at": "2026-12-07T19:41:52+01:00",
-          "report_id": "8c48cdad4534",
-          "agent": "ui-micro-wave",
-          "role": "build",
-          "status": "done",
-          "note": "Standalone <=150-line file with Node guard, no DOM at load",
-          "commit": "139fd32",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T19:42:14+01:00",
           "report_id": "0da95af6ec46",
@@ -7359,10 +7337,32 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:33:00+01:00",
+          "report_id": "19557a109ebd",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Fixes assigned (fix-audio, fix-wave); awaiting retest via transport_check.py",
+          "commit": "b5c0166",
+          "attachment": null,
+          "version": 1
+        },
+        {
+          "at": "2026-12-07T20:33:16+01:00",
+          "report_id": "200da0f1da07",
+          "agent": "fix-wave",
+          "role": "build",
+          "status": "done",
+          "note": "Waveform for track 1 attached via window.attachWaveform in index.html; syntax-checked, not browser-tested.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:32:24+01:00"
+      "updated_at": "2026-12-07T20:33:16+01:00"
     },
     {
       "id": "R-043",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:32:24+01:00"
+  "updated_at": "2026-12-07T20:33:16+01:00"
 }
