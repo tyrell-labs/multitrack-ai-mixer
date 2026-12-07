@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/work/sweep2.py", line 21, in <module>
+    STEMS=load(); DEG={k:te.degrade(v,SR) for k,v in STEMS.items()}
+          ^^^^^^
+  File "/work/sweep2.py", line 19, in load
+    stems[s["name"]]=a.copy()
+          ~^^^^^^^^
+KeyError: 'name'

@@ -32,7 +32,7 @@ import numpy as np
 _N_FFT = 2048
 _HOP = 512
 _NOISE_Q = 10.0        # temporal percentile for the noise-floor estimate
-_BETA = 2.0            # Wiener over-subtraction factor (pad gaps: suppression)
+_BETA = 1.0            # Wiener over-subtraction factor (pad gaps: suppression)
 _FLOOR = 0.005         # minimum spectral gain (pad gaps: quiet-frame suppression)
 _NOTCH_LO = 35.0       # Hz
 _NOTCH_HI = 65.0       # Hz
