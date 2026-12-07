@@ -2703,17 +2703,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T00:33:41+01:00",
-          "report_id": "4fefc432b4b5",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "verify3b: FAILED — prompt spectral_centroid does not move (3072.78->3072.78 Hz, Converged=False) though loudness moves +1.00 dB. fix-r020-centroid now diagnosing/fixing in mixer/targeting.py only.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T00:38:29+01:00",
           "report_id": "e7d9980e679c",
           "agent": "fix-r020-centroid",
@@ -2921,10 +2910,21 @@
           "commit": "cf71395",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T02:55:43+01:00",
+          "report_id": "128c8f0db72d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "targeting.py fix and test fixture fix assigned; tests not yet re-run",
+          "commit": "1fc75ea",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T02:41:07+01:00"
+      "updated_at": "2026-12-07T02:55:43+01:00"
     },
     {
       "id": "R-021",
@@ -4701,10 +4701,21 @@
           "commit": "a35e3f7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T02:55:43+01:00",
+          "report_id": "128c8f0db72d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Phase 4 restoration tier not yet started",
+          "commit": "1fc75ea",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T02:18:39+01:00"
+      "updated_at": "2026-12-07T02:55:43+01:00"
     },
     {
       "id": "R-033",
@@ -4734,10 +4745,21 @@
           "commit": "a35e3f7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T02:55:43+01:00",
+          "report_id": "128c8f0db72d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Phase 4 generative tier not yet started",
+          "commit": "1fc75ea",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T02:18:39+01:00"
+      "updated_at": "2026-12-07T02:55:43+01:00"
     },
     {
       "id": "R-034",
@@ -4767,10 +4789,21 @@
           "commit": "a35e3f7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T02:55:43+01:00",
+          "report_id": "128c8f0db72d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Phase 4 fidelity guard not yet started",
+          "commit": "1fc75ea",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T02:18:39+01:00"
+      "updated_at": "2026-12-07T02:55:43+01:00"
     },
     {
       "id": "R-035",
@@ -4800,10 +4833,21 @@
           "commit": "a35e3f7",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T02:55:43+01:00",
+          "report_id": "128c8f0db72d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Phase 4 optional cloud backend not yet started",
+          "commit": "1fc75ea",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T02:18:39+01:00"
+      "updated_at": "2026-12-07T02:55:43+01:00"
     },
     {
       "id": "R-036",
@@ -5660,17 +5704,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T00:23:39+01:00",
-          "report_id": "551167716cf2",
-          "agent": "fix-processed",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Rewrote mixer/processed.py with class-conditional tilt/gap-fill/headroom rules, but never ran acceptance tests on new code; pooled rates unknown, likely buggy. needs test+fix pass.",
-          "commit": "24d028f",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T00:24:31+01:00",
           "report_id": "d772d8550228",
           "agent": "nexus",
@@ -5878,10 +5911,21 @@
           "commit": "696df3b",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T02:55:43+01:00",
+          "report_id": "128c8f0db72d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "processed.py rewritten with per-stem-type baselines; eval/tests not yet run to confirm TP≥80%/FP≤15%",
+          "commit": "1fc75ea",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:48:39+01:00",
-      "updated_at": "2026-12-07T02:39:04+01:00"
+      "updated_at": "2026-12-07T02:55:43+01:00"
     },
     {
       "id": "R-041",
@@ -6037,5 +6081,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T02:41:07+01:00"
+  "updated_at": "2026-12-07T02:55:43+01:00"
 }

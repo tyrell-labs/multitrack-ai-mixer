@@ -202,7 +202,7 @@ Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: V
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: in_progress by fix-r020 (build), report 0176de4eaa8a, commit cf71395: Root cause confirmed by reading the code: target_to_reference() has no spectral_centroid_hz branch, so line 391/652 `step_dbs = _step_size(delta_dict[target_kind], kind=target_kind)` clamps to +/-2 dB. _solve_centroid_gain() exists at lines 152-263 and returns per-track high_shelf_gain_db deltas. Test fixture bug also confirmed: reference_descriptors() (mixer/descriptors.py:51) accepts only str/Path/StemData, but tests/test_targeting.py lines 43 and 49 pass numpy arrays. NO EDITS WERE MADE - ran out of steps while reading the files.
+Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: targeting.py fix and test fixture fix assigned; tests not yet re-run
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -318,7 +318,7 @@ Done when:
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Phase 4 restoration benchmark not started.
+Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: Phase 4 restoration tier not yet started
 
 ## [~] R-033 Enhancement, generative tier (research)
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -328,7 +328,7 @@ Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Phase 4 generative verdict not started.
+Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: Phase 4 generative tier not yet started
 
 ## [~] R-034 Fidelity guard
 *in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,7 +338,7 @@ Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Phase 4 fidelity guard not started.
+Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: Phase 4 fidelity guard not yet started
 
 ## [~] R-035 Optional cloud backend
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -348,7 +348,7 @@ Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by nexus (build), report fe3763185c27, commit a35e3f7: Phase 4 optional cloud backend not started.
+Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: Phase 4 optional cloud backend not yet started
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*
@@ -398,7 +398,7 @@ Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c6
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: in_progress by nexus (build), report f3d3cf938a4f, commit 696df3b: Per-stem-type baseline rewrite done in mixer/processed.py; not yet fully evaluated; fix-r040 agent assigned
+Latest evidence: in_progress by nexus (build), report 128c8f0db72d, commit 1fc75ea: processed.py rewritten with per-stem-type baselines; eval/tests not yet run to confirm TP≥80%/FP≤15%
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
