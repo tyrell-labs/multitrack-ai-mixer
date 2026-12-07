@@ -318,7 +318,7 @@ Done when:
 Done when:
 - on degraded copies of clean test stems, spectral distance and signal-to-noise ratio to the clean original improve versus the untouched degraded track on at least 80% of the stems.
 
-Latest evidence: in_progress by nexus (build), report 959a553237fb: phase4-finalize assigned to run tests/test_enhance.py green at 5s/22050Hz seed42 and write docs/phase4.md with real per-stem metrics; Wiener restore already on disk
+Latest evidence: in_progress by phase4-finalize (build), report aea260fea03c, commit ff44569: Tested but failed: 4/6 stems improved both metrics, below the 80% requirement; no validated repair was made.
 
 ## [~] R-033 Enhancement, generative tier (research)
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -328,7 +328,7 @@ Latest evidence: in_progress by nexus (build), report 959a553237fb: phase4-final
 Done when:
 - beats the restoration tier on the same degraded test set, or the verdict says why not. May need a GPU: only through one DECKARD proposal with measured evidence.
 
-Latest evidence: in_progress by nexus (build), report 959a553237fb: agent tasked to write honest verdict (generative tier not implemented/measured) in docs/phase4.md
+Latest evidence: in_progress by phase4-finalize (build), report aea260fea03c, commit ff44569: Not implemented: no generative model/GPU backend was built or measured, so held-out generative improvement is unproven.
 
 ## [~] R-034 Fidelity guard
 *in_progress · must · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -338,7 +338,7 @@ Latest evidence: in_progress by nexus (build), report 959a553237fb: agent tasked
 Done when:
 - pitch and onset timing stay within 10 cents and 10 ms of the original; no new notes appear; the original is one click away and A/B is level-matched.
 
-Latest evidence: in_progress by nexus (build), report 959a553237fb: guard with >=10% joint-voicing rule already on disk; agent to confirm tests/test_enhance.py R-034 assertions pass unmodified
+Latest evidence: in_progress by phase4-finalize (build), report aea260fea03c, commit ff44569: Existing guard tests were run as part of the suite, but the overall finalize task failed and real guard tables/docs were not completed.
 
 ## [~] R-035 Optional cloud backend
 *in_progress · should · phase 4 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -348,7 +348,7 @@ Latest evidence: in_progress by nexus (build), report 959a553237fb: guard with >
 Done when:
 - with the cloud off, no network request is made; with it on, a mocked provider receives only the chosen track and the estimate shown matches the charge within 20%.
 
-Latest evidence: in_progress by nexus (build), report 959a553237fb: agent tasked to write honest verdict (cloud backend not built; no network in code) in docs/phase4.md
+Latest evidence: in_progress by phase4-finalize (build), report aea260fea03c, commit ff44569: Optional cloud backend not built; no network code exists, but the mocked provider / 20% estimate check was not implemented.
 
 ## [✓] R-036 Excerpt selection
 *verified · must · phase 2 · version 1 · from mockup 1c5a14e814c6*

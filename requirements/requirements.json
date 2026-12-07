@@ -4822,10 +4822,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:56:50+01:00",
+          "report_id": "aea260fea03c",
+          "agent": "phase4-finalize",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Tested but failed: 4/6 stems improved both metrics, below the 80% requirement; no validated repair was made.",
+          "commit": "ff44569",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:52:15+01:00"
+      "updated_at": "2026-12-07T04:56:50+01:00"
     },
     {
       "id": "R-033",
@@ -4954,10 +4965,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:56:50+01:00",
+          "report_id": "aea260fea03c",
+          "agent": "phase4-finalize",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not implemented: no generative model/GPU backend was built or measured, so held-out generative improvement is unproven.",
+          "commit": "ff44569",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:52:15+01:00"
+      "updated_at": "2026-12-07T04:56:50+01:00"
     },
     {
       "id": "R-034",
@@ -5108,10 +5130,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:56:50+01:00",
+          "report_id": "aea260fea03c",
+          "agent": "phase4-finalize",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Existing guard tests were run as part of the suite, but the overall finalize task failed and real guard tables/docs were not completed.",
+          "commit": "ff44569",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:52:15+01:00"
+      "updated_at": "2026-12-07T04:56:50+01:00"
     },
     {
       "id": "R-035",
@@ -5240,10 +5273,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T04:56:50+01:00",
+          "report_id": "aea260fea03c",
+          "agent": "phase4-finalize",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Optional cloud backend not built; no network code exists, but the mocked provider / 20% estimate check was not implemented.",
+          "commit": "ff44569",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T04:52:15+01:00"
+      "updated_at": "2026-12-07T04:56:50+01:00"
     },
     {
       "id": "R-036",
@@ -6477,5 +6521,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T04:52:15+01:00"
+  "updated_at": "2026-12-07T04:56:50+01:00"
 }
