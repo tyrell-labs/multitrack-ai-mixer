@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T19:33:06+01:00",
-          "report_id": "51818da2c84b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "index.html accepted as fixed contract (DECISIONS.md wake-212); mixer/ui/audio.js micro-task assigned, node --check + audible/solo test required before integration.",
-          "commit": "59dcf31",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T19:35:39+01:00",
           "report_id": "7ea99162f577",
           "agent": "ui-micro-audio",
@@ -4533,10 +4522,21 @@
           "commit": "03f91a3",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:16:14+01:00",
+          "report_id": "880b42e4e00f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Smoke passed, mockup checklist + dead-button script missing",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:12:34+01:00"
+      "updated_at": "2026-12-07T20:16:14+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:22:45+01:00",
-          "report_id": "166359f7ccd6",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI evidence write-up assigned to ci-evidence citing green Actions runs from .tyrell/CI.md; formula stamp already merged (9517181).",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T11:23:54+01:00",
           "report_id": "38fefb602049",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T20:16:14+01:00",
+          "report_id": "880b42e4e00f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "v2 checksums/Homebrew not proven",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T20:09:52+01:00"
+      "updated_at": "2026-12-07T20:16:14+01:00"
     },
     {
       "id": "R-031",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T12:19:43+01:00",
-          "report_id": "d8303e26b113",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not started; depends on the static UI.",
-          "commit": "e7b0ae7",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T18:54:47+01:00",
           "report_id": "856b9ee2710b",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": "de50e61",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:16:14+01:00",
+          "report_id": "880b42e4e00f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Play clock proven; solo/level/AB/waveform measurements missing",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:11:15+01:00"
+      "updated_at": "2026-12-07T20:16:14+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T12:16:17+01:00",
-          "report_id": "53dfcbdab983",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Open/save/reopen/export UI flow still unbuilt.",
-          "commit": "0363e90",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T12:16:41+01:00",
           "report_id": "8db9c522c0be",
@@ -7603,10 +7592,21 @@
           "commit": "de50e61",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:16:14+01:00",
+          "report_id": "880b42e4e00f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Session factory exists; save/reopen/export-match script missing",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:11:15+01:00"
+      "updated_at": "2026-12-07T20:16:14+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:23:54+01:00",
-          "report_id": "38fefb602049",
-          "agent": "ci-evidence",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "macos-app 47796727593 built the .app and zip (sha256 624d24f7...c9fae, 91455 bytes) and ran a headless --help and fixture render. No window or UI test, no log excerpt, no install_check.sh run. Zip not in release/assets/ (verified).",
-          "commit": "15da0f7",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:25:06+01:00",
           "report_id": "56dbb38868c5",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:16:14+01:00",
+          "report_id": "880b42e4e00f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Workflow exists; no green macos run evidence",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:09:52+01:00"
+      "updated_at": "2026-12-07T20:16:14+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:27:58+01:00",
-          "report_id": "0994b5e7a5ed",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "human_signoff still None on all 3 items; user-gated",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:29:06+01:00",
           "report_id": "bb79594f4b5b",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:16:14+01:00",
+          "report_id": "880b42e4e00f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Manifest 3 items agent-signoff; listening pack not in release",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:09:52+01:00"
+      "updated_at": "2026-12-07T20:16:14+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:27:58+01:00",
-          "report_id": "0994b5e7a5ed",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "3 CLI bugs to fix and re-run the walkthrough (assigned)",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:40:24+01:00",
           "report_id": "29d1354ec6f1",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T20:16:14+01:00",
+          "report_id": "880b42e4e00f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No stranger verdict",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T20:09:52+01:00"
+      "updated_at": "2026-12-07T20:16:14+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T20:12:34+01:00"
+  "updated_at": "2026-12-07T20:16:14+01:00"
 }

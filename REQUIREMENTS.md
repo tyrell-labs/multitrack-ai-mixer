@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by decisions-cleanup (build), report b8a8956cc83d, commit 03f91a3: Appended dated DECISIONS.md entry; could not run ls/tail commands (no shell tool available), verified via read/list tools instead. File deletion attempted via empty-write only — rm unavailable, so DECISIONS.md.tmp may persist as 0 bytes.
+Latest evidence: in_progress by nexus (build), report 880b42e4e00f: Smoke passed, mockup checklist + dead-button script missing
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 96ee673fbfa0: CI runs queued; awaiting green evidence
+Latest evidence: in_progress by nexus (build), report 880b42e4e00f: v2 checksums/Homebrew not proven
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by ui-smoke (evaluate), report 19d90b12ef80, commit de50e61: Not evaluated. I did not read its 'done when' text, so I cannot verify it.
+Latest evidence: in_progress by nexus (build), report 880b42e4e00f: Play clock proven; solo/level/AB/waveform measurements missing
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by ui-smoke (evaluate), report 19d90b12ef80, commit de50e61: Not evaluated. I did not read its 'done when' text, so I cannot verify it.
+Latest evidence: in_progress by nexus (build), report 880b42e4e00f: Session factory exists; save/reopen/export-match script missing
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 96ee673fbfa0: macos-app workflow queued
+Latest evidence: in_progress by nexus (build), report 880b42e4e00f: Workflow exists; no green macos run evidence
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 96ee673fbfa0: Real music manifest pending
+Latest evidence: in_progress by nexus (build), report 880b42e4e00f: Manifest 3 items agent-signoff; listening pack not in release
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 96ee673fbfa0: Usability screenshots pending
+Latest evidence: in_progress by nexus (build), report 880b42e4e00f: No stranger verdict
 
