@@ -11,7 +11,7 @@ from .synth import generate_session, INSTRUMENTS
 from .detect import detect_instrument
 from .descriptors import reference_descriptors
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "StemData", "load_stem", "resample", "UnsupportedFormatError", "LoaderError",
     "MixerError", "InvalidAudioFileError", "generate_session", "INSTRUMENTS",

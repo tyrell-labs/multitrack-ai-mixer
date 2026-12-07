@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mixer"
-version = "0.1.0"
+version = "0.1.1"
 description = "Phase-1 analysis core: deterministic synth, stem loader, rule detector, descriptors"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -15,3 +15,6 @@ mixer = "mixer.__main__:main"
 
 [tool.setuptools]
 packages = ["mixer"]
+
+[tool.setuptools.package-data]
+mixer = ["schemas/*.json"]

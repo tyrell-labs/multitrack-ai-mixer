@@ -12,7 +12,7 @@ Built by Tyrell agents. Reports live on the Tyrell server.
 
 ## Installing
 
-The package is a pure-Python wheel (`mixer`, version 0.1.0; only
+The package is a pure-Python wheel (`mixer`, version 0.1.1; only
 dependency: numpy) with a `mixer` console script. There is no
 compiled native binary.
 
@@ -25,7 +25,7 @@ python3 -m venv .venv
 . .venv/bin/activate          # Windows: `.venv\Scripts\activate`
 python3 -m pip install --upgrade pip
 python3 -m pip wheel . -w dist --no-deps
-python3 -m pip install dist/mixer-0.1.0-py3-none-any.whl
+python3 -m pip install dist/mixer-0.1.1-py3-none-any.whl
 mixer --help
 ```
 
@@ -55,8 +55,8 @@ reproducible locally with `sha256sum` / `shasum -a 256`). Verify
 before installing:
 
 ```sh
-sha256sum -c dist/mixer-0.1.0-py3-none-any.whl.sha256   # Linux
-shasum -a 256 -c dist/mixer-0.1.0-py3-none-any.whl.sha256  # macOS
+sha256sum -c dist/mixer-0.1.1-py3-none-any.whl.sha256   # Linux
+shasum -a 256 -c dist/mixer-0.1.1-py3-none-any.whl.sha256  # macOS
 ```
 
 ## Exporting stems from Logic and applying the plan

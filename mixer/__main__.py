@@ -12,7 +12,7 @@ from .descriptors import reference_descriptors
 from .engine import MixerError, apply_chain, compute_balance, default_chain_for, master_mix, validate_chain, write_wav, CHAIN_RANGES
 
 def _schema_path():
-    return Path(__file__).resolve().parent.parent / "schemas" / "mix-plan.schema.json"
+    return Path(__file__).resolve().parent / "schemas" / "mix-plan.schema.json"
 def _load_schema():
     return json.loads(_schema_path().read_text())
 def validate_mix_plan(plan, schema=None):

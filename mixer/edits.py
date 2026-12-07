@@ -205,7 +205,7 @@ EDIT_APPLY = {
 # Schema validation (lightweight, no jsonschema dependency)
 # ---------------------------------------------------------------------------
 
-SCHEMA_PATH = Path(__file__).resolve().parent.parent / "schemas" / "mix-edit.schema.json"
+SCHEMA_PATH = Path(__file__).resolve().parent / "schemas" / "mix-edit.schema.json"
 
 _SCHEMA_CACHE: Optional[Dict[str, Any]] = None
 
