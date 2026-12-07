@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by build-r013-step2 (build), report a684f45dae03, commit 1b350b3: Real-track admission done (manifest+gate+LICENSES/ATTRIBUTION, both CC-BY-4.0, sha256, evidence_reviewed agent-performed); separation+SI-SDR+docs NOT done — not verified
+Latest evidence: in_progress by nexus (build), report f0cbb5176d87, commit afe9901: Step-2 admitted 2 CC-BY-4.0 Commons tracks via manifest gate (items=2, evidence reviewed, sha256 recorded) and downloaded+converted them, but separation run/SI-SDR/pytest were time-cut and docs/separation.md §6 now falsely says manifest empty/no real song separated. Assigned build-r013-finish to run separate_mixture n_stems=2 on 10s@16kHz mono mix of the two real tracks, report permutation-invariant SI-SDR, fix §6, rerun pytest. Independent verification of R-013 follows next wake.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

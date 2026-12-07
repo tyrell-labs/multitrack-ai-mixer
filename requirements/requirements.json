@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T06:43:04+01:00",
-          "report_id": "bed3c796cb28",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Two parallel R-013 advances assigned: licence research (research/r013-candidates.md, no downloads, no admission) and separation quality improvement on synthetic labelled mixtures at 2.0s@16kHz with honest SI-SDR numbers. All 24 must-haves remain verified per REQUIREMENTS.md; R-013 is the sole open should-priority item.",
-          "commit": "545d68b",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T06:46:14+01:00",
           "report_id": "4f09d10c4cad",
           "agent": "research-r013",
@@ -1238,10 +1227,21 @@
           "commit": "1b350b3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T07:33:13+01:00",
+          "report_id": "f0cbb5176d87",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Step-2 admitted 2 CC-BY-4.0 Commons tracks via manifest gate (items=2, evidence reviewed, sha256 recorded) and downloaded+converted them, but separation run/SI-SDR/pytest were time-cut and docs/separation.md §6 now falsely says manifest empty/no real song separated. Assigned build-r013-finish to run separate_mixture n_stems=2 on 10s@16kHz mono mix of the two real tracks, report permutation-invariant SI-SDR, fix §6, rerun pytest. Independent verification of R-013 follows next wake.",
+          "commit": "afe9901",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T07:32:33+01:00"
+      "updated_at": "2026-12-07T07:33:13+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T07:32:33+01:00"
+  "updated_at": "2026-12-07T07:33:13+01:00"
 }

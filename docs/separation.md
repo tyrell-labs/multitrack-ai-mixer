@@ -113,25 +113,72 @@ Outputs are tagged **"separated"**: `kind='separated'`, `label='separated'`,
 when references are given — `si_sdr_db`, `mean_si_sdr_db`,
 `matched_reference`.
 
-## 6. What these numbers do NOT mean — synthetic only, real-song part gated
+## 6. What these numbers do NOT mean — synthetic section, plus real-audio results
 
-- All numbers above come from **tiny, synthetic, labelled mixtures** (2.0 s,
+- All numbers in §3 come from **tiny, synthetic, labelled mixtures** (2.0 s,
   16 kHz, seeds 0–2, simple generated stems). They say nothing quantitative
   about real music: real songs have overlapping spectra, reverb, mastering
   compression and far more complex mixtures, where a static log-frequency
   split will do much worse.
-- **No real free-licence song has been separated.** `data/manifest.json` is the
-  R-010 allowlist and is currently empty (`"items": []`): no CC0/CC-BY track
-  has been admitted and reviewed, so there is no licensed real-song material to
-  test on. This module stays synthetic-only until a track is admitted through
-  the licence gate (human-reviewed `evidence_reviewed=true`) and the same
-  SI-SDR protocol is run on it.
 - The absolute quality (−4.60 dB mean separated SI-SDR, drums regressing) does
   not support any claim of usable separation; only the *relative* statement
   "better than the mixture baseline on synthetic stems, +3.89 dB on average"
   is supported.
 
-## 7. Commands run for this documentation (this tree)
+## 7. Real-audio results (two admitted CC-BY-4.0 tracks, 10 s @ 16 kHz mono)
+
+This section supersedes the previous "no real song separated / manifest empty"
+claim: two real CC-BY-4.0 tracks are now admitted in `data/manifest.json`
+(`evidence_reviewed=true`, sha256 recorded) and were separated once.
+
+**Tracks and licences (from `data/manifest.json`):** Kevin MacLeod, "Stay The
+Course" MP3 (CC-BY-4.0, sha256 `0cef3a3a…`
+full `0cef3a3a6bcf09151e770a4fdae670140546405f87419e34fd43cc7c58aa24fe`,
+10.9 MB) and Scott Buckley, "Pathfinder" OGA (CC-BY-4.0, sha256
+`1b86169d2e67ed8a2d23bc8b57c0259d9efe57ce06007edb1e99db5e7c5fd822`, 4.6 MB),
+both via Wikimedia Commons (see `research/r013-real-evidence.md` STEP 2).
+
+**Exact commands (repo root, no re-download needed — cache hashes matched):**
+
+```
+sha256sum data/cache/*   # both matched manifest sha256
+python3 /tmp/r013/step3.py   # convert->excerpt->mix->separate->SI-SDR (script below, /tmp only)
+python3 -m pytest tests/test_separate.py -q   # 13 passed
+```
+
+The `/tmp/r013/step3.py` script (small-first, 10 s excerpts only) does:
+`soundfile` decode of both `data/cache` files → mono mean mixdown → FFT
+resample to 16 kHz (44.1 kHz sources) → 10 s excerpts
+(20–30 s) → sum to one mixture →
+`separate_mixture(mixture, 16000, n_stems=2, references=[stay, pathfinder])` →
+permutation-invariant SI-SDR (both assignments tried; best identity),
+mixture-baseline SI-SDR, and reconstruction check
+(`sum(estimates) − mixture`).
+
+**Results (actual output, `/tmp/r013/results.json`, copied verbatim):**
+
+| metric | Stay The Course | Pathfinder | mean |
+|---|---|---|---|
+| separated SI-SDR (best/identity) | +3.4876 dB | −0.7038 dB | +1.3919 dB |
+| swapped assignment | −4.0486 dB | −1.3648 dB | −2.7067 dB |
+| mixture baseline SI-SDR | +3.0123 dB | −0.7095 dB | +1.1514 dB |
+| delta (separated − baseline) | +0.4753 dB | +0.0057 dB | +0.2405 dB |
+
+Reconstruction: `max|sum(estimates) − mixture| = 2.22e−16` (machine
+precision). Outputs were tagged `separated` with method
+`logfreq-harmonic-refined` (`kind="separation-estimate"`, `n_stems=2`);
+`separate_mixture`'s own reported `si_sdr_db = 1.3919 dB`
+(matches the best-assignment mean above).
+
+**Honest caveats:** absolute SI-SDR is low (one stem negative) — this is
+*not* usable separation, only slightly better than copying the mixture on
+these 10 s excerpts. Only 2 real songs, one 10 s excerpt each
+(20–30 s); sources are *mixed songs, not ground-truth stems* — the
+"references" are the same excerpts that were summed, so the SI-SDR measures
+recovery of those inputs under an artificial 2-way sum mixture, not real
+stem separation. A single run; no 30 s or multi-excerpt sweep was done.
+
+## 8. Commands run for this documentation (this tree)
 
 - `python3 -m pytest tests/test_separate.py -q` — after the mask fix:
   11 passed, 2 failed (the two outdated test assertions described in §4).

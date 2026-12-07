@@ -97,3 +97,30 @@ canonical `licence_url` and human review of `evidence_url` before `evidence_revi
 - data/acquire.py sidecar provenance not generated (direct curl used due to cap); sha256 in manifest is of downloaded bytes verified against Content-Length.
 - REQUIREMENTS.md + requirements/requirements.json show uncommitted diffs from another agent (nexus) — NOT edited by this agent; left untouched.
 - No requirement marked verified.
+
+---
+
+## STEP 3 ADDENDUM (finish run; separation + real quality numbers only)
+
+**Date:** 7 Dec 2026 run (this pass). **No downloads:** both `data/cache`
+files were present and their sha256 matched `data/manifest.json` exactly
+(`kevin-macleod-...mp3` `0cef3a3a6bcf09151e770a4fdae670140546405f87419e34fd43cc7c58aa24fe`;
+`scott-buckley-...oga` `1b86169d2e67ed8a2d23bc8b57c0259d9efe57ce06007edb1e99db5e7c5fd822`).
+`data/manifest.json`, `LICENSES.md`, `ATTRIBUTION.md` untouched.
+
+**Run (small-first 10 s, `/tmp/r013/step3.py` + `/tmp/r013/results.json`, script kept off-repo):**
+decode with `soundfile` -> mono mean mixdown -> FFT resample 44.1 kHz -> 16 kHz
+mono -> 10 s excerpts at 20-30 s each -> summed mixture ->
+`mixer.separate.separate_mixture(mixture, 16000, n_stems=2, references=[stay, pathfinder])`.
+Outputs tagged `separated`, method `logfreq-harmonic-refined`, `kind="separation-estimate"`.
+
+**Numbers (identical to `docs/separation.md` \u00a77, copied from `results.json`):** best/identity
+assignment SI-SDR Stay The Course +3.4876 dB, Pathfinder -0.7038 dB, mean +1.3919 dB
+(swapped: -4.0486 / -1.3648, mean -2.7067 dB); mixture baseline +3.0123 / -0.7095
+(mean +1.1514 dB); deltas +0.4753 / +0.0057 dB (mean +0.2405 dB);
+reconstruction `max|sum(estimates) - mixture| = 2.22e-16`.
+
+**Caveats:** absolute quality is low (not usable separation); 2 real mixed
+songs used as references (not ground-truth stems); one 10 s excerpt per song;
+no longer run attempted. `python3 -m pytest tests/test_separate.py -q` ->
+13 passed, exit code 0. Tests and code not edited.
