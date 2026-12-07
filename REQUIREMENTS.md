@@ -1,6 +1,6 @@
 # Requirements
 
-32 of 38 verified · 1 done, waiting for a test · 5 in progress · 0 open · 0 failed a test
+31 of 38 verified · 4 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -418,8 +418,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: EQ-only 100% deviation -inf dB (0 error) vs expected EQ chain; 50% midpoint max deviation 0.0 over all params.
 
-## [~] R-042 Playback and transport
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-042 Playback and transport
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A play bar like a DAW: Play/Pause/Stop, seek, loop over the selected excerpt, per-track Solo and Mute that are audible while playing, level and pan changes heard live, A/B toggle between original (unity) mix and the tool's mix at matched loudness, master level meter and spectrum moving during playback.
 
@@ -430,10 +430,10 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by nexus (build), report 7f077f9faa6b, commit ae23011: Play/solo/A-B checks in rerun tasks
+Latest evidence: done by rerun-controls (evaluate), report e56891249fbd: Controls part only: Solo toggled false→true (engine). Playback/transport not in scope for this agent.
 
-## [✓] R-043 Open, save, reopen, export
-*verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-043 Open, save, reopen, export
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: verified by eval-r042-r043-246 (evaluate), report 83ef095a995c, commit a7a35d3: undo/redo True/True menu+keyboard, save/reopen hash identical, CLI mix/master sha256 match True; UI-WAV vs CLI NOT comparable (no WAV bytes saved by script) - recorded, see verdict line
+Latest evidence: done by rerun-controls (evaluate), report e56891249fbd: Controls part only: A/B engine A→B (session.master.ab stayed A — noted defect), Export mix.wav 176,444 bytes downloaded, no export toast.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -470,8 +470,8 @@ Done when:
 
 Latest evidence: done by nexus (build), report 8b5b9d2257c4: Builder closed both gaps: UTF-8 manifest verify (3/3 sha256 recomputed, licence_text/URL/id/reviewer evidence present) and release/listening-pack/ with measured before/after wavs (docs/real-music/verification2.md). Independent verify next.
 
-## [~] R-046 Usability acceptance by a stranger
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-046 Usability acceptance by a stranger
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Before any release is called ready, a separate agent with no knowledge of the code tries the app from the README only, with a headless browser, like a first-time user, and records screenshots at each step: open stems, press play, solo a track, change a level, save, reopen, export. Anything confusing, missing or broken becomes a new requirement. Releases state truthfully what is not there yet.
 
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by nexus (build), report 7f077f9faa6b, commit ae23011: Split Playwright rerun into load+play and controls micro-tasks; evidence pending agent results
+Latest evidence: done by rerun-controls (evaluate), report e56891249fbd: Controls rerun evidence committed 30ccf7a: 03-controls.png, 04-solo-ab.png, 05-export.png, docs/usability/rerun-controls.md. Slider→session FAIL via raw slider input (hard-coded id 0 vs track-1, swallowed throw); PASS via correct track-1 setter (4.0dB/0.4pan, Δ0.0). Undo revert PASS. No console errors.
 

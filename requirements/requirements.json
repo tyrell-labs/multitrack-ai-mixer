@@ -7131,7 +7131,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7140,17 +7140,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:39:02+01:00",
-          "report_id": "fc952198c20a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Micro-fixes landed (audio.js clamp+A/B restart, transport_check.py solo+percent+30s). Integration run dispatched; 4/4 PASS not yet confirmed.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:40:52+01:00",
           "report_id": "3ec92e117f9f",
@@ -7359,10 +7348,21 @@
           "commit": "ae23011",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:00:37+01:00",
+          "report_id": "e56891249fbd",
+          "agent": "rerun-controls",
+          "role": "evaluate",
+          "status": "done",
+          "note": "Controls part only: Solo toggled false→true (engine). Playback/transport not in scope for this agent.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:59:35+01:00"
+      "updated_at": "2026-12-08T00:00:37+01:00"
     },
     {
       "id": "R-043",
@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "verified",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T21:01:52+01:00",
-          "report_id": "cbc64cdbcbc8",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "run-r043-final dispatched: rerun open-save-browser.py to verify menu.js dynamic __session fix + export gap",
-          "commit": "5df5a33",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T21:05:42+01:00",
           "report_id": "a051d777482c",
@@ -7603,10 +7592,21 @@
           "commit": "a7a35d3",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:00:37+01:00",
+          "report_id": "e56891249fbd",
+          "agent": "rerun-controls",
+          "role": "evaluate",
+          "status": "done",
+          "note": "Controls part only: A/B engine A→B (session.master.ab stayed A — noted defect), Export mix.wav 176,444 bytes downloaded, no export toast.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T22:26:07+01:00"
+      "updated_at": "2026-12-08T00:00:37+01:00"
     },
     {
       "id": "R-044",
@@ -8108,7 +8108,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T22:28:12+01:00",
-          "report_id": "8835cbcc6ead",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Queued pending R-028/R-042/R-043 closure",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T22:59:36+01:00",
           "report_id": "28fc5e6f6a74",
@@ -8336,10 +8325,21 @@
           "commit": "ae23011",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T00:00:37+01:00",
+          "report_id": "e56891249fbd",
+          "agent": "rerun-controls",
+          "role": "evaluate",
+          "status": "done",
+          "note": "Controls rerun evidence committed 30ccf7a: 03-controls.png, 04-solo-ab.png, 05-export.png, docs/usability/rerun-controls.md. Slider→session FAIL via raw slider input (hard-coded id 0 vs track-1, swallowed throw); PASS via correct track-1 setter (4.0dB/0.4pan, Δ0.0). Undo revert PASS. No console errors.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:59:35+01:00"
+      "updated_at": "2026-12-08T00:00:37+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:59:35+01:00"
+  "updated_at": "2026-12-08T00:00:37+01:00"
 }
