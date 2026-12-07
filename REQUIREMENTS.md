@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 1a625fb7860f, commit cb30b34: tests/test_state_r043.py exists (5/6 passing in last run, mono-WAV assertion suspected). Assigned fix-r043-test to fix minimally, re-run pytest, and write docs/state-evidence.md. EditManager has no redo (documented surrogate); GUI undo/redo still open.
+Latest evidence: in_progress by fix-r043-test (build), report d337b33521c0, commit 70ec3fd: CLI/state layer only: pytest tests/test_state_r043.py gives 7 passed at 2 s / 22050 Hz / 2 mono stems. Not verified as a whole: no EditManager redo (surrogate only), no GUI menu or shortcut coverage, mixer set persists nothing, not run at full size.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

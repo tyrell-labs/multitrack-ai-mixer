@@ -208,7 +208,10 @@ def test_c_export_files_and_validation(stems, tmp_path):
     assert len(plan["tracks"]) == len(STEMS)
     for wav in ("mix.wav", "master.wav"):
         info = _valid_wav(out / wav)
-        assert info["channels"] == 2 and info["data_bytes"] > 0, info
+        # The 2-stem fixture (drums+bass) is mono; write_wav sets channels from the
+        # audio shape, so the export is mono (1 ch), 22050 Hz, 16-bit.
+        assert info["channels"] == 1 and info["rate"] == 22050 and info["bits"] == 16, info
+        assert info["data_bytes"] > 0, info
     md = (out / "mix-plan.md").read_text()
     assert md.strip(), "empty plan markdown"
 
