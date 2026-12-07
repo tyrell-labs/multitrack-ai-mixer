@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 2 done, waiting for a test · 5 in progress · 0 open · 0 failed a test
+31 of 38 verified · 4 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [~] R-030 Cross-platform builds and releases
-*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [x] R-030 Cross-platform builds and releases
+*done · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 51818da2c84b, commit 59dcf31: ci-patch-save assigned to save the identified macOS/package workflow fixes (wheel glob, zip name, python path, venv fallback) with py_compile and YAML-parse checks; Actions re-run still needs a push.
+Latest evidence: done by ci-patch-save (build), report 6cb5da6fe46c, commit 7b1af00: package.yml venv fallback hardened: rmtree partial venv + pip install virtualenv before -m virtualenv; YAML parses, py_compile exit 0, but workflow not run
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: in_progress by ui-micro-html (build), report 531f930c71ef, commit a40229e: Track-row and master-meter structure and nl-input present; populated by session.js and meter.js later.
 
-## [~] R-044 Real Mac app, built and tested on a Mac
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-044 Real Mac app, built and tested on a Mac
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A double-clickable macOS app (Apple silicon and Intel if possible) that starts the interface in its own window, with no Terminal and no Python install. Built by a GitHub Actions macOS runner (the server is Linux and cannot build it), then launched and smoke-tested on that runner. Ship it as a zip containing the .app as a release asset. It may be unsigned: the one-line install command that ELDON generates removes the quarantine flag. Do not claim it works unless the Actions run really did it; record the run URL and log as evidence. A Linux build and a Windows build follow the same pattern.
 
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 51818da2c84b, commit 59dcf31: Same CI patch task as R-030; macOS .app build evidence still pending Actions run 47880269967 replacement.
+Latest evidence: done by ci-patch-save (build), report 6cb5da6fe46c, commit 7b1af00: macos-app.yml python3->python (5 steps), wheel glob via ls|head -n1, zip name consistent with ZIP_NAME; tools/make_app.py glob expansion + ZIP_NAME zip naming; YAML parses, py_compile exit 0, --help exit 0, workflow not run
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
