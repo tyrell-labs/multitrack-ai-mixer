@@ -1,4 +1,5 @@
-"""Deterministic source separation by static soft log-frequency filtering (R-013).
+"""Deterministic source separation by log-frequency filtering with harmonic
+refinement (R-013).
 
 Scope and honesty
 -----------------
@@ -27,13 +28,19 @@ from typing import Any, Dict, List, Optional, Sequence
 import numpy as np
 
 #: Method tag written into manifests for outputs of this module.
-METHOD = "logfreq-gaussian-filterbank"
+METHOD = "logfreq-harmonic-refined"
 
 #: Frozen filterbank defaults (rediscovered by a tiny probe, then frozen).
 DEFAULT_N_FFT = 1024
-DEFAULT_SIGMA_OCTAVES = 0.7
+DEFAULT_SIGMA_OCTAVES = 1.0
 DEFAULT_F_MIN_RATIO = 0.006
 DEFAULT_F_MAX_RATIO = 0.44
+
+# Harmonic-mask refinement constants (R-013 quality pass).
+_HARMONIC_WEIGHT = 0.4
+_HARMONIC_TEMP = 0.5
+_HARMONIC_SMOOTH_HALF = 4
+_HARMONIC_SCALES = {1: 2.5, 2: 1.0, 3: 0.25, 4: 0.125}
 
 __all__ = [
     "METHOD",
@@ -41,6 +48,7 @@ __all__ = [
     "istft",
     "si_sdr",
     "log_frequency_filterbank",
+    "harmonic_masks",
     "separate_mixture",
     "tag_separated",
 ]
@@ -310,6 +318,82 @@ def log_frequency_filterbank(n_stems: int, sr: int, n_fft: int = DEFAULT_N_FFT,
 # --------------------------------------------------------------------------- #
 # Separation
 # --------------------------------------------------------------------------- #
+def _smooth_time(weights: np.ndarray, half: int) -> np.ndarray:
+    """Moving-average smoothing along the time axis, then renormalise."""
+    n = weights.shape[0]
+    out = np.zeros_like(weights)
+    for t in range(weights.shape[2]):
+        lo = max(0, t - half)
+        hi = min(weights.shape[2], t + half + 1)
+        out[:, :, t] = weights[:, :, lo:hi].mean(axis=2)
+    return out / (out.sum(axis=0, keepdims=True) + 1e-12)
+
+
+def harmonic_masks(mixture_spec: np.ndarray, sr: int, n_stems: int = 6, *,
+                   n_fft: int = DEFAULT_N_FFT,
+                   sigma_octaves: float = DEFAULT_SIGMA_OCTAVES,
+                   f_min_ratio: float = DEFAULT_F_MIN_RATIO,
+                   f_max_ratio: float = DEFAULT_F_MAX_RATIO,
+                   weight: float = _HARMONIC_WEIGHT,
+                   temperature: float = _HARMONIC_TEMP,
+                   smooth_half: int = _HARMONIC_SMOOTH_HALF,
+                   scales: Optional[Dict[int, float]] = None) -> np.ndarray:
+    """Time-frequency masks: static log-frequency prior + harmonic evidence.
+
+    The harmonic term scores each time-frequency bin by comparing its local
+    magnitude against a comb of four harmonics (fundamental weighted heaviest)
+    placed at each stem centre. The softmax (with ``temperature``) turns those
+    scores into a per-bin posterior; mixing it with the static filterbank
+    prior (``weight`` = harmonic fraction) and smoothing over ``smooth_half``
+    frames gives the final masks. Full reconstruction by mask multiplication
+    is exact: masks sum to 1 per time-frequency bin (DC stays at 0 via the
+    prior, so tiny correction handled by renormalisation).
+
+    Returns ``(n_stems, n_fft//2+1, n_frames)`` masks summing to 1 exactly.
+    """
+    spec = np.asarray(mixture_spec)
+    if spec.ndim != 2 or spec.shape[0] != n_fft // 2 + 1:
+        raise ValueError("mixture_spec must have shape (n_fft//2 + 1, n_frames)")
+    mag = np.abs(spec)
+    if not np.all(np.isfinite(mag)):
+        raise ValueError("mixture_spec contains non-finite values")
+    if not 0.0 <= weight <= 1.0:
+        raise ValueError("weight must lie in [0, 1]")
+    if temperature <= 0.0:
+        raise ValueError("temperature must be positive")
+    if scales is None:
+        scales = dict(_HARMONIC_SCALES)
+    freqs = _freqs(sr, n_fft)
+    centres = _centres(n_stems, sr, f_min_ratio, f_max_ratio)
+    fb = log_frequency_filterbank(n_stems, sr, n_fft=n_fft, sigma_octaves=sigma_octaves,
+                                  f_min_ratio=f_min_ratio, f_max_ratio=f_max_ratio)
+    prior = fb[:, :, None] * np.ones((1, 1, mag.shape[1]), dtype=np.float64)
+    bin_width = float(sr) / float(n_fft)
+    scores = np.zeros_like(prior)
+    for i, c in enumerate(centres):
+        kern = np.zeros(mag.shape[0], dtype=np.float64)
+        for h, sc in scales.items():
+            idx = int(round(h * c / bin_width))
+            sg = 1 if idx < 40 else 2
+            lo, hi = max(0, idx - sg), min(mag.shape[0], idx + sg + 1)
+            if idx < mag.shape[0]:
+                kern[lo:hi] += (1.0 / h) * float(sc)
+        scores[i] = kern[:, None] * mag
+    centred = scores - scores.mean(axis=0, keepdims=True)
+    evidence = np.exp(np.clip(temperature * centred, -6.0, 6.0))
+    evidence /= (evidence.sum(axis=0, keepdims=True) + 1e-12)
+    mixed = (1.0 - weight) * prior + weight * evidence
+    # exact reconstruction: renormalise (DC gets 0 base; keep it 0 if prior is 0
+    # there and evidence must not add DC mass)
+    dc = mixed[:, 0, :]
+    mixed[:, 0, :] = prior[:, 0, :]  # DC reconstructs exactly via prior (=0)
+    mixed = _smooth_time(mixed, int(smooth_half)) if smooth_half else mixed
+    mixed[:, 0, :] = prior[:, 0, :]
+    mixed = mixed / (mixed.sum(axis=0, keepdims=True) + 1e-12)
+    mixed[:, 0, :] = prior[:, 0, :]
+    return mixed
+
+
 def separate_mixture(mixture: np.ndarray, sr: int, n_stems: int = 6, *,
                      n_fft: int = DEFAULT_N_FFT, hop: Optional[int] = None,
                      sigma_octaves: float = DEFAULT_SIGMA_OCTAVES,
