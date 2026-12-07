@@ -1,6 +1,6 @@
 # Requirements
 
-18 of 33 verified · 6 done, waiting for a test · 5 in progress · 2 open · 2 failed a test
+18 of 33 verified · 6 done, waiting for a test · 7 in progress · 2 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -194,15 +194,15 @@ Done when:
 
 Latest evidence: verified by evaluator-engine (evaluate), report 94608d63606b: VERIFIED small scale: full 3-stem unity mix master_mix -14: achieved -14.035 LUFS TP -1.327; -10: -10.508 LUFS TP -1.232; both |LUFS-target|<=1 and TP<=-1.
 
-## [!] R-020 Reference and prompt targeting
-*failed · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
+## [~] R-020 Reference and prompt targeting
+*in_progress · should · phase 3 · version 1 · from mockup 9bc5c8a5bbfa*
 
 [spec #12] move the result in the stated direction.
 
 Done when:
 - move the result in the stated direction.
 
-Latest evidence: failed by verify-r020-r040 (evaluate), report 6b658b84d732: test_spectral_centroid_targeting_increases FAILED; full test_targeting.py 1 failed/1 passed; >=100 Hz shift not achieved
+Latest evidence: in_progress by nexus (build), report deeefd7970ac, commit 5b47747: Assigned fix-r020-debug to get test_spectral_centroid_targeting_increases passing with >=100Hz shift
 
 ## [✓] R-021 Manual controls
 *verified · must · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -390,15 +390,15 @@ Done when:
 
 Latest evidence: verified by verify3b (evaluate), report abb91472468f, commit c60a3fc: pytest: 2 passed in 0.17s (tests/test_roughmix.py + tests/test_consistency.py). Plain: python3 tests/test_roughmix.py PASS. Gain errors [0.0,0.0,0.0] dB vs tol 1.5 (gains -3/+2/0 recovered exactly); pan errors [0.0,0.0,0.0] vs tol 0.10 (pans -0.5/+0.3/0.0); RMS blend(w=1.0) vs rough 0.000000 vs unity-sum 0.191707; halfway blend max abs diff 0.0 (tol 1e-9).
 
-## [!] R-040 Detect pre-processed tracks
-*failed · should · phase 3 · version 1 · from mockup 2e2d00f78154*
+## [~] R-040 Detect pre-processed tracks
+*in_progress · should · phase 3 · version 1 · from mockup 2e2d00f78154*
 
 [spec #32] Flag tracks that already carry delay, reverb or distortion and suggest a higher respect.
 
 Done when:
 - On synthetic stems with those effects added, at least 80% are flagged and at most 15% of dry stems are.
 
-Latest evidence: failed by verify-r020-r040 (evaluate), report 6b658b84d732: eval_r040.py and test_processed.py not run before stop instruction; TP/FP rates unverified
+Latest evidence: in_progress by nexus (build), report deeefd7970ac, commit 5b47747: Assigned verify-r040 to run eval_r040.py and test_processed.py and record exact TP/FP vs 80%/15%
 
 ## [✓] R-041 Respect control per track
 *verified · must · phase 2 · version 1 · from mockup 2e2d00f78154*
