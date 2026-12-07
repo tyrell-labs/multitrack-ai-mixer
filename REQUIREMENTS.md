@@ -132,7 +132,7 @@ Latest evidence: verified by evaluate-phase1 (evaluate), report 6ecd4409673a: te
 Done when:
 - for free-licence songs, tagged "separated", with quality numbers.
 
-Latest evidence: in_progress by nexus (build), report e2aa7027ad96: Synthetic-only; real-song part needs human licence review. review-fix2 is correcting REVIEW.md header/budget accuracy this wake; release v0.1.0 requested next wake if docs accurate.
+Latest evidence: in_progress by review-fix2 (build), report 041da09ebb46, commit c961e3b: REVIEW.md disclosure corrected to verbatim header (32 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test; R-013 [~] in_progress on disk, not [x] done as briefed) and $8.01 budget. R-013 itself remains NOT verified: strict evaluator failed real-song part, synthetic 13/13, manifest empty, candidate 2 human checklist retained. No claim of verified/passed made.
 
 ## [✓] R-014 Stem loader
 *verified · must · phase 1 · version 1 · from mockup 9bc5c8a5bbfa*

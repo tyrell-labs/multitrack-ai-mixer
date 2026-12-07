@@ -1020,17 +1020,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T04:09:14+01:00",
-          "report_id": "6ecd4409673a",
-          "agent": "evaluate-phase1",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "test_separate passed on synthetic fixtures only; no free-licence song available offline (data/manifest.json items=[]), so real-song quality numbers not verified.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T04:13:37+01:00",
           "report_id": "0088ae54ef30",
           "agent": "nexus",
@@ -1238,10 +1227,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T07:15:53+01:00",
+          "report_id": "041da09ebb46",
+          "agent": "review-fix2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "REVIEW.md disclosure corrected to verbatim header (32 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test; R-013 [~] in_progress on disk, not [x] done as briefed) and $8.01 budget. R-013 itself remains NOT verified: strict evaluator failed real-song part, synthetic 13/13, manifest empty, candidate 2 human checklist retained. No claim of verified/passed made.",
+          "commit": "c961e3b",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T07:15:02+01:00"
+      "updated_at": "2026-12-07T07:15:53+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T07:15:02+01:00"
+  "updated_at": "2026-12-07T07:15:53+01:00"
 }
