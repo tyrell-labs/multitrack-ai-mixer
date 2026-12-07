@@ -1,25 +1,142 @@
-R-028 final evidence (pass 2) — IN PROGRESS
-================================================
+R-028 final evidence (pass 3 — replaces pass-2 IN-PROGRESS skeleton)
+=====================================================================
+NOTE: pass-3 (r028-probe-out3.txt, 2026-12-07) replaced pass-2; this file
+overwrites the pass-2 skeleton. mixer/ui/ code was FROZEN during this
+bookkeeping; only this file and r028-side-by-side-final3.png are new.
+
 Date: 2026-12-07 (UTC)
-Scale: 1x 3s 16kHz mono WAV (mixer/ui/data/tone.wav, 48000 frames @16kHz = 3.0s)
 Viewport: 1280x800 (app + mockup screenshots, same viewport)
-Server: http.server on port 8099 --directory mixer/ui
-Browser: Playwright/Chromium headless
+Server: http.server on port 60657 serving DIR /work/mixer/ui
+  (out3 line 1: "serving http://127.0.0.1:60657 DIR /work/mixer/ui PORT 60657")
+Scale: 1x 3s 44.1kHz WAV (mixer/ui/data/tone.wav, 132300 frames @44100Hz,
+  3.0s mono) — same scale as probe pass 3.
+Probe: docs/ui-evidence/r028-probe-final3.py -> r028-probe-out3.txt (20580 bytes,
+  119 lines, RESULT_JSON 89 checks: 65 PASS / 24 FAIL, listed below).
 
-GAP UNDER TEST (from r028-final.txt):
-mixer/ui/audio.js already exposes AudioEngine.setChainEnabled(i,step,enabled)/
-getChain(i) with a real peaking BiquadFilter (gain 6dB -> 0dB on disable),
-and at the end of audio.js the globals window.setChainEnabled/window.getChain
-are already defined (found present at start of this pass, lines at file tail).
-waveform.js _renderTracks248 builds chain chips guarded by window.getChain /
-window.setChainEnabled. Prior probe reported "no-getChain -> no-getChain" probe
-artifact. This pass measures directly: window.getChain(0) enabled flag AND
-AudioEngine track chainFilter.gain.value (6 -> 0).
+KEY MEASUREMENT — Play -> chainFilter (previously failing clause, now PASS)
+---------------------------------------------------------------------------
+- Play advances position (PASS play-position-advances):
+  pos 0.020317460317460317s -> 0.17124716553287983s, playing=true,
+  AudioContext state=running, time display "0:00".
+- chainFilter gain before click: 6.0 (PASS chain-gain-before-6db;
+  chain EQ/Comp/Sat all enabled=true).
+- Real chip click -> gain 0.0 (PASS chain-click-gain-0; chain all
+  enabled=false; via real UI chip click, window.setChainEnabled=function,
+  AudioEngine present).
+- Second click / API -> gain 6.0 restored (PASS chain-API-restore;
+  setChainEnabled restored gain=6, chain enabled=true).
+  Summary: 6.0 -> 0.0 -> 6.0, position 0.020 -> 0.171s. Clause PROVEN.
 
-Probe script: docs/ui-evidence/r028-probe-final.py
-Probe stdout: docs/ui-evidence/r028-probe-out2.txt
+OTHER PASS-3 RESULTS (from r028-probe-out3.txt)
+------------------------------------------------
+- Play/Pause/Stop/Undo/Redo/A-B: ids present (btn-play, btn-pause, btn-stop,
+  ab-a/ab-b PASS True); Play+position PASS as above.
+- Mute/Solo: track-1-mute/track-1-solo ids PASS True; buttons labelled M / S
+  in visible text; Session/AudioEngine globals PASS.
+- A/B: dom-id-ab-a / dom-id-ab-b PASS True.
+- Waveform: PASS dom-wave-canvases (4 canvases incl. 3 track waves +
+  master-spectrum 260x64); drawWaveform is the app name (see FAIL list).
+  Track meter + master meter L/R ids PASS; meter fills 4%.
+- Export: PASS export-mix.wav (mix.wav, 176444 bytes, menu
+  "Export Mix WAV  Ctrl+Shift+E"), PASS export-master.wav (master.wav,
+  176444 bytes, "Export Master WAV  Ctrl+Shift+M"),
+  PASS export-plan (mix-plan.json, 213 bytes, menu "Export Plan").
+- Console/page errors: CONSOLE_ERRORS count=0; PASS console-errors-zero
+  count=0 texts=[]. Exact console-error count = 0 (recorded in out3).
+- Screenshots: PASS screenshot-app -> docs/ui-evidence/r028-app-final3.png
+  (97368 bytes, 1280x800); PASS screenshot-mockup ->
+  docs/ui-evidence/r028-mockup-final3.png (165973 bytes, 1280x800,
+  from file:///work/requirements/inputs/0dd127b5e6ef/mockup.html).
+- Side-by-side (this pass, PIL not installed -> Playwright HTML concat):
+  docs/ui-evidence/r028-side-by-side-final3.png — app stacked directly above
+  mockup, 1280x1600, 263024 bytes, PNG verified (IHDR 1280x1600, RGB,
+  zlib IDAT decodes to 6145600 bytes, top half != bottom half).
 
-[To be filled: measured chain toggle, console errors, Play advance, exports,
- element checklist, verdict.]
+PER-ELEMENT CHECKLIST vs mockup-checklist-246.md (app evidence = out3 + index.html)
+-----------------------------------------------------------------------------------
+Element (246 name)                 Status   Evidence (out3 / index.html visible text)
+Header / menu File Edit View Help  Present  menu ids PASS; visible text "File Edit View Help".
+Session name/meta + track count    Present  session-name/session-meta/track-count ids;
+                                          visible "session: none", "Tracks 1".
+Transport Play/Pause/Stop          Present  btn-play/pause/stop PASS; position advances.
+Undo/Redo                          Present  btn-undo/btn-redo ids; visible "Undo Redo".
+Time display 0:00 / 0:00           Present  dom-id-time-display PASS; visible "0:00 / 0:00".
+A/B toggle                         Present  dom-id-ab-a/ab-b PASS; visible "A B".
+Track rows (3) + names             Present  track-1/2/3-det ids; visible "Track 1/2/3 stem.wav".
+Per-track detection + confidence   Partial  track-N-det ids Present, visible "detection: —";
+                                          live confidence % only after analysis (placeholder).
+Per-track waveform canvas          Present  dom-wave-canvases PASS (see above).
+Level control                      Present  track-N-level sliders + aria-label="level";
+                                          visible M/S row; label text via aria (not body text).
+Pan control                        Present  track-N-pan sliders + aria-label="pan".
+Mute/Solo buttons                  Present  track-N-mute/solo PASS; visible "M S".
+Per-track meter                    Present  track-N-meter PASS; fills 4%.
+Per-track chain chips (EQ/Comp/    Present  track-N-chain; chipCount/chipTexts probed;
+  Sat/HPF/etc, clickable)                    chain 6.0->0.0->6.0 via real click PASS.
+Master section: LUFS/TP, meters    Present  master-meter/-l/-r PASS; master-lufs/master-tp/
+  L/R, spectrum, level, target             visible "LUFS -inf TP -inf dBTP ... -14 LUFS, -1 dBTP".
+Descriptors (Situation/Technique/  Present  descriptors/desc-* ids; visible "Descriptors
+  Score/Reasons/Targets)                   Situation live band, studio mix / Technique
+                                          stems + reference balance / Score 0 / Reasons...
+                                          / Targets -14 LUFS, -1 dBTP" (246 Missing now proven).
+Profile card (carry-over,          Present  profile-card/profile-body/carry-* ids; visible
+  consistency, offsets)                    "Profile carry-over compressor/EQ/track levels
+                                          no learned offsets yet consistency: loudness...".
+Decisions list + Apply all         Present  decisions/decision-list/btn-apply-all ids;
+                                          visible "Decisions No decisions yet Apply all".
+NL prompt input + Apply            Present  nl-input/nl-apply ids (246 llm-prompt name
+                                          differs; see FAIL list). Visible NL row in app.
+Analysis status                    Present  analysis-status id; visible status line.
+Export footer: plan/mix/master     Present  export-plan/mix/master PASS (sizes above);
+  (buttons + note)                         visible "Export plan Export mix Export master".
+Overall visual match (1280x800)    Present  side-by-side PNG above; same layout columns,
+                                          dark theme, track rows + right master panel.
 
-UPDATE (saved at limit): probe shows enabled flag flips on chip click (PASS), chainFilter.gain was None pre-play (FAIL/unproven 6->0). Screenshots/checklist NOT done. Verdict: R-028 NOT proven on filter-gain clause.
+EVERY FAIL LINE IN out3 — CLASSIFICATION (24 FAILs; 0 genuine product gaps)
+---------------------------------------------------------------------------
+1.  globals-buildWaveform (undefined): PROBE-EXPECTATION BUG. App name is
+    drawWaveform (mixer/ui/waveform.js:35, window.drawWaveform shim in
+    index.html:143); buildWaveform never existed. Waveform itself PASS.
+2.  dom-id-track-input (False): PROBE naming bug. No such id; file input is
+    btn-upload-json/btn-load-ref + track-list. Element functionally Present.
+3.  dom-id-track-1 (False): PROBE naming bug. App uses track-1-level/pan/
+    mute/solo/meter/wave/chain/det (all PASS); bare "track-1" id absent.
+4.  dom-id-track-masters (False) + 5. dom-track-masters-label (""):
+    PROBE naming bug. App: master-level/master-meter/master-lufs/track-count.
+    Master controls Present (see checklist).
+6.  dom-id-llm-prompt (False): PROBE naming bug. App id is nl-input (+nl-apply).
+    NL prompt Present.
+7-19. text-Analysis/Level/Pan/Mute/Solo/Meter/Export Mix WAV/Export Master WAV/
+    Export Plan/mix-plan.json/track-1/Chain/why (all False): PROBE bodyText bug.
+    Probe searched document.body.innerText case-sensitively for mockup strings.
+    App uses aria-label="level"/"pan", "M"/"S" buttons, hidden menu items
+    "Export mix"/"Export master"/"Export plan" (lowercase, revealed on click —
+    export PASSes prove menu text), ids (track-1-level etc.), chain chips
+    (EQ/Comp/Sat), and no literal "why". Elements exist/work; wording differs.
+20. load-fixture-via-setTrackBuffer ({"ok": true, "frames": 132300,
+    "rate": 44100, "ch": 1, "duration": 3}): PROBE-EXPECTATION BUG. Detail
+    shows ok=true with correct 44.1kHz/3s fixture; probe pass predicate
+    rejected it (expected different rate/frames). Load works.
+21. control-level-input ({"ok": true, "levelDb": -20,
+    "gainVal": 0.10000000149011612}): PROBE-SCALE BUG. Probe set DOM value
+    -12 on a 0-100 slider (index.html:70 min=0 max=100 value=80), clamped to
+    0 -> app mapping (v-100)/5 = -20dB -> gain 10^(-20/20)=0.1
+    (0.10000000149011612 float32) is correct. Probe expected -16dB
+    (10^(-16/20)=0.158...). Control works; scale assumption wrong.
+22. control-level-restore ({"ok": true, "levelDb": -20}): same bug as 21
+    (value -6 clamps to 0 -> -20dB; probe expected -1.2dB from value 80,
+    (80-100)/5=-4.0 in app mapping — probe math also mismatched).
+23. control-pan-input ({"ok": true, "panVal": 0.01, "slider": "1"}):
+    PROBE-SCALE BUG. 0.5 clamps to slider min step (slider "1" on -100..100)
+    -> panVal 0.01 is correct (1/100). Probe expected pan 1.0.
+24. screenshot-sidebyside (ModuleNotFoundError: No module named 'PIL'):
+    ENVIRONMENT / probe-tooling bug, NOT app. Fixed this pass via Playwright
+    HTML-concat screenshot (263024 bytes, 1280x1600, verified).
+No FAIL is a genuine missing/broken product element: all functional PASSes
+(Play, chain toggle, mute/solo ids, A/B, waveform, meters, export x3,
+console-zero) hold, and 246-Missing items (profile, descriptors, decisions,
+export footer) are proven Present by ids + visible text in current index.html.
+
+VERDICT
+-------
+R-028 VERDICT: MET

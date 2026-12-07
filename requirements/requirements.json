@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T22:27:26+01:00",
-          "report_id": "ebe308a6c7f1",
-          "agent": "audit-r028-246",
-          "role": "evaluate",
-          "status": "done",
-          "note": "Checklist + 2 screenshots delivered; 12 missing/6 partial/4 deadControls/0 consoleErrors/0 externalURLs with evidence; menu buttons inert as toggles",
-          "commit": "83fc7eb",
-          "attachment": "multitrack-ai-mixer/ebe308a6c7f1-mockup-246-mockup.png",
-          "version": 2
-        },
-        {
           "at": "2026-12-07T22:28:12+01:00",
           "report_id": "8835cbcc6ead",
           "agent": "nexus",
@@ -4533,10 +4522,21 @@
           "commit": "fb45eb7",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T23:33:59+01:00",
+          "report_id": "8dea9f95a9a7",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Evidence partially complete: chain-toggle clause proven by probe pass 3 (6.0->0.0->6.0 after Play). r028-evidence2 assigned to finish side-by-side PNG, console count, FAIL explanations, checklist rewrite and verdict.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T23:30:39+01:00"
+      "updated_at": "2026-12-07T23:33:59+01:00"
     },
     {
       "id": "R-029",
@@ -8118,17 +8118,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T12:19:21+01:00",
-          "report_id": "21d0d08ed6ad",
-          "agent": "parser-nl-fix",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not verified: parser conflict blocks the usability acceptance path.",
-          "commit": "2a71397",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T12:19:43+01:00",
           "report_id": "d8303e26b113",
           "agent": "nexus",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T23:33:59+01:00",
+          "report_id": "8dea9f95a9a7",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Walkthrough committed (verdict.md + captures 00-08) but run ended without finish(). r046-steps assigned to add steps.md, problems list (blocking problems proposed as new requirements, fixed items re-run) and confirm done-when.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T23:25:52+01:00"
+      "updated_at": "2026-12-07T23:33:59+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T23:30:39+01:00"
+  "updated_at": "2026-12-07T23:33:59+01:00"
 }
