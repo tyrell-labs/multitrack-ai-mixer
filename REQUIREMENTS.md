@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 7 in progress · 0 open · 0 failed a test
+31 of 38 verified · 1 done, waiting for a test · 6 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -432,8 +432,8 @@ Done when:
 
 Latest evidence: in_progress by fix-r042-final2 (build), report ecce571ad159: Not verified. Measured that position() is unclamped past duration and that B after the end is silent. Playhead RAF already clamps to 100% (the 190% was px vs %). The 2.6 dB A/B gap was not reproduced (0.04 dB on track 1). No files changed; evidence not regenerated.
 
-## [~] R-043 Open, save, reopen, export
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-043 Open, save, reopen, export
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report 7b33f94a6260: save/reopen PASS, undo/redo FAIL, export no downloads per open-save-browser.txt; root-cause probe + fix dispatched, not re-verified
+Latest evidence: done by fix-r043-final3 (build), report b4b0a3369c64, commit eda9543: Undo/redo via menu and Ctrl+Z/Ctrl+Shift+Z both return True in the harness run; exports download mix-plan.json, master.wav and mix.wav. WAV bytes not independently validated; PNG not visually checked.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*

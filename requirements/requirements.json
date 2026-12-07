@@ -7375,7 +7375,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T19:59:40+01:00",
-          "report_id": "49dfcc51b909",
-          "agent": "ui-integrate",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Checked SessionStore/AudioEngine/attachMenu APIs; session bootstrap and open-file wiring not yet done.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T20:02:10+01:00",
           "report_id": "a015e8d945b3",
@@ -7603,10 +7592,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T21:16:25+01:00",
+          "report_id": "b4b0a3369c64",
+          "agent": "fix-r043-final3",
+          "role": "build",
+          "status": "done",
+          "note": "Undo/redo via menu and Ctrl+Z/Ctrl+Shift+Z both return True in the harness run; exports download mix-plan.json, master.wav and mix.wav. WAV bytes not independently validated; PNG not visually checked.",
+          "commit": "eda9543",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T21:07:19+01:00"
+      "updated_at": "2026-12-07T21:16:25+01:00"
     },
     {
       "id": "R-044",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T21:11:56+01:00"
+  "updated_at": "2026-12-07T21:16:25+01:00"
 }
