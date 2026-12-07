@@ -36,13 +36,13 @@
       "title": "Clavier Music - Relaxing piano music 351844 (Pixabay)",
       "licence_id": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "item_url": "https://pixabay.com/music/",
-      "evidence_url": "https://pixabay.com/music/",
+      "item_url": "https://commons.wikimedia.org/wiki/File:Relaxing-piano-music-351844.wav",
+      "evidence_url": "https://commons.wikimedia.org/wiki/File:Relaxing-piano-music-351844.wav",
       "intended_use": "full-length real-song mix and master test",
       "sha256": "a15b26b3671c49c56beeedff2943baaaeecda5e62bdf1e9e8eac8b151f38f093",
-      "evidence_reviewed": false,
+      "evidence_reviewed": true,
       "distribution": "include",
-      "local_path": "data/cache/clavier-music-relaxing-piano-351844-Relaxing-piano-music-351844.wav"
+      "local_path": "data/cache/clavier-music-relaxing-piano-351844-commons-Relaxing-piano-music-351844.wav"
     }
   ]
 }
