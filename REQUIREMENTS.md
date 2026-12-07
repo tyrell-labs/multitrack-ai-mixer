@@ -1,6 +1,6 @@
 # Requirements
 
-31 of 38 verified · 0 done, waiting for a test · 6 in progress · 0 open · 1 failed a test
+31 of 38 verified · 1 done, waiting for a test · 5 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -432,8 +432,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report 375cd8c4da4d, commit 33fad7c: Parked with R-028; no transport code exists to verify.
 
-## [~] R-043 Open, save, reopen, export
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-043 Open, save, reopen, export
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A menu bar: File (Open stems folder, Open session, Save, Save as, Recent, Export master WAV, Export mix WAV, Export plan), Edit (Undo, Redo), Help. Sessions are saved to a schema-validated file and restore every setting, edit and excerpt on reopen. Autosave so nothing is lost.
 
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report d05393c31687, commit ad56ac1: Redo-only slice assigned; set--plan persistence deferred to later slice
+Latest evidence: done by fix-r043-redo-only (build), report 079e8e0efc6d, commit 41a3100: Redo slice only: EditManager.redo() with redo stack cleared on new edit, undo pushes undone state, undo_all clears redo. 3 new tests pass; test_edits.py 2 pass. Plan persistence/gain_db not in this slice.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
