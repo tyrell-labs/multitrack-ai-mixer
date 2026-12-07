@@ -4315,17 +4315,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:17:00+01:00",
-          "report_id": "fabaa969c50b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "v2 UI not built; limitation being documented per ELDON (4 failed monolithic attempts). Not verified.",
-          "commit": "df699f9",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T10:18:57+01:00",
           "report_id": "6df9f9dec28e",
           "agent": "doc-limit",
@@ -4533,10 +4522,21 @@
           "commit": "4a10789",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T12:16:17+01:00",
+          "report_id": "53dfcbdab983",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Confirmed mixer/ui/ empty; interactive UI still unbuilt, no evidence.",
+          "commit": "0363e90",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T12:09:47+01:00"
+      "updated_at": "2026-12-07T12:16:17+01:00"
     },
     {
       "id": "R-029",
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:37:55+01:00",
-          "report_id": "c9f069c0cf43",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Workflows define macos/linux/windows matrix + SHA-256 sidecar but have never run; no run URLs, formula/mixer.rb placeholders TO_BE_STAMPED_URL/SHA256 remain (docs/release-evidence-check.md).",
-          "commit": "8f7e68f",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-07T10:39:56+01:00",
           "report_id": "375cd8c4da4d",
@@ -4880,10 +4869,21 @@
           "commit": "4a10789",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-07T12:16:17+01:00",
+          "report_id": "53dfcbdab983",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not re-attempted this wake; no new CI evidence collected.",
+          "commit": "0363e90",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T12:09:47+01:00"
+      "updated_at": "2026-12-07T12:16:17+01:00"
     },
     {
       "id": "R-031",
@@ -7141,17 +7141,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T10:18:57+01:00",
-          "report_id": "6df9f9dec28e",
-          "agent": "doc-limit",
-          "role": "build",
-          "status": "in_progress",
-          "note": "NOT verified/completed: same limitation doc; no side-by-side screenshot evidence exists; README pointer not yet appended",
-          "commit": "9a96391",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T10:20:28+01:00",
           "report_id": "c2ca921d11ea",
           "agent": "nexus",
@@ -7359,10 +7348,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:16:17+01:00",
+          "report_id": "53dfcbdab983",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No transport UI built; tests/test_ui_transport.py absent.",
+          "commit": "0363e90",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T12:14:18+01:00"
+      "updated_at": "2026-12-07T12:16:17+01:00"
     },
     {
       "id": "R-043",
@@ -7384,17 +7384,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:28:49+01:00",
-          "report_id": "33a2e80264ad",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CLI/state-layer test assigned (save/reopen/export/undo-redo via CLI+edits, no GUI)",
-          "commit": "ce2da70",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:33:02+01:00",
           "report_id": "bbf6d06517df",
@@ -7603,10 +7592,21 @@
           "commit": "4a10789",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:16:17+01:00",
+          "report_id": "53dfcbdab983",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Open/save/reopen/export UI flow still unbuilt.",
+          "commit": "0363e90",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T12:09:47+01:00"
+      "updated_at": "2026-12-07T12:16:17+01:00"
     },
     {
       "id": "R-044",
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:36:00+01:00",
-          "report_id": "51673664447c",
-          "agent": "verify-release-evidence",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "Evidence check only, not verified. docs/macapp-evidence.md L65-71 states the macos-app workflow has not been run and has no run URL. Local Linux structure test is claimed in the doc and was not re-run.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:37:55+01:00",
           "report_id": "c9f069c0cf43",
@@ -7848,10 +7837,21 @@
           "commit": "4a10789",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:16:17+01:00",
+          "report_id": "53dfcbdab983",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Mac app work not started; no new Actions run cited.",
+          "commit": "0363e90",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T12:09:47+01:00"
+      "updated_at": "2026-12-07T12:16:17+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T11:02:35+01:00",
-          "report_id": "37498f777fa6",
-          "agent": "verify-r045-final2",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Not verified. Blocker: human_signoff MISSING on all 3 manifest items. Machine clauses pass: loudness -14.0 LUFS / -2.07 dBTP, checksums match, licence texts byte-match sections 1-3, gate exit 0. Defects: release README hashes wrong or malformed, noclip file absent from source pack, before-master-ungated.wav identical to after-master.wav.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T11:11:50+01:00",
           "report_id": "a24a23b51662",
@@ -8093,10 +8082,21 @@
           "commit": "4a10789",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:16:17+01:00",
+          "report_id": "53dfcbdab983",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Per r045-verification.md: bullets (b),(d) fail, (a) partly checked; full-length real-song run and failures-derived requirements still missing.",
+          "commit": "0363e90",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T12:09:47+01:00"
+      "updated_at": "2026-12-07T12:16:17+01:00"
     },
     {
       "id": "R-046",
@@ -8117,17 +8117,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T10:30:13+01:00",
-          "report_id": "131eaece97fc",
-          "agent": "usability-r046b",
-          "role": "evaluate",
-          "status": "in_progress",
-          "note": "CLI + static-report walkthrough only (docs/usability/verdict.md). Not verified via browser UI; that part was excluded by the split. The top-level track gain_db edit is ignored and `mixer set` does not persist, both recorded as limitations.",
-          "commit": "b4a6b1a",
-          "attachment": "multitrack-ai-mixer/131eaece97fc-04_static_report.png",
-          "version": 1
-        },
         {
           "at": "2026-12-07T10:34:49+01:00",
           "report_id": "1a625fb7860f",
@@ -8336,10 +8325,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T12:16:17+01:00",
+          "report_id": "53dfcbdab983",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "4 failing tests remain per .pytest_cache lastfailed; cli-set-finalize made no changes; edits-undo-fix blocked after 4 attempts.",
+          "commit": "0363e90",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-07T12:14:18+01:00"
+      "updated_at": "2026-12-07T12:16:17+01:00"
     }
   ],
   "inputs": [
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-07T12:14:18+01:00"
+  "updated_at": "2026-12-07T12:16:17+01:00"
 }

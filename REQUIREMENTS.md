@@ -284,7 +284,7 @@ Done when:
 - Every control changes something real (no dead buttons); a script clicks each control and checks the effect
 - Zero console errors, zero external URLs
 
-Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Confirmed unbuilt: mixer/ui/ and docs/ui-evidence/ empty; next work package after current fixes land.
+Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: Confirmed mixer/ui/ empty; interactive UI still unbuilt, no evidence.
 
 ## [✓] R-029 A/B listening pack
 *verified · should · phase 2 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Not re-attempted this wake; stays for next wake.
+Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: Not re-attempted this wake; no new CI evidence collected.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -430,7 +430,7 @@ Done when:
 - A/B toggle plays two versions within 0.5 LU of each other
 - Waveform of every track is drawn and a playhead moves over it
 
-Latest evidence: in_progress by cli-set-finalize (build), report 88826b631551: Not verified; test_c did not pass to the undo assertions.
+Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: No transport UI built; tests/test_ui_transport.py absent.
 
 ## [~] R-043 Open, save, reopen, export
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -442,7 +442,7 @@ Done when:
 - Export produces mix.wav, master.wav and plan files identical to the CLI run on the same input
 - Undo and redo work from the menu and by keyboard shortcut
 
-Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Confirmed engine-level redo/state tests exist and pass; UI-dependent parts remain unbuilt.
+Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: Open/save/reopen/export UI flow still unbuilt.
 
 ## [~] R-044 Real Mac app, built and tested on a Mac
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: App workflow exists; UI-dependent .app verification unbuilt (mixer/ui/ empty).
+Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: Mac app work not started; no new Actions run cited.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report de29aa6005a3, commit 4a10789: Remaining: full-length real song run, verbatim licence text, failures-to-requirements bullet (d).
+Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: Per r045-verification.md: bullets (b),(d) fail, (a) partly checked; full-length real-song run and failures-derived requirements still missing.
 
 ## [~] R-046 Usability acceptance by a stranger
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -479,5 +479,5 @@ Done when:
 - A screenshot per step plus a short written verdict is committed
 - Every problem found is either fixed and re-run, or listed as a requirement
 
-Latest evidence: in_progress by cli-set-finalize (build), report 88826b631551: test_a still fails: mix RMS ratio -0.02 dB, expected < -0.5 dB; bus ceiling masks the -3 dB drums edit. Not fixed.
+Latest evidence: in_progress by nexus (build), report 53dfcbdab983, commit 0363e90: 4 failing tests remain per .pytest_cache lastfailed; cli-set-finalize made no changes; edits-undo-fix blocked after 4 attempts.
 
