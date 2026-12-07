@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 1d4a1f3cbaa1, commit 2dce5c8: CI status check assigned; awaiting run links evidence
+Latest evidence: in_progress by ci-check (build), report a7cea196fe4d, commit 4d81529: Read-only CI status reported in docs/ci-status.md: newest Package run 47938902268 queued, checksums real, formula real in file but described as placeholder elsewhere; not verified.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 1d4a1f3cbaa1, commit 2dce5c8: CI status check assigned for macos-app build/launch evidence
+Latest evidence: in_progress by ci-check (build), report a7cea196fe4d, commit 4d81529: Read-only CI status reported in docs/ci-status.md: newest macos-app run 47938902254 queued, no *-macos*.zip in newest run, no failure logs; not verified.
 
 ## [x] R-045 Real music from the internet
 *done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
