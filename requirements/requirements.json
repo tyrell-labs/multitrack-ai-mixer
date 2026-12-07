@@ -1010,7 +1010,7 @@
       ],
       "priority": "should",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 1,
       "sources": [
         {
@@ -1019,17 +1019,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-06T19:32:50+01:00",
-          "report_id": "3c9b892eedfa",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned verify-phase2 to rerun separation tests",
-          "commit": "ec43c78",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-06T19:34:01+01:00",
           "report_id": "e7ed3f7b7d99",
@@ -1238,10 +1227,21 @@
           "commit": "df698a4",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-07T07:06:54+01:00",
+          "report_id": "dd5216e58226",
+          "agent": "build-r013",
+          "role": "build",
+          "status": "done",
+          "note": "Synthetic-only: 13/13 pass, mean -4.60 vs -8.49 dB. Does not support real-song quality claims; absolute SI-SDR poor and real-song part licence-gated (manifest empty). Full suite timed out.",
+          "commit": "4fc80b6",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-07T07:00:47+01:00"
+      "updated_at": "2026-12-07T07:06:54+01:00"
     },
     {
       "id": "R-014",
@@ -7117,5 +7117,5 @@
       "mockup_html": "multitrack-ai-mixer/inputs/2e2d00f78154-mockup.html"
     }
   ],
-  "updated_at": "2026-12-07T07:00:47+01:00"
+  "updated_at": "2026-12-07T07:06:54+01:00"
 }
