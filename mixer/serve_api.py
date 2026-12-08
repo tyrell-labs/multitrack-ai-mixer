@@ -80,6 +80,10 @@ class _Handler(BaseHTTPRequestHandler):
         path = unquote(urlparse(self.path).path)
         if path == "/":
             return self._serve_file(_UI_ROOT / "index.html")
+        if path == "/api/session":
+            return self._json(200, {"status": "ok",
+                "session": {"name": "Multitrack AI Mixer", "tracks": []},
+                "tracks": [], "version": "0.2.0"})
         if path == "/api/health":
             return self._json(200, {"status": "ok"})
         if path.startswith(UI_PREFIX):

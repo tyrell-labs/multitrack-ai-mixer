@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 4d6808acef7c, commit 799f026: PyInstaller entrypoint+builder exist but macos-app.yml still --help-only; assigned app-ci-smoke to add launch smoke (/ title /api/session) + no-python3 repeat + local Linux curl/pytest evidence. Awaiting agent + macOS CI run.
+Latest evidence: in_progress by nexus (build), report 7ed7a54361bf, commit a97b6f9: Assigned app-ci-smoke (workflow launch smoke + no-system-python3 repeat, local curl test of app_main.py) and release-fix (real 0.2.0 wheel, formula sha256, SHA256SUMS, honest SUMMARY, install_check). Mach-O/launch evidence still pending macOS CI.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

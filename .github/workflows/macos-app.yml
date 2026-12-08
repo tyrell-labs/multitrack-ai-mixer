@@ -5,7 +5,9 @@
 #   - tools/make_app.py uses the PyInstaller path (a bash/system-python3
 #     launcher fallback fails this job loudly)
 #   - Contents/MacOS/MultitrackAIMixer is a Mach-O binary (`file` check)
-#   - bundle launches headless (--help) and the zip + sha256 sidecar exist
+#   - bundle launches headless (--help), serves / + /api/session (real
+#     launch smoke, twice: normal and with python3 removed from PATH)
+#   - zip is mixer-<version>-macos.zip, contains the .app, sha256 sidecar + printed digest
 #
 # Headless CI cannot prove a GUI window / double-click; that limit is
 # recorded in docs/verification/r044-pending.md. No signing/notarisation.
@@ -72,26 +74,88 @@ jobs:
           du -sh dist/MultitrackAIMixer.app
           du -sh dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer
 
+      - name: Launch smoke — app serves UI and /api/session
+        run: |
+          set -uo pipefail
+          BIN="dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer"
+          LOG="smoke-1.log"
+          READY="$RUNNER_TEMP/ready-1.txt"
+          PAGE="$RUNNER_TEMP/page-1.html"
+          SESSION="$RUNNER_TEMP/session-1.json"
+          rm -f "$READY" "$PAGE" "$SESSION" "$LOG"
+          "$BIN" --headless --no-open --host 127.0.0.1 --port 0 --ready-file "$READY" > "$LOG" 2>&1 &
+          APP_PID=$!
+          echo "app_pid=$APP_PID" >> "$LOG"
+          PORT=""; for i in $(seq 1 60); do if [ -s "$READY" ]; then PORT=$(head -n 1 "$READY"); [ -n "$PORT" ] && break; fi; sleep 0.5; done
+          if [ -z "$PORT" ]; then echo "::error::ready-file never appeared (smoke 1)"; echo "--- app log ---"; cat "$LOG"; echo "--- ready-file ---"; cat "$READY" 2>/dev/null; kill "$APP_PID" 2>/dev/null || true; exit 1; fi
+          echo "READY port=$PORT"
+          CODE=$(curl -s -o "$PAGE" -w '%{http_code}' "http://127.0.0.1:$PORT/")
+          echo "GET / -> $CODE" | tee -a "$LOG"
+          [ "$CODE" = "200" ] || { echo "::error::GET / returned $CODE, expected 200"; echo "--- app log ---"; cat "$LOG"; exit 1; }
+          grep -F -q "<title>Multitrack AI Mixer</title>" "$PAGE" || { echo "::error::page.html missing <title>Multitrack AI Mixer</title>"; head -c 500 "$PAGE"; exit 1; }
+          SCODE=$(curl -s -o "$SESSION" -w '%{http_code}' "http://127.0.0.1:$PORT/api/session")
+          echo "GET /api/session -> $SCODE" | tee -a "$LOG"; cat "$SESSION" | tee -a "$LOG"
+          [ "$SCODE" = "200" ] || { echo "::error::GET /api/session returned $SCODE"; cat "$LOG"; exit 1; }
+          python -c "import json,sys; d=json.load(open(sys.argv[1])); assert 'session' in d or 'tracks' in d, d; print('session JSON ok:', d)" "$SESSION" || { echo "::error::/api/session invalid JSON/session info"; exit 1; }
+          kill -TERM "$APP_PID"; wait "$APP_PID"; EXIT_CODE=$?; echo "exit_code=$EXIT_CODE" | tee -a "$LOG"
+          [ "$EXIT_CODE" = "0" ] || { echo "::error::app exit code $EXIT_CODE, expected 0"; cat "$LOG"; exit 1; }
+          echo "===== smoke 1 log excerpt ====="; cat "$LOG"
+
+      - name: Launch smoke — no system python3 in PATH
+        run: |
+          set -uo pipefail
+          BIN="$PWD/dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer"
+          LOG="smoke-2-nopython.log"
+          READY="$RUNNER_TEMP/ready-2.txt"
+          PAGE="$RUNNER_TEMP/page-2.html"
+          SESSION="$RUNNER_TEMP/session-2.json"
+          rm -f "$READY" "$PAGE" "$SESSION" "$LOG"
+          SAFE_PATH="$RUNNER_TEMP/nopython-bin"
+          mkdir -p "$SAFE_PATH"
+          for tool in bash sh curl sleep kill grep cat head seq tee; do
+            src=$(command -v "$tool" || true); [ -n "$src" ] && ln -sf "$src" "$SAFE_PATH/$tool" || true
+          done
+          # /bin and /usr/bin hold sh/curl on macos; python3 must be in neither link target
+          if PATH="$SAFE_PATH" command -v python3 >/dev/null 2>&1; then echo "::error::python3 still resolvable under restricted PATH"; env PATH="$SAFE_PATH" command -v python3 || true; exit 1; fi
+          echo "confirmed: python3 not found under restricted PATH"
+          env PATH="$SAFE_PATH" "$BIN" --headless --no-open --host 127.0.0.1 --port 0 --ready-file "$READY" > "$LOG" 2>&1 &
+          APP_PID=$!
+          PORT=""; for i in $(seq 1 60); do if [ -s "$READY" ]; then PORT=$(head -n 1 "$READY"); [ -n "$PORT" ] && break; fi; /bin/sleep 0.5; done
+          if [ -z "$PORT" ]; then echo "::error::ready-file never appeared (smoke 2, no python3)"; cat "$LOG"; kill "$APP_PID" 2>/dev/null || true; exit 1; fi
+          CODE=$(PATH="$SAFE_PATH" curl -s -o "$PAGE" -w '%{http_code}' "http://127.0.0.1:$PORT/")
+          echo "GET / -> $CODE (no python3)"; [ "$CODE" = "200" ] || { cat "$LOG"; exit 1; }
+          grep -F -q "<title>Multitrack AI Mixer</title>" "$PAGE" || { echo "::error::title missing without python3"; exit 1; }
+          SCODE=$(PATH="$SAFE_PATH" curl -s -o "$SESSION" -w '%{http_code}' "http://127.0.0.1:$PORT/api/session")
+          echo "GET /api/session -> $SCODE (no python3)"; cat "$SESSION"; [ "$SCODE" = "200" ] || { cat "$LOG"; exit 1; }
+          kill -TERM "$APP_PID"; wait "$APP_PID"; EXIT_CODE=$?; echo "exit_code=$EXIT_CODE"
+          [ "$EXIT_CODE" = "0" ] || { echo "::error::exit code $EXIT_CODE without python3"; cat "$LOG"; exit 1; }
+          echo "===== smoke 2 (no python3) log excerpt ====="; cat "$LOG"
+
       - name: Evidence — zip name, sha256 and sidecar
         run: |
+          set -o pipefail
           ls -la dist
-          ZIP="$(ls dist/*macos*.zip | head -n 1)"
-          test -n "$ZIP" || { echo "::error::no *-macos.zip built"; exit 1; }
-          if [ "$(basename "$ZIP")" != "mixer-0.2.0-macos.zip" ]; then
-            cp "$ZIP" dist/mixer-0.2.0-macos.zip
-          fi
-          ZIP="dist/mixer-0.2.0-macos.zip"
-          echo "zip: $ZIP"
+          VER="$(python -c "import re; t=open('pyproject.toml').read(); import tomllib; print(tomllib.loads(t)['project']['version']) if hasattr(__import__('tomllib'),'loads') else re.search(r'version\s*=\s*"([^"]+)"', t).group(1)")"
+          ZIP="dist/mixer-${VER}-macos.zip"
+          echo "expected zip: $ZIP"
+          test -f "$ZIP" || { echo "::error::missing $ZIP"; ls dist; exit 1; }
+          unzip -l "$ZIP" | tee zip-list.txt
+          grep -q "MultitrackAIMixer.app" zip-list.txt || { echo "::error::zip missing MultitrackAIMixer.app"; exit 1; }
           ls -lh "$ZIP"
-          (cd dist && shasum -a 256 mixer-0.2.0-macos.zip > mixer-0.2.0-macos.zip.sha256)
+          (cd dist && shasum -a 256 "mixer-${VER}-macos.zip" > "mixer-${VER}-macos.zip.sha256")
           cat "$ZIP.sha256"
-          (cd dist && shasum -a 256 -c mixer-0.2.0-macos.zip.sha256)
+          (cd dist && shasum -a 256 -c "mixer-${VER}-macos.zip.sha256")
+          echo "sha256 of zip:"; shasum -a 256 "$ZIP"
 
-      - name: Launch smoke — bundle executable --help
-        run: |
-          BIN="dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer"
-          "$BIN" --help
-          python -m mixer --help
+      - name: Upload smoke logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-app-smoke-logs
+          path: |
+            smoke-*.log
+            zip-list.txt
+          if-no-files-found: warn
 
       - name: Upload macOS app artifact
         uses: actions/upload-artifact@v4
