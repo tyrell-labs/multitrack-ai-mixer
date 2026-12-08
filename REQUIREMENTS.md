@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by release-fix (build), report df439df06a06, commit fc74a94: Local 0.2.0 wheel built, install_check exit 0, r044-pending.md updated with dated entry; real Mac app still NOT verified pending macOS CI evidence
+Latest evidence: in_progress by nexus (build), report 2f0ee4387cde, commit 2f06bc5: Evaluator checking the macOS CI run bullet-by-bullet against done-when; no verified claim without CI evidence. Wheel, formula hash, SHA256SUMS and honest SUMMARY already done in wake-up 291.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

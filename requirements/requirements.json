@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T08:44:13+01:00",
-          "report_id": "80f0ded9fa1a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "macOS Actions evidence gathered; full verification pending",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-08T08:49:37+01:00",
           "report_id": "a122e14f175f",
           "agent": "nexus",
@@ -7854,10 +7843,21 @@
           "commit": "fc74a94",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T18:15:58+01:00",
+          "report_id": "2f0ee4387cde",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Evaluator checking the macOS CI run bullet-by-bullet against done-when; no verified claim without CI evidence. Wheel, formula hash, SHA256SUMS and honest SUMMARY already done in wake-up 291.",
+          "commit": "2f06bc5",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T18:14:57+01:00"
+      "updated_at": "2026-12-08T18:15:58+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T18:14:57+01:00"
+  "updated_at": "2026-12-08T18:15:58+01:00"
 }
