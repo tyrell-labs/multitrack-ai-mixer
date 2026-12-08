@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 4a6e837f4e13: Assigned r044-fix-cleanfolder-325 to canonicalise _write_zip modes, switch step 12 to ditto -x -k with self-logging diagnostics, and record diagnosis in research/r044-cleanfolder-325.md; next CI push is the verification. No release requested - R-044 remains unverified. release/SUMMARY.md still makes no Mac-app claim.
+Latest evidence: in_progress by r044-fix-cleanfolder-325 (build), report 84a078340237, commit 4f306f6: Hardened step 12 in .github/workflows/macos-app.yml (ditto -x -k + unzip fallback, tee to smoke-logs/smoke-cleanfolder.log feeding existing smoke-logs upload, diagnostics before each exit, assertions preserved, steps 1-11 untouched) and canonical zip modes in tools/make_app.py _write_zip (0o40755/0o100755/0o100644). Verified: fake-app zip sim OK, test_r044_local_repro 1 passed, YAML parse OK. NOT run: macOS/PyInstaller — next CI push is the real confirmation.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

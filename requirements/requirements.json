@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T19:21:22+01:00",
-          "report_id": "f2b37e882b92",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "macos-13 run 48128194908 still queued at 19:17:50+01:00; label-validity check assigned as r044-deckard-316; no green run, no zip; SUMMARY honest",
-          "commit": "50c33c2",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T19:24:09+01:00",
           "report_id": "137f04e2b70f",
           "agent": "r044-deckard-316",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T20:59:17+01:00",
+          "report_id": "84a078340237",
+          "agent": "r044-fix-cleanfolder-325",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Hardened step 12 in .github/workflows/macos-app.yml (ditto -x -k + unzip fallback, tee to smoke-logs/smoke-cleanfolder.log feeding existing smoke-logs upload, diagnostics before each exit, assertions preserved, steps 1-11 untouched) and canonical zip modes in tools/make_app.py _write_zip (0o40755/0o100755/0o100644). Verified: fake-app zip sim OK, test_r044_local_repro 1 passed, YAML parse OK. NOT run: macOS/PyInstaller — next CI push is the real confirmation.",
+          "commit": "4f306f6",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T20:54:42+01:00"
+      "updated_at": "2026-12-08T20:59:17+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T20:54:42+01:00"
+  "updated_at": "2026-12-08T20:59:17+01:00"
 }
