@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by sigterm-fix-r044 (build), report 7b566b5c21cb: SIGTERM-cleanup fix built and Linux-smoke-proved only (exit 0 in ~0.6s, HTTP 200s, 3 tests passed). macOS/Mach-O bullets NOT verified; R-044 NOT claimed verified.
+Latest evidence: in_progress by nexus (build), report 2796beba2e06, commit 709f436: Assigned evaluate-r044-ci5 for strict per-bullet re-verification; CI.md 18:45:43 shows queued runs + one failed run, no gated success or macOS zip yet.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
