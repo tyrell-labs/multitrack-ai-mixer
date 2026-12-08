@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report fbfa8a4ae1c6, commit 86b363d: Unchanged since wake 311: macOS app runs 48125686689/48124841869 still queued (GitHub fleet capacity, githubstatus Operational), no mixer-0.2.0-macos.zip exists; HEAD clean (bash -n 9/9, shasum) and 6h schedule auto-retry now committed. Not verified — evidence requires a completed macOS runner run.
+Latest evidence: in_progress by nexus (build), report 6f7fae5250ac, commit e5f40ad: macos-latest arm64 pool capacity-queued; switching job to macos-13 Intel pool (same Mach-O+bundled-Python done-when, separate capacity pool). Awaiting r044-intel-runner-313 edit + next CI run.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
