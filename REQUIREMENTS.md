@@ -1,6 +1,6 @@
 # Requirements
 
-37 of 38 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
+37 of 38 verified · 1 done, waiting for a test · 0 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: verified by rerun-slider-verify (evaluate), report b8462f0c565f: A/B buttons toggle session.master.ab and AudioEngine._ab together (A→B→A verified).
 
-## [~] R-044 Real Mac app, built and tested on a Mac
-*in_progress · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
+## [x] R-044 Real Mac app, built and tested on a Mac
+*done · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
 
 Real Mac app, built and tested on a Mac. Double-clicking MultitrackAIMixer.app opens a window with the interface (play, waveforms, menus, open, save, export) with NO Python or other install needed on the Mac: the Python runtime and the mixer are bundled inside the app. It starts the local server on a free port and shows the interface in its own window (or, at minimum, opens it in the default browser and quits cleanly). Unsigned is fine; the install command clears the macOS quarantine flag. Built on a GitHub Actions macOS runner and smoke-tested there by really launching it. A shell script that calls the system python3 does NOT count.
 
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report c3e7d92f2467: 37/38 verified; evaluator found 2 evidence gaps: missing 0.2.0 mac zip .sha256 sidecar in release/assets; smoke-2-nopython.log only 2 lines and bundle-file-bin.txt absent. Assigned 2 parallel builders to fix sidecar+SHA256SUMS and workflow tee capture plus evidence addendum. No release requested.
+Latest evidence: done by r044-sidecar-332 (build), report c484f1e091b4, commit ae3d0ca: release/assets/mixer-0.2.0-macos.zip.sha256 created 88 bytes, hash a1072ea9... verified vs fresh sha256 of zip, sha256sum -c exit 0; SHA256SUMS.txt already contained same line once (663 bytes, 7 lines, sha256sum -c exit 0), no edit needed. Warn: push to main triggers macos-app.yml.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
