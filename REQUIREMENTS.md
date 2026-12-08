@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by gaff (build), report 7d8bb685cc94, commit c92425a: Blocked: no green macOS CI run; switched to macos-15-intel, awaiting run
+Latest evidence: in_progress by nexus (build), report 3c6b2edd7bd0, commit 4df9ac6: Run 48130269458 on macos-15-intel still failed (19:55 CI.md); diagnosis assigned, no workflow edit made yet. 37/38 verified.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
