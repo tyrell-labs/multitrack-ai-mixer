@@ -96,4 +96,23 @@ This file is part of the repository.
 1. Dispatch from GitHub UI: **Package** workflow (.github/workflows/package.yml) and **macOS app** workflow (.github/workflows/macos-app.yml) on main. Paste the two live run URLs into docs/r030-fix-evidence.md / R-030 evidence.
 2. Human licence review/sign-off of the 3 data/manifest.json items for R-045: Clavier (CC0), MacLeod (CC-BY), Buckley (CC-BY).
 3. Publish the v0.1.1 GitHub release asset mixer-0.1.1-py3-none-any.whl and human-verify the download matches sha256 45559ffefbbf2d0f4bdde77415ea0e78c72aa0f72354fb6006cbc4c4df2c3055.
-4. Note: the interactive UI (R-028/R-042/R-043) is a documented limitation (docs/ui-limitation.md), not a blocker for this batch.
+
+## R-044: one user action (macOS runners)
+
+R-044 (real Mac app, built and tested on a Mac) is the sole open requirement: 37 of 38 verified, R-044 not yet verified. All repo-side work is done (macOS workflow with the full gate set, app builds and smokes on Linux, SIGTERM hang fixed). Only the GitHub macOS runner gate remains, and only a repo admin can clear it.
+
+Do this, in order:
+
+a. In GitHub **Settings → Billing and plans** for the repo/owner: confirm a payment method is set and the Actions spending limit is above $0 (macOS minutes bill at 10× the Linux rate).
+b. In GitHub **Settings → Actions and advanced**: confirm Actions are enabled for the repo.
+c. Only if log excerpts are wanted as evidence: provide a token/account with admin log access (the logs API currently returns HTTP 403 "Must have admin rights to Repository") — this is for evidence only; the run can pass without it.
+
+Current evidence (from `docs/verification/r044-live304.md` and `docs/ci-status.md`):
+
+- Queued runs (0 steps executed, status `queued`, conclusion `null`, `macos-app` on `macos-latest`):
+  - 48122302496 — https://github.com/tyrell-labs/multitrack-ai-mixer/actions/runs/48122302496 (queued since 17:46:03Z on 2026-12-08)
+  - 48121800767 — https://github.com/tyrell-labs/multitrack-ai-mixer/actions/runs/48121800767 (queued since 17:37:42Z on 2026-12-08)
+  - 48120475589 — https://github.com/tyrell-labs/multitrack-ai-mixer/actions/runs/48120475589 (queued since 17:09:56Z on 2026-12-08)
+- Sibling Linux/Package runs execute, which points to GitHub's macOS runner pool capacity rather than repo config. Live GitHub status: https://githubstatus.com/ — "No incidents reported today", Actions Operational.
+
+Once queued run 48122302496 (or a fresh push) completes green, the remaining R-044 evidence (Mach-O output, smoke logs, zip + checksums) is collected automatically by the workflow — nothing else is needed from the user.
