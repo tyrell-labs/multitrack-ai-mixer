@@ -161,13 +161,13 @@ def _write_zip(app_dir: Path, zip_path: Path, macos_bin_rel: str) -> None:
             if path.is_dir():
                 info = zipfile.ZipInfo(arc + "/")
                 info.create_system = 3
-                info.external_attr = (0o755 & 0xFFFF) << 16
+                info.external_attr = ((0o40755) & 0xFFFF) << 16
                 zf.writestr(info, b"")
             else:
                 info = zipfile.ZipInfo(arc)
                 info.create_system = 3
                 mode = 0o755 if arc == macos_bin_rel else 0o644
-                info.external_attr = (mode & 0xFFFF) << 16
+                info.external_attr = ((0o100755 if mode == 0o755 else 0o100644) & 0xFFFF) << 16
                 zf.writestr(info, path.read_bytes())
 
 

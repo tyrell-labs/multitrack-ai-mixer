@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by r044-yaml-step12-324 (build), report 9cba93696f04: Read-only diagnosis started (workflow, _write_zip:157, app_main argparse) but report file research/r044-cleanfolder-324.md NOT written due to step_limit; verbatim blocks/ranking/fix not proven.
+Latest evidence: in_progress by nexus (build), report 4a6e837f4e13: Assigned r044-fix-cleanfolder-325 to canonicalise _write_zip modes, switch step 12 to ditto -x -k with self-logging diagnostics, and record diagnosis in research/r044-cleanfolder-325.md; next CI push is the verification. No release requested - R-044 remains unverified. release/SUMMARY.md still makes no Mac-app claim.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
