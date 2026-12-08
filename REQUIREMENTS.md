@@ -1,6 +1,6 @@
 # Requirements
 
-37 of 38 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
+37 of 38 verified · 0 done, waiting for a test · 0 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: verified by rerun-slider-verify (evaluate), report b8462f0c565f: A/B buttons toggle session.master.ab and AudioEngine._ab together (A→B→A verified).
 
-## [~] R-044 Real Mac app, built and tested on a Mac
-*in_progress · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
+## [!] R-044 Real Mac app, built and tested on a Mac
+*failed · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
 
 Real Mac app, built and tested on a Mac. Double-clicking MultitrackAIMixer.app opens a window with the interface (play, waveforms, menus, open, save, export) with NO Python or other install needed on the Mac: the Python runtime and the mixer are bundled inside the app. It starts the local server on a free port and shows the interface in its own window (or, at minimum, opens it in the default browser and quits cleanly). Unsigned is fine; the install command clears the macOS quarantine flag. Built on a GitHub Actions macOS runner and smoke-tested there by really launching it. A shell script that calls the system python3 does NOT count.
 
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 5bccdb2ceb48: Workflow-side gaps assigned to ci-workflow-fixer; fresh CI verdict assigned to r044-ci-recheck. macOS evidence still pending — queued runs have not started.
+Latest evidence: failed by r044-ci-recheck (evaluate), report ca537afc212e: All done-when bullets not proven: both newest macOS App runs queued (never started), HEAD 6e2d54c has no run, mixer-0.2.0-macos.zip not in repo, no 0.2.0-macos checksum line, only a bash-launcher zip (573B executable) on disk. See docs/verification/r044-ci-recheck.md for strict per-bullet table.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
