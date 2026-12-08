@@ -2,7 +2,7 @@
   "tag": "v0.1.1",
   "repo": "tyrell-labs/multitrack-ai-mixer",
   "mac": {
-    "command": "D=$(mktemp -d) && gh release download v0.1.1 -R tyrell-labs/multitrack-ai-mixer -p '*.whl' -D \"$D\" && (pipx install --force \"$D\"/*.whl || python3 -m pip install --user --upgrade \"$D\"/*.whl)",
+    "command": "D=$(mktemp -d) && gh release download v0.1.1 -R tyrell-labs/multitrack-ai-mixer -p 'mixer-0.1.1-macos.zip' -D \"$D\" && mkdir -p ~/Applications/multitrack-ai-mixer-app && unzip -oq \"$D\"/*.zip -d ~/Applications/multitrack-ai-mixer-app && xattr -cr ~/Applications/multitrack-ai-mixer-app && open ~/Applications/multitrack-ai-mixer-app",
     "note": "Needs the GitHub CLI (gh) signed in; the repository is private."
   }
 }
