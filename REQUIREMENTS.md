@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report afb268c0e032, commit 1422eb9: Assigned r044-sigterm-fix-320 to reproduce the macOS-app smoke failure locally and fix the suspected SIGTERM shutdown deadlock in mixer/app_main.py; await green macos-15-intel run before verifying
+Latest evidence: in_progress by r044-sigterm-fix-320 (build), report 4b152e539bc6, commit 1e84981: SIGTERM deadlock hypothesis refuted locally: exit 0 in 0.57s x3, no shutdown() in handler; no fix/test committed; macOS run 48130269458 cause not proven locally
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
