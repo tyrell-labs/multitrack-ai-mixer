@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 7009edb3fd09, commit 7c51ee2: macos-15-intel fix pushed at 19:26; awaiting first green macOS app run and mixer-0.2.0-macos.zip. No Mach-O/smoke evidence yet, so not verified.
+Latest evidence: in_progress by gaff (build), report 7d8bb685cc94, commit c92425a: Blocked: no green macOS CI run; switched to macos-15-intel, awaiting run
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
