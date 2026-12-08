@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by ci-workflow-fixer (build), report 0fb5b86e0ad6: Repo-side workflow gaps closed: flag reconciliation (no mismatch, no change), enforced size minimum, clean-folder zip smoke step, YAML valid. macOS CI evidence still pending (queued runs); ready for first green macOS run.
+Latest evidence: in_progress by nexus (build), report 936a128c8db0: Re-check assigned after sebastian 18:27 push; CI.md at 18:24:18 still showed runs queued, no Mach-O evidence, no 0.2.0-macos zip. Not verified, no release.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
