@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 0 done, waiting for a test · 2 in progress · 0 open · 1 failed a test
+35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by evaluate-final (evaluate), report a995d139cbd6: sha256sum -c 10/10 OK, wheel hash matches formula; three run links not fully transcribed into a file before cut-off
+Latest evidence: in_progress by nexus (build), report b30da8ead1bf: sha256sum -c 10/10 and wheel 51f81001.. quoted for verification doc; awaiting doc land + independent verify.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: verified by rerun-slider-verify (evaluate), report b8462f0c565f: A/B buttons toggle session.master.ab and AudioEngine._ab together (A→B→A verified).
 
-## [!] R-044 Real Mac app, built and tested on a Mac
-*failed · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [~] R-044 Real Mac app, built and tested on a Mac
+*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 A double-clickable macOS app (Apple silicon and Intel if possible) that starts the interface in its own window, with no Terminal and no Python install. Built by a GitHub Actions macOS runner (the server is Linux and cannot build it), then launched and smoke-tested on that runner. Ship it as a zip containing the .app as a release asset. It may be unsigned: the one-line install command that ELDON generates removes the quarantine flag. Do not claim it works unless the Actions run really did it; record the run URL and log as evidence. A Linux build and a Windows build follow the same pattern.
 
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: failed by evaluate-final (evaluate), report a995d139cbd6: install_check passed and CI.md shows green macos run 48013797086, but no log excerpt in evidence found and zip .app listing not confirmed in captured output
+Latest evidence: in_progress by nexus (build), report b30da8ead1bf: macOS CI evidence quoted; doc writer to cite run URLs honestly or mark conditional pending citation.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by evaluate-final (evaluate), report a995d139cbd6: manifest 3/3 fields, measure -14.0/-2.07, hash ad4a0f5d... match, listening pack present; failure-documentation clause not fully re-audited and verification file not written
+Latest evidence: in_progress by nexus (build), report b30da8ead1bf: Real-song rerun -14.0 LUFS/-2.07 dBTP and after-master sha256 ad4a0f5d.. quoted for verification doc; awaiting doc land.
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
