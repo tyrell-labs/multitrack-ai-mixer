@@ -1,6 +1,6 @@
 # Requirements
 
-37 of 38 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
+37 of 38 verified · 0 done, waiting for a test · 0 in progress · 0 open · 1 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: verified by rerun-slider-verify (evaluate), report b8462f0c565f: A/B buttons toggle session.master.ab and AudioEngine._ab together (A→B→A verified).
 
-## [~] R-044 Real Mac app, built and tested on a Mac
-*in_progress · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
+## [!] R-044 Real Mac app, built and tested on a Mac
+*failed · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
 
 Real Mac app, built and tested on a Mac. Double-clicking MultitrackAIMixer.app opens a window with the interface (play, waveforms, menus, open, save, export) with NO Python or other install needed on the Mac: the Python runtime and the mixer are bundled inside the app. It starts the local server on a free port and shows the interface in its own window (or, at minimum, opens it in the default browser and quits cleanly). Unsigned is fine; the install command clears the macOS quarantine flag. Built on a GitHub Actions macOS runner and smoke-tested there by really launching it. A shell script that calls the system python3 does NOT count.
 
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 5d64b9e56862, commit 4fc9934: Still in_progress/sole open. Workflow quote-fix (r044-wf-fix-307) already landed and pushed; newest CI.md (19:01:47) still shows macOS app runs queued with no mixer-0.2.0-macos.zip, but 48121800767 flipped queued->failure since wake 304, so re-verification is not yet pure waste. Two narrow read-only checks assigned: r044-recheck-308 (live per-clause re-verification incl. why 48121800767 failed) and r044-queue-progress-308 (live queue status vs githubstatus/docs). SUMMARY stays honest, no release requested; user-only billing blocker already documented in REVIEW.md.
+Latest evidence: failed by r044-recheck-308 (evaluate), report 7407e7fbb577, commit 9681bf8: NOT VERIFIED: 48121800767 completed/failure with logs 403 verbatim, no completed successful gated macOS run, no mixer-0.2.0-macos.zip/SHA256SUMS entry; SUMMARY honesty passes alone. See docs/verification/r044-recheck-308.md
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

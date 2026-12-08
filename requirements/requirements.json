@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T18:22:11+01:00",
-          "report_id": "ca537afc212e",
-          "agent": "r044-ci-recheck",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "All done-when bullets not proven: both newest macOS App runs queued (never started), HEAD 6e2d54c has no run, mixer-0.2.0-macos.zip not in repo, no 0.2.0-macos checksum line, only a bash-launcher zip (573B executable) on disk. See docs/verification/r044-ci-recheck.md for strict per-bullet table.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T18:27:18+01:00",
           "report_id": "0fb5b86e0ad6",
@@ -7854,10 +7843,21 @@
           "commit": "4fc9934",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T19:08:22+01:00",
+          "report_id": "7407e7fbb577",
+          "agent": "r044-recheck-308",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "NOT VERIFIED: 48121800767 completed/failure with logs 403 verbatim, no completed successful gated macOS run, no mixer-0.2.0-macos.zip/SHA256SUMS entry; SUMMARY honesty passes alone. See docs/verification/r044-recheck-308.md",
+          "commit": "9681bf8",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T19:04:35+01:00"
+      "updated_at": "2026-12-08T19:08:22+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T19:04:35+01:00"
+  "updated_at": "2026-12-08T19:08:22+01:00"
 }
