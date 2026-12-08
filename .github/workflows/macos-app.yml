@@ -30,10 +30,10 @@ defaults:
 
 jobs:
   macos-app:
-    # Intel pool (macos-13) instead of macos-latest: the arm64 hosted pool
-    # is capacity-queued (see docs/verification/r044-recheck-308.md); an Intel
-    # Mach-O bundle with bundled Python still satisfies R-044 (arch-neutral).
-    runs-on: macos-13
+    # Intel pool (macos-15-intel) instead of macos-latest: the arm64 hosted pool
+    # is capacity-queued (see docs/verification/r044-recheck-308.md); macos-13 was removed
+    # 2025-12-08, and an Intel Mach-O bundle with bundled Python satisfies R-044 (arch-neutral).
+    runs-on: macos-15-intel
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
