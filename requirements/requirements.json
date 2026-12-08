@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T19:26:39+01:00",
-          "report_id": "0550ad62336f",
-          "agent": "r044-label-fix-317",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Fixed invalid macos-13 label -> macos-15-intel in macos-app.yml (removed 2025-12-08 per r044-deckard-check-316) with updated comment; PyYAML/triggers/bash-n checks pass at tiny scale. Real Mac run still pending so not claimed done — runner verification needs an actual workflow run.",
-          "commit": "4df9ac6",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T19:26:58+01:00",
           "report_id": "7009edb3fd09",
@@ -7854,10 +7843,21 @@
           "commit": "0b5f767",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T21:02:59+01:00",
+          "report_id": "d4da1624240b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Step-12 fix on origin/main (4f306f6/8dccc14); awaiting post-fix macOS CI evidence — r044-verify-ci-327 assigned to hunt the run and extract verbatim smoke evidence.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T21:01:37+01:00"
+      "updated_at": "2026-12-08T21:02:59+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T21:01:37+01:00"
+  "updated_at": "2026-12-08T21:02:59+01:00"
 }
