@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T19:17:23+01:00",
-          "report_id": "fbfa8a4ae1c6",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Unchanged since wake 311: macOS app runs 48125686689/48124841869 still queued (GitHub fleet capacity, githubstatus Operational), no mixer-0.2.0-macos.zip exists; HEAD clean (bash -n 9/9, shasum) and 6h schedule auto-retry now committed. Not verified — evidence requires a completed macOS runner run.",
-          "commit": "86b363d",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T19:18:19+01:00",
           "report_id": "6f7fae5250ac",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T20:47:47+01:00",
+          "report_id": "9a47fd1997b8",
+          "agent": "r044-inspect-make-app-323",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Static read-only inspection only; no builds/downloads/edits, failure log unavailable (403 in prior capture), root cause is hypothesis not verified.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T20:41:40+01:00"
+      "updated_at": "2026-12-08T20:47:47+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T20:41:40+01:00"
+  "updated_at": "2026-12-08T20:47:47+01:00"
 }
