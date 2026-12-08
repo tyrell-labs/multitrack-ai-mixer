@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 934d36b97521: macOS app: repo-side gates complete in macos-app.yml/make_app.py/app_main.py; 4 macOS CI runs queued since 17:09Z, no gated run completed, no 0.2.0 macOS zip. Local pre-flight smoke assigned (ci-audit-local-301) to prove everything provable without a Mac runner before the next runner slot is used.
+Latest evidence: in_progress by sigterm-fix-r044 (build), report 7b566b5c21cb: SIGTERM-cleanup fix built and Linux-smoke-proved only (exit 0 in ~0.6s, HTTP 200s, 3 tests passed). macOS/Mach-O bullets NOT verified; R-044 NOT claimed verified.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
