@@ -16,18 +16,18 @@ is the CI-built one.
 - Status: **completed/success** (per `.tyrell/CI.md` line:
   `48148495099  completed/success  macOS app  4f306f6  2026-12-08T19:59:23Z  https://github.com/tyrell-labs/multitrack-ai-mixer/actions/runs/48148495099`)
 - Run URL: https://github.com/tyrell-labs/multitrack-ai-mixer/actions/runs/48148495099
-- Step 12 is the **clean-folder `ditto` extraction smoke**: the workflow
+- Step 11 of 13 is the **clean-folder `ditto` extraction smoke**: the workflow
   step named `Clean-folder smoke of the macOS zip` in
   `.github/workflows/macos-app.yml` extracts `dist/mixer-0.2.0-macos.zip`
   with `ditto -x -k` into a fresh temp dir and tees diagnostics to
   `smoke-logs/smoke-cleanfolder.log` (the file copied to
-  `.tyrell/ci/smoke-cleanfolder.log`). Its step-12 banner is:
+  `.tyrell/ci/smoke-cleanfolder.log`). Its banner is:
 
 ```
 == step12 clean-folder smoke (diagnostics on) ==
 ```
 
-## Verbatim log lines — `.tyrell/ci/smoke-cleanfolder.log` (step 12)
+## Verbatim log lines — `.tyrell/ci/smoke-cleanfolder.log` (step 11)
 
 Mach-O `file` line (verbatim):
 
@@ -47,13 +47,13 @@ Server-ready OK line (verbatim):
 clean-folder smoke: zip -> extract -> Mach-O -> --help -> server-ready (port 49182) OK
 ```
 
-Zip size (verbatim `ls -l` line from the step-12 log):
+Zip size (verbatim `ls -l` line from the step-11 log):
 
 ```
 -rw-r--r--   1 runner  staff  15201725 Dec  8 20:00 mixer-0.2.0-macos.zip
 ```
 
-Binary size (verbatim `ls -l` line from the step-12 log):
+Binary size (verbatim `ls -l` line from the step-11 log):
 
 ```
 -rwxr-xr-x   1 runner  staff  15198944 Dec  8 20:00 MultitrackAIMixer

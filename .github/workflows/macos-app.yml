@@ -72,6 +72,7 @@ jobs:
           test -f "$BIN" || { echo "::error::bundle executable missing: $BIN"; ls -R dist/MultitrackAIMixer.app; exit 1; }
           FILE_OUT="$(file "$BIN")"
           echo "$FILE_OUT"
+          file "$BIN" | tee bundle-file-bin.txt
           echo "$FILE_OUT" | grep -q "Mach-O" || { echo "::error::bundle executable is not Mach-O (PyInstaller fallback?)"; exit 1; }
 
       - name: Evidence — bundle size (enforced minimum)
@@ -137,12 +138,13 @@ jobs:
           PORT=""; for i in $(seq 1 60); do if [ -s "$READY" ]; then PORT=$(head -n 1 "$READY"); [ -n "$PORT" ] && break; fi; /bin/sleep 0.5; done
           if [ -z "$PORT" ]; then echo "::error::ready-file never appeared (smoke 2, no python3)"; cat "$LOG"; kill "$APP_PID" 2>/dev/null || true; exit 1; fi
           CODE=$(PATH="$SAFE_PATH" curl -s -o "$PAGE" -w '%{http_code}' "http://127.0.0.1:$PORT/")
-          echo "GET / -> $CODE (no python3)"; [ "$CODE" = "200" ] || { cat "$LOG"; exit 1; }
+          echo "GET / -> $CODE" | tee -a "$LOG"; [ "$CODE" = "200" ] || { cat "$LOG"; exit 1; }
           grep -F -q "<title>Multitrack AI Mixer</title>" "$PAGE" || { echo "::error::title missing without python3"; exit 1; }
+          echo "page title OK: <title>Multitrack AI Mixer</title>" | tee -a "$LOG"
           SCODE=$(PATH="$SAFE_PATH" curl -s -o "$SESSION" -w '%{http_code}' "http://127.0.0.1:$PORT/api/session")
-          echo "GET /api/session -> $SCODE (no python3)"; cat "$SESSION"; [ "$SCODE" = "200" ] || { cat "$LOG"; exit 1; }
+          echo "GET /api/session -> $SCODE" | tee -a "$LOG"; cat "$SESSION" | tee -a "$LOG"; [ "$SCODE" = "200" ] || { cat "$LOG"; exit 1; }
           # Hardened cleanup (R-044): graceful SIGTERM, wait up to 5s, then SIGKILL escalation (see smoke 1).
-          kill -TERM "$APP_PID"; for _ in $(seq 1 50); do kill -0 "$APP_PID" 2>/dev/null || break; /bin/sleep 0.1; done; if kill -0 "$APP_PID" 2>/dev/null; then echo "::warning::app still alive 5s after SIGTERM — escalating to SIGKILL"; kill -9 "$APP_PID" 2>/dev/null || true; fi; wait "$APP_PID"; EXIT_CODE=$?; echo "exit_code=$EXIT_CODE"
+          kill -TERM "$APP_PID"; for _ in $(seq 1 50); do kill -0 "$APP_PID" 2>/dev/null || break; /bin/sleep 0.1; done; if kill -0 "$APP_PID" 2>/dev/null; then echo "::warning::app still alive 5s after SIGTERM — escalating to SIGKILL"; kill -9 "$APP_PID" 2>/dev/null || true; fi; wait "$APP_PID"; EXIT_CODE=$?; echo "exit_code=$EXIT_CODE" | tee -a "$LOG"
           [ "$EXIT_CODE" = "0" ] || { echo "::error::exit code $EXIT_CODE without python3"; cat "$LOG"; exit 1; }
           echo "===== smoke 2 (no python3) log excerpt ====="; cat "$LOG"
 
@@ -290,6 +292,7 @@ jobs:
           name: macos-app-smoke-logs
           path: |
             smoke-*.log
+            bundle-file-bin.txt
             zip-list.txt
             clean-folder-list.txt
             clean-folder-help.txt
