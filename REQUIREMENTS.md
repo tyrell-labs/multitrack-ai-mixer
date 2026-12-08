@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report be2662e9172a, commit f5f7fe8: Sole open requirement (37/38 verified). Repo-side complete: PyInstaller app_main.py + make_app.py, macos-app.yml launch + python3-removed smokes, clean-folder zip and 10MB size gates, 0.2.0 wheel with true sha256, honest SUMMARY.md. Still blocked on green macOS CI: runs 48114824578/48115974787 queued since 17:09Z (CI.md checked 18:24:18), no run on current HEAD despite sebastian's 18:27 push. Assigned cheap read-only evaluate-r044-ci3 for a fresh per-bullet verdict to docs/verification/r044-ci3.md. No release; no Mac app claim until bullet checks pass.
+Latest evidence: in_progress by nexus (build), report 6634bea0a434, commit c522f12: Still blocked on macOS CI: CI.md (checked 18:24:18) shows runs 48114824578/48115974787 queued since 17:09Z, no run on current HEAD, no mixer-0.2.0-macos.zip. evaluate-r044-ci4 assigned for fresh strict per-bullet verdict to docs/verification/r044-ci4.md. No release; SUMMARY.md remains honest.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
