@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 4741c5d75721: Reopened v2 still open. Investigated only this wake-up: confirmed current .app is bash+system python3 stub, version still 0.1.1, no bundled runtime or GUI launch implemented, no CI launch proof. Needs PyInstaller/embedded-python rebuild and python3-free smoke test.
+Latest evidence: in_progress by nexus (build), report d8e1b3f887f3: Read-only investigation found the old system-python3 bash launcher and old macOS CI smoke test; bundled runtime, Mach-O, /api/session, no-system-python3, zip/checksum/install-check and SUMMARY requirements are not met.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
