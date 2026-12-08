@@ -63,7 +63,7 @@ def validate_mix_plan(plan, schema=None):
     if errs: raise MixerError("invalid mix-plan: "+"; ".join(errs))
     return plan
 def render_plan_markdown(plan):
-    L=["# Mix plan","",f"Version: {plan['version']}  Sr: {plan['sample_rate']} Hz",f"Master target: {plan['master']['target_lufs']} LUFS (k-weighting-lite, not BS.1770 gated), max true peak {plan['master']['max_true_peak_db']} dBTP","",f"Balance gains_db: {plan['balance'].get('gains_db')}",""]
+    L=["# Mix plan","",f"Version: {plan['version']}  Sr: {plan['sample_rate']} Hz",f"Master target: {plan['master']['target_lufs']} LUFS (ITU-R BS.1770-4 gated integrated (K-weighting + 400 ms gate)), max true peak {plan['master']['max_true_peak_db']} dBTP","",f"Balance gains_db: {plan['balance'].get('gains_db')}",""]
     for t in plan["tracks"]:
         c=t["chain"]
         L+=[f"## {t['name']} ({t.get('detected_label','?')}) — {t['source']}","",
@@ -73,7 +73,7 @@ def render_plan_markdown(plan):
             f"4. **Channel EQ high-shelf**: {c['high_shelf_freq_hz']:.1f} Hz, {c['high_shelf_gain_db']:+.2f} dB",
             f"5. **Compressor**: threshold {c['comp_threshold_db']:.1f} dB, ratio {c['comp_ratio']:.1f}:1, attack {c['comp_attack_ms']:.1f} ms, release {c['comp_release_ms']:.1f} ms",
             f"6. **Track gain**: {t['gain_db']:+.2f} dB (chain gain {c['gain_db']:+.2f} dB)",""]
-    L+=["## Master","","1. **Channel EQ / gain** to "+str(plan['master']['target_lufs'])+" LUFS (k-weighting-lite)",
+    L+=["## Master","","1. **Channel EQ / gain** to "+str(plan['master']['target_lufs'])+" LUFS (ITU-R BS.1770-4 gated integrated (K-weighting + 400 ms gate))",
         f"2. **Limiter** ceiling {plan['master']['max_true_peak_db']} dBTP",""]
     return "\n".join(L)+"\n"
 def _rms(a): return float(np.sqrt(np.mean(np.asarray(a,float)**2))) if a.size else 0.0

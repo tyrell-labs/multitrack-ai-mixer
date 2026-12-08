@@ -106,3 +106,40 @@ Clause 3 **PASS**: url is the real tyrell-labs v0.1.1 wheel URL (lines 13/40),
 the sha256 on line 41 (and header line 14) exactly equals the recomputed wheel
 hash `51f81001…e3b8`, zero occurrences of the stale `45559ffe…` remain, and
 `sha256sum -c SHA256SUMS.txt` passes 10/10 with exit 0.
+
+---
+
+## R-030 fresh re-compute (2026-12-08)
+
+Independent re-computation per R-030: sha256sum on the release wheel and
+sha256sum -c on SHA256SUMS.txt. Did NOT modify formula/mixer.rb.
+
+### Wheel hash
+
+Command: `sha256sum release/assets/mixer-0.1.1-py3-none-any.whl`
+
+```
+51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8  release/assets/mixer-0.1.1-py3-none-any.whl
+```
+
+### sha256sum -c result
+
+Command: `cd release/assets && sha256sum -c SHA256SUMS.txt`
+
+```
+mixer-0.1.1-macos.zip: OK
+mixer-0.1.1-py3-none-any.whl: OK
+mixer-linux-py3.11.18-bundle.zip: OK
+mixer-macos-py3.11.9-bundle.zip: OK
+mixer-windows-py3.11.9-bundle.zip: OK
+mixer-0.1.1-macos.zip.sha256: OK
+mixer-0.1.1-py3-none-any.whl.sha256: OK
+mixer-linux-py3.11.18-bundle.zip.sha256: OK
+mixer-macos-py3.11.9-bundle.zip.sha256: OK
+mixer-windows-py3.11.9-bundle.zip.sha256: OK
+```
+
+Result: 10 OK, 0 non-OK, exit 0.
+
+Files changed: docs/verification/r030-recheck.md (appended this note only).
+release/assets/* and formula/mixer.rb were NOT modified.

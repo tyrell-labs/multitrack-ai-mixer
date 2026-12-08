@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.invalid/mixer/mix-plan.schema.json",
   "title": "mix-plan",
-  "description": "Render plan for multitrack-ai-mixer (R-026). Render config: version, sample_rate, tracks, balance, master. Loudness is k-weighting-lite, not BS.1770 gated.",
+  "description": "Render plan for multitrack-ai-mixer (R-026). Render config: version, sample_rate, tracks, balance, master. Loudness is ITU-R BS.1770-4 gated integrated (K-weighting + 400 ms gate).",
   "type": "object",
   "required": ["version", "sample_rate", "tracks", "balance", "master"],
   "properties": {
