@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T19:20:38+01:00",
-          "report_id": "c479951fac0c",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned r044-label-check-314 (R-044): verify via GitHub docs/status that runner label macos-13 (now in macos-app.yml) is still valid vs removed/deprecated, report newest queued run from CI.md, write research/r044-label-check-314.md only; no workflow edits.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T19:21:03+01:00",
           "report_id": "423faac6ed75",
@@ -7854,10 +7843,21 @@
           "commit": "d41a7bd",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T20:54:15+01:00",
+          "report_id": "9cba93696f04",
+          "agent": "r044-yaml-step12-324",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Read-only diagnosis started (workflow, _write_zip:157, app_main argparse) but report file research/r044-cleanfolder-324.md NOT written due to step_limit; verbatim blocks/ranking/fix not proven.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T20:51:48+01:00"
+      "updated_at": "2026-12-08T20:54:15+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T20:51:48+01:00"
+  "updated_at": "2026-12-08T20:54:15+01:00"
 }
