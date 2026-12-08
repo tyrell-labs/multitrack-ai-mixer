@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T23:55:02+01:00",
-          "report_id": "1d4a1f3cbaa1",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI status check assigned; awaiting run links evidence",
-          "commit": "2dce5c8",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-07T23:59:15+01:00",
           "report_id": "a7cea196fe4d",
           "agent": "ci-check",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T08:53:09+01:00",
+          "report_id": "5bf069fba3c3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Wheel sha256 51f81001... re-verified and SHA256SUMS 10/10 OK by data-r030; independent tester verification still pending.",
+          "commit": "35b2ca5",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T08:44:13+01:00"
+      "updated_at": "2026-12-08T08:53:09+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T23:08:51+01:00",
-          "report_id": "b3763fd4bd9c",
-          "agent": "ci-evidence-253",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Inspection only; evidence file records green macos-app run 47796727593 and *-macos*.zip with .app and recorded install_check pass, but headless-only launch and no log excerpt",
-          "commit": "5a2f564",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T23:11:06+01:00",
           "report_id": "c1e21b5061ba",
           "agent": "nexus",
@@ -7848,10 +7837,21 @@
           "commit": "ecb4143",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T08:53:09+01:00",
+          "report_id": "5bf069fba3c3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "macOS Actions evidence exists in .tyrell/CI.md but launch/render log excerpt and clean-folder install_check.sh not re-run this wake-up.",
+          "commit": "35b2ca5",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T08:49:37+01:00"
+      "updated_at": "2026-12-08T08:53:09+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T22:28:12+01:00",
-          "report_id": "8835cbcc6ead",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Queued pending R-028/R-042/R-043 closure",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T22:59:36+01:00",
           "report_id": "28fc5e6f6a74",
@@ -8093,10 +8082,21 @@
           "commit": "ecb4143",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T08:53:09+01:00",
+          "report_id": "5bf069fba3c3",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No full-length real-song mixer run or release listening pack produced this wake-up.",
+          "commit": "35b2ca5",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T08:49:37+01:00"
+      "updated_at": "2026-12-08T08:53:09+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T08:49:37+01:00"
+  "updated_at": "2026-12-08T08:53:09+01:00"
 }
