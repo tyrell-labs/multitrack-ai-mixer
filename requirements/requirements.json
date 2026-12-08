@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T00:07:20+01:00",
-          "report_id": "31d32f80fc3c",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI snapshot 2026-12-08T00:02:40 shows Package 47938902268 queued on 0cc52c5; no new green evidence or published checksums yet.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T00:08:06+01:00",
           "report_id": "f982ae5724b4",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "64acb42",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T09:06:53+01:00",
+          "report_id": "d476b51b6a9f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Re-verification of existing checksums/run links assigned in evaluate-final.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T09:03:41+01:00"
+      "updated_at": "2026-12-08T09:06:53+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T23:55:02+01:00",
-          "report_id": "1d4a1f3cbaa1",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI status check assigned for macos-app build/launch evidence",
-          "commit": "2dce5c8",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T23:59:15+01:00",
           "report_id": "a7cea196fe4d",
           "agent": "ci-check",
@@ -7848,10 +7837,21 @@
           "commit": "64acb42",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T09:06:53+01:00",
+          "report_id": "d476b51b6a9f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "CI evidence + macos.zip + install_check assigned in evaluate-final.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T09:03:41+01:00"
+      "updated_at": "2026-12-08T09:06:53+01:00"
     },
     {
       "id": "R-045",
@@ -7865,7 +7865,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 1,
       "sources": [
         {
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T23:25:52+01:00",
-          "report_id": "8b5b9d2257c4",
-          "agent": "nexus",
-          "role": "build",
-          "status": "done",
-          "note": "Builder closed both gaps: UTF-8 manifest verify (3/3 sha256 recomputed, licence_text/URL/id/reviewer evidence present) and release/listening-pack/ with measured before/after wavs (docs/real-music/verification2.md). Independent verify next.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-08T00:11:32+01:00",
           "report_id": "3fac3befd612",
@@ -8093,10 +8082,21 @@
           "commit": "bea2a6a",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T09:06:53+01:00",
+          "report_id": "d476b51b6a9f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Manifest clauses + existing run-r047 master measurement assigned in evaluate-final.",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T09:05:49+01:00"
+      "updated_at": "2026-12-08T09:06:53+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T09:05:49+01:00"
+  "updated_at": "2026-12-08T09:06:53+01:00"
 }
