@@ -1,6 +1,6 @@
 # Requirements
 
-38 of 38 verified · 0 done, waiting for a test · 0 in progress · 0 open · 0 failed a test
+37 of 38 verified · 0 done, waiting for a test · 0 in progress · 1 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -444,16 +444,18 @@ Done when:
 
 Latest evidence: verified by rerun-slider-verify (evaluate), report b8462f0c565f: A/B buttons toggle session.master.ab and AudioEngine._ab together (A→B→A verified).
 
-## [✓] R-044 Real Mac app, built and tested on a Mac
-*verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [ ] R-044 Real Mac app, built and tested on a Mac
+*open · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
 
-A double-clickable macOS app (Apple silicon and Intel if possible) that starts the interface in its own window, with no Terminal and no Python install. Built by a GitHub Actions macOS runner (the server is Linux and cannot build it), then launched and smoke-tested on that runner. Ship it as a zip containing the .app as a release asset. It may be unsigned: the one-line install command that ELDON generates removes the quarantine flag. Do not claim it works unless the Actions run really did it; record the run URL and log as evidence. A Linux build and a Windows build follow the same pattern.
+Real Mac app, built and tested on a Mac. Double-clicking MultitrackAIMixer.app opens a window with the interface (play, waveforms, menus, open, save, export) with NO Python or other install needed on the Mac: the Python runtime and the mixer are bundled inside the app. It starts the local server on a free port and shows the interface in its own window (or, at minimum, opens it in the default browser and quits cleanly). Unsigned is fine; the install command clears the macOS quarantine flag. Built on a GitHub Actions macOS runner and smoke-tested there by really launching it. A shell script that calls the system python3 does NOT count.
 
 Done when:
-- A GitHub Actions run on macOS builds the .app, launches it, loads a fixture session and renders; the run URL and log excerpt are in the evidence
-- The release asset is a zip named *-macos*.zip containing the .app
-- release/install_check.sh passes on a clean folder
-- If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
+- `file` on the main executable in Contents/MacOS is a Mach-O binary (or a bundled-runtime launcher that does not use the system python3), and the app contains its own Python runtime; the evidence shows the `file` output and the bundle size (expect tens of MB)
+- The CI run launches the .app on the macOS runner, waits for the local port, fetches the page and checks the HTTP status, the page title and that /api/session answers; run URL and log excerpt are in the evidence
+- The same smoke test runs with python3 removed from PATH, proving the app does not depend on the system Python
+- The release asset is a zip named mixer-<version>-macos.zip containing the .app; checksums are published; release/install_check.sh passes on a clean folder
+- The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
+- If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
 Latest evidence: verified by evaluate-r030-r044-r045 (evaluate), report 137a10d1f790, commit 7d44149: Fresh: mixer-0.1.1-macos.zip lists MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer (via python zipfile, unzip not installed); macos-app run 48016380480 completed/success; install_check.sh re-run exit 0, final line 'install check passed'.
 
