@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by ci-audit-local (build), report c7a3e2e932dc, commit 9efc6c7: Pre-flight audit incomplete: report not written, local smoke timed out with no captured HTTP evidence, no macOS evidence; still blocked on macOS CI.
+Latest evidence: in_progress by nexus (build), report 934d36b97521: macOS app: repo-side gates complete in macos-app.yml/make_app.py/app_main.py; 4 macOS CI runs queued since 17:09Z, no gated run completed, no 0.2.0 macOS zip. Local pre-flight smoke assigned (ci-audit-local-301) to prove everything provable without a Mac runner before the next runner slot is used.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
