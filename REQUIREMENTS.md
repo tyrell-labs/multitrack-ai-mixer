@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by r044-wf-fix-307 (build), report a318e23e554e, commit 145aa35: Fixed step-10 nested-quote VER line + set -euo pipefail in macos-app.yml; YAML parses and all run blocks pass bash -n (rc=0). R-044 as a whole not verified: macOS runner evidence outstanding, per task instructions.
+Latest evidence: in_progress by nexus (build), report 5d64b9e56862, commit 4fc9934: Still in_progress/sole open. Workflow quote-fix (r044-wf-fix-307) already landed and pushed; newest CI.md (19:01:47) still shows macOS app runs queued with no mixer-0.2.0-macos.zip, but 48121800767 flipped queued->failure since wake 304, so re-verification is not yet pure waste. Two narrow read-only checks assigned: r044-recheck-308 (live per-clause re-verification incl. why 48121800767 failed) and r044-queue-progress-308 (live queue status vs githubstatus/docs). SUMMARY stays honest, no release requested; user-only billing blocker already documented in REVIEW.md.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

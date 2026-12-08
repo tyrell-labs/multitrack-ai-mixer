@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T18:21:25+01:00",
-          "report_id": "5bccdb2ceb48",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Workflow-side gaps assigned to ci-workflow-fixer; fresh CI verdict assigned to r044-ci-recheck. macOS evidence still pending — queued runs have not started.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T18:22:11+01:00",
           "report_id": "ca537afc212e",
           "agent": "r044-ci-recheck",
@@ -7854,10 +7843,21 @@
           "commit": "145aa35",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T19:04:35+01:00",
+          "report_id": "5d64b9e56862",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Still in_progress/sole open. Workflow quote-fix (r044-wf-fix-307) already landed and pushed; newest CI.md (19:01:47) still shows macOS app runs queued with no mixer-0.2.0-macos.zip, but 48121800767 flipped queued->failure since wake 304, so re-verification is not yet pure waste. Two narrow read-only checks assigned: r044-recheck-308 (live per-clause re-verification incl. why 48121800767 failed) and r044-queue-progress-308 (live queue status vs githubstatus/docs). SUMMARY stays honest, no release requested; user-only billing blocker already documented in REVIEW.md.",
+          "commit": "4fc9934",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T19:03:40+01:00"
+      "updated_at": "2026-12-08T19:04:35+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T19:03:40+01:00"
+  "updated_at": "2026-12-08T19:04:35+01:00"
 }
