@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T18:28:53+01:00",
-          "report_id": "be2662e9172a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Sole open requirement (37/38 verified). Repo-side complete: PyInstaller app_main.py + make_app.py, macos-app.yml launch + python3-removed smokes, clean-folder zip and 10MB size gates, 0.2.0 wheel with true sha256, honest SUMMARY.md. Still blocked on green macOS CI: runs 48114824578/48115974787 queued since 17:09Z (CI.md checked 18:24:18), no run on current HEAD despite sebastian's 18:27 push. Assigned cheap read-only evaluate-r044-ci3 for a fresh per-bullet verdict to docs/verification/r044-ci3.md. No release; no Mac app claim until bullet checks pass.",
-          "commit": "f5f7fe8",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T18:29:11+01:00",
           "report_id": "6634bea0a434",
           "agent": "nexus",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T19:13:47+01:00",
+          "report_id": "9f17a1b5bf95",
+          "agent": "r044-head-check-309",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Wrote ONLY docs/verification/r044-head-check-309.md. HEAD 23a87b1 and queued 145aa35 clean: single-quoted tomllib VER line, set -euo pipefail, all 9 run blocks bash -n rc=0, version triple 0.2.0 consistent, no timeout/concurrency, no sha256sum (uses shasum -a 256), uploads correct. FAIL verdict solely because queued 2ee3fbc (run 48124841869) carries the pre-fix nested-quote VER line, bash -n rc=2; that run will die repo-side when a macOS runner picks it up.",
+          "commit": "4b26274",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T19:10:52+01:00"
+      "updated_at": "2026-12-08T19:13:47+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T19:10:52+01:00"
+  "updated_at": "2026-12-08T19:13:47+01:00"
 }

@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 3d5ea3bce1d8: Sole open requirement. macOS app runs 48125686689/48124841869 still queued (CI.md 19:07+01:00); 48122302496 completed/failure (capacity). Head workflow dry-run assigned; evidence still awaits a completed gated macOS run.
+Latest evidence: in_progress by r044-head-check-309 (build), report 9f17a1b5bf95, commit 4b26274: Wrote ONLY docs/verification/r044-head-check-309.md. HEAD 23a87b1 and queued 145aa35 clean: single-quoted tomllib VER line, set -euo pipefail, all 9 run blocks bash -n rc=0, version triple 0.2.0 consistent, no timeout/concurrency, no sha256sum (uses shasum -a 256), uploads correct. FAIL verdict solely because queued 2ee3fbc (run 48124841869) carries the pre-fix nested-quote VER line, bash -n rc=2; that run will die repo-side when a macOS runner picks it up.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
