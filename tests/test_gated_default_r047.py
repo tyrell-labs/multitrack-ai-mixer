@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 from mixer import descriptors
-from mixer.__main__ import run_render
+from mixer.__main__ import render_plan_markdown, run_render
 from mixer.synth import generate_session
 
 
@@ -51,3 +51,7 @@ def test_gated_default_r047(tmp_path):
     assert "BS.1770-4 gated" in plan["loudness_model"]
     assert "BS.1770-4 gated" in plan["master"]["loudness_model"]
     assert "not BS.1770 gated" not in plan["loudness_model"]
+    md = render_plan_markdown(plan)
+    assert 'BS.1770' in md
+    assert 'k-weighting-lite (not BS.1770 gated)' not in md
+    assert 'k-weighting-lite' not in md

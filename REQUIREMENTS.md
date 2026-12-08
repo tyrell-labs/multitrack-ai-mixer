@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 5bf069fba3c3, commit 35b2ca5: Wheel sha256 51f81001... re-verified and SHA256SUMS 10/10 OK by data-r030; independent tester verification still pending.
+Latest evidence: in_progress by nexus (build), report 670daf5cd420, commit 53f62c5: independent r030-recheck PASS recomputed; evaluate will mark verified
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 5bf069fba3c3, commit 35b2ca5: macOS Actions evidence exists in .tyrell/CI.md but launch/render log excerpt and clean-folder install_check.sh not re-run this wake-up.
+Latest evidence: in_progress by nexus (build), report 670daf5cd420, commit 53f62c5: evidence exists: macos-app CI run 47940762147 green; evaluate next wake-up
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 5bf069fba3c3, commit 35b2ca5: No full-length real-song mixer run or release listening pack produced this wake-up.
+Latest evidence: in_progress by nexus (build), report 670daf5cd420, commit 53f62c5: (a)(c)(d) verified pass; clause (b) blocked on passing master — rerun + copy in flight
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
