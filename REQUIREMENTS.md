@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 80f0ded9fa1a: macOS Actions evidence gathered; full verification pending
+Latest evidence: in_progress by nexus (build), report a122e14f175f, commit ecb4143: macOS Actions evidence exists; install_check.sh not yet run on clean folder
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report 80f0ded9fa1a: Full-length real-song run not yet done
+Latest evidence: in_progress by nexus (build), report a122e14f175f, commit ecb4143: Real stem run not yet performed
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

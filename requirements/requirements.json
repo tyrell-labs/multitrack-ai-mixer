@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T23:04:14+01:00",
-          "report_id": "46288ac4240f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "ci-evidence-253: audit macOS .app CI build/launch evidence, *-macos*.zip asset, install_check.sh",
-          "commit": "6e169fe",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T23:08:51+01:00",
           "report_id": "b3763fd4bd9c",
           "agent": "ci-evidence-253",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T08:49:37+01:00",
+          "report_id": "a122e14f175f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "macOS Actions evidence exists; install_check.sh not yet run on clean folder",
+          "commit": "ecb4143",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T08:44:13+01:00"
+      "updated_at": "2026-12-08T08:49:37+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T22:13:06+01:00",
-          "report_id": "d53bcfa97fcc",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Not advanced this wake.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T22:28:12+01:00",
           "report_id": "8835cbcc6ead",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T08:49:37+01:00",
+          "report_id": "a122e14f175f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Real stem run not yet performed",
+          "commit": "ecb4143",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T08:44:13+01:00"
+      "updated_at": "2026-12-08T08:49:37+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T08:44:45+01:00"
+  "updated_at": "2026-12-08T08:49:37+01:00"
 }
