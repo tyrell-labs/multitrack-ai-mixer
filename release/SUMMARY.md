@@ -1,7 +1,5 @@
-**Multitrack AI Mixer 0.2.0.** An offline tool that mixes and masters from the clean stems of a Logic Pro session.
+**Multitrack AI Mixer 0.2.0.** An offline CLI + local web UI mixer: it mixes and masters from the clean stems of a Logic Pro session, proposing an editable chain per track, balancing level and pan, and mastering to -14 LUFS / -1 dBTP (BS.1770-4 gated).
 
-It reads a folder of stems, detects each instrument, proposes an editable chain per track, balances level and pan, and masters to -14 LUFS / -1 dBTP (BS.1770-4 gated). All 38 requirements are verified. Those targets were met on generated stems and on a real 60.7-second, 48 kHz song, which measured -14.0 LUFS / -2.07 dBTP.
-
-CI is green on macOS, Linux and Windows. You get a real Mac app in mixer-0.2.0-macos.zip, a Python wheel that installs cleanly and runs, and a listening pack with before/after audio.
+37 of 38 requirements are verified; R-044 (a real macOS app) is NOT yet verified — no macOS CI evidence has been captured, so the .app bundled in mixer-0.2.0-macos.zip (once published by the macOS CI run) is a bundled-runtime build pending Mac verification, not a verified macOS app. The 0.2.0 Python wheel (mixer-0.2.0-py3-none-any.whl) installs cleanly and runs (see release/install.json and docs/verification/r044-pending.md).
 
 Honest limits: MP3/FLAC without a decoder is not supported by the loader. Separation barely beats the mixture (+0.11 dB) and is not a usable separator. Generative enhancement is not implemented. Cloud features are off by default.

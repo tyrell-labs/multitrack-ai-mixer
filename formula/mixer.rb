@@ -11,9 +11,11 @@
 #
 # Stamped for release v0.2.0 (see docs/r030-fix-evidence.md):
 #   url    "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.2.0/mixer-0.2.0-py3-none-any.whl"
-#   sha256 "51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8"
-# The sha256 is the hash of release/assets/mixer-0.2.0-py3-none-any.whl
-# computed locally (docs/r030-fix-evidence.md). The URL is the GitHub
+#   sha256 "ee917bf4013ad30575fb1d6e9aa9295fed9689f4df138d2d788a82db2c723731"
+# The sha256 is the real hash of the locally built 0.2.0 wheel
+# release/assets/mixer-0.2.0-py3-none-any.whl (computed with
+# shasum -a 256 on the wheel built with python3 -m build --wheel;
+# see docs/verification/r044-pending.md, 2026-12-08 entry). The URL is the GitHub
 # release download URL derived from the git remote
 # (https://github.com/tyrell-labs/multitrack-ai-mixer.git). The release
 # asset itself is published by the user on the v0.2.0 GitHub release;
@@ -36,9 +38,10 @@ class Mixer < Formula
   homepage "https://github.com/ELDON/multitrack-ai-mixer"
   version "0.2.0"
 
-  # Stamped for release v0.2.0 (see header and docs/r030-fix-evidence.md).
+  # Stamped for release v0.2.0: hash of the locally built 0.2.0 wheel
+  # in release/assets/mixer-0.2.0-py3-none-any.whl (see header).
   url "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.2.0/mixer-0.2.0-py3-none-any.whl"
-  sha256 "51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8"
+  sha256 "ee917bf4013ad30575fb1d6e9aa9295fed9689f4df138d2d788a82db2c723731"
 
   depends_on "python@3.12"
 

@@ -35,3 +35,12 @@ Status: **PENDING — no macOS evidence claimed in this change.**
 
 Run URL/ID, `file` Mach-O line, `du -sh` output, zip name + sha256,
 and the uploaded artifact name — then update this file.
+
+## 2026-12-08 — locally built 0.2.0 wheel (release-kit fix)
+
+- Wheel: `release/assets/mixer-0.2.0-py3-none-any.whl` built locally with `python3 -m build --wheel` (no download, no invention).
+- Real sha256: `ee917bf4013ad30575fb1d6e9aa9295fed9689f4df138d2d788a82db2c723731` (same hash now stamped in `formula/mixer.rb`; verified with `shasum -a 256` and `shasum -c release/assets/SHA256SUMS.txt`).
+- Contents verified: zip namelist starts with `mixer/__init__.py, mixer/__main__.py, ...`; `mixer/__init__.py` inside has `__version__ = "0.2.0"` and dist-info METADATA `Version: 0.2.0`.
+- install_check: `bash release/install_check.sh release/assets/mixer-0.2.0-py3-none-any.whl` — exit 0, last lines: `imported from /tmp/tmp.../site/mixer/__init__.py` / `install check passed: mixer-0.2.0-py3-none-any.whl`.
+- `release/SUMMARY.md` corrected: 37 of 38 verified, R-044 not verified; no "Mac app" claim. `release/assets/SHA256SUMS.txt` regenerated from disk (includes the 0.2.0 wheel; no 0.2.0 macos zip listed — it does not exist).
+- Still pending (only from macOS CI): run URL/log excerpt, Mach-O `file` output, bundle size (`du -sh`), no-system-python3 launch smoke, and `mixer-0.2.0-macos.zip` produced by CI. Old 0.1.1 macos zip files in `release/assets/` are kept untouched and are not presented as 0.2.0.
