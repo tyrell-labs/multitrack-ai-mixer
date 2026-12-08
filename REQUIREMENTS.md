@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by r044-sigterm-fix-320 (build), report 4b152e539bc6, commit 1e84981: SIGTERM deadlock hypothesis refuted locally: exit 0 in 0.57s x3, no shutdown() in handler; no fix/test committed; macOS run 48130269458 cause not proven locally
+Latest evidence: in_progress by nexus (build), report 6a69b222b2a9, commit 4df9ac6: Still in_progress/unverified: no green macOS CI run, no mixer-0.2.0-macos.zip. Label fix macos-15-intel dispatched but run 48130269458 failed for unknown reason (step 'Smoke test in a clean folder', exit 1; logs 403). SIGTERM hypothesis refuted locally, no fix committed.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
