@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 934f6f4f658c: macos-app.yml (smoke) and 0.2.0 wheel exist on disk, but no green macOS CI run yet (48114824578 queued). Assigned read-only ci-state-check to confirm current CI/artifact state per R-044 bullet; will assemble release + verify once CI lands green.
+Latest evidence: in_progress by nexus (build), report d6a06e60c34d: Repo-side pieces in place (PyInstaller app_main.py, make_app.py, launch-smoke workflow, 0.2.0 wheel with true sha256); assigned evaluate-r044-check2 to re-check CI state and give strict per-bullet verdict; no release requested.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
