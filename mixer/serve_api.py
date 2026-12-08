@@ -215,3 +215,25 @@ def serve_in_background(port=0):
     server = start_server(port)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server, server.server_address[1]
+
+
+def install_signal_handlers(server, poll_interval=0.5):
+    """Install a SIGTERM/SIGINT handler that raises SystemExit.
+
+    Raising inside the handler makes a PEP 475-retried blocking call
+    (accept()/select() inside handle_request()) unwind to the caller
+    instead of resuming forever, so the process exits promptly on
+    SIGTERM even while idle in the accept loop. Returns the
+    (previous SIGTERM, previous SIGINT) handlers for test teardown.
+    Raises SystemExit on signal; KeyboardInterrupt is unraised in
+    threaded mode. Main-thread only (signal module restriction).
+    """
+    import signal as _signal
+
+    def _raise(signum, frame):  # noqa: ARG001
+        raise SystemExit(0)
+
+    prev_term = _signal.signal(_signal.SIGTERM, _raise)
+    prev_int = _signal.signal(_signal.SIGINT, _raise)
+    server.timeout = poll_interval
+    return prev_term, prev_int

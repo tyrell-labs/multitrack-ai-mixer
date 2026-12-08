@@ -104,7 +104,9 @@ jobs:
           echo "GET /api/session -> $SCODE" | tee -a "$LOG"; cat "$SESSION" | tee -a "$LOG"
           [ "$SCODE" = "200" ] || { echo "::error::GET /api/session returned $SCODE"; cat "$LOG"; exit 1; }
           python -c "import json,sys; d=json.load(open(sys.argv[1])); assert 'session' in d or 'tracks' in d, d; print('session JSON ok:', d)" "$SESSION" || { echo "::error::/api/session invalid JSON/session info"; exit 1; }
-          kill -TERM "$APP_PID"; wait "$APP_PID"; EXIT_CODE=$?; echo "exit_code=$EXIT_CODE" | tee -a "$LOG"
+          # Hardened cleanup (R-044): graceful SIGTERM, wait up to 5s, then SIGKILL
+          # escalation so a hung app can never stall the job (previously hang -> 45s timeout, exit 124).
+          kill -TERM "$APP_PID"; for _ in $(seq 1 50); do kill -0 "$APP_PID" 2>/dev/null || break; sleep 0.1; done; if kill -0 "$APP_PID" 2>/dev/null; then echo "::warning::app still alive 5s after SIGTERM — escalating to SIGKILL"; kill -9 "$APP_PID" 2>/dev/null || true; fi; wait "$APP_PID"; EXIT_CODE=$?; echo "exit_code=$EXIT_CODE" | tee -a "$LOG"
           [ "$EXIT_CODE" = "0" ] || { echo "::error::app exit code $EXIT_CODE, expected 0"; cat "$LOG"; exit 1; }
           echo "===== smoke 1 log excerpt ====="; cat "$LOG"
 
@@ -134,7 +136,8 @@ jobs:
           grep -F -q "<title>Multitrack AI Mixer</title>" "$PAGE" || { echo "::error::title missing without python3"; exit 1; }
           SCODE=$(PATH="$SAFE_PATH" curl -s -o "$SESSION" -w '%{http_code}' "http://127.0.0.1:$PORT/api/session")
           echo "GET /api/session -> $SCODE (no python3)"; cat "$SESSION"; [ "$SCODE" = "200" ] || { cat "$LOG"; exit 1; }
-          kill -TERM "$APP_PID"; wait "$APP_PID"; EXIT_CODE=$?; echo "exit_code=$EXIT_CODE"
+          # Hardened cleanup (R-044): graceful SIGTERM, wait up to 5s, then SIGKILL escalation (see smoke 1).
+          kill -TERM "$APP_PID"; for _ in $(seq 1 50); do kill -0 "$APP_PID" 2>/dev/null || break; /bin/sleep 0.1; done; if kill -0 "$APP_PID" 2>/dev/null; then echo "::warning::app still alive 5s after SIGTERM — escalating to SIGKILL"; kill -9 "$APP_PID" 2>/dev/null || true; fi; wait "$APP_PID"; EXIT_CODE=$?; echo "exit_code=$EXIT_CODE"
           [ "$EXIT_CODE" = "0" ] || { echo "::error::exit code $EXIT_CODE without python3"; cat "$LOG"; exit 1; }
           echo "===== smoke 2 (no python3) log excerpt ====="; cat "$LOG"
 

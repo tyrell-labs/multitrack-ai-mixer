@@ -108,6 +108,13 @@ def main(argv=None) -> int:
 
     signal.signal(signal.SIGTERM, _handle)
     signal.signal(signal.SIGINT, _handle)
+    # Graceful SIGTERM/SIGINT shutdown (R-044 fix): handle_request()
+    # blocks in accept()/select() with no timeout, and PEP 475 retries
+    # the syscall after a signal handler that only sets an event, so
+    # the loop below never noticed `stop` (kill -TERM hung for 45s+).
+    # A short server timeout makes handle_request() wake periodically,
+    # see `stop`, close the server and exit 0 within ~0.5s of SIGTERM.
+    server.timeout = 0.5
     try:
         while not stop.is_set():
             server.handle_request()

@@ -93,3 +93,60 @@ Conclusion: the app logic/flags/endpoints the macOS workflow depends
 on are consistent and work on Linux from source. R-044 still requires
 a real macOS CI run (Mach-O bundle, frozen binary without system
 python3) before it can be verified.
+
+## 4. Follow-up — SIGTERM-cleanup fix, Linux evidence only (NOT macOS verification)
+
+Date: follow-up run on Linux (this box). Scope: R-044 SIGTERM-cleanup
+risk only (§1.1 / §3). This section does NOT verify R-044's macOS /
+Mach-O bullets (frozen binary, `.app`, codesign, GUI, CI) — those
+still require a real macOS CI run.
+
+### 4.1 Fix
+
+- `mixer/app_main.py`: existing SIGTERM/SIGINT handlers only set an
+  event, but `handle_request()` blocks in `accept()`/`select()` with
+  no timeout and PEP 475 retries it after a non-raising handler, so
+  the loop never saw the event. Added `server.timeout = 0.5` so the
+  serve loop wakes every 0.5 s, checks the stop event, closes the
+  server and exits 0. Flags, endpoints (`/`, `/api/session`), title
+  and version 0.2.0 unchanged.
+- `mixer/serve_api.py`: added `install_signal_handlers(server, ...)`
+  helper (SIGTERM/SIGINT -> raises `SystemExit`, unblocking the
+  accept loop). Not wired into the `app_main.py` headless path, which
+  uses the 0.5 s-timeout loop; available for other serve paths.
+  Behaviour otherwise identical.
+- `.github/workflows/macos-app.yml`: only the two cleanup steps in
+  the launch smokes (smoke 1 and smoke 2) changed — graceful
+  `kill -TERM`, poll up to 5 s, then `kill -9` escalation with a
+  `::warning::` if still alive. Nothing else in the workflow touched.
+
+### 4.2 Smoke results (Linux, ONE run, no 45 s timeout)
+
+Command: detached launch `python3 mixer/app_main.py --headless
+--no-open --host 127.0.0.1 --port 0 --ready-file <tmp>`, poll
+ready-file, `curl /`, `curl /api/session`, `kill -TERM`, `wait`.
+
+Results:
+- Ready-file port: 37895; server banner
+  `Multitrack AI Mixer 0.2.0 listening on http://127.0.0.1:37895/`
+- `GET /` -> HTTP 200, `<title>Multitrack AI Mixer</title>`
+- `GET /api/session` -> HTTP 200,
+  `{"status":"ok","version":"0.2.0","session":{"name":"untitled session","version":1,"tracks":[]}}`
+- `kill -TERM` + `wait`: process exited on its own, exit code 0,
+  in ~0.6 s (well within ~5 s; no 45 s timeout, no SIGKILL needed)
+
+A second confirmation run (python subprocess, `send_signal(SIGTERM)`)
+also gave exit 0 in 0.57 s with the same HTTP 200s.
+
+### 4.3 Test subset
+
+`python3 -m pytest tests/ -k "serve or app_main or session" -q`:
+**3 passed, 132 deselected in 5.73 s.** (The `tests/test_report.py`
+serve-API tests; no test in the subset exercises `app_main.py`'s
+signal loop directly, so the §4.2 smoke is the SIGTERM evidence.)
+
+### 4.4 Honest caveats
+
+- Linux evidence only. Does NOT verify R-044's macOS / Mach-O
+  bullets, frozen-binary behaviour, or SIGTERM on a Mac runner.
+- R-044 is NOT claimed verified by this follow-up.
