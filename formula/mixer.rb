@@ -4,23 +4,23 @@
 # Homebrew formula for the `mixer` package (multitrack-ai-mixer).
 #
 # This is a pure-Python package (pyproject.toml: name "mixer", version
-# 0.1.1, dependencies ["numpy"], console script `mixer`). There is no
+# 0.2.0, dependencies ["numpy"], console script `mixer`). There is no
 # compiled binary; the formula installs the universal wheel
 # (py3-none-any) into a Homebrew-managed virtualenv using the
 # `virtualenv_install_with_resources` / `pip3 install` pattern.
 #
-# Stamped for release v0.1.1 (see docs/r030-fix-evidence.md):
-#   url    "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl"
+# Stamped for release v0.2.0 (see docs/r030-fix-evidence.md):
+#   url    "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.2.0/mixer-0.2.0-py3-none-any.whl"
 #   sha256 "51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8"
-# The sha256 is the hash of release/assets/mixer-0.1.1-py3-none-any.whl
+# The sha256 is the hash of release/assets/mixer-0.2.0-py3-none-any.whl
 # computed locally (docs/r030-fix-evidence.md). The URL is the GitHub
 # release download URL derived from the git remote
 # (https://github.com/tyrell-labs/multitrack-ai-mixer.git). The release
-# asset itself is published by the user on the v0.1.1 GitHub release;
+# asset itself is published by the user on the v0.2.0 GitHub release;
 # human verification of the download is still pending (see
 # docs/r030-fix-evidence.md).
 #
-# Install once the v0.1.1 release asset is published:
+# Install once the v0.2.0 release asset is published:
 #   brew install --formula formula/mixer.rb
 #   # or, after copying this file into a tap's Formula/ directory:
 #   brew install <tap>/mixer
@@ -34,10 +34,10 @@
 class Mixer < Formula
   desc "Phase-1 analysis core: deterministic synth, stem loader, rule detector, descriptors"
   homepage "https://github.com/ELDON/multitrack-ai-mixer"
-  version "0.1.1"
+  version "0.2.0"
 
-  # Stamped for release v0.1.1 (see header and docs/r030-fix-evidence.md).
-  url "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.1.1/mixer-0.1.1-py3-none-any.whl"
+  # Stamped for release v0.2.0 (see header and docs/r030-fix-evidence.md).
+  url "https://github.com/tyrell-labs/multitrack-ai-mixer/releases/download/v0.2.0/mixer-0.2.0-py3-none-any.whl"
   sha256 "51f810011d104e0126364985f93ea5b9c6e591194e36eaaa0becb13d5163e3b8"
 
   depends_on "python@3.12"

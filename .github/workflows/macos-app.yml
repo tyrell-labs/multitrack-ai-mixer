@@ -1,21 +1,34 @@
-# macOS app — R-044 (unsigned bundle, built headless on macos-latest).
+# macOS app — R-044 (real Mach-O bundle, built on macos-latest).
 #
-# Runs on macOS / Python 3.11, builds the wheel, runs tools/make_app.py,
-# launches the bundle executable headless (the --help / report entrypoints
-# that work inside GitHub Actions without a GUI), loads a tiny synthetic
-# fixture and renders, uploads the *-macos*.zip artifact, prints a log excerpt.
-name: macos-app
+# Proves on a real Mac runner:
+#   - wheel builds at version 0.2.0
+#   - tools/make_app.py uses the PyInstaller path (a bash/system-python3
+#     launcher fallback fails this job loudly)
+#   - Contents/MacOS/MultitrackAIMixer is a Mach-O binary (`file` check)
+#   - bundle launches headless (--help) and the zip + sha256 sidecar exist
+#
+# Headless CI cannot prove a GUI window / double-click; that limit is
+# recorded in docs/verification/r044-pending.md. No signing/notarisation.
+
+name: macOS app
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
 jobs:
   macos-app:
     runs-on: macos-latest
     steps:
-      - name: Checkout
+      - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Set up Python 3.11
@@ -23,52 +36,68 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install PyInstaller, numpy and build
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "pyinstaller>=6,<7" numpy build
+          pyinstaller --version
+          python -c "import numpy, PyInstaller; print('numpy', numpy.__version__); print('PyInstaller', PyInstaller.__version__)"
+
       - name: Build wheel
         run: |
-          python -m pip install --upgrade pip build
           python -m build --wheel --outdir dist
+          ls -la dist
+          test -f dist/mixer-0.2.0-py3-none-any.whl || { echo "::error::mixer-0.2.0 wheel not built"; ls dist; exit 1; }
 
-      - name: Install mixer (deps only)
+      - name: Build macOS app with tools/make_app.py
         run: |
-          python -m pip install numpy
-          python -m pip install --no-deps $(ls dist/*.whl | head -n 1)
+          set -o pipefail
+          python tools/make_app.py --version 0.2.0 2>&1 | tee make_app.log
+          if grep -qiE "fallback.*(system )?python3|falling back|bash launcher" make_app.log; then
+            echo "::error::make_app.py fell back to system python3 instead of the PyInstaller path"
+            exit 1
+          fi
+          ls -la dist
 
-      - name: Build MultitrackAIMixer.app bundle + zip
+      - name: Evidence — bundle executable is Mach-O
         run: |
-          python tools/make_app.py --out dist --wheel "$(ls dist/*.whl | head -n 1)"
-          ls -R dist/MultitrackAIMixer.app
-          unzip -l dist/MultitrackAIMixer-macos.zip | head -30
+          BIN="dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer"
+          test -f "$BIN" || { echo "::error::bundle executable missing: $BIN"; ls -R dist/MultitrackAIMixer.app; exit 1; }
+          FILE_OUT="$(file "$BIN")"
+          echo "$FILE_OUT"
+          echo "$FILE_OUT" | grep -q "Mach-O" || { echo "::error::bundle executable is not Mach-O (PyInstaller fallback?)"; exit 1; }
 
-      - name: Fixture session (synth)
+      - name: Evidence — bundle size
         run: |
-          python -m mixer synth --out fixture --seed 0
+          du -sh dist/MultitrackAIMixer.app
+          du -sh dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer
 
-      - name: Launch bundle headless (CI-safe --help path)
+      - name: Evidence — zip name, sha256 and sidecar
         run: |
-          ./dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer --help | head -20
+          ls -la dist
+          ZIP="$(ls dist/*macos*.zip | head -n 1)"
+          test -n "$ZIP" || { echo "::error::no *-macos.zip built"; exit 1; }
+          if [ "$(basename "$ZIP")" != "mixer-0.2.0-macos.zip" ]; then
+            cp "$ZIP" dist/mixer-0.2.0-macos.zip
+          fi
+          ZIP="dist/mixer-0.2.0-macos.zip"
+          echo "zip: $ZIP"
+          ls -lh "$ZIP"
+          (cd dist && shasum -a 256 mixer-0.2.0-macos.zip > mixer-0.2.0-macos.zip.sha256)
+          cat "$ZIP.sha256"
+          (cd dist && shasum -a 256 -c mixer-0.2.0-macos.zip.sha256)
 
-      - name: Render tiny fixture + report (via bundle launcher)
+      - name: Launch smoke — bundle executable --help
         run: |
-          python -m mixer run --stems fixture --out fixture_out --sr 16000
-          cat > fixture_plan.json <<'JSON'
-          {"track": "master", "song": "fixture"}
-          JSON
-          ./dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer \
-            fixture_plan.json fixture_report.html
-          head -50 fixture_report.html
+          BIN="dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer"
+          "$BIN" --help
+          python -m mixer --help
 
-      - name: Print log excerpt
-        run: |
-          echo "=== bundle launcher --help (excerpt) ==="
-          ./dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer --help | head -15
-          echo "=== zip contents ==="
-          unzip -l dist/MultitrackAIMixer-macos.zip | head -40
-          echo "=== SHA256 ==="
-          shasum -a 256 dist/MultitrackAIMixer-macos.zip
-
-      - name: Upload *-macos*.zip artifact
+      - name: Upload macOS app artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MultitrackAIMixer-macos
-          path: dist/MultitrackAIMixer-macos.zip
+          name: MultitrackAIMixer-macos-0.2.0
+          path: |
+            dist/mixer-0.2.0-macos.zip
+            dist/mixer-0.2.0-macos.zip.sha256
           if-no-files-found: error
