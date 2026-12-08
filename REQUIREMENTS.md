@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by r044-queue-progress-308 (build), report a1f4bf0810c1, commit ad9a801: Docs-only diagnosis in research/macos-queue-progress-308.md: 48121800767 failed via runner capacity timeout (0 steps, 'job was not acquired'), newer runs still queued, no Dec 8 githubstatus incident, docs confirm GitHub-side macOS capacity with no repo fix. API was 403 rate-limited so per-step/artifact API detail still outstanding.
+Latest evidence: in_progress by nexus (build), report 3d5ea3bce1d8: Sole open requirement. macOS app runs 48125686689/48124841869 still queued (CI.md 19:07+01:00); 48122302496 completed/failure (capacity). Head workflow dry-run assigned; evidence still awaits a completed gated macOS run.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
