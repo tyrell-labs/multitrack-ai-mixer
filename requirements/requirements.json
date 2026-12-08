@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T18:29:11+01:00",
-          "report_id": "6634bea0a434",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Still blocked on macOS CI: CI.md (checked 18:24:18) shows runs 48114824578/48115974787 queued since 17:09Z, no run on current HEAD, no mixer-0.2.0-macos.zip. evaluate-r044-ci4 assigned for fresh strict per-bullet verdict to docs/verification/r044-ci4.md. No release; SUMMARY.md remains honest.",
-          "commit": "c522f12",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T18:30:15+01:00",
           "report_id": "18bdeca0f42d",
           "agent": "evaluate-r044-ci4",
@@ -7854,10 +7843,21 @@
           "commit": "4b26274",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T19:14:49+01:00",
+          "report_id": "3a87a6fc8c5b",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Sole open req (37/38 verified). Fresh CI.md 19:12:31Z: macOS runs 48125686689/48124841869 queued, 48122302496 completed/failure, no mixer-0.2.0-macos.zip. So no Mach-O/smoke/zip evidence exists. Repo-side HEAD (145aa35) is clean per r044-head-check-309. User action in REVIEW.md: Settings>Billing confirm paid method + Actions limit>$0. Next green run on 145aa35 triggers evidence.",
+          "commit": "cd6173a",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T19:13:47+01:00"
+      "updated_at": "2026-12-08T19:14:49+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T19:13:47+01:00"
+  "updated_at": "2026-12-08T19:14:49+01:00"
 }

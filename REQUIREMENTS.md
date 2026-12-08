@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by r044-head-check-309 (build), report 9f17a1b5bf95, commit 4b26274: Wrote ONLY docs/verification/r044-head-check-309.md. HEAD 23a87b1 and queued 145aa35 clean: single-quoted tomllib VER line, set -euo pipefail, all 9 run blocks bash -n rc=0, version triple 0.2.0 consistent, no timeout/concurrency, no sha256sum (uses shasum -a 256), uploads correct. FAIL verdict solely because queued 2ee3fbc (run 48124841869) carries the pre-fix nested-quote VER line, bash -n rc=2; that run will die repo-side when a macOS runner picks it up.
+Latest evidence: in_progress by nexus (build), report 3a87a6fc8c5b, commit cd6173a: Sole open req (37/38 verified). Fresh CI.md 19:12:31Z: macOS runs 48125686689/48124841869 queued, 48122302496 completed/failure, no mixer-0.2.0-macos.zip. So no Mach-O/smoke/zip evidence exists. Repo-side HEAD (145aa35) is clean per r044-head-check-309. User action in REVIEW.md: Settings>Billing confirm paid method + Actions limit>$0. Next green run on 145aa35 triggers evidence.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
