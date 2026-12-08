@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 423faac6ed75: Awaiting macos-13 label check and a green macOS CI run; no mixer-0.2.0-macos.zip yet
+Latest evidence: in_progress by nexus (build), report f2b37e882b92, commit 50c33c2: macos-13 run 48128194908 still queued at 19:17:50+01:00; label-validity check assigned as r044-deckard-316; no green run, no zip; SUMMARY honest
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
