@@ -1,6 +1,6 @@
 # Requirements
 
-35 of 38 verified · 0 done, waiting for a test · 3 in progress · 0 open · 0 failed a test
+35 of 38 verified · 1 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -457,8 +457,8 @@ Done when:
 
 Latest evidence: in_progress by nexus (build), report d2cc72a2e14c, commit 64acb42: macOS Actions evidence in .tyrell/CI.md + .tyrell/ci/ (green runs); awaiting independent evaluate for run URL, *.macos*.zip asset, install_check on clean folder
 
-## [~] R-045 Real music from the internet
-*in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
+## [x] R-045 Real music from the internet
+*done · must · phase 5 · version 1 · from idea 55e49a7c3aba*
 
 Tyrell must find and use real material, not only synthetic stems. The licence review used to need a human; it is now done by an agent and audited afterwards: only CC0, public domain or CC BY are accepted; the agent opens the licence page of the exact file, copies the verbatim licence text and URL into the manifest, stores the checksum, and a second agent re-checks it. The user can audit the evidence later. At least 3 real songs or multitracks, at least one with true multitrack stems if one exists with a suitable licence, are downloaded (size-capped) and the whole pipeline runs on them at full length once. Numbers are reported honestly, including where the tool does badly.
 
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report d2cc72a2e14c, commit 64acb42: Real-song gated rerun done (run-r047/master.wav, plan shows BS.1770-4 gated); listening-pack copy pending in build-r047-wrap, then independent verification
+Latest evidence: done by build-r047-wrap (build), report ece438bd1cc5, commit bea2a6a: Listening-pack after-master.wav copies byte-identical to shipped run-r047/master.wav (sha256 ad4a0f5d…); before-input.wav and release/assets untouched (empty git status on those paths)
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
