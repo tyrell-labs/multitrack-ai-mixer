@@ -1,6 +1,6 @@
 # Requirements
 
-37 of 38 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
+38 of 38 verified · 0 done, waiting for a test · 0 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: verified by rerun-slider-verify (evaluate), report b8462f0c565f: A/B buttons toggle session.master.ab and AudioEngine._ab together (A→B→A verified).
 
-## [~] R-044 Real Mac app, built and tested on a Mac
-*in_progress · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
+## [✓] R-044 Real Mac app, built and tested on a Mac
+*verified · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
 
 Real Mac app, built and tested on a Mac. Double-clicking MultitrackAIMixer.app opens a window with the interface (play, waveforms, menus, open, save, export) with NO Python or other install needed on the Mac: the Python runtime and the mixer are bundled inside the app. It starts the local server on a free port and shows the interface in its own window (or, at minimum, opens it in the default browser and quits cleanly). Unsigned is fine; the install command clears the macOS quarantine flag. Built on a GitHub Actions macOS runner and smoke-tested there by really launching it. A shell script that calls the system python3 does NOT count.
 
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report bf79e2c7b507, commit b8462c0: Both small fixes landed (sidecar verified; workflow tee logging). Final read-only evaluator assigned to rule on every done-when clause. Next wake: VERIFIED -> request v0.2.0 release; FAILED -> one targeted fix round. No release this wake.
+Latest evidence: verified by r044-eval-final-rerun (evaluate), report bb809ca79b59, commit 42204b5: All 5 clauses PASS on disk evidence: Mach-O 64 15MB PyInstaller binary, CI 48148495099 success + smoke-1 GETs, smoke-2-nopython 6-line disk log with GETs/title (stale 2-line in evidence doc superseded), zip name/top-level/sha256 all match, install_check.sh passes on wheel in clean folder (wheel-only by design, zip smoked on macOS by CI).
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
