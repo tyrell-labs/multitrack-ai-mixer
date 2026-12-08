@@ -69,10 +69,17 @@ jobs:
           echo "$FILE_OUT"
           echo "$FILE_OUT" | grep -q "Mach-O" || { echo "::error::bundle executable is not Mach-O (PyInstaller fallback?)"; exit 1; }
 
-      - name: Evidence — bundle size
+      - name: Evidence — bundle size (enforced minimum)
         run: |
           du -sh dist/MultitrackAIMixer.app
           du -sh dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer
+          APP_BYTES=$(du -sk dist/MultitrackAIMixer.app | cut -f1)
+          BIN_BYTES=$(stat -f%z dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer 2>/dev/null || stat -c%s dist/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer)
+          echo "app_size_kib=$APP_BYTES binary_bytes=$BIN_BYTES"
+          echo "Minimums (R-044 CI fix): .app >= 10240 KiB and executable >= 10485760 bytes (10 MB), so a 573-byte bash-launcher bundle can never pass."
+          if [ "$APP_BYTES" -lt 10240 ]; then echo "::error::.app is only ${APP_BYTES} KiB (< 10240 KiB minimum) — refusing to zip a bash-launcher stub"; exit 1; fi
+          if [ "$BIN_BYTES" -lt 10485760 ]; then echo "::error::bundle executable is only ${BIN_BYTES} bytes (< 10485760 = 10 MB) — refusing to zip a bash-launcher stub"; exit 1; fi
+          echo "size assertion passed: .app ${APP_BYTES} KiB, executable ${BIN_BYTES} bytes"
 
       - name: Launch smoke — app serves UI and /api/session
         run: |
@@ -147,6 +154,31 @@ jobs:
           (cd dist && shasum -a 256 -c "mixer-${VER}-macos.zip.sha256")
           echo "sha256 of zip:"; shasum -a 256 "$ZIP"
 
+      - name: Clean-folder smoke of the macOS zip
+        run: |
+          # Honest label (R-044 CI fix): this is a clean-folder smoke of the
+          # macOS zip. release/install_check.sh only accepts a wheel, so it
+          # cannot vouch for the macOS zip; this step is the macOS-side
+          # equivalent, run on the macOS runner from a clean temp dir.
+          set -uo pipefail
+          ZIP="dist/mixer-0.2.0-macos.zip"
+          test -f "$ZIP" || { echo "::error::zip missing: $ZIP"; ls -la dist; exit 1; }
+          CLEAN="$(mktemp -d "${RUNNER_TEMP:-/tmp}/zip-smoke.XXXXXX")"
+          echo "clean_dir=$CLEAN"
+          cp "$ZIP" "$CLEAN/"
+          ( cd "$CLEAN" && ditto -x -k "$ZIP" . )
+          echo "--- clean-folder contents ---"; find "$CLEAN" -maxdepth 4 -print | sort | tee clean-folder-list.txt
+          BIN="$CLEAN/MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer"
+          test -x "$BIN" || { echo "::error::unpacked binary not executable: $BIN"; ls -lR "$CLEAN"; exit 1; }
+          file "$BIN" | tee -a clean-folder-list.txt
+          file "$BIN" | grep -q "Mach-O" || { echo "::error::clean-folder binary is not Mach-O"; exit 1; }
+          echo "--- clean-folder --help (from $CLEAN) ---"
+          ( cd "$CLEAN" && "$BIN" --help ) | tee clean-folder-help.txt
+          HELP_EXIT=${PIPESTATUS[0]}
+          [ "$HELP_EXIT" = "0" ] || { echo "::error::clean-folder --help exit $HELP_EXIT, expected 0"; exit 1; }
+          grep -F -q "\-\-ready-file" clean-folder-help.txt || { echo "::error::clean-folder --help missing --ready-file"; cat clean-folder-help.txt; exit 1; }
+          echo "clean-folder smoke of the macOS zip passed (--help exit 0 from $CLEAN)"
+
       - name: Upload smoke logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -155,6 +187,8 @@ jobs:
           path: |
             smoke-*.log
             zip-list.txt
+            clean-folder-list.txt
+            clean-folder-help.txt
           if-no-files-found: warn
 
       - name: Upload macOS app artifact
