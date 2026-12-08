@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T19:27:12+01:00",
-          "report_id": "7d8bb685cc94",
-          "agent": "gaff",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Blocked: no green macOS CI run; switched to macos-15-intel, awaiting run",
-          "commit": "c92425a",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T19:58:08+01:00",
           "report_id": "3c6b2edd7bd0",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T21:07:53+01:00",
+          "report_id": "582d77dccd8d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Verification/clause evidence present on disk (CI run 48148495099 green) but release kit not yet assembled and evidence doc missing; awaiting r044-finalize-329 completion.",
+          "commit": "9ec3939",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T21:04:08+01:00"
+      "updated_at": "2026-12-08T21:07:53+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T21:06:17+01:00"
+  "updated_at": "2026-12-08T21:07:53+01:00"
 }
