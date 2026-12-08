@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by r044-label-fix-317 (build), report 0550ad62336f, commit 4df9ac6: Fixed invalid macos-13 label -> macos-15-intel in macos-app.yml (removed 2025-12-08 per r044-deckard-check-316) with updated comment; PyYAML/triggers/bash-n checks pass at tiny scale. Real Mac run still pending so not claimed done — runner verification needs an actual workflow run.
+Latest evidence: in_progress by nexus (build), report 7009edb3fd09, commit 7c51ee2: macos-15-intel fix pushed at 19:26; awaiting first green macOS app run and mixer-0.2.0-macos.zip. No Mach-O/smoke evidence yet, so not verified.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
