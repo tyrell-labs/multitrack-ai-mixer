@@ -7875,17 +7875,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T23:11:06+01:00",
-          "report_id": "c1e21b5061ba",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Clause (b) already passed measured; gaps are release listening pack (docs only) and unverified manifest clause (UTF-8 read failed earlier, not a data failure). Assigned r045-release-pack to re-verify manifest per-item with recomputed sha256 and copy before/after pair into release/listening-pack/.",
-          "commit": "a8f794c",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T23:12:22+01:00",
           "report_id": "01c37487d98b",
           "agent": "r045-release-pack",
@@ -8093,10 +8082,21 @@
           "commit": "53f62c5",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T09:02:58+01:00",
+          "report_id": "461b8f096839",
+          "agent": "build-r047-last",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Clause-2 support only: gated master produced at -14 LUFS/-2.07 dBTP in run-r047/, pending copy to release/listening-pack/after-master.wav.",
+          "commit": "c99b00e",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T08:57:17+01:00"
+      "updated_at": "2026-12-08T09:02:58+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T08:57:17+01:00"
+  "updated_at": "2026-12-08T09:02:58+01:00"
 }
