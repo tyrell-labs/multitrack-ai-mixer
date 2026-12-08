@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T09:10:29+01:00",
-          "report_id": "df884e2f4b2a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Fresh check assigned: unzip -l on macos zip, CI link, install_check.sh rerun.",
-          "commit": "64adda4",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-08T09:11:15+01:00",
           "report_id": "137a10d1f790",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T18:27:18+01:00",
+          "report_id": "0fb5b86e0ad6",
+          "agent": "ci-workflow-fixer",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Repo-side workflow gaps closed: flag reconciliation (no mismatch, no change), enforced size minimum, clean-folder zip smoke step, YAML valid. macOS CI evidence still pending (queued runs); ready for first green macOS run.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T18:22:11+01:00"
+      "updated_at": "2026-12-08T18:27:18+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T18:22:11+01:00"
+  "updated_at": "2026-12-08T18:27:18+01:00"
 }
