@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T00:08:06+01:00",
-          "report_id": "f982ae5724b4",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI re-check assigned (ci-recheck); newest runs still queued on 0cc52c5 at wake start.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T00:11:04+01:00",
           "report_id": "c973a4905a4e",
           "agent": "ci-recheck",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T09:07:41+01:00",
+          "report_id": "a995d139cbd6",
+          "agent": "evaluate-final",
+          "role": "evaluate",
+          "status": "in_progress",
+          "note": "sha256sum -c 10/10 OK, wheel hash matches formula; three run links not fully transcribed into a file before cut-off",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T09:06:53+01:00"
+      "updated_at": "2026-12-08T09:07:41+01:00"
     },
     {
       "id": "R-031",
@@ -7620,7 +7620,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 1,
       "sources": [
         {
@@ -7629,17 +7629,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T23:59:15+01:00",
-          "report_id": "a7cea196fe4d",
-          "agent": "ci-check",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Read-only CI status reported in docs/ci-status.md: newest macos-app run 47938902254 queued, no *-macos*.zip in newest run, no failure logs; not verified.",
-          "commit": "4d81529",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T23:59:35+01:00",
           "report_id": "7f077f9faa6b",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T09:07:41+01:00",
+          "report_id": "a995d139cbd6",
+          "agent": "evaluate-final",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "install_check passed and CI.md shows green macos run 48013797086, but no log excerpt in evidence found and zip .app listing not confirmed in captured output",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T09:06:53+01:00"
+      "updated_at": "2026-12-08T09:07:41+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T00:11:32+01:00",
-          "report_id": "3fac3befd612",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned independent tester verification (verify-r045) against its 4 done-when clauses; result pending",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-08T00:13:47+01:00",
           "report_id": "ab5009245d96",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T09:07:41+01:00",
+          "report_id": "a995d139cbd6",
+          "agent": "evaluate-final",
+          "role": "evaluate",
+          "status": "in_progress",
+          "note": "manifest 3/3 fields, measure -14.0/-2.07, hash ad4a0f5d... match, listening pack present; failure-documentation clause not fully re-audited and verification file not written",
+          "commit": null,
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T09:06:53+01:00"
+      "updated_at": "2026-12-08T09:07:41+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T09:06:53+01:00"
+  "updated_at": "2026-12-08T09:07:41+01:00"
 }
