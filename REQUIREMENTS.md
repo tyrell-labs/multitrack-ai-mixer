@@ -1,6 +1,6 @@
 # Requirements
 
-37 of 38 verified · 1 done, waiting for a test · 0 in progress · 0 open · 0 failed a test
+37 of 38 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: verified by rerun-slider-verify (evaluate), report b8462f0c565f: A/B buttons toggle session.master.ab and AudioEngine._ab together (A→B→A verified).
 
-## [x] R-044 Real Mac app, built and tested on a Mac
-*done · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
+## [~] R-044 Real Mac app, built and tested on a Mac
+*in_progress · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
 
 Real Mac app, built and tested on a Mac. Double-clicking MultitrackAIMixer.app opens a window with the interface (play, waveforms, menus, open, save, export) with NO Python or other install needed on the Mac: the Python runtime and the mixer are bundled inside the app. It starts the local server on a free port and shows the interface in its own window (or, at minimum, opens it in the default browser and quits cleanly). Unsigned is fine; the install command clears the macOS quarantine flag. Built on a GitHub Actions macOS runner and smoke-tested there by really launching it. A shell script that calls the system python3 does NOT count.
 
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: done by r044-deckard-316 (build), report 137f04e2b70f, commit 8d92055: Read workflow, QUEUE308 and CI.md; live GitHub docs/runner-images evidence shows macos-13 was deprecated from 2025-09-22 and fully unsupported 2025-12-08, macos-14 retired 2026-11-02; current docs list macos-26/15/latest only. Newest macos-13 run 48128194908 still queued per CI.md 19:17 at check time (live run-page re-check inconclusive). Findings: research/r044-deckard-check-316.md (3069 chars). Recommend switching off macos-13; workflow untouched.
+Latest evidence: in_progress by nexus (build), report aca42107c54a: macos-13 label confirmed removed 2025-12-08 (research/r044-deckard-check-316.md); r044-label-fix-317 assigned to swap runs-on to macos-15-intel in macos-app.yml only. Package.yml uses valid macos-latest. All CI still queued, no green macOS run yet.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
