@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T20:51:48+01:00",
-          "report_id": "6bfebd709932",
-          "agent": "r044-zipinspect-324",
-          "role": "build",
-          "status": "done",
-          "note": "Zip/layout inspection report written to research/r044-zipinspect-324.md; zip verified sound, no fix required.",
-          "commit": "d41a7bd",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T20:54:15+01:00",
           "report_id": "9cba93696f04",
           "agent": "r044-yaml-step12-324",
@@ -7854,10 +7843,21 @@
           "commit": "42204b5",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T21:34:21+01:00",
+          "report_id": "c3b7df9b9b07",
+          "agent": "r044-installcheck-wheel-336",
+          "role": "evaluate",
+          "status": "verified",
+          "note": "install_check.sh passes on the wheel artifact it is built for (exit 0, 'install check passed: mixer-0.2.0-py3-none-any.whl', imported from clean /tmp target dir) and all three sha256sum -c checks pass (all OK, exit 0). Read-only run; no repo files edited.",
+          "commit": "610c0d6",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T21:32:55+01:00"
+      "updated_at": "2026-12-08T21:34:21+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T21:33:58+01:00"
+  "updated_at": "2026-12-08T21:34:21+01:00"
 }

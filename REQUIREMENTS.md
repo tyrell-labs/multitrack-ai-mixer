@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: verified by r044-eval-final-rerun (evaluate), report bb809ca79b59, commit 42204b5: All 5 clauses PASS on disk evidence: Mach-O 64 15MB PyInstaller binary, CI 48148495099 success + smoke-1 GETs, smoke-2-nopython 6-line disk log with GETs/title (stale 2-line in evidence doc superseded), zip name/top-level/sha256 all match, install_check.sh passes on wheel in clean folder (wheel-only by design, zip smoked on macOS by CI).
+Latest evidence: verified by r044-installcheck-wheel-336 (evaluate), report c3b7df9b9b07, commit 610c0d6: install_check.sh passes on the wheel artifact it is built for (exit 0, 'install check passed: mixer-0.2.0-py3-none-any.whl', imported from clean /tmp target dir) and all three sha256sum -c checks pass (all OK, exit 0). Read-only run; no repo files edited.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
