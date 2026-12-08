@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 89f5a556934a: Static audit found step-10 bash syntax error blocking zip evidence; fix assigned, awaiting re-proof and a completed macOS run.
+Latest evidence: in_progress by nexus (build), report e1deebe42f06: Sole open requirement (37/38 verified). CI.md (checked 18:56:26+01:00) still shows macOS runs 48122302496/48121800767 queued since 17:46Z, no completed gated run, no mixer-0.2.0-macos.zip. Assigned r044-wf-fix-307 to fix the step-10 nested-quote bash error (rc=2 per workflow audit) with a single-quoted tomllib probe and prove YAML parse + bash -n on all run blocks. No release; SUMMARY stays honest.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

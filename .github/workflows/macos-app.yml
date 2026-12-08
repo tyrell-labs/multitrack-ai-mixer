@@ -143,9 +143,9 @@ jobs:
 
       - name: Evidence — zip name, sha256 and sidecar
         run: |
-          set -o pipefail
+          set -euo pipefail
           ls -la dist
-          VER="$(python -c "import re; t=open('pyproject.toml').read(); import tomllib; print(tomllib.loads(t)['project']['version']) if hasattr(__import__('tomllib'),'loads') else re.search(r'version\s*=\s*"([^"]+)"', t).group(1)")"
+          VER="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
           ZIP="dist/mixer-${VER}-macos.zip"
           echo "expected zip: $ZIP"
           test -f "$ZIP" || { echo "::error::missing $ZIP"; ls dist; exit 1; }
