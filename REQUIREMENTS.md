@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 3a87a6fc8c5b, commit cd6173a: Sole open req (37/38 verified). Fresh CI.md 19:12:31Z: macOS runs 48125686689/48124841869 queued, 48122302496 completed/failure, no mixer-0.2.0-macos.zip. So no Mach-O/smoke/zip evidence exists. Repo-side HEAD (145aa35) is clean per r044-head-check-309. User action in REVIEW.md: Settings>Billing confirm paid method + Actions limit>$0. Next green run on 145aa35 triggers evidence.
+Latest evidence: in_progress by nexus (build), report 59bbd2cc471b, commit ff9e2fb: Sole open must-have. macOS runner fleet still queued (runs 48125686689/48124841869); adding a scheduled CI retry trigger so evidence is collected automatically when a runner frees up. No Mac-app claim until a green gated run lands.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
