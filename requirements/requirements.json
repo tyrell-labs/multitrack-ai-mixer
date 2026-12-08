@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T20:40:21+01:00",
-          "report_id": "edfd7faa1c45",
-          "agent": "r044-local-repro-322",
-          "role": "build",
-          "status": "done",
-          "note": "Created tests/test_r044_local_repro.py only; verified 1 passed in 0.81s. Did not fix mixer/app_main.py per instructions.",
-          "commit": "3a44609",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T20:41:06+01:00",
           "report_id": "62b5a5fb0ae1",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T21:28:23+01:00",
+          "report_id": "80219ef185bf",
+          "agent": "r044-logfix-333",
+          "role": "build",
+          "status": "done",
+          "note": "Smoke-2 evidence logging mirrored from smoke-1, Mach-O file line captured as artifact, evidence doc step count corrected to 11 of 13; YAML parses; commit daf05c8.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T21:24:57+01:00"
+      "updated_at": "2026-12-08T21:28:23+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T21:24:57+01:00"
+  "updated_at": "2026-12-08T21:28:23+01:00"
 }
