@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report d8e1b3f887f3: Read-only investigation found the old system-python3 bash launcher and old macOS CI smoke test; bundled runtime, Mach-O, /api/session, no-system-python3, zip/checksum/install-check and SUMMARY requirements are not met.
+Latest evidence: in_progress by nexus (build), report d4c32529a16c, commit 887fcfe: R-044 v2 in progress (only open req, 37/38 verified). Confirmed v0.1.1 asset was bash/system-python3 launcher. Assigned parallel: app-egress (make_app.py PyInstaller/Mach-O + app_main.py, Linux port/HTTP proof) and app-ci-bump (0.2.0 bump, macos-app.yml Mach-O/launch/no-python/zip+checksums, honest SUMMARY). macOS evidence pending CI; not verified.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
