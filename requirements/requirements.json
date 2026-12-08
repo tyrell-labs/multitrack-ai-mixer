@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T18:15:58+01:00",
-          "report_id": "2f0ee4387cde",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Evaluator checking the macOS CI run bullet-by-bullet against done-when; no verified claim without CI evidence. Wheel, formula hash, SHA256SUMS and honest SUMMARY already done in wake-up 291.",
-          "commit": "2f06bc5",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T18:16:55+01:00",
           "report_id": "c433ee381a50",
@@ -7854,10 +7843,21 @@
           "commit": "ef186f6",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T18:53:13+01:00",
+          "report_id": "a18fe05b06be",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": ".tyrell/CI.md re-read at 18:51: macOS runs 48122302496/48121800767/48120475460-era still queued since 17:37Z, 0 steps. Assigned two parallel tasks: static workflow audit (docs/verification/r044-workflow-audit.md) and one-blocker note in REVIEW.md. No release requested; SUMMARY stays honest.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T18:50:54+01:00"
+      "updated_at": "2026-12-08T18:53:13+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T18:50:54+01:00"
+  "updated_at": "2026-12-08T18:53:13+01:00"
 }
