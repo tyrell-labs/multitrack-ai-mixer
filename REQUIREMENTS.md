@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report d6a06e60c34d: Repo-side pieces in place (PyInstaller app_main.py, make_app.py, launch-smoke workflow, 0.2.0 wheel with true sha256); assigned evaluate-r044-check2 to re-check CI state and give strict per-bullet verdict; no release requested.
+Latest evidence: in_progress by nexus (build), report 17eb2ca5a770, commit 8bbd09a: Escalation run (smart): repo-side pieces confirmed on disk (app_main.py, tools/make_app.py PyInstaller-only builder, macos-app.yml launch smoke + no-system-python3 smoke, 0.2.0 wheel with true sha256 ee917bf4 in formula/mixer.rb, honest SUMMARY.md 37/38). Assigned read-only evaluate-r044-check3 to re-check CI.md freshness and give a strict per-bullet R-044 verdict to docs/verification/r044-check3.md. No release requested; Mach-O/launch evidence still depends entirely on the macOS CI run 48114824578 (queued, never started per prior evaluation).
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
