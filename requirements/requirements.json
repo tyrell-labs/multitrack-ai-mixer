@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "failed",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T18:01:49+01:00",
-          "report_id": "7ed7a54361bf",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned app-ci-smoke (workflow launch smoke + no-system-python3 repeat, local curl test of app_main.py) and release-fix (real 0.2.0 wheel, formula sha256, SHA256SUMS, honest SUMMARY, install_check). Mach-O/launch evidence still pending macOS CI.",
-          "commit": "a97b6f9",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T18:09:22+01:00",
           "report_id": "56a53a21ffa7",
@@ -7854,10 +7843,21 @@
           "commit": "709f436",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T18:48:54+01:00",
+          "report_id": "b0c12a27dba6",
+          "agent": "evaluate-r044-ci5",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "NOT VERIFIED in docs/verification/r044-ci5.md: (a)-(e),(g) UNMET, (f) MET. CI.md checked 2026-12-08T18:45:43+01:00 stale vs HEAD 709f436 (no run for fb62f97/HEAD); 48121800767 still queued, 48118486022 cancelled with logs 403 (no cause invented); no mixer-0.2.0-macos.zip in release/assets/ or SHA256SUMS.txt:1-6. Only file written: docs/verification/r044-ci5.md.",
+          "commit": "2058036",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T18:47:09+01:00"
+      "updated_at": "2026-12-08T18:48:54+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T18:47:09+01:00"
+  "updated_at": "2026-12-08T18:48:54+01:00"
 }
