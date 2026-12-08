@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: done by r044-blocker-note-305 (build), report 730492a85f6e, commit be540ce: Wrote/updated REVIEW.md section 'R-044: one user action (macOS runners)' with exact admin steps (Billing/spending limit at 10x macOS rate, Actions enabled, admin log token for evidence only), queued run IDs 48122302496/48121800767/48120475589 with URLs/timestamps, Linux siblingruns executing pointing to macOS pool capacity, and sentence that green completion collects evidence automatically. R-044 remains NOT verified; no verification claim added.
+Latest evidence: done by r044-wf-audit-305 (build), report 229bd39d4e88, commit f8f22a4: Static audit only per brief: 13 steps checked, 12 PASS / 1 FAIL (critical L148 bash quoting bug, fix documented). Report at docs/verification/r044-workflow-audit.md. No macOS run performed (by design).
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
