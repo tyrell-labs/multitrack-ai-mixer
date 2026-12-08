@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 59bbd2cc471b, commit ff9e2fb: Sole open must-have. macOS runner fleet still queued (runs 48125686689/48124841869); adding a scheduled CI retry trigger so evidence is collected automatically when a runner frees up. No Mac-app claim until a green gated run lands.
+Latest evidence: in_progress by r044-schedule-311 (build), report 805057fb6bc9, commit ad5c5d4: Surgical workflow edit only: added schedule trigger (2 lines) to .github/workflows/macos-app.yml so macOS evidence run retries every 6h when runner pool frees up. Locally verified: YAML parses, schedule=[{cron:'0 */6 * * *'}] present, push+workflow_dispatch intact, all 9 run blocks bash -n rc=0, git diff shows only those 2 lines. NOT verified: still needs a completed green macOS run with Mach-O/smoke/zip/checksum evidence. Queued 2ee3fbc run (old broken VER line) must not be relied on; next push/schedule starts a fresh run on fixed HEAD.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
