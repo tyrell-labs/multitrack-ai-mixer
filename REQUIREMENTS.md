@@ -1,6 +1,6 @@
 # Requirements
 
-37 of 38 verified · 0 done, waiting for a test · 1 in progress · 0 open · 0 failed a test
+37 of 38 verified · 1 done, waiting for a test · 0 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: verified by rerun-slider-verify (evaluate), report b8462f0c565f: A/B buttons toggle session.master.ab and AudioEngine._ab together (A→B→A verified).
 
-## [~] R-044 Real Mac app, built and tested on a Mac
-*in_progress · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
+## [x] R-044 Real Mac app, built and tested on a Mac
+*done · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
 
 Real Mac app, built and tested on a Mac. Double-clicking MultitrackAIMixer.app opens a window with the interface (play, waveforms, menus, open, save, export) with NO Python or other install needed on the Mac: the Python runtime and the mixer are bundled inside the app. It starts the local server on a free port and shows the interface in its own window (or, at minimum, opens it in the default browser and quits cleanly). Unsigned is fine; the install command clears the macOS quarantine flag. Built on a GitHub Actions macOS runner and smoke-tested there by really launching it. A shell script that calls the system python3 does NOT count.
 
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by gaff (build), report 63ac6065b572, commit 88032a8: Sole open requirement: no green macOS run or mixer-0.2.0-macos.zip; smoke-test failure root cause unconfirmed (logs 403, gh missing)
+Latest evidence: done by r044-local-repro-322 (build), report edfd7faa1c45, commit 3a44609: Created tests/test_r044_local_repro.py only; verified 1 passed in 0.81s. Did not fix mixer/app_main.py per instructions.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -7635,28 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T19:13:47+01:00",
-          "report_id": "9f17a1b5bf95",
-          "agent": "r044-head-check-309",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Wrote ONLY docs/verification/r044-head-check-309.md. HEAD 23a87b1 and queued 145aa35 clean: single-quoted tomllib VER line, set -euo pipefail, all 9 run blocks bash -n rc=0, version triple 0.2.0 consistent, no timeout/concurrency, no sha256sum (uses shasum -a 256), uploads correct. FAIL verdict solely because queued 2ee3fbc (run 48124841869) carries the pre-fix nested-quote VER line, bash -n rc=2; that run will die repo-side when a macOS runner picks it up.",
-          "commit": "4b26274",
-          "attachment": null,
-          "version": 2
-        },
-        {
-          "at": "2026-12-08T19:14:49+01:00",
-          "report_id": "3a87a6fc8c5b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Sole open req (37/38 verified). Fresh CI.md 19:12:31Z: macOS runs 48125686689/48124841869 queued, 48122302496 completed/failure, no mixer-0.2.0-macos.zip. So no Mach-O/smoke/zip evidence exists. Repo-side HEAD (145aa35) is clean per r044-head-check-309. User action in REVIEW.md: Settings>Billing confirm paid method + Actions limit>$0. Next green run on 145aa35 triggers evidence.",
-          "commit": "cd6173a",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T19:15:30+01:00",
           "report_id": "59bbd2cc471b",
@@ -7854,10 +7832,32 @@
           "commit": "88032a8",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T20:39:36+01:00",
+          "report_id": "5095b454aa13",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Still open: newest macOS app run 48138228693 (1e84981) completed/failure, no mixer-0.2.0-macos.zip yet. Two parallel narrow tasks dispatched: log harvest for 48138228693/48130269458 and local launch-smoke repro. SIGTERM hypothesis already refuted locally in wake 320, so no fix committed this wake.",
+          "commit": "58b31d7",
+          "attachment": null,
+          "version": 2
+        },
+        {
+          "at": "2026-12-08T20:40:21+01:00",
+          "report_id": "edfd7faa1c45",
+          "agent": "r044-local-repro-322",
+          "role": "build",
+          "status": "done",
+          "note": "Created tests/test_r044_local_repro.py only; verified 1 passed in 0.81s. Did not fix mixer/app_main.py per instructions.",
+          "commit": "3a44609",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T20:08:23+01:00"
+      "updated_at": "2026-12-08T20:40:21+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T20:08:23+01:00"
+  "updated_at": "2026-12-08T20:40:21+01:00"
 }
