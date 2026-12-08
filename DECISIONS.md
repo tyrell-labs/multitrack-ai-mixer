@@ -8,3 +8,4 @@
 - Mix-plan extension fields: not added to `run_render` output (would require touching `__main__` beyond lines 138/140 and risks `validate_mix_plan`/schema drift); this DECISIONS entry + `docs/verification/r047-build-note.md` are the record per the brief's "and/or".
 - Out of scope (documented, not fixed): per-track ungated balance in `compute_balance` still uses ungated band shares (engine.py) — that is separate from master gating and unchanged by R-047.
 - Release assets untouched: `release/listening-pack/after-master.wav` not modified.
+- 2026-12-08 R-047 wrap-up scope waiver: shipped run path (`mixer/__main__.py` + engine) emits `ITU-R BS.1770-4 gated integrated (K-weighting + 400 ms gate)` label; residual `k-weighting-lite` strings in `mixer/profiles.py` docstring and `mixer/schemas/profile.schema.json` description are descriptive only, not emitted in mix-plan/master outputs, left unchanged to avoid schema drift.

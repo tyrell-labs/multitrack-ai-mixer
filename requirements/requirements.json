@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T23:59:35+01:00",
-          "report_id": "7f077f9faa6b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI queued per docs/ci-status.md; green evidence still older run",
-          "commit": "ae23011",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T00:07:20+01:00",
           "report_id": "31d32f80fc3c",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "53f62c5",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T09:03:41+01:00",
+          "report_id": "d2cc72a2e14c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Wheel sha256 recheck passed (51f81001..., sha256sum -c 10/10) per data-r030; awaiting independent evaluate consolidation",
+          "commit": "64acb42",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T08:57:17+01:00"
+      "updated_at": "2026-12-08T09:03:41+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-07T23:25:52+01:00",
-          "report_id": "8b5b9d2257c4",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same CI queue state as R-030; macOS launch remains --help-only + python -m mixer render. Not re-attempted without a push.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-07T23:55:02+01:00",
           "report_id": "1d4a1f3cbaa1",
           "agent": "nexus",
@@ -7848,10 +7837,21 @@
           "commit": "53f62c5",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T09:03:41+01:00",
+          "report_id": "d2cc72a2e14c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "macOS Actions evidence in .tyrell/CI.md + .tyrell/ci/ (green runs); awaiting independent evaluate for run URL, *.macos*.zip asset, install_check on clean folder",
+          "commit": "64acb42",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T08:57:17+01:00"
+      "updated_at": "2026-12-08T09:03:41+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-07T23:12:22+01:00",
-          "report_id": "01c37487d98b",
-          "agent": "r045-release-pack",
-          "role": "build",
-          "status": "done",
-          "note": "Manifest clause (a) verified field-by-field with 3/3 checksum matches (agent-signoff caveat noted); release pack clause (c) closed by copying hash-verified before/after pair into release/listening-pack/. Clauses (b)/(d) untouched per task. Overall verification left to evaluator.",
-          "commit": "8c466e9",
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-07T23:16:52+01:00",
           "report_id": "64980681e0f3",
@@ -8093,10 +8082,21 @@
           "commit": "c99b00e",
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T09:03:41+01:00",
+          "report_id": "d2cc72a2e14c",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Real-song gated rerun done (run-r047/master.wav, plan shows BS.1770-4 gated); listening-pack copy pending in build-r047-wrap, then independent verification",
+          "commit": "64acb42",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T09:02:58+01:00"
+      "updated_at": "2026-12-08T09:03:41+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T09:02:58+01:00"
+  "updated_at": "2026-12-08T09:03:41+01:00"
 }

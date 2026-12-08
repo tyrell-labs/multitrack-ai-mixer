@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 670daf5cd420, commit 53f62c5: independent r030-recheck PASS recomputed; evaluate will mark verified
+Latest evidence: in_progress by nexus (build), report d2cc72a2e14c, commit 64acb42: Wheel sha256 recheck passed (51f81001..., sha256sum -c 10/10) per data-r030; awaiting independent evaluate consolidation
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 670daf5cd420, commit 53f62c5: evidence exists: macos-app CI run 47940762147 green; evaluate next wake-up
+Latest evidence: in_progress by nexus (build), report d2cc72a2e14c, commit 64acb42: macOS Actions evidence in .tyrell/CI.md + .tyrell/ci/ (green runs); awaiting independent evaluate for run URL, *.macos*.zip asset, install_check on clean folder
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by build-r047-last (build), report 461b8f096839, commit c99b00e: Clause-2 support only: gated master produced at -14 LUFS/-2.07 dBTP in run-r047/, pending copy to release/listening-pack/after-master.wav.
+Latest evidence: in_progress by nexus (build), report d2cc72a2e14c, commit 64acb42: Real-song gated rerun done (run-r047/master.wav, plan shows BS.1770-4 gated); listening-pack copy pending in build-r047-wrap, then independent verification
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
