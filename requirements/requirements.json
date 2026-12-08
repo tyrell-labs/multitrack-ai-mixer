@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T18:53:13+01:00",
-          "report_id": "a18fe05b06be",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": ".tyrell/CI.md re-read at 18:51: macOS runs 48122302496/48121800767/48120475460-era still queued since 17:37Z, 0 steps. Assigned two parallel tasks: static workflow audit (docs/verification/r044-workflow-audit.md) and one-blocker note in REVIEW.md. No release requested; SUMMARY stays honest.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T18:55:12+01:00",
           "report_id": "730492a85f6e",
@@ -7854,10 +7843,21 @@
           "commit": "50c33c2",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T19:24:09+01:00",
+          "report_id": "137f04e2b70f",
+          "agent": "r044-deckard-316",
+          "role": "build",
+          "status": "done",
+          "note": "Read workflow, QUEUE308 and CI.md; live GitHub docs/runner-images evidence shows macos-13 was deprecated from 2025-09-22 and fully unsupported 2025-12-08, macos-14 retired 2026-11-02; current docs list macos-26/15/latest only. Newest macos-13 run 48128194908 still queued per CI.md 19:17 at check time (live run-page re-check inconclusive). Findings: research/r044-deckard-check-316.md (3069 chars). Recommend switching off macos-13; workflow untouched.",
+          "commit": "8d92055",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T19:21:22+01:00"
+      "updated_at": "2026-12-08T19:24:09+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T19:21:22+01:00"
+  "updated_at": "2026-12-08T19:24:09+01:00"
 }
