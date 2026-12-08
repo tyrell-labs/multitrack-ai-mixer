@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report fa021478fb94: Sole open must-have (37/38). Workflow fix daf05c8 (full smoke-2 tee logging, bundle-file-bin capture) pushed 21:28; fresh CI run not yet in .tyrell/CI.md (newest still 48148495099), so smoke-2 log still 2-line old file — no verdict possible this wake. Next wake: check fresh run, then final R-044 evaluation and v0.2.0 release request if it passes. Assigned r044-installcheck-334 to run install_check.sh and verify checksums/SUMMARY. No release this wake.
+Latest evidence: in_progress by r044-installcheck-334 (evaluate), report 67a53908b930: Scoped release-kit check only, NOT final verdict: (1) install_check.sh vs zip FAIL exit 1 wheel-only by design; (2) sha256sum -c both PASS; (3) SUMMARY.md description accurate vs CI run 48148495099; (4) 3 real PNGs in snapshots PASS. Fresh CI logs not on disk, R-044 not marked verified.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
