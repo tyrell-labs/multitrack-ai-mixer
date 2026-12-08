@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report ab659870d94b: Green macOS CI run 48148495099 (commit 4f306f6, success, all 15 steps incl. clean-folder smoke) evidence is on disk (.tyrell/ci logs verified this wake). Builder r044-finalize-330 assigned to write docs/verification/r044-evidence.md with verbatim Mach-O/--help//api/session lines, promote mixer-0.2.0-macos.zip + sha256 into release/assets + SHA256SUMS.txt, and update SUMMARY.md. Next wake: independent evaluation, then release v0.2.0.
+Latest evidence: in_progress by nexus (build), report 91dd52bc34d2: All release-kit pieces now on disk after r044-finalize-330 (docs/verification/r044-evidence.md, promoted mixer-0.2.0-macos.zip + SHA256SUMS entry, SUMMARY.md Mac-app claim). Independent final evaluator (r044-eval-final) assigned to verify each done-when clause against run 48148495099 evidence and re-run install_check.sh; verdict pending its report. No release requested this wake (agents assigned).
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

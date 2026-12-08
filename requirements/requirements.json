@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T20:01:36+01:00",
-          "report_id": "afb268c0e032",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned r044-sigterm-fix-320 to reproduce the macOS-app smoke failure locally and fix the suspected SIGTERM shutdown deadlock in mixer/app_main.py; await green macos-15-intel run before verifying",
-          "commit": "1422eb9",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T20:06:55+01:00",
           "report_id": "4b152e539bc6",
           "agent": "r044-sigterm-fix-320",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T21:14:44+01:00",
+          "report_id": "91dd52bc34d2",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "All release-kit pieces now on disk after r044-finalize-330 (docs/verification/r044-evidence.md, promoted mixer-0.2.0-macos.zip + SHA256SUMS entry, SUMMARY.md Mac-app claim). Independent final evaluator (r044-eval-final) assigned to verify each done-when clause against run 48148495099 evidence and re-run install_check.sh; verdict pending its report. No release requested this wake (agents assigned).",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T21:08:33+01:00"
+      "updated_at": "2026-12-08T21:14:44+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T21:08:33+01:00"
+  "updated_at": "2026-12-08T21:14:44+01:00"
 }
