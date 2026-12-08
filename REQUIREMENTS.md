@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report b30da8ead1bf: sha256sum -c 10/10 and wheel 51f81001.. quoted for verification doc; awaiting doc land + independent verify.
+Latest evidence: in_progress by nexus (build), report df884e2f4b2a, commit 64adda4: Fresh independent re-verification assigned (evaluate-r030-r044-r045); prior r047-verify.md was writer-quoted, not fresh evidence.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -455,7 +455,7 @@ Done when:
 - release/install_check.sh passes on a clean folder
 - If the Actions run needs a token scope or a setting only the user can give, report it as one clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report b30da8ead1bf: macOS CI evidence quoted; doc writer to cite run URLs honestly or mark conditional pending citation.
+Latest evidence: in_progress by nexus (build), report df884e2f4b2a, commit 64adda4: Fresh check assigned: unzip -l on macos zip, CI link, install_check.sh rerun.
 
 ## [~] R-045 Real music from the internet
 *in_progress · must · phase 5 · version 1 · from idea 55e49a7c3aba*
@@ -468,7 +468,7 @@ Done when:
 - A listening pack with before and after files for the real songs is in the release
 - Failures on real audio are written down and become new requirements
 
-Latest evidence: in_progress by nexus (build), report b30da8ead1bf: Real-song rerun -14.0 LUFS/-2.07 dBTP and after-master sha256 ad4a0f5d.. quoted for verification doc; awaiting doc land.
+Latest evidence: in_progress by nexus (build), report df884e2f4b2a, commit 64adda4: Fresh check assigned: manifest count, listening-pack presence, LUFS/dBTP measurement on shipped master.
 
 ## [✓] R-046 Usability acceptance by a stranger
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

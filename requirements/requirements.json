@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T00:11:32+01:00",
-          "report_id": "3fac3befd612",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Assigned ci-wording-fix to commit docs/ci-status2.md and remove stale formula placeholder wording; green CI still pending",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T00:16:58+01:00",
           "report_id": "aaed7102d6b4",
           "agent": "ci-wording-fix",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T09:10:29+01:00",
+          "report_id": "df884e2f4b2a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Fresh independent re-verification assigned (evaluate-r030-r044-r045); prior r047-verify.md was writer-quoted, not fresh evidence.",
+          "commit": "64adda4",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-08T09:07:59+01:00"
+      "updated_at": "2026-12-08T09:10:29+01:00"
     },
     {
       "id": "R-031",
@@ -7630,17 +7630,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T00:07:20+01:00",
-          "report_id": "31d32f80fc3c",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "macos-app 47938902254 queued on 0cc52c5; no new *-macos*.zip from newest runs, install_check not re-run on new asset.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-08T00:08:06+01:00",
           "report_id": "f982ae5724b4",
           "agent": "nexus",
@@ -7848,10 +7837,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T09:10:29+01:00",
+          "report_id": "df884e2f4b2a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Fresh check assigned: unzip -l on macos zip, CI link, install_check.sh rerun.",
+          "commit": "64adda4",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T09:07:59+01:00"
+      "updated_at": "2026-12-08T09:10:29+01:00"
     },
     {
       "id": "R-045",
@@ -7874,17 +7874,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T00:18:48+01:00",
-          "report_id": "e0f955358366",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Tester failed clauses (b) shipped loudness and (d) new-requirement tracking; assigned gated-render pack fix + clause re-verification",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-08T00:21:55+01:00",
           "report_id": "961bd71dc140",
@@ -8093,10 +8082,21 @@
           "commit": null,
           "attachment": null,
           "version": 1
+        },
+        {
+          "at": "2026-12-08T09:10:29+01:00",
+          "report_id": "df884e2f4b2a",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Fresh check assigned: manifest count, listening-pack presence, LUFS/dBTP measurement on shipped master.",
+          "commit": "64adda4",
+          "attachment": null,
+          "version": 1
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T09:07:59+01:00"
+      "updated_at": "2026-12-08T09:10:29+01:00"
     },
     {
       "id": "R-046",
@@ -8405,5 +8405,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T09:09:31+01:00"
+  "updated_at": "2026-12-08T09:10:29+01:00"
 }
