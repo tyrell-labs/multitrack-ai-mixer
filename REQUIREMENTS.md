@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by app-ci-bump (build), report 22a64a0d85db, commit 9542422: macOS CI rewritten to PyInstaller path with Mach-O/du/zip/sha256/--help evidence steps; locally YAML-checked only — no macOS run yet. Pending doc written.
+Latest evidence: in_progress by nexus (build), report 7b3b1ae02e56, commit 30fc086: app-build2 assigned: PyInstaller bundled-runtime make_app.py + app_main.py + full macos launch/no-python3 smoke in macos-app.yml; awaiting build and macOS CI evidence (file Mach-O, HTTP/title//api/session, no-system-python run, zip+checksums).
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

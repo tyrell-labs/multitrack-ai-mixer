@@ -1,64 +1,39 @@
 #!/usr/bin/env python3
-"""Build an unsigned MultitrackAIMixer.app bundle (R-044) and zip it as *-macos*.zip.
+"""Build a bundled-runtime MultitrackAIMixer.app (R-044) and zip it.
 
-Tiny and honest: a macOS .app is a bundle directory — Info.plist +
-Contents/MacOS launcher + Contents/Resources README. No signing, no notarisation,
-no token needed. The MacOS launcher invokes `python3 -m mixer --help` (or
-`python3 -m mixer report ...` when launched with a plan argument), so it proves
-the bundle on any machine with Python 3.11+ without a GUI runtime.
+The only runtime shipped is the PyInstaller binary built from
+mixer/app_main.py: the Python interpreter, the mixer package (including
+numpy) and the mixer/ui assets are frozen into that one executable.
+There is deliberately no script launcher fallback of any kind: if
+PyInstaller is missing or the build fails, this script exits non-zero
+loudly instead of producing a bundle that needs a system interpreter.
 
 Usage:
-    python3 tools/make_app.py [--version 0.1.1] [--out DISTDIR]
-                              [--wheel PATH] [--app-name NAME]
+    python tools/make_app.py [--version 0.2.0] [--out dist]
+                             [--app-name NAME] [--identifier ID]
 
 Outputs (under --out, default dist/):
-    MultitrackAIMixer.app/      the bundle (also the zip root)
-    MultitrackAIMixer-macos.zip the zipped bundle, ready for upload
+    MultitrackAIMixer.app/        bundle (Contents/MacOS/<app-name> =
+                                  the PyInstaller binary, executable)
+    mixer-<version>-macos.zip     the .app tree, MacOS binary marked
+                                  executable in the zip; sha256 printed
 
-Stdlib only.
+Stdlib only, plus PyInstaller available to the invoking interpreter.
 """
-
 from __future__ import annotations
+
 import argparse
 import hashlib
+import os
 import platform
-import re
 import shutil
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
 APP_DIR_NAME = "MultitrackAIMixer.app"
-ZIP_NAME = "MultitrackAIMixer-macos.zip"
-
-LAUNCHER = """#!/usr/bin/env bash
-# MultitrackAIMixer launcher (unsigned, no notarisation).
-# CI/headless:  MacOS/MultitrackAIMixer --help  -> python3 -m mixer --help
-# With a plan:  MacOS/MultitrackAIMixer <plan.json> <out.html>
-#               -> python3 -m mixer report --plan <plan.json> --out <out.html>
-set -euo pipefail
-J0="$(cd "$(dirname "$0")" && pwd)"
-R0="$(dirname "$J0")"
-export PYTHONPATH="${R0}/Resources/mixer-payload${PYTHONPATH:+:$PYTHONPATH}"
-if [ "$#" -eq 2 ] && [ -f "$1" ]; then
-  exec python3 -m mixer report --plan "$1" --out "$2"
-fi
-exec python3 -m mixer --help
-"""
-
-
-def _pick_version(args: argparse.Namespace) -> str:
-    if args.version:
-        return args.version
-    try:
-        from mixer import __version__ as v
-
-        return str(v)
-    except Exception:  # pragma: no cover - fallback for tarball without package
-        m = re.search(r'^version\s*=\s*"([^"]+)"',
-                      Path(__file__).resolve().parent.parent.joinpath("pyproject.toml").read_text(),
-                      re.M)
-        return m.group(1) if m else "0.0.0"
 
 
 def _arch() -> str:
@@ -68,6 +43,14 @@ def _arch() -> str:
     if m in ("x86_64", "amd64"):
         return "x86_64"
     return "universal"
+
+
+def _default_version() -> str:
+    try:
+        from mixer import __version__
+        return __version__
+    except Exception:
+        return "0.0.0"
 
 
 def _plist(app_name: str, version: str, identifier: str) -> str:
@@ -114,97 +97,136 @@ def _readme(app_name: str, version: str) -> str:
     arch = _arch()
     return f"""{app_name} {version} ({arch})
 
-Double-clickable macOS app bundle. Unsigned (no notarisation) — first launch may
-require right-click > Open, or: codesign --force --deep --sign - .  / xattr -dr com.apple.quarantine .
+Double-clickable app bundle. Unsigned (no notarisation) - first launch
+may require right-click > Open, or: codesign --force --deep --sign - .
+and clearing the quarantine attribute on the downloaded zip.
 
-What it does: the Contents/MacOS/{app_name} launcher runs `python3 -m mixer --help`.
-With two arguments (plan.json, report.html) it runs `python3 -m mixer report`.
-That is the same CLI the CI job proves headless on macos-latest.
-
-Requirements: macOS 11+, Python 3.11+ on PATH, numpy installed
-(python3 -m pip install numpy). No app-store entitlements, no network calls.
-
-SHA-256 is printed by tools/make_app.py when it builds the zip.
+Bundled runtime: Contents/MacOS/{app_name} is a self-contained
+PyInstaller executable. It bundles its own Python interpreter, the
+mixer package (including numpy) and the mixer/ui web assets, so no
+Python installation, no source tree and no network access are needed.
+It starts the existing local mixer server on 127.0.0.1 (a free port
+unless --port is given) and, unless --headless/--no-open is passed,
+opens the mixer UI in the default browser. Stop it with SIGTERM or
+SIGINT (Ctrl-C); it then exits cleanly.
 """
 
 
-def _resolve_payload(app_dir: Path, wheel: str | None) -> Path:
-    """Place the mixer package in Contents/Resources/mixer-payload/mixer/."""
-    payload = app_dir / "Contents" / "Resources" / "mixer-payload"
-    if wheel:
-        wheel_path = Path(wheel)
-        if not wheel_path.exists():
-            # Accept an unexpanded glob (quoted "dist/*.whl") as well as a
-            # shell-expanded single path: expand relative to cwd, else dist/.
-            candidates = sorted(Path(".").glob(wheel)) or sorted(Path("dist").glob("*.whl"))
-            if candidates:
-                wheel_path = candidates[0]
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _build_pyinstaller(app_name: str, out_dir: Path) -> Path:
+    name = app_name
+    # --add-data bundles mixer/ui so the frozen server serves the real
+    # UI; --distpath/--workpath keep all artefacts under --out.
+    ui_src = REPO_ROOT / "mixer" / "ui"
+    cmd = [
+        sys.executable, "-m", "PyInstaller",
+        "--noconfirm", "--clean", "--onefile",
+        "--name", name,
+        "--distpath", str(out_dir),
+        "--workpath", str(out_dir / ".pyinstaller-work"),
+        "--specpath", str(out_dir / ".pyinstaller-work"),
+    ]
+    if ui_src.is_dir():
+        cmd += ["--add-data", f"{ui_src}{os.pathsep}mixer/ui"]
+    cmd.append(str(REPO_ROOT / "mixer" / "app_main.py"))
+    print("running:", " ".join(cmd), flush=True)
+    try:
+        proc = subprocess.run(cmd, cwd=str(REPO_ROOT))
+    except OSError as e:
+        print(f"error: could not run PyInstaller: {e}", file=sys.stderr)
+        return None
+    if proc.returncode != 0:
+        print(f"error: PyInstaller failed with exit code {proc.returncode}",
+              file=sys.stderr)
+        return None
+    binary = out_dir / name
+    if not binary.is_file():
+        print(f"error: PyInstaller reported success but {binary} is missing",
+              file=sys.stderr)
+        return None
+    return binary
+
+
+def _write_zip(app_dir: Path, zip_path: Path, macos_bin_rel: str) -> None:
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        for path in sorted(app_dir.rglob("*")):
+            arc = path.relative_to(app_dir.parent).as_posix()
+            if path.is_dir():
+                info = zipfile.ZipInfo(arc + "/")
+                info.create_system = 3
+                info.external_attr = (0o755 & 0xFFFF) << 16
+                zf.writestr(info, b"")
             else:
-                raise SystemExit(f"--wheel {wheel}: not found")
-        with zipfile.ZipFile(wheel_path) as z:
-            keep = [n for n in z.namelist()
-                    if n.startswith("mixer/") or n.endswith(".dist-info/METADATA")]
-            for n in keep:
-                z.extract(n, payload)
-        print(f"payload: extracted {len(keep)} files from {wheel}")
-        return payload
-    src = Path(__file__).resolve().parent.parent / "mixer"
-    if not src.is_dir():
-        raise SystemExit("mixer/ package not found next to tools/make_app.py")
-    dest = payload / "mixer"
-    shutil.copytree(src, dest, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    print(f"payload: copied {dest} from source tree")
-    return payload
+                info = zipfile.ZipInfo(arc)
+                info.create_system = 3
+                mode = 0o755 if arc == macos_bin_rel else 0o644
+                info.external_attr = (mode & 0xFFFF) << 16
+                zf.writestr(info, path.read_bytes())
 
 
-def _write_zip(app_dir: Path, zip_path: Path) -> None:
-    files = [p for p in sorted(app_dir.rglob("*")) if p.is_file()]
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as z:
-        for f in files:
-            arc = f"{app_dir.name}/{f.relative_to(app_dir).as_posix()}"
-            info = zipfile.ZipInfo(arc)
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.create_system = 3  # unix
-            info.external_attr = ((0o755 if "MacOS/" in arc else 0o644) << 16)
-            z.writestr(info, f.read_bytes())
-    print(f"zip: {zip_path} ({zip_path.stat().st_size} bytes, {len(files)} files)")
-
-
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--version")
-    ap.add_argument("--out", default="dist")
-    ap.add_argument("--wheel")
-    ap.add_argument("--app-name", default=APP_DIR_NAME[:-4])
-    ap.add_argument("--identifier", default="com.multitrackai.mixer")
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(
+        description="Build the bundled-runtime MultitrackAIMixer.app (R-044).")
+    ap.add_argument("--version", default=None,
+                    help="bundle version (default: mixer.__version__)")
+    ap.add_argument("--out", default="dist",
+                    help="output directory (default: dist)")
+    ap.add_argument("--app-name", default="MultitrackAIMixer",
+                    help="bundle / executable name")
+    ap.add_argument("--identifier", default="com.multitrack-ai-mixer.MultitrackAIMixer",
+                    help="CFBundleIdentifier")
+    ap.add_argument("--wheel", default=None,
+                    help="accepted for compatibility; ignored (the frozen "
+                         "binary is built from the source tree)")
     args = ap.parse_args(argv)
+    version = args.version or _default_version()
+    out_dir = Path(args.out)
+    if not out_dir.is_absolute():
+        out_dir = (Path.cwd() / out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    app_dir = out_dir / APP_DIR_NAME if args.app_name == "MultitrackAIMixer" \
+        else out_dir / f"{args.app_name}.app"
 
-    version = _pick_version(args)
-    app_name = args.app_name
-    app_dir = Path(args.out) / f"{app_name}.app"
-    if app_dir.exists():
-        shutil.rmtree(app_dir)
-    (app_dir / "Contents" / "MacOS").mkdir(parents=True, exist_ok=True)
-    (app_dir / "Contents" / "Resources").mkdir(parents=True, exist_ok=True)
+    import importlib.util
+    if importlib.util.find_spec("PyInstaller") is None:
+        print("error: PyInstaller is not installed for "
+              f"{sys.executable}; install it with: "
+              f"{sys.executable} -m pip install 'pyinstaller>=6,<7'",
+              file=sys.stderr)
+        return 1
 
-    _resolve_payload(app_dir, args.wheel)
+    binary = _build_pyinstaller(args.app_name, out_dir)
+    if binary is None:
+        return 1
 
+    macos_dir = app_dir / "Contents" / "MacOS"
+    resources_dir = app_dir / "Contents" / "Resources"
+    macos_dir.mkdir(parents=True, exist_ok=True)
+    resources_dir.mkdir(parents=True, exist_ok=True)
+    dest = macos_dir / args.app_name
+    shutil.copyfile(binary, dest)
+    dest.chmod(0o755)
     (app_dir / "Contents" / "Info.plist").write_text(
-        _plist(app_name, version, args.identifier), encoding="utf-8")
+        _plist(args.app_name, version, args.identifier), encoding="utf-8")
+    (resources_dir / "README.txt").write_text(
+        _readme(args.app_name, version), encoding="utf-8")
 
-    launcher = app_dir / "Contents" / "MacOS" / app_name
-    launcher.write_text(LAUNCHER.replace("MultitrackAIMixer", app_name), encoding="utf-8")
-    launcher.chmod(0o755)
-
-    (app_dir / "Contents" / "Resources" / "README.txt").write_text(
-        _readme(app_name, version), encoding="utf-8")
-
-    # Default zip name must match the workflow artifact path
-    # (dist/MultitrackAIMixer-macos.zip); custom --app-name gets its own.
-    zip_path = Path(args.out) / (ZIP_NAME if app_name == APP_DIR_NAME[:-4] else f"{app_name}-macos.zip")
-    _write_zip(app_dir, zip_path)
-    print(f"sha256: {hashlib.sha256(zip_path.read_bytes()).hexdigest()}  {zip_path.name}")
+    zip_name = f"mixer-{version}-macos.zip"
+    zip_path = out_dir / zip_name
+    macos_bin_rel = f"{app_dir.name}/Contents/MacOS/{args.app_name}"
+    _write_zip(app_dir, zip_path, macos_bin_rel)
+    digest = _sha256(zip_path)
     print(f"app: {app_dir}")
+    print(f"binary: {dest} ({dest.stat().st_size} bytes)")
+    print(f"zip: {zip_path}")
+    print(f"sha256: {digest}  {zip_name}")
     return 0
 
 

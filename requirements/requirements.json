@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T00:26:30+01:00",
-          "report_id": "7c3ad7408220",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "macos-app 47940762147 queued on 3c66497; green 47942587513 on 92ddeb3 exists but zip is older artifact; no verified launch/render evidence yet.",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-08T00:27:16+01:00",
           "report_id": "0921750dc085",
           "agent": "nexus",
@@ -7854,10 +7843,21 @@
           "commit": "9542422",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T17:51:52+01:00",
+          "report_id": "7b3b1ae02e56",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "app-build2 assigned: PyInstaller bundled-runtime make_app.py + app_main.py + full macos launch/no-python3 smoke in macos-app.yml; awaiting build and macOS CI evidence (file Mach-O, HTTP/title//api/session, no-system-python run, zip+checksums).",
+          "commit": "30fc086",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T17:51:16+01:00"
+      "updated_at": "2026-12-08T17:51:52+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T17:51:16+01:00"
+  "updated_at": "2026-12-08T17:51:52+01:00"
 }
