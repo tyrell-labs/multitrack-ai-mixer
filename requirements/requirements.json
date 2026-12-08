@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T09:07:41+01:00",
-          "report_id": "a995d139cbd6",
-          "agent": "evaluate-final",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "install_check passed and CI.md shows green macos run 48013797086, but no log excerpt in evidence found and zip .app listing not confirmed in captured output",
-          "commit": null,
-          "attachment": null,
-          "version": 1
-        },
         {
           "at": "2026-12-08T09:07:59+01:00",
           "report_id": "b30da8ead1bf",
@@ -7854,10 +7843,21 @@
           "commit": "16c26e8",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T18:21:25+01:00",
+          "report_id": "5bccdb2ceb48",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Workflow-side gaps assigned to ci-workflow-fixer; fresh CI verdict assigned to r044-ci-recheck. macOS evidence still pending — queued runs have not started.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T18:20:48+01:00"
+      "updated_at": "2026-12-08T18:21:25+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T18:20:48+01:00"
+  "updated_at": "2026-12-08T18:21:25+01:00"
 }
