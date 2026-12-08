@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T00:50:49+01:00",
-          "report_id": "71ab2ca07a8a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "CI evidence collected (green macos-app/Package runs); release kit assembly pending final verification.",
-          "commit": "65cff19",
-          "attachment": null,
-          "version": 1
-        },
-        {
           "at": "2026-12-08T08:44:13+01:00",
           "report_id": "80f0ded9fa1a",
           "agent": "nexus",
@@ -7854,10 +7843,21 @@
           "commit": "846f78f",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-08T18:14:57+01:00",
+          "report_id": "df439df06a06",
+          "agent": "release-fix",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Local 0.2.0 wheel built, install_check exit 0, r044-pending.md updated with dated entry; real Mac app still NOT verified pending macOS CI evidence",
+          "commit": "fc74a94",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T18:09:22+01:00"
+      "updated_at": "2026-12-08T18:14:57+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T18:09:22+01:00"
+  "updated_at": "2026-12-08T18:14:57+01:00"
 }
