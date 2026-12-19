@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T12:04:08+01:00",
-          "report_id": "5b2d8facf35e",
-          "agent": "ci-diag2",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Same as R-044: audit started only, no verified fix or diagnosis delivered.",
-          "commit": "7d1cf2c",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T12:04:24+01:00",
           "report_id": "6b824f053517",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "8624f3f",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T13:28:10+01:00",
+          "report_id": "349bdffecccd",
+          "agent": "ci-poll-361",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Waiting for green macOS app run",
+          "commit": "085decd",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T13:25:16+01:00"
+      "updated_at": "2026-12-19T13:28:10+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T12:04:08+01:00",
-          "report_id": "5b2d8facf35e",
-          "agent": "ci-diag2",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Read workflow/make_app/prior diagnosis; zip names appear to agree for arm64 (make_app.py:221 + workflow matrix zip_suffix). Diagnosis doc, ranked causes, yaml verification and commit NOT completed due to step limit.",
-          "commit": "7d1cf2c",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T12:04:24+01:00",
           "report_id": "6b824f053517",
           "agent": "nexus",
@@ -7854,10 +7843,21 @@
           "commit": "8624f3f",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T13:28:10+01:00",
+          "report_id": "349bdffecccd",
+          "agent": "ci-poll-361",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Waiting for green macOS app run with arm64",
+          "commit": "085decd",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T13:25:16+01:00"
+      "updated_at": "2026-12-19T13:28:10+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T13:25:16+01:00"
+  "updated_at": "2026-12-19T13:28:10+01:00"
 }

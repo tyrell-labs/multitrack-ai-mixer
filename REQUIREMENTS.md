@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report fe376b7f85b9, commit 8624f3f: Still blocked on one green arm64 macOS app CI run; ci-poll-361 polling f32bbc4 run.
+Latest evidence: in_progress by ci-poll-361 (build), report 349bdffecccd, commit 085decd: Waiting for green macOS app run
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report fe376b7f85b9, commit 8624f3f: Still blocked on green arm64 Mach-O + smoke evidence from CI; ci-poll-361 polling.
+Latest evidence: in_progress by ci-poll-361 (build), report 349bdffecccd, commit 085decd: Waiting for green macOS app run with arm64
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
