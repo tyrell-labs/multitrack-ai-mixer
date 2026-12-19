@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 20c3ad709c0c, commit d838072
+Latest evidence: in_progress by ci-diag2 (build), report 5b2d8facf35e, commit 7d1cf2c: Same as R-044: audit started only, no verified fix or diagnosis delivered.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 20c3ad709c0c, commit d838072
+Latest evidence: in_progress by ci-diag2 (build), report 5b2d8facf35e, commit 7d1cf2c: Read workflow/make_app/prior diagnosis; zip names appear to agree for arm64 (make_app.py:221 + workflow matrix zip_suffix). Diagnosis doc, ranked causes, yaml verification and commit NOT completed due to step limit.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

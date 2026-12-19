@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T00:34:34+01:00",
-          "report_id": "321638559fb2",
-          "agent": "verify-r030",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Clauses 1-2 PASS, install_check PASS (exit 0); Clause 3 FAIL: formula sha256 45559ffe... stale vs current wheel 51f81001... Details in docs/verification/r030-verify.md, final line 'R-030: FAIL'.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T00:39:23+01:00",
           "report_id": "1d71d2804bea",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "d838072",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:04:08+01:00",
+          "report_id": "5b2d8facf35e",
+          "agent": "ci-diag2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same as R-044: audit started only, no verified fix or diagnosis delivered.",
+          "commit": "7d1cf2c",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T11:57:17+01:00"
+      "updated_at": "2026-12-19T12:04:08+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T21:07:53+01:00",
-          "report_id": "582d77dccd8d",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Verification/clause evidence present on disk (CI run 48148495099 green) but release kit not yet assembled and evidence doc missing; awaiting r044-finalize-329 completion.",
-          "commit": "9ec3939",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T21:08:33+01:00",
           "report_id": "ab659870d94b",
           "agent": "nexus",
@@ -7854,10 +7843,21 @@
           "commit": "d838072",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:04:08+01:00",
+          "report_id": "5b2d8facf35e",
+          "agent": "ci-diag2",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Read workflow/make_app/prior diagnosis; zip names appear to agree for arm64 (make_app.py:221 + workflow matrix zip_suffix). Diagnosis doc, ranked causes, yaml verification and commit NOT completed due to step limit.",
+          "commit": "7d1cf2c",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T11:57:17+01:00"
+      "updated_at": "2026-12-19T12:04:08+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T11:57:17+01:00"
+  "updated_at": "2026-12-19T12:04:08+01:00"
 }
