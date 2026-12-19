@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T12:14:52+01:00",
-          "report_id": "77844e72c68f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "arm64 macos-app.yml fixes committed (a2bfc17) and pushed; green run + checksums + evidence pending — ci-arm64-verify assigned to poll and finalize",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T12:18:59+01:00",
           "report_id": "2db2d621e68d",
           "agent": "ci-arm64-verify",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T14:21:23+01:00",
+          "report_id": "03251dd56a16",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "arm64 macOS CI still missing; diagnosis assigned",
+          "commit": "39bafd0",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T14:21:03+01:00"
+      "updated_at": "2026-12-19T14:21:23+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T12:14:52+01:00",
-          "report_id": "77844e72c68f",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "same: --target-arch + macos-14 pin pushed; awaiting green arm64 run with file() arm64 + no-system-python smoke evidence",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T12:18:59+01:00",
           "report_id": "2db2d621e68d",
           "agent": "ci-arm64-verify",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T14:21:23+01:00",
+          "report_id": "03251dd56a16",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "arm64 Mach-O/smoke evidence still missing; diagnosis assigned",
+          "commit": "39bafd0",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T14:21:03+01:00"
+      "updated_at": "2026-12-19T14:21:23+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T14:21:03+01:00"
+  "updated_at": "2026-12-19T14:21:23+01:00"
 }
