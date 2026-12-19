@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T00:27:16+01:00",
-          "report_id": "0921750dc085",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Independent tester verification assigned against exact done-when clauses; CI snapshot shows green macos-app/Package runs and bundle checksums in .tyrell/ci, but release-asset evidence not yet verified.",
-          "commit": "7c58a2d",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T00:33:20+01:00",
           "report_id": "33e26ae3d9c8",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T11:56:55+01:00",
+          "report_id": "32b020b82702",
+          "agent": "ci-trigger",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Cannot verify without triggering CI; no run produced",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T11:53:11+01:00"
+      "updated_at": "2026-12-19T11:56:55+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T21:02:59+01:00",
-          "report_id": "d4da1624240b",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Step-12 fix on origin/main (4f306f6/8dccc14); awaiting post-fix macOS CI evidence — r044-verify-ci-327 assigned to hunt the run and extract verbatim smoke evidence.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T21:04:08+01:00",
           "report_id": "aaad9b31bf73",
           "agent": "r044-verify-ci-327",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T11:56:55+01:00",
+          "report_id": "32b020b82702",
+          "agent": "ci-trigger",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Cannot verify without triggering CI; no run produced",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T11:53:11+01:00"
+      "updated_at": "2026-12-19T11:56:55+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T11:53:11+01:00"
+  "updated_at": "2026-12-19T11:56:55+01:00"
 }
