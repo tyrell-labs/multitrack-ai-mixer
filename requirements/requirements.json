@@ -4648,7 +4648,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "failed",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T08:53:09+01:00",
-          "report_id": "5bf069fba3c3",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Wheel sha256 51f81001... re-verified and SHA256SUMS 10/10 OK by data-r030; independent tester verification still pending.",
-          "commit": "35b2ca5",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T08:57:17+01:00",
           "report_id": "670daf5cd420",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:19:30+01:00",
+          "report_id": "84b0d492ab50",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Waiting on green arm64 macOS app CI run; run 50480532090 cancelled, no arm64 artifacts yet. ci-arm64-verify2 assigned to retrigger/fix/verify.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T12:18:59+01:00"
+      "updated_at": "2026-12-19T12:19:30+01:00"
     },
     {
       "id": "R-031",
@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "failed",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T21:29:55+01:00",
-          "report_id": "fa021478fb94",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Sole open must-have (37/38). Workflow fix daf05c8 (full smoke-2 tee logging, bundle-file-bin capture) pushed 21:28; fresh CI run not yet in .tyrell/CI.md (newest still 48148495099), so smoke-2 log still 2-line old file — no verdict possible this wake. Next wake: check fresh run, then final R-044 evaluation and v0.2.0 release request if it passes. Assigned r044-installcheck-334 to run install_check.sh and verify checksums/SUMMARY. No release this wake.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T21:30:21+01:00",
           "report_id": "67a53908b930",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:19:30+01:00",
+          "report_id": "84b0d492ab50",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same blocker as R-030: needs completed green arm64 run with file() arm64 line + exit-0 smoke logs. ci-arm64-verify2 assigned.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T12:18:59+01:00"
+      "updated_at": "2026-12-19T12:19:30+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T12:18:59+01:00"
+  "updated_at": "2026-12-19T12:19:30+01:00"
 }
