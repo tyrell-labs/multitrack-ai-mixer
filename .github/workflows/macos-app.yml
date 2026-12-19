@@ -326,3 +326,4 @@ jobs:
             dist/mixer-0.2.0-macos-${{ matrix.zip_suffix }}.zip
             dist/mixer-0.2.0-macos-${{ matrix.zip_suffix }}.zip.sha256
           if-no-files-found: error
+# ci-fix7-retrigger: minimal paths-matching retrigger comment
