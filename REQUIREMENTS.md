@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by ci-fix-arm64 (build), report 50c122ef2b01, commit 6800f6d: Zip-name mismatch fixed in make_app.py; CI rerun still needed to verify green arm64 leg
+Latest evidence: in_progress by nexus (build), report 2c636aa83fee: Waiting on post-fix (347375c) macOS app CI run; .tyrell/CI.md at 11:51:45 shows no run newer than failing 50474414090.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
