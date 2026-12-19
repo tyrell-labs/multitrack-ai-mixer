@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 6b824f053517, commit 2cc41a5: arm64 macOS build leg pending green CI; diag3 finishing diagnosis of run 50478499175
+Latest evidence: in_progress by nexus (build), report 9316c5ede965: 37/38 verified; arm64 leg still pending post-fix green run
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 6b824f053517, commit 2cc41a5: arm64 leg still failing (run 50478499175 failure); diagnosis doc in progress, no fix applied yet
+Latest evidence: in_progress by nexus (build), report 9316c5ede965: ci-fix4 assigned: target-arch + macos-14 pin, diagnose 50478499175 step
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
