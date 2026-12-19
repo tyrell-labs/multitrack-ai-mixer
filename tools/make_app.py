@@ -218,7 +218,7 @@ def main(argv=None) -> int:
     (resources_dir / "README.txt").write_text(
         _readme(args.app_name, version), encoding="utf-8")
 
-    zip_name = f"mixer-{version}-macos.zip"
+    zip_name = f"mixer-{version}-macos-{_arch()}.zip"
     zip_path = out_dir / zip_name
     macos_bin_rel = f"{app_dir.name}/Contents/MacOS/{args.app_name}"
     _write_zip(app_dir, zip_path, macos_bin_rel)

@@ -12,3 +12,9 @@
 
 ## 2026-12-08 — R-044 label fix (macos-13 -> macos-15-intel)
 - `macos-13` was removed 2025-12-08 per research/r044-deckard-check-316.md; `macos-15-intel` stays in the Intel hosted pool (separate from queued arm64 `macos-latest`) while valid, and an Intel Mach-O bundle still satisfies arch-neutral R-044. Reversal: switch `runs-on` back to the chosen label.
+
+## 2026-12-19 — R-044 arm64 CI fix: zip-name mismatch between make_app.py and workflow
+- **Cause**: `tools/make_app.py` emitted `mixer-<version>-macos.zip` (no arch suffix), while the workflow matrix expects `mixer-<version>-macos-<arch>.zip` (`zip_suffix: x86_64` / `arm64`). The x86_64 leg passed (Intel runner, pre-matrix run or implicit match), but the arm64 leg (run 50474414090) failed at the Evidence step looking for `mixer-0.2.0-macos-arm64.zip`.
+- **Fix**: `tools/make_app.py:221` — use existing `_arch()` helper: `zip_name = f"mixer-{version}-macos-{_arch()}.zip"`. The `_arch()` returns `x86_64` / `arm64` / `universal` matching the workflow's `zip_suffix` values exactly.
+- **Scope**: CI only — no product code, no UI, no other workflows. Minimal one-line change.
+- **Reverse**: `git checkout HEAD -- tools/make_app.py` (restores `mixer-{version}-macos.zip`; then workflow would need to drop `${{ matrix.zip_suffix }}` from the ZIP path).
