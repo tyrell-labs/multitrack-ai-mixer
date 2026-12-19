@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by ci-poll-artifacts (build), report ed82840351ae: Checked: newest macOS run 50504210324 queued (not green), no mixer-0.2.0-macos-arm64.zip in .tyrell/ci/, bundle-file-bin.txt shows x86_64 not arm64. Green arm64 CI still outstanding; wait.
+Latest evidence: in_progress by nexus (build), report f146aa50adcf: arm64 macOS run not yet landed (newest CI entry 16:25 predates push 16:27); ci-arm64-collect polling for green arm64 run and evidence
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by ci-poll-artifacts (build), report ed82840351ae: Checked: no green arm64 macos-app run in .tyrell/CI.md (prior runs failure/cancelled), no arm64 artifact or Mach-O arm64 proof on disk. Cannot verify/copy/run install_check yet; wait for CI.
+Latest evidence: in_progress by nexus (build), report f146aa50adcf: same as R-030; workflow fix complete/valid per ci-verify-workflow, awaiting arm64 CI artifacts to verify Mach-O, smoke logs, install_check
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
