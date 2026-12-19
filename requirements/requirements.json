@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T12:46:37+01:00",
-          "report_id": "32d98ace4556",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Waiting on green arm64 macOS CI run; ci-poll-357 polling HEAD run",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T13:04:23+01:00",
           "report_id": "7701fefacedc",
           "agent": "ci-poll-357",
@@ -4880,10 +4869,21 @@
           "commit": "f76651f",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:12:34+01:00",
+          "report_id": "adf67a31e79d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not verified: no green arm64 CI run; attempted workflow fix incomplete and unpushed.",
+          "commit": "87139bb",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T15:39:46+01:00"
+      "updated_at": "2026-12-19T16:12:34+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T13:04:23+01:00",
-          "report_id": "7701fefacedc",
-          "agent": "ci-poll-357",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Real Mach-O bundle - arm64 proof needed from CI on HEAD",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T13:04:40+01:00",
           "report_id": "1ff7a43e38c2",
           "agent": "nexus",
@@ -7854,10 +7843,21 @@
           "commit": "f76651f",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:12:34+01:00",
+          "report_id": "adf67a31e79d",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Not verified: no arm64 Mach-O binary, no smoke logs from green run, no release asset produced.",
+          "commit": "87139bb",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T15:39:46+01:00"
+      "updated_at": "2026-12-19T16:12:34+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T15:39:46+01:00"
+  "updated_at": "2026-12-19T16:12:34+01:00"
 }
