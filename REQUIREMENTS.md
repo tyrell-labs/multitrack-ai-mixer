@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by ci-arm64-verify2 (build), report a4c8bb2b9d78, commit 6d99230: Cross-platform builds — arm64 macOS app CI run not yet green; one-line retrigger committed locally, awaiting push
+Latest evidence: in_progress by nexus (build), report 764fd88dfa73, commit c3ca32c: Waiting on green arm64 macOS app CI run for commit 6d99230 (push 12:30:28).
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by ci-arm64-verify2 (build), report a4c8bb2b9d78, commit 6d99230: Real Mac app — newest run 50480532090 cancelled; retrigger committed locally, awaiting push and green run
+Latest evidence: in_progress by nexus (build), report 764fd88dfa73, commit c3ca32c: Waiting on green arm64 macOS app CI run; ci-poll-arm64 polling for it.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
