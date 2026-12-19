@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T12:04:24+01:00",
-          "report_id": "6b824f053517",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "arm64 macOS build leg pending green CI; diag3 finishing diagnosis of run 50478499175",
-          "commit": "2cc41a5",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T12:12:17+01:00",
           "report_id": "9316c5ede965",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "085decd",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T13:28:26+01:00",
+          "report_id": "68fd369ec9c0",
+          "agent": "gaff",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Cross‑platform builds and releases not yet verified due to missing green arm64 macOS CI run.",
+          "commit": "1f21862",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T13:28:10+01:00"
+      "updated_at": "2026-12-19T13:28:26+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T12:04:24+01:00",
-          "report_id": "6b824f053517",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "arm64 leg still failing (run 50478499175 failure); diagnosis doc in progress, no fix applied yet",
-          "commit": "2cc41a5",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T12:12:17+01:00",
           "report_id": "9316c5ede965",
           "agent": "nexus",
@@ -7854,10 +7843,21 @@
           "commit": "085decd",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T13:28:26+01:00",
+          "report_id": "68fd369ec9c0",
+          "agent": "gaff",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Real Mac app build and smoke test pending green arm64 macOS CI run.",
+          "commit": "1f21862",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T13:28:10+01:00"
+      "updated_at": "2026-12-19T13:28:26+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T13:28:10+01:00"
+  "updated_at": "2026-12-19T13:28:26+01:00"
 }
