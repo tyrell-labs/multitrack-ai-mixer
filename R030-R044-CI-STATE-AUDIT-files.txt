@@ -1,0 +1,83 @@
+R-030/R-044 CI STATE AUDIT — READ-ONLY (2026-12-19)
+====================================================
+
+1. CI.md NEWEST RUNS
+----------------------------------------------------
+macOS-app (3 total in CI.md, none green):
+  50504943170  pending/-        c63abc5  2026-12-19T15:28:01Z
+  50504210324  in_progress/-    2d81763  2026-12-19T15:20:39Z
+  50494004267  completed/failure 828f53f 2026-12-19T13:37:32Z
+
+package (newest 5):
+  50505345207  queued/-           834f390  2026-12-19T15:31:55Z
+  50504998730  queued/-           66b0613  2026-12-19T15:28:36Z
+  50504943164  queued/-           c63abc5  2026-12-19T15:28:01Z
+  50504210308  completed/failure  2d81763  2026-12-19T15:20:39Z
+  50499942772  completed/success  da27c90  2026-12-19T14:38:11Z
+
+2. mixer-0.2.0-macos.zip
+----------------------------------------------------
+sha256: 3bb5c76dbb8ca3a39e3ea512e55e0a89cb6a4444cbf492878dc5bb8fdd948eff
+  (matches .sha256 sidecar ✓)
+
+Contents (3 files, 4 dirs, 15,202,833 bytes uncompressed):
+  Dir  MultitrackAIMixer.app/Contents/
+  File MultitrackAIMixer.app/Contents/Info.plist (1,038 bytes)
+  Dir  MultitrackAIMixer.app/Contents/MacOS/
+  File MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer (15,201,040 bytes)
+  Dir  MultitrackAIMixer.app/Contents/Resources/
+  File MultitrackAIMixer.app/Contents/Resources/README.txt (755 bytes)
+
+Binary magic:
+  First 4 bytes (raw): cffaedfe
+  Little-endian uint32: 0xfeedfacf => Mach-O 64-bit
+  cputype (LE): 0x01000007 = CPU_TYPE_X86_64
+  cpusubtype (LE): 0x00000003 = CPU_SUBTYPE_X86_64_ALL
+  Inferred CPU: x86_64 (NOT arm64)
+
+Corroborating log: smoke-cleanfolder.log: "Mach-O 64-bit executable x86_64"
+smoke-cleanfolder.log result: "zip -> extract -> Mach-O -> --help -> server-ready (port 49185) OK"
+
+smoke-2-nopython.log:
+  READY http://127.0.0.1:49181/
+  GET / -> 200
+  page title OK
+  GET /api/session -> 200
+  {"status":"ok","version":"0.2.0",...}
+  exit_code=0
+
+bundle-file-bin.txt: "Mach-O 64-bit executable x86_64"
+
+3. OLD zip: MultitrackAIMixer-macos.zip
+----------------------------------------------------
+1 file (573 bytes): MultitrackAIMixer.app/Contents/MacOS/MultitrackAIMixer
+First 4 bytes: #!/u (shebang)
+Content: bash launcher script, NOT a Mach-O binary. No CPU type extractable.
+
+4. CI ZIP vs RELEASE ZIP
+----------------------------------------------------
+.tyrell/ci/mixer-0.2.0-macos.zip:
+  3bb5c76dbb8ca3a39e3ea512e55e0a89cb6a4444cbf492878dc5bb8fdd948eff
+
+release/assets/mixer-0.2.0-macos.zip:
+  a1072ea94a32f5d8e344d911f0cda67be9c182b536dadc07c04801e0836fc18a
+
+=> DIFFERENT BYTES (sha256 mismatch).
+
+release/assets/mixer-0.2.0-macos-x86_64.zip: DOES NOT EXIST in release/assets/.
+
+5. ARM64 macOS-APP SUCCESS?
+----------------------------------------------------
+NO. No CI evidence of arm64 macOS-app run succeeding with smoke logs on Apple silicon.
+  - CI.md: 0 macOS-app runs with completed/success (pending, in_progress, failure).
+  - smoke-cleanfolder.log: binary is x86_64.
+  - smoke-2-nopython.log: READY/GET 200/API 200 but on x86_64 binary.
+
+6. REQUIREMENTS
+----------------------------------------------------
+R-030: done — runs listed newest-first with statuses.
+R-044: done — binary magic x86_64 Mach-O 64-bit (new zip), old zip is bash script,
+  no arm64 success evidence, CI zip != release zip (sha256 mismatch),
+  release/assets/mixer-0.2.0-macos-x86_64.zip absent.
+
+No git push/pull attempted. No writes to release/ or .github/.
