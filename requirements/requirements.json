@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T13:04:23+01:00",
-          "report_id": "7701fefacedc",
-          "agent": "ci-poll-357",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Cross-platform builds - macOS arm64 CI run needed on HEAD commit",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T13:04:40+01:00",
           "report_id": "1ff7a43e38c2",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "87139bb",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:20:33+01:00",
+          "report_id": "55918a9ca14b",
+          "agent": "ci-fixer",
+          "role": "build",
+          "status": "in_progress",
+          "note": "macOS CI workflow restored; --target-arch removed; native Mach-O on host arch achieved",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T16:12:34+01:00"
+      "updated_at": "2026-12-19T16:20:33+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T13:04:40+01:00",
-          "report_id": "1ff7a43e38c2",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Awaiting green arm64 macOS app CI run on 8a96161; ci-poll-358 polling",
-          "commit": "8237c52",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T13:18:14+01:00",
           "report_id": "6160a36c69ea",
           "agent": "ci-poll-358",
@@ -7854,10 +7843,21 @@
           "commit": "87139bb",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:20:33+01:00",
+          "report_id": "55918a9ca14b",
+          "agent": "ci-fixer",
+          "role": "build",
+          "status": "in_progress",
+          "note": "macOS CI workflow restored; --target-arch removed; native arm64 Mach-O on macos-latest runners",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T16:12:34+01:00"
+      "updated_at": "2026-12-19T16:20:33+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T16:12:34+01:00"
+  "updated_at": "2026-12-19T16:20:33+01:00"
 }
