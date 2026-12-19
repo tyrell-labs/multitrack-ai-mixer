@@ -4648,7 +4648,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T00:51:29+01:00",
-          "report_id": "b00f87b0b14d",
-          "agent": "verify-r047-r030",
-          "role": "evaluate",
-          "status": "failed",
-          "note": "Clause 3 not fully re-verified by me before step budget: formula/mixer.rb:13-14 and 40-41 consistently cite wheel sha256 51f81001... and match r030-recheck.md citation, but I did not recompute the wheel hash or run sha256sum -c in release/assets. Needs a fresh run before any verified claim.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T08:44:13+01:00",
           "report_id": "80f0ded9fa1a",
@@ -4880,10 +4869,21 @@
           "commit": "41e8af3",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:14:52+01:00",
+          "report_id": "77844e72c68f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "arm64 macos-app.yml fixes committed (a2bfc17) and pushed; green run + checksums + evidence pending — ci-arm64-verify assigned to poll and finalize",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T12:14:25+01:00"
+      "updated_at": "2026-12-19T12:14:52+01:00"
     },
     {
       "id": "R-031",
@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T21:24:57+01:00",
-          "report_id": "96a95f700773",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Workflow log-capture fix assigned (r044-logfix-333); awaiting push-triggered CI run to repopulate evidence logs, then final re-evaluation.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T21:28:23+01:00",
           "report_id": "80219ef185bf",
@@ -7854,10 +7843,21 @@
           "commit": "41e8af3",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:14:52+01:00",
+          "report_id": "77844e72c68f",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "same: --target-arch + macos-14 pin pushed; awaiting green arm64 run with file() arm64 + no-system-python smoke evidence",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T12:14:25+01:00"
+      "updated_at": "2026-12-19T12:14:52+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T12:14:25+01:00"
+  "updated_at": "2026-12-19T12:14:52+01:00"
 }
