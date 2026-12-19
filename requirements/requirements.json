@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T00:46:31+01:00",
-          "report_id": "90ef8c1b71ce",
-          "agent": "verify-r030-recheck",
-          "role": "evaluate",
-          "status": "done",
-          "note": "Clause 3 re-verified fresh: wheel sha256 51f81001...e3b8 recomputed, url lines 13/40 real tyrell-labs v0.1.1 URL, sha256 lines 14/41 exactly match, 0 stale 45559ffe matches, sha256sum -c SHA256SUMS.txt exit 0 10/10 OK. Evidence in docs/verification/r030-recheck.md. Homepage ELDON mismatch noted as observation, not failure. brew install not run.",
-          "commit": "0f11028",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T00:50:49+01:00",
           "report_id": "71ab2ca07a8a",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "be9a740",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:13:31+01:00",
+          "report_id": "e17ab57dea05",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "waiting on green macOS app matrix run for arm64+x86_64",
+          "commit": "83e8bb6",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T12:13:18+01:00"
+      "updated_at": "2026-12-19T12:13:31+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T21:16:12+01:00",
-          "report_id": "c3e7d92f2467",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "37/38 verified; evaluator found 2 evidence gaps: missing 0.2.0 mac zip .sha256 sidecar in release/assets; smoke-2-nopython.log only 2 lines and bundle-file-bin.txt absent. Assigned 2 parallel builders to fix sidecar+SHA256SUMS and workflow tee capture plus evidence addendum. No release requested.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-08T21:17:35+01:00",
           "report_id": "c484f1e091b4",
           "agent": "r044-sidecar-332",
@@ -7854,10 +7843,21 @@
           "commit": "be9a740",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:13:31+01:00",
+          "report_id": "e17ab57dea05",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "arm64 leg still failing; ci-fix5 applying --target-arch + macos-14 pin fix",
+          "commit": "83e8bb6",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T12:13:18+01:00"
+      "updated_at": "2026-12-19T12:13:31+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T12:13:18+01:00"
+  "updated_at": "2026-12-19T12:13:31+01:00"
 }
