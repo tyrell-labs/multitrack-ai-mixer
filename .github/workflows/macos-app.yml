@@ -142,4 +142,188 @@ jobs:
           # /bin and /usr/bin hold sh/curl on macos; python3 must be in neither link target
           if PATH="$SAFE_PATH" command -v python3 >/dev/null 2>&1; then echo "::error::python3 still resolvable under restricted PATH"; env PATH="$SAFE_PATH" command -v python3 || true; exit 1; fi
           echo "confirmed: python3 not found under restricted PATH"
-          env PATH="$SAFE_PATH" "$BIN" --headless --no-o
+          env PATH="$SAFE_PATH" "$BIN" --headless --no-open --host 127.0.0.1 --port 0 --ready-file "$READY" > "$LOG" 2>&1 &
+          APP_PID=$!
+          PORT=""; for i in $(seq 1 60); do if [ -s "$READY" ]; then PORT=$(head -n 1 "$READY"); [ -n "$PORT" ] && break; fi; /bin/sleep 0.5; done
+          if [ -z "$PORT" ]; then echo "::error::ready-file never appeared (smoke 2, no python3)"; cat "$LOG"; kill "$APP_PID" 2>/dev/null || true; exit 1; fi
+          CODE=$(PATH="$SAFE_PATH" curl -s -o "$PAGE" -w '%{http_code}' "http://127.0.0.1:$PORT/")
+          echo "GET / -> $CODE" | tee -a "$LOG"; [ "$CODE" = "200" ] || { cat "$LOG"; exit 1; }
+          grep -F -q "<title>Multitrack AI Mixer</title>" "$PAGE" || { echo "::error::title missing without python3"; exit 1; }
+          echo "page title OK: <title>Multitrack AI Mixer</title>" | tee -a "$LOG"
+          SCODE=$(PATH="$SAFE_PATH" curl -s -o "$SESSION" -w '%{http_code}' "http://127.0.0.1:$PORT/api/session")
+          echo "GET /api/session -> $SCODE" | tee -a "$LOG"; cat "$SESSION" | tee -a "$LOG"; [ "$SCODE" = "200" ] || { cat "$LOG"; exit 1; }
+          # Hardened cleanup (R-044): graceful SIGTERM, wait up to 5s, then SIGKILL escalation (see smoke 1).
+          kill -TERM "$APP_PID"; for _ in $(seq 1 50); do kill -0 "$APP_PID" 2>/dev/null || break; /bin/sleep 0.1; done; if kill -0 "$APP_PID" 2>/dev/null; then echo "::warning::app still alive 5s after SIGTERM — escalating to SIGKILL"; kill -9 "$APP_PID" 2>/dev/null || true; fi; wait "$APP_PID"; EXIT_CODE=$?; echo "exit_code=$EXIT_CODE" | tee -a "$LOG"
+          [ "$EXIT_CODE" = "0" ] || { echo "::error::exit code $EXIT_CODE without python3"; cat "$LOG"; exit 1; }
+          echo "===== smoke 2 (no python3) log excerpt ====="; cat "$LOG"
+
+      - name: Evidence — zip name, sha256 and sidecar
+        run: |
+          set -euo pipefail
+          ls -la dist
+          VER="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          ZIP="dist/mixer-${VER}-macos-${{ matrix.zip_suffix }}.zip"
+          echo "expected zip: $ZIP"
+          test -f "$ZIP" || { echo "::error::missing $ZIP"; ls dist; exit 1; }
+          unzip -l "$ZIP" | tee zip-list.txt
+          grep -q "MultitrackAIMixer.app" zip-list.txt || { echo "::error::zip missing MultitrackAIMixer.app"; exit 1; }
+          ls -lh "$ZIP"
+          (cd dist && shasum -a 256 "mixer-${VER}-macos-${{ matrix.zip_suffix }}.zip" > "mixer-${VER}-macos-${{ matrix.zip_suffix }}.zip.sha256")
+          cat "$ZIP.sha256"
+          (cd dist && shasum -a 256 -c "mixer-${VER}-macos-${{ matrix.zip_suffix }}.zip.sha256")
+          echo "sha256 of zip:"; shasum -a 256 "$ZIP"
+
+      - name: Clean-folder smoke of the macOS zip
+        run: |
+          # R-044 step 12 (hardened, R044-FIX-CLEANFOLDER-325): clean-folder
+          # smoke of the macOS zip. release/install_check.sh only accepts a
+          # wheel, so it cannot vouch for the macOS zip; this step is the
+          # macOS-side equivalent, run on the macOS runner from a clean
+          # temp dir. Hardened for self-revealing failure (see
+          # research/r044-cleanfolder-325.md): extract with ditto (macOS-
+          # native for .app bundles) falling back to unzip, tee everything
+          # to smoke-cleanfolder.log (uploaded by "Upload smoke logs"), and
+          # print diagnostics (ls -lR, file output, help capture) before
+          # each hard exit. Assertions unchanged: Mach-O, --help exit 0,
+          # --ready-file grep, server-ready. No chmod +x masking.
+          set -uo pipefail
+          LOG="smoke-cleanfolder.log"
+          : > "$LOG"
+          # exec-log wrapper: every command is echoed to stdout and the log
+          # file (tee), so the uploaded artifact shows exactly how far the
+          # step got and what the diagnostics printed.
+          exec > >(tee -a "$LOG") 2>&1
+          echo "== step12 clean-folder smoke (diagnostics on) =="
+          VER="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          ZIP="dist/mixer-${VER}-macos-${{ matrix.zip_suffix }}.zip"
+          echo "zip: $ZIP"
+          ls -la dist || echo "DIAG: ls dist failed rc=$?"
+          test -f "$ZIP" || { echo "::error::zip missing: $ZIP"; ls -la dist; echo "DIAG: zip missing, aborting"; exit 1; }
+          CLEAN="$(mktemp -d "${RUNNER_TEMP:-/tmp}/zip-smoke.XXXXXX")"
+          echo "clean_dir=$CLEAN"
+          # --- extract: ditto first (macOS-native, preserves permissions),
+          # unzip fallback (Info-ZIP/BSD unzip honour canonical zip modes).
+          echo "-- extracting $ZIP into $CLEAN --"
+          if ditto -x -k "$ZIP" "$CLEAN"; then
+            echo "extract: ditto -x -k OK"
+          else
+            echo "DIAG: ditto failed rc=$?, falling back to unzip"
+            unzip -q "$ZIP" -d "$CLEAN" || {
+              echo "::error::extract failed (ditto and unzip both failed)"
+              echo "DIAG: clean dir contents after failed extract:"
+              ls -lR "$CLEAN" || true
+              echo "DIAG: zip listing:"
+              unzip -l "$ZIP" || true
+              exit 1
+            }
+            echo "extract: unzip fallback OK"
+          fi
+          echo "-- clean dir tree (ls -lR) --"
+          ls -lR "$CLEAN"
+          APP="$CLEAN/MultitrackAIMixer.app"
+          BIN="$APP/Contents/MacOS/MultitrackAIMixer"
+          echo "app=$APP"; echo "bin=$BIN"
+          if [ ! -f "$BIN" ]; then
+            echo "::error::missing extracted binary: $BIN"
+            echo "DIAG: ls -lR on clean dir before abort:"
+            ls -lR "$CLEAN" || true
+            echo "DIAG: searching for any 'MultitrackAIMixer*' under clean dir:"
+            find "$CLEAN" -name 'MultitrackAIMixer*' -ls || true
+            exit 1
+          fi
+          echo "-- binary permissions and type --"
+          ls -l "$BIN"
+          file "$BIN" || echo "DIAG: file command failed rc=$?"
+          echo "-- Mach-O assertion --"
+          file "$BIN" | grep -qi Mach-O || {
+            echo "::error::extracted binary is not Mach-O"
+            echo "DIAG: file output and ls -l for the binary:"
+            file "$BIN" || true
+            ls -l "$BIN" || true
+            exit 1
+          }
+          echo "-- arch assertion on extracted binary --"
+          file "$BIN" | grep -q "${{ matrix.file_arch_assert }}" || {
+            echo "::error::extracted binary arch mismatch; expected ${{ matrix.file_arch_assert }}"
+            echo "DIAG: binary type/permissions for context:"
+            file "$BIN" || true
+            ls -l "$BIN" || true
+            exit 1
+          }
+          echo "-- --ready-file assertion --"
+          "$BIN" --help > "$CLEAN/help.txt" 2>&1 || {
+            echo "::error::binary --help failed"
+            echo "DIAG: binary type/permissions for context:"
+            file "$BIN" || true
+            ls -l "$BIN" || true
+            exit 1
+          }
+          cat "$CLEAN/help.txt" | grep -q -- "--ready-file" || {
+            echo "::error::binary --help does not list --ready-file"
+            echo "DIAG: full --help output (grep found no --ready-file):"
+            cat "$CLEAN/help.txt" || true
+            exit 1
+          }
+          echo "-- server-ready assertion (loopback) --"
+          rm -f "$CLEAN/r.txt"
+          "$BIN" --port 0 --ready-file "$CLEAN/r.txt" >"$CLEAN/server.log" 2>&1 &
+          SRV=$!
+          echo "server pid $SRV"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            [ -f "$CLEAN/r.txt" ] && break
+            kill -0 $SRV 2>/dev/null || break
+            sleep 1
+          done
+          echo "--- ready-file ---"
+          cat "$CLEAN/r.txt" 2>&1 || echo "DIAG: ready-file missing"
+          echo "--- server log ---"
+          cat "$CLEAN/server.log" 2>&1 || echo "DIAG: server log missing"
+          PORT="$(head -n 1 "$CLEAN/r.txt" 2>/dev/null || true)"
+          echo "ready port: ${PORT:-<empty>}"
+          if [ -z "${PORT:-}" ] || ! curl -sf "http://127.0.0.1:${PORT}/" >/dev/null; then
+            echo "::error::clean-folder server did not answer on its ready port"
+            echo "DIAG: ready-file, server log and health probe for context:"
+            cat "$CLEAN/r.txt" 2>&1 || true
+            cat "$CLEAN/server.log" 2>&1 || true
+            curl -sv "http://127.0.0.1:${PORT:-0}/" 2>&1 | head -n 20 || true
+            kill $SRV 2>/dev/null || true
+            wait $SRV 2>/dev/null || true
+            exit 1
+          fi
+          echo "clean-folder smoke: zip -> extract -> Mach-O -> --help -> server-ready (port $PORT) OK"
+          kill $SRV 2>/dev/null || true
+          wait $SRV 2>/dev/null || true
+          echo "== step12 done =="
+
+      - name: Upload diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-app-diagnostics-${{ matrix.arch }}
+          path: |
+            dist/
+            smoke-*.log
+          if-no-files-found: ignore
+
+      - name: Upload smoke logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-app-smoke-logs-${{ matrix.arch }}
+          path: |
+            smoke-*.log
+            bundle-file-bin.txt
+            zip-list.txt
+            clean-folder-list.txt
+            clean-folder-help.txt
+          if-no-files-found: warn
+
+      - name: Upload macOS app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MultitrackAIMixer-macos-${{ matrix.arch }}-0.2.0
+          path: |
+            dist/mixer-0.2.0-macos-${{ matrix.zip_suffix }}.zip
+            dist/mixer-0.2.0-macos-${{ matrix.zip_suffix }}.zip.sha256
+          if-no-files-found: error
+# ci-fix7-retrigger: minimal paths-matching retrigger comment
