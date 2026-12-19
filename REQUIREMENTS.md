@@ -1,6 +1,6 @@
 # Requirements
 
-36 of 38 verified · 0 done, waiting for a test · 0 in progress · 0 open · 2 failed a test
+36 of 38 verified · 0 done, waiting for a test · 2 in progress · 0 open · 0 failed a test
 
 Kept by Tyrell. The full history is in `requirements/changes.jsonl`; the inputs are in `requirements/inputs/`.
 
@@ -296,8 +296,8 @@ Done when:
 
 Latest evidence: verified by evaluate-respect (evaluate), report e27b50bb3bbf: Manifest diff_lufs=0.0 LU; written A/B WAVs re-measured diff 0.0000 LU, within 0.5 LU.
 
-## [!] R-030 Cross-platform builds and releases
-*failed · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
+## [~] R-030 Cross-platform builds and releases
+*in_progress · must · phase 1 · version 2 · from mockup 9bc5c8a5bbfa, idea 55e49a7c3aba*
 
 Cross-platform builds and releases: macOS, Linux, Windows, checksums, Homebrew formula. Builds must really run on each platform (GitHub Actions runners) and be smoke-tested there. Documentation saying a build has not been run does not satisfy this requirement.
 
@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: failed by ci-poll-arm64 (evaluate), report 3c088386d153, commit a8ce225: No successful arm64 macOS run on 6d99230; run 50481998859 cancelled, no arm64 artifacts produced. Nothing committed.
+Latest evidence: in_progress by nexus (build), report ff7d61536b39: macOS app CI runs 50480532090/50481998859 both completed/cancelled; no green arm64 run yet. ci-retrigger-356: concurrency no-cancel + paths-matching retrigger touch, commit for publisher push.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -444,8 +444,8 @@ Done when:
 
 Latest evidence: verified by rerun-slider-verify (evaluate), report b8462f0c565f: A/B buttons toggle session.master.ab and AudioEngine._ab together (A→B→A verified).
 
-## [!] R-044 Real Mac app, built and tested on a Mac
-*failed · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
+## [~] R-044 Real Mac app, built and tested on a Mac
+*in_progress · must · phase 5 · version 2 · from idea 55e49a7c3aba, idea bc6011769a4a*
 
 Real Mac app, built and tested on a Mac. Double-clicking MultitrackAIMixer.app opens a window with the interface (play, waveforms, menus, open, save, export) with NO Python or other install needed on the Mac: the Python runtime and the mixer are bundled inside the app. It starts the local server on a free port and shows the interface in its own window (or, at minimum, opens it in the default browser and quits cleanly). Unsigned is fine; the install command clears the macOS quarantine flag. Built on a GitHub Actions macOS runner and smoke-tested there by really launching it. A shell script that calls the system python3 does NOT count.
 
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: failed by ci-poll-arm64 (evaluate), report 3c088386d153, commit a8ce225: bundle-file-bin.txt still x86_64; run 50481998859 (6d99230) completed/cancelled, not success. Zero files changed/committed per step-4 rule.
+Latest evidence: in_progress by nexus (build), report ff7d61536b39: Same blocker: no arm64 Mach-O evidence in .tyrell/ci/ (bundle-file-bin.txt still x86_64). ci-retrigger-356 targets the fix; verification + release kit follow once a green arm64 run lands.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
