@@ -18,3 +18,8 @@
 - **Fix**: `tools/make_app.py:221` — use existing `_arch()` helper: `zip_name = f"mixer-{version}-macos-{_arch()}.zip"`. The `_arch()` returns `x86_64` / `arm64` / `universal` matching the workflow's `zip_suffix` values exactly.
 - **Scope**: CI only — no product code, no UI, no other workflows. Minimal one-line change.
 - **Reverse**: `git checkout HEAD -- tools/make_app.py` (restores `mixer-{version}-macos.zip`; then workflow would need to drop `${{ matrix.zip_suffix }}` from the ZIP path).
+
+## 2026-12-19 — ci-fix8-runner-arm64 (R-044)
+- Changed arm64 matrix leg runner in `.github/workflows/macos-app.yml` from `macos-14` to `macos-latest`.
+- Rationale: `macos-14` label was removed/unavailable on GitHub Actions (CI.md shows all recent runs completed/cancelled immediately, consistent with unavailable runner).
+- To revert: change line 54 back to `runner: macos-14` and header comment back to `# ci-fix7-retrigger`.

@@ -1,5 +1,5 @@
 # macOS app — R-044 (real Mach-O bundle, built on macos-latest).
-# ci-fix7-retrigger
+# ci-fix8-runner-arm64
 # retriggers macOS CI on push to HEAD
 #
 # Proves on a real Mac runner:
@@ -51,7 +51,7 @@ jobs:
             zip_suffix: x86_64
             file_arch_assert: "Mach-O 64-bit executable x86_64"
           - arch: arm64
-            runner: macos-14
+            runner: macos-latest
             zip_suffix: arm64
             file_arch_assert: "Mach-O 64-bit executable arm64"
     runs-on: ${{ matrix.runner }}
