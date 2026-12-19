@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 748204d05962: Still blocked on one green macOS CI run (all 4 prior macOS app runs cancelled; newest CI.md predates b97a252 push). Assigned ci-poll-363 to poll up to ~35 min, no pushes.
+Latest evidence: in_progress by ci-poll-363 (build), report 8fe6a7559dc5: Polling for CI pass; no run for b97a252+ surfaced yet
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 748204d05962: Existing .tyrell/ci zip is x86_64 only (bundle-file-bin.txt); arm64 Mach-O + smoke evidence still pending. ci-poll-363 will copy arm64 zip to release/assets and update r044-arm64.md/SUMMARY.md only on a green arm64 run.
+Latest evidence: in_progress by ci-poll-363 (build), report 8fe6a7559dc5: No arm64 macOS run for b97a252+ has appeared; existing zip is x86_64 only
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
