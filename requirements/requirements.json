@@ -4648,7 +4648,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T09:10:29+01:00",
-          "report_id": "df884e2f4b2a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Fresh independent re-verification assigned (evaluate-r030-r044-r045); prior r047-verify.md was writer-quoted, not fresh evidence.",
-          "commit": "64adda4",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T09:11:15+01:00",
           "report_id": "137a10d1f790",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:46:37+01:00",
+          "report_id": "32d98ace4556",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Waiting on green arm64 macOS CI run; ci-poll-357 polling HEAD run",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T12:46:18+01:00"
+      "updated_at": "2026-12-19T12:46:37+01:00"
     },
     {
       "id": "R-031",
@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-19T11:52:22+01:00",
-          "report_id": "50c122ef2b01",
-          "agent": "ci-fix-arm64",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Zip-name mismatch fixed in make_app.py; CI rerun still needed to verify green arm64 leg",
-          "commit": "6800f6d",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-19T11:52:43+01:00",
           "report_id": "2c636aa83fee",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:46:37+01:00",
+          "report_id": "32d98ace4556",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Waiting on green arm64 macOS CI run; release kit finalisation assigned to ci-poll-357",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T12:46:18+01:00"
+      "updated_at": "2026-12-19T12:46:37+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T12:46:18+01:00"
+  "updated_at": "2026-12-19T12:46:37+01:00"
 }
