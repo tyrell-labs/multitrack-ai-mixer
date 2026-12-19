@@ -120,7 +120,7 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def _build_pyinstaller(app_name: str, out_dir: Path) -> Path:
+def _build_pyinstaller(app_name: str, out_dir: Path, target_arch: str | None = None) -> Path:
     name = app_name
     # --add-data bundles mixer/ui so the frozen server serves the real
     # UI; --distpath/--workpath keep all artefacts under --out.
@@ -135,6 +135,12 @@ def _build_pyinstaller(app_name: str, out_dir: Path) -> Path:
     ]
     if ui_src.is_dir():
         cmd += ["--add-data", f"{ui_src}{os.pathsep}mixer/ui"]
+    if target_arch:
+        # Force the Mach-O architecture explicitly (R-030/R-044 arm64 CI
+        # fix): without this PyInstaller silently builds for whatever
+        # arch the runner Python reports, which mismatched the matrix
+        # file_arch_assert on the arm64 leg.
+        cmd += ["--target-arch", target_arch]
     cmd.append(str(REPO_ROOT / "mixer" / "app_main.py"))
     print("running:", " ".join(cmd), flush=True)
     try:
@@ -182,6 +188,10 @@ def main(argv=None) -> int:
                     help="bundle / executable name")
     ap.add_argument("--identifier", default="com.multitrack-ai-mixer.MultitrackAIMixer",
                     help="CFBundleIdentifier")
+    ap.add_argument("--target-arch", default=None, dest="target_arch",
+                    help="PyInstaller --target-arch to force (e.g. arm64 or "
+                         "x86_64); defaults to the host architecture "
+                         "detected by _arch()")
     ap.add_argument("--wheel", default=None,
                     help="accepted for compatibility; ignored (the frozen "
                          "binary is built from the source tree)")
@@ -202,7 +212,7 @@ def main(argv=None) -> int:
               file=sys.stderr)
         return 1
 
-    binary = _build_pyinstaller(args.app_name, out_dir)
+    binary = _build_pyinstaller(args.app_name, out_dir, args.target_arch or _arch())
     if binary is None:
         return 1
 

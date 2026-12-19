@@ -46,7 +46,7 @@ jobs:
             zip_suffix: x86_64
             file_arch_assert: "Mach-O 64-bit executable x86_64"
           - arch: arm64
-            runner: macos-latest
+            runner: macos-14
             zip_suffix: arm64
             file_arch_assert: "Mach-O 64-bit executable arm64"
     runs-on: ${{ matrix.runner }}
@@ -66,7 +66,7 @@ jobs:
       - name: Install PyInstaller, numpy and build
         run: |
           pip install -U pip
-          pip install 'pyinstaller>=6,<7' numpy build
+          pip install 'pyinstaller>=6,<7' numpy build setuptools wheel
 
       - name: Build wheel
         run: |
@@ -75,7 +75,7 @@ jobs:
 
       - name: Build macOS app (bundled runtime, host arch)
         run: |
-          python tools/make_app.py --out dist
+          python tools/make_app.py --out dist --target-arch ${{ matrix.arch }}
           ls -la dist/
 
       - name: Verify bundle binary size and Mach-O type (R-044)
@@ -289,6 +289,16 @@ jobs:
           kill $SRV 2>/dev/null || true
           wait $SRV 2>/dev/null || true
           echo "== step12 done =="
+
+      - name: Upload diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-app-diagnostics-${{ matrix.arch }}
+          path: |
+            dist/
+            smoke-*.log
+          if-no-files-found: ignore
 
       - name: Upload smoke logs
         if: always()
