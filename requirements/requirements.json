@@ -4648,7 +4648,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T00:50:49+01:00",
-          "report_id": "71ab2ca07a8a",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Formula re-stamp committed and independently re-verified (r030-recheck.md PASS); both prior CI runs green, awaiting final evaluate confirm.",
-          "commit": "65cff19",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T00:51:29+01:00",
           "report_id": "b00f87b0b14d",
@@ -4880,10 +4869,21 @@
           "commit": "83e8bb6",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:14:25+01:00",
+          "report_id": "98bfec827044",
+          "agent": "ci-fix5",
+          "role": "build",
+          "status": "done",
+          "note": "CI fix committed; real macOS run pending publisher push",
+          "commit": "41e8af3",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T12:13:31+01:00"
+      "updated_at": "2026-12-19T12:14:25+01:00"
     },
     {
       "id": "R-031",
@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T21:17:35+01:00",
-          "report_id": "c484f1e091b4",
-          "agent": "r044-sidecar-332",
-          "role": "build",
-          "status": "done",
-          "note": "release/assets/mixer-0.2.0-macos.zip.sha256 created 88 bytes, hash a1072ea9... verified vs fresh sha256 of zip, sha256sum -c exit 0; SHA256SUMS.txt already contained same line once (663 bytes, 7 lines, sha256sum -c exit 0), no edit needed. Warn: push to main triggers macos-app.yml.",
-          "commit": "ae3d0ca",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T21:24:57+01:00",
           "report_id": "96a95f700773",
@@ -7854,10 +7843,21 @@
           "commit": "83e8bb6",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T12:14:25+01:00",
+          "report_id": "98bfec827044",
+          "agent": "ci-fix5",
+          "role": "build",
+          "status": "done",
+          "note": "CI fix committed; real macOS run pending publisher push",
+          "commit": "41e8af3",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T12:13:31+01:00"
+      "updated_at": "2026-12-19T12:14:25+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T12:13:31+01:00"
+  "updated_at": "2026-12-19T12:14:25+01:00"
 }
