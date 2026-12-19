@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-08T09:11:15+01:00",
-          "report_id": "137a10d1f790",
-          "agent": "evaluate-r030-r044-r045",
-          "role": "evaluate",
-          "status": "verified",
-          "note": "Fresh: sha256sum -c all OK (wheel 51f81001…e3b8 matches SHA256SUMS.txt); CI Package run 48016380611 (3-OS matrix macos/ubuntu/windows) and macos-app 48016380480 completed/success; formula/mixer.rb quoted — real release URL + matching sha256.",
-          "commit": "7d44149",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T11:53:02+01:00",
           "report_id": "cd744658d659",
           "agent": "ci-recheck",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T13:04:23+01:00",
+          "report_id": "7701fefacedc",
+          "agent": "ci-poll-357",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Cross-platform builds - macOS arm64 CI run needed on HEAD commit",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T12:46:37+01:00"
+      "updated_at": "2026-12-19T13:04:23+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T11:52:43+01:00",
-          "report_id": "2c636aa83fee",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Waiting on post-fix (347375c) macOS app CI run; .tyrell/CI.md at 11:51:45 shows no run newer than failing 50474414090.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T11:53:02+01:00",
           "report_id": "cd744658d659",
           "agent": "ci-recheck",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T13:04:23+01:00",
+          "report_id": "7701fefacedc",
+          "agent": "ci-poll-357",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Real Mach-O bundle - arm64 proof needed from CI on HEAD",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T12:46:37+01:00"
+      "updated_at": "2026-12-19T13:04:23+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T12:46:37+01:00"
+  "updated_at": "2026-12-19T13:04:23+01:00"
 }

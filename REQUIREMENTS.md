@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 32d98ace4556: Waiting on green arm64 macOS CI run; ci-poll-357 polling HEAD run
+Latest evidence: in_progress by ci-poll-357 (build), report 7701fefacedc: Cross-platform builds - macOS arm64 CI run needed on HEAD commit
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 32d98ace4556: Waiting on green arm64 macOS CI run; release kit finalisation assigned to ci-poll-357
+Latest evidence: in_progress by ci-poll-357 (build), report 7701fefacedc: Real Mach-O bundle - arm64 proof needed from CI on HEAD
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
