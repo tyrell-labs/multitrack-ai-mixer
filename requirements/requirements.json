@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T12:12:17+01:00",
-          "report_id": "9316c5ede965",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "37/38 verified; arm64 leg still pending post-fix green run",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T12:13:18+01:00",
           "report_id": "79b329f4cbd5",
           "agent": "ci-fix4",
@@ -4880,10 +4869,21 @@
           "commit": "1f21862",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T13:59:04+01:00",
+          "report_id": "4f3cb2cc6ade",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "One-file CI retrigger (fix7) assigned; awaiting arm64 green run for checksums/formula evidence.",
+          "commit": "c08777b",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T13:28:26+01:00"
+      "updated_at": "2026-12-19T13:59:04+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T12:12:17+01:00",
-          "report_id": "9316c5ede965",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "ci-fix4 assigned: target-arch + macos-14 pin, diagnose 50478499175 step",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T12:13:18+01:00",
           "report_id": "79b329f4cbd5",
           "agent": "ci-fix4",
@@ -7854,10 +7843,21 @@
           "commit": "1f21862",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T13:59:04+01:00",
+          "report_id": "4f3cb2cc6ade",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Same retrigger; awaiting green arm64 Mach-O + smoke evidence.",
+          "commit": "c08777b",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T13:28:26+01:00"
+      "updated_at": "2026-12-19T13:59:04+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T13:28:26+01:00"
+  "updated_at": "2026-12-19T13:59:04+01:00"
 }
