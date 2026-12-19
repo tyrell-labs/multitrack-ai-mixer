@@ -1,4 +1,5 @@
 # macOS app — R-044 (real Mach-O bundle, built on macos-latest).
+# retriggers macOS CI on push to HEAD
 #
 # Proves on a real Mac runner:
 #   - wheel builds at version 0.2.0
