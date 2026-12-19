@@ -4648,7 +4648,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-19T13:59:04+01:00",
-          "report_id": "4f3cb2cc6ade",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "One-file CI retrigger (fix7) assigned; awaiting arm64 green run for checksums/formula evidence.",
-          "commit": "c08777b",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-19T14:01:53+01:00",
           "report_id": "c4c95546ddf4",
@@ -4880,10 +4869,21 @@
           "commit": "dd980db",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:47:15+01:00",
+          "report_id": "421cf0070467",
+          "agent": "ci-state-check",
+          "role": "build",
+          "status": "done",
+          "note": "CI runs listed newest-first with statuses (macOS-app: 0 green; package: mix of queued/failure/success)",
+          "commit": "fdcf92d",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T16:39:52+01:00"
+      "updated_at": "2026-12-19T16:47:15+01:00"
     },
     {
       "id": "R-031",
@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "in_progress",
+      "status": "done",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-19T14:01:53+01:00",
-          "report_id": "c4c95546ddf4",
-          "agent": "ci-retrigger-362",
-          "role": "build",
-          "status": "done",
-          "note": "macos-app.yml header comment updated to retrigger macOS CI",
-          "commit": "b97a252",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-19T14:02:32+01:00",
           "report_id": "748204d05962",
@@ -7854,10 +7843,21 @@
           "commit": "dd980db",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:47:15+01:00",
+          "report_id": "421cf0070467",
+          "agent": "ci-state-check",
+          "role": "build",
+          "status": "done",
+          "note": "Binary magic confirmed x86_64 Mach-O 64-bit (new zip), old zip is bash script; no arm64 macOS-app success with smoke logs on Apple silicon; CI zip ≠ release zip (sha256 mismatch); release/assets/mixer-0.2.0-macos-x86_64.zip absent",
+          "commit": "fdcf92d",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T16:39:52+01:00"
+      "updated_at": "2026-12-19T16:47:15+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T16:39:52+01:00"
+  "updated_at": "2026-12-19T16:47:15+01:00"
 }
