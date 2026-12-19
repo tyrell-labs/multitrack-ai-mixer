@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report ac157f7c9c53, commit db92e12: Real Mac app blocked on green arm64 macOS CI run producing Mach-O binary
+Latest evidence: in_progress by arm64-diagnose (build), report 27bb4b77bd80, commit da27c90: Diagnosed build failure; blocked by missing binutils/objdump on Linux
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
