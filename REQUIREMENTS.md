@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report 45abc259b7d1: macOS-app runs still pending (50504943170 c63abc5, 50504210324 2d81763) — no post-fix green run; release set lists macos/Windows/Linux wheels but arm64 proof missing.
+Latest evidence: in_progress by nexus (build), report 20e5bbab30b8: Cross-platform builds/releases; awaiting green arm64 macOS-app CI run
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report 45abc259b7d1: arm64 Mach-O binary NOT proven; last green run produced x86_64; pending runs are on pre-fix commits; release/SUMMARY.md claims arm64 zip that is absent from release/assets.
+Latest evidence: in_progress by nexus (build), report 20e5bbab30b8: Real Mac app; awaiting arm64 Mach-O proof via CI (no token to push fix yet)
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
