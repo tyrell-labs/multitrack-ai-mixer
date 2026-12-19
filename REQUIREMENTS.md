@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by ci-poll-358 (build), report 6160a36c69ea, commit f38f2b2: No green arm64 macOS app run on 8a96161; newest macOS app run 50483444970 cancelled on 4096457, 50485102217 on 8a96161 is Package-only. Concurrency no-cancel fix confirmed present but unproven on runner. Not verified.
+Latest evidence: in_progress by ci-poll-360 (build), report 54b25510a256: Waiting for f32bbc4 run to surface in CI.md.
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by ci-poll-358 (build), report 6160a36c69ea, commit f38f2b2: No arm64 zip in release/assets/; inner executable is x86_64 (magic cffaedfe, CPU 0x01000007) per bundle-file-bin.txt and zip inspection. No install_check on arm64 run performed. Not verified.
+Latest evidence: in_progress by ci-poll-360 (build), report 54b25510a256: Waiting for f32bbc4 macOS app (R-044 native) run to surface in CI.md.
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

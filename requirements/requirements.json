@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T11:56:55+01:00",
-          "report_id": "32b020b82702",
-          "agent": "ci-trigger",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Cannot verify without triggering CI; no run produced",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T11:57:17+01:00",
           "report_id": "20c3ad709c0c",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "f38f2b2",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T13:24:57+01:00",
+          "report_id": "54b25510a256",
+          "agent": "ci-poll-360",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Waiting for f32bbc4 run to surface in CI.md.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T13:18:14+01:00"
+      "updated_at": "2026-12-19T13:24:57+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T11:56:55+01:00",
-          "report_id": "32b020b82702",
-          "agent": "ci-trigger",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Cannot verify without triggering CI; no run produced",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T11:57:17+01:00",
           "report_id": "20c3ad709c0c",
           "agent": "nexus",
@@ -7854,10 +7843,21 @@
           "commit": "f38f2b2",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T13:24:57+01:00",
+          "report_id": "54b25510a256",
+          "agent": "ci-poll-360",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Waiting for f32bbc4 macOS app (R-044 native) run to surface in CI.md.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T13:18:14+01:00"
+      "updated_at": "2026-12-19T13:24:57+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T13:18:14+01:00"
+  "updated_at": "2026-12-19T13:24:57+01:00"
 }
