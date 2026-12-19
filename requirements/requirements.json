@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T13:28:10+01:00",
-          "report_id": "349bdffecccd",
-          "agent": "ci-poll-361",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Waiting for green macOS app run",
-          "commit": "085decd",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T13:28:26+01:00",
           "report_id": "68fd369ec9c0",
           "agent": "gaff",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:31:48+01:00",
+          "report_id": "83fcb2ac2e24",
+          "agent": "ci-arm64-collect",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No arm64 artifact to collect",
+          "commit": "834f390",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T16:28:50+01:00"
+      "updated_at": "2026-12-19T16:31:48+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T13:28:26+01:00",
-          "report_id": "68fd369ec9c0",
-          "agent": "gaff",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Real Mac app build and smoke test pending green arm64 macOS CI run.",
-          "commit": "1f21862",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T13:59:04+01:00",
           "report_id": "4f3cb2cc6ade",
           "agent": "nexus",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:31:48+01:00",
+          "report_id": "83fcb2ac2e24",
+          "agent": "ci-arm64-collect",
+          "role": "build",
+          "status": "in_progress",
+          "note": "No green arm64 macOS-app run has landed",
+          "commit": "834f390",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T16:28:50+01:00"
+      "updated_at": "2026-12-19T16:31:48+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T16:28:50+01:00"
+  "updated_at": "2026-12-19T16:31:48+01:00"
 }
