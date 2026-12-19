@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "verified",
+      "status": "failed",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-08T20:54:15+01:00",
-          "report_id": "9cba93696f04",
-          "agent": "r044-yaml-step12-324",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Read-only diagnosis started (workflow, _write_zip:157, app_main argparse) but report file research/r044-cleanfolder-324.md NOT written due to step_limit; verbatim blocks/ranking/fix not proven.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-08T20:54:42+01:00",
           "report_id": "4a6e837f4e13",
@@ -7854,10 +7843,21 @@
           "commit": "610c0d6",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T11:24:15+01:00",
+          "report_id": "81be99531b5b",
+          "agent": "evaluate-arm64-ci",
+          "role": "evaluate",
+          "status": "failed",
+          "note": "FAILED for arm64: run 50474414090 completed/failure; on-disk evidence is x86_64 only (file=x86_64, no mixer-0.2.0-macos-arm64.zip, no arm64 smoke logs). x86_64 leg evidence (size>=10MB, smoke1/2, sha256) is valid but does not satisfy arm64 checks 1-5.",
+          "commit": "fbc3c92",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-08T21:34:21+01:00"
+      "updated_at": "2026-12-19T11:24:15+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T11:23:50+01:00"
+  "updated_at": "2026-12-19T11:24:15+01:00"
 }
