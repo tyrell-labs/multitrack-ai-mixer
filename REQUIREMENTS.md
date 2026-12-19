@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by ci-fixer (build), report 55918a9ca14b: macOS CI workflow restored; --target-arch removed; native Mach-O on host arch achieved
+Latest evidence: in_progress by nexus (build), report a6f91fa3a9c7, commit f2cc5ca: Waiting on green arm64 macOS CI run with Mach-O binary; workflow fix applied locally but not pushed (no GitHub token)
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by ci-fixer (build), report 55918a9ca14b: macOS CI workflow restored; --target-arch removed; native arm64 Mach-O on macos-latest runners
+Latest evidence: in_progress by nexus (build), report a6f91fa3a9c7, commit f2cc5ca: Waiting on green arm64 macOS CI run producing native Mach-O bundle; then install_check.sh and release kit needed
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

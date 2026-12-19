@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T13:04:40+01:00",
-          "report_id": "1ff7a43e38c2",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Awaiting green arm64 macOS app CI run on 8a96161; ci-poll-358 polling",
-          "commit": "8237c52",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T13:18:14+01:00",
           "report_id": "6160a36c69ea",
           "agent": "ci-poll-358",
@@ -4880,10 +4869,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:27:16+01:00",
+          "report_id": "a6f91fa3a9c7",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Waiting on green arm64 macOS CI run with Mach-O binary; workflow fix applied locally but not pushed (no GitHub token)",
+          "commit": "f2cc5ca",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T16:20:33+01:00"
+      "updated_at": "2026-12-19T16:27:16+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T13:18:14+01:00",
-          "report_id": "6160a36c69ea",
-          "agent": "ci-poll-358",
-          "role": "build",
-          "status": "in_progress",
-          "note": "No arm64 zip in release/assets/; inner executable is x86_64 (magic cffaedfe, CPU 0x01000007) per bundle-file-bin.txt and zip inspection. No install_check on arm64 run performed. Not verified.",
-          "commit": "f38f2b2",
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T13:24:57+01:00",
           "report_id": "54b25510a256",
           "agent": "ci-poll-360",
@@ -7854,10 +7843,21 @@
           "commit": null,
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:27:16+01:00",
+          "report_id": "a6f91fa3a9c7",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Waiting on green arm64 macOS CI run producing native Mach-O bundle; then install_check.sh and release kit needed",
+          "commit": "f2cc5ca",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T16:20:33+01:00"
+      "updated_at": "2026-12-19T16:27:16+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T16:20:33+01:00"
+  "updated_at": "2026-12-19T16:27:16+01:00"
 }
