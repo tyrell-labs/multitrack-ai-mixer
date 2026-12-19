@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report b9d0a4c87c0e, commit 828f53f: Blocked on green arm64 macOS CI run; runner fix applied but latest arm64 run failed, no Mach-O binary produced
+Latest evidence: in_progress by gaff (build), report 2af953637ba5, commit f76651f: Cross-platform builds blocked on green arm64 macOS CI run; latest run 50494004267 failed on commit 828f53f (macos-latest).
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by nexus (build), report b9d0a4c87c0e, commit 828f53f: Blocked on green arm64 macOS CI run; need Mach-O binary + smoke test + install_check.sh + release kit
+Latest evidence: in_progress by gaff (build), report 2af953637ba5, commit f76651f: Real Mac app blocked pending arm64 Mach-O evidence; existing .tyrell/ci artifacts are x86_64 only (bash launcher stub, 573 bytes).
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*

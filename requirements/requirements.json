@@ -4662,17 +4662,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T12:46:18+01:00",
-          "report_id": "2061c022fb12",
-          "agent": "ci-retrigger-356",
-          "role": "build",
-          "status": "done",
-          "note": "macos-app.yml concurrency fix applied",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T12:46:37+01:00",
           "report_id": "32d98ace4556",
           "agent": "nexus",
@@ -4880,10 +4869,21 @@
           "commit": "828f53f",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T15:39:46+01:00",
+          "report_id": "2af953637ba5",
+          "agent": "gaff",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Cross-platform builds blocked on green arm64 macOS CI run; latest run 50494004267 failed on commit 828f53f (macos-latest).",
+          "commit": "f76651f",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T15:39:34+01:00"
+      "updated_at": "2026-12-19T15:39:46+01:00"
     },
     {
       "id": "R-031",
@@ -7636,17 +7636,6 @@
       ],
       "evidence": [
         {
-          "at": "2026-12-19T12:46:37+01:00",
-          "report_id": "32d98ace4556",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Waiting on green arm64 macOS CI run; release kit finalisation assigned to ci-poll-357",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
-        {
           "at": "2026-12-19T13:04:23+01:00",
           "report_id": "7701fefacedc",
           "agent": "ci-poll-357",
@@ -7854,10 +7843,21 @@
           "commit": "828f53f",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T15:39:46+01:00",
+          "report_id": "2af953637ba5",
+          "agent": "gaff",
+          "role": "build",
+          "status": "in_progress",
+          "note": "Real Mac app blocked pending arm64 Mach-O evidence; existing .tyrell/ci artifacts are x86_64 only (bash launcher stub, 573 bytes).",
+          "commit": "f76651f",
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T15:39:34+01:00"
+      "updated_at": "2026-12-19T15:39:46+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T15:39:34+01:00"
+  "updated_at": "2026-12-19T15:39:46+01:00"
 }
