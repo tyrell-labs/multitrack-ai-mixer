@@ -4648,7 +4648,7 @@
       ],
       "priority": "must",
       "phase": 1,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -4661,17 +4661,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-19T14:01:53+01:00",
-          "report_id": "c4c95546ddf4",
-          "agent": "ci-retrigger-362",
-          "role": "build",
-          "status": "done",
-          "note": "Header comment changed to ci-fix7-retrigger in macos-app.yml",
-          "commit": "b97a252",
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-19T14:02:32+01:00",
           "report_id": "748204d05962",
@@ -4880,10 +4869,21 @@
           "commit": "fdcf92d",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:55:52+01:00",
+          "report_id": "45abc259b7d1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "macOS-app runs still pending (50504943170 c63abc5, 50504210324 2d81763) — no post-fix green run; release set lists macos/Windows/Linux wheels but arm64 proof missing.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-06T11:38:52+01:00",
-      "updated_at": "2026-12-19T16:47:15+01:00"
+      "updated_at": "2026-12-19T16:55:52+01:00"
     },
     {
       "id": "R-031",
@@ -7622,7 +7622,7 @@
       ],
       "priority": "must",
       "phase": 5,
-      "status": "done",
+      "status": "in_progress",
       "version": 2,
       "sources": [
         {
@@ -7635,17 +7635,6 @@
         }
       ],
       "evidence": [
-        {
-          "at": "2026-12-19T14:02:32+01:00",
-          "report_id": "748204d05962",
-          "agent": "nexus",
-          "role": "build",
-          "status": "in_progress",
-          "note": "Existing .tyrell/ci zip is x86_64 only (bundle-file-bin.txt); arm64 Mach-O + smoke evidence still pending. ci-poll-363 will copy arm64 zip to release/assets and update r044-arm64.md/SUMMARY.md only on a green arm64 run.",
-          "commit": null,
-          "attachment": null,
-          "version": 2
-        },
         {
           "at": "2026-12-19T14:21:03+01:00",
           "report_id": "8fe6a7559dc5",
@@ -7854,10 +7843,21 @@
           "commit": "fdcf92d",
           "attachment": null,
           "version": 2
+        },
+        {
+          "at": "2026-12-19T16:55:52+01:00",
+          "report_id": "45abc259b7d1",
+          "agent": "nexus",
+          "role": "build",
+          "status": "in_progress",
+          "note": "arm64 Mach-O binary NOT proven; last green run produced x86_64; pending runs are on pre-fix commits; release/SUMMARY.md claims arm64 zip that is absent from release/assets.",
+          "commit": null,
+          "attachment": null,
+          "version": 2
         }
       ],
       "created_at": "2026-12-07T09:41:48+01:00",
-      "updated_at": "2026-12-19T16:47:15+01:00"
+      "updated_at": "2026-12-19T16:55:52+01:00"
     },
     {
       "id": "R-045",
@@ -8420,5 +8420,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-19T16:47:15+01:00"
+  "updated_at": "2026-12-19T16:55:52+01:00"
 }
