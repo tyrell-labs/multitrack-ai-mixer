@@ -306,7 +306,7 @@ Done when:
 - Checksums are published with the release
 - Homebrew formula has real URLs and checksums, not placeholders
 
-Latest evidence: in_progress by nexus (build), report ac157f7c9c53, commit db92e12: Cross-platform builds blocked on green arm64 macOS CI run
+Latest evidence: in_progress by nexus (build), report b9d0a4c87c0e, commit 828f53f: Blocked on green arm64 macOS CI run; runner fix applied but latest arm64 run failed, no Mach-O binary produced
 
 ## [✓] R-031 Cost and speed report
 *verified · should · phase 5 · version 1 · from mockup 9bc5c8a5bbfa*
@@ -457,7 +457,7 @@ Done when:
 - The release SUMMARY.md states plainly what the zip is and does not call it a Mac app unless the checks above pass
 - If a setting or token scope only the user can give is needed, report ONE clear blocker with exact steps and continue with everything else
 
-Latest evidence: in_progress by arm64-diagnose (build), report 27bb4b77bd80, commit da27c90: Diagnosed build failure; blocked by missing binutils/objdump on Linux
+Latest evidence: in_progress by nexus (build), report b9d0a4c87c0e, commit 828f53f: Blocked on green arm64 macOS CI run; need Mach-O binary + smoke test + install_check.sh + release kit
 
 ## [✓] R-045 Real music from the internet
 *verified · must · phase 5 · version 1 · from idea 55e49a7c3aba*
